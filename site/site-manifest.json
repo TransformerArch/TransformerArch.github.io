@@ -75,7 +75,7 @@
     "assets/data/open_weight_models_on_261016/compute_inputs/turing.json": "e384a54dd5a74256b6e6e3fec932b09c8763c13579fe437c13abda8c371ae4d4",
     "assets/data/open_weight_models_on_261016/compute_sources.json": "ca1eb9a3579dea4f9b51dc94e7eaa4d8499d4833bf1f29fbd421792e2b15fcf9",
     "assets/data/open_weight_models_on_261016/model_compute_inspector_data.js": "9e6b924027b921e72d65580b0f6996a7abfd2448e254c88becca547af76535fc",
-    "assets/data/open_weight_models_on_261016/model_evolution_data.js": "dff7e63d8d1e9c938461c38d05922bc04728fa082f997d59195af3c2a19bdd5f",
+    "assets/data/open_weight_models_on_261016/model_evolution_data.js": "dbb8f169f9fe47a069a8aa4e610e07a188a7d0d7bb4e9fb65739794d3e467a5d",
     "assets/data/open_weight_models_on_261016/model_flops_data.js": "a7237228bebfd0913d2e30b86153d8407e6c07068a0b7ad451afbd8bd8c47202",
     "assets/data/open_weight_models_on_261016/publication_dates.json": "686f1ccb95c459459ec88b026b4deac9d3f8953973df1e045fbe21f10a6fda41",
     "assets/images/open_weight_models_on_261016/MODEL_EVOLUTION_SOURCES.md": "cd5e140726cae90128830bc4640afe679fe227bea2dd8d91876095a813562827",
@@ -97,8 +97,8 @@
     "assets/images/open_weight_models_on_261016/model_architecture_statistics.js": "0ed0943d968be0a1e8b1438ab39c5f54e5e036b1adcd3fbb2315ab552c5fc738",
     "assets/images/open_weight_models_on_261016/model_compute_code.css": "7f3b374058e16ce42dd36e1a022924fd37236c2223036cc19723dbf174d176a0",
     "assets/images/open_weight_models_on_261016/model_compute_code.js": "3bd99e60bc44b38258d73d7e3a6fdd489b1f32cc347e2bda23a0d6a1dbbb5769",
-    "assets/images/open_weight_models_on_261016/model_evolution.css": "18db48727887952da2d160878dcdf1502189b4d7e1b5ea5953ae3ac2ec232706",
-    "assets/images/open_weight_models_on_261016/model_evolution.js": "f10276d262e4bd5ec75fc29bea3fd95fe4f1be0d562e009cd2052b8a81570090",
+    "assets/images/open_weight_models_on_261016/model_evolution.css": "8f899de80969aefdd9863bc3d19249597869de54933dc401408966c5efd84409",
+    "assets/images/open_weight_models_on_261016/model_evolution.js": "63d0647ef487fec155e80d5b1d4da15a49b1430d2b67bac47d921a196359e9c8",
     "assets/images/open_weight_models_on_261016/model_evolution_compute.js": "8f8e73db8190333de71da18a9ebcee4ad6193e7727f74052f61b2e4857d41555",
     "assets/images/open_weight_models_on_261016/model_evolution_core.js": "69bf0b55b9e3db2811eaeeb708569df497b3076a41fc0b20175493dfd233dfe1",
     "assets/images/open_weight_models_on_261016/model_evolution_depth.js": "da49e69514a8d9a04fd0a45d15ddacb62d0b79724c125fe8644f9b8ceac40156",
@@ -106,7 +106,7 @@
     "assets/images/open_weight_models_on_261016/model_evolution_navigation.js": "4da9085c841276520cf0bea0c5cf6f834657b6d2cc80fd52fdb32dfb9b0cedda",
     "assets/images/open_weight_models_on_261016/model_evolution_overview.js": "74f79289ef7471c6a5a7488d39affbee258c0900890b0c739bab4f4ec90fc8d0",
     "assets/images/open_weight_models_on_261016/model_flow_overview.js": "5711f58944497a0506a449b6fd4535a7ef8e89f261e1bc2ede8e44bc7b1a3201",
-    "assets/images/open_weight_models_on_261016/model_history_map.js": "7daf6d8dbb19f035903fc59d943bc7b8d8bf2e3c9816224a330b5412657c8a9b",
+    "assets/images/open_weight_models_on_261016/model_history_map.js": "13d13ce0eccc42092ed3d9b67be4cf5cbf9d4cd435a80d8ef48a329c77f707c4",
     "assets/images/open_weight_models_on_261016/model_note_hierarchy.css": "addef9d4e56d53bf66a1ae4b9718e2334499010a266180cdc2ab40d10a1deaf2",
     "assets/images/open_weight_models_on_261016/muse_glimmer_checkpoint_matrix_verification_all_elements.png": "6eeb1a5329bba52d95e5e8a49661042a3e110ab72fad0e6042e88e7e060a304d",
     "assets/images/open_weight_models_on_261016/muse_glimmer_checkpoint_norm_gains_all_elements.png": "13bf1f3f0c2bd672d70f6c8f4997ed3a4455eaf98584f8f1e97bc23946393862",
@@ -126,6 +126,6 @@
     "assets/vendor/mathjax/tex-svg.js": "d4295dc33744836935c1399feece5159577b34c5c8ffb9f1c6324cd82e03a882",
     "build_model_flops.py": "3ef6d27d49d20fb2df0e38a501ab84d45839efdadab9f56d0f1e35abf7f18309",
     "flops_estimate.py": "b477feb8807a801eae45fab7afbfe5e47f878b12434563ad159a1af2c7588763",
-    "index.html": "90dd3200125372d2d2f2ebac678c0eaf8e6a25da1a9da29b88d8c901c6c366e9"
+    "index.html": "48b814a4e01762ca5b07ceb6f4178329ec242881cfd373b7f0ee8db17c6e4af7"
   }
 }

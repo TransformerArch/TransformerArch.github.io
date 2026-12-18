@@ -6594,7 +6594,8 @@
           "text": "notes",
           "category": true,
           "children": [
-            "`milestone in large-scale sparse MoE Transformers`",
+            "[Shazeer et al. (2017)](https://arxiv.org/pdf/1701.06538#page=6) placed a sparsely gated MoE between two LSTM layers at Google",
+            "GShard scaled this idea to a 600B encoder-decoder Transformer with `top-2 routing in every other FFN`",
             "main evaluated model is 600B; the exploratory 1T run was unstable with BF16 and excluded from the main quality comparison"
           ]
         },
@@ -6724,7 +6725,7 @@
         }
       ],
       "highlightNotes": [
-        "`milestone in large-scale sparse MoE Transformers`",
+        "GShard scaled this idea to a 600B encoder-decoder Transformer with `top-2 routing in every other FFN`",
         "`600B sparse encoder-decoder MoE Transformer`",
         "`prenorm`",
         "`scale-only RMS normalization`",
@@ -7024,7 +7025,7 @@
           "text": "notes",
           "category": true,
           "children": [
-            "milestone in `trillion-parameter MoE models with top-1 routing`",
+            "simplified [GShard’s top-2 routing](https://arxiv.org/abs/2006.16668) to `one expert per token`, reducing communication in trillion-parameter MoE models",
             "public Mesh TensorFlow / T5X implementations and converted Switch-C checkpoints",
             "diagram follows the released Switch-C configuration; paper differences are stated separately, and smaller Switch variants have different expert frequencies and activations"
           ]
@@ -7147,7 +7148,7 @@
         }
       ],
       "highlightNotes": [
-        "milestone in `trillion-parameter MoE models with top-1 routing`",
+        "simplified [GShard’s top-2 routing](https://arxiv.org/abs/2006.16668) to `one expert per token`, reducing communication in trillion-parameter MoE models",
         "`prenorm`",
         "`rmsnorm (T5 layernorm)`"
       ],
@@ -9243,7 +9244,8 @@
           "text": "notes",
           "category": true,
           "children": [
-            "`an early decoder-only autoregressive MoE Transformer at the trillion-parameter scale`",
+            "`an early trillion-parameter decoder-only MoE Transformer`",
+            "[Google’s GLaM](https://arxiv.org/pdf/2112.06905#page=3) kept GShard’s alternating dense and top-2 MoE layers, while Switch explored top-1 routing",
             "outperformed GPT-3 at lower inference cost"
           ]
         },
@@ -9350,7 +9352,7 @@
         }
       ],
       "highlightNotes": [
-        "`an early decoder-only autoregressive MoE Transformer at the trillion-parameter scale`",
+        "`an early trillion-parameter decoder-only MoE Transformer`",
         "`96.6B active/ 1.2T total` (largest) sparse MoE transformer",
         "`zero dropout` (an early example; available training tokens far exceed processed tokens)",
         "`interleaved dense feed-forward (FFN) and MoE layers`"
@@ -13490,7 +13492,12 @@
           "category": true,
           "children": [
             "`showed that an efficient, small 7B model could outperform LLaMa 2 13B on the reported benchmarks`",
-            "overall architecture is similar to LLaMa, but `uses SWA throughout`"
+            {
+              "text": "`a sibling of LLaMA in architecture and research roots`. Both use prenorm, rmsnorm, RoPE and SwiGLU. [Mistral 7B](https://arxiv.org/pdf/2310.06825#page=2) pairs GQA with `SWA throughout`",
+              "children": [
+                "[Mistral co-founders](https://mistral.ai/about/) Guillaume Lample and Timothée Lacroix co-authored [LLaMA at Meta](https://arxiv.org/abs/2302.13971). Arthur Mensch co-authored [Chinchilla at DeepMind](https://arxiv.org/abs/2203.15556)"
+              ]
+            }
           ]
         },
         {
@@ -13546,7 +13553,7 @@
       "infraNotes": [],
       "highlightNotes": [
         "`showed that an efficient, small 7B model could outperform LLaMa 2 13B on the reported benchmarks`",
-        "overall architecture is similar to LLaMa, but `uses SWA throughout`",
+        "`a sibling of LLaMA in architecture and research roots`. Both use prenorm, rmsnorm, RoPE and SwiGLU. [Mistral 7B](https://arxiv.org/pdf/2310.06825#page=2) pairs GQA with `SWA throughout`",
         "`sliding-window attention in all 32 layers` with a 4,096-token window ([§2](https://arxiv.org/pdf/2310.06825#page=2))"
       ],
       "chronologySources": [
@@ -14781,7 +14788,7 @@
           "category": true,
           "children": [
             "brought competitive open-weight MoE performance with much lower active parameter count than Llama 2 70B",
-            "`one of the first public sparsely activated MoE autoregressive models with strong benchmark performance`",
+            "`brought top-2 MoE to every Mistral FFN`. [Mixtral](https://arxiv.org/pdf/2401.04088#page=3) picks two of eight experts in every layer, while Google’s GShard and GLaM alternated sparse and dense FFNs",
             "[Table 5](https://arxiv.org/pdf/2401.04088#page=8) shows that adjacent tokens often choose the same experts. Good average balance can coexist with local bursts of traffic to one expert",
             "dense-to-MoE upcycling remains unconfirmed. [CPM-2](https://arxiv.org/pdf/2106.10715) reports knowledge inheritance in a different setting with an 11B bilingual encoder-decoder and a 198B MoE variant"
           ]
@@ -14838,7 +14845,7 @@
       "infra": {},
       "infraNotes": [],
       "highlightNotes": [
-        "`one of the first public sparsely activated MoE autoregressive models with strong benchmark performance`",
+        "`brought top-2 MoE to every Mistral FFN`. [Mixtral](https://arxiv.org/pdf/2401.04088#page=3) picks two of eight experts in every layer, while Google’s GShard and GLaM alternated sparse and dense FFNs",
         "`full-context attention (no longer SWA)`"
       ],
       "chronologySources": [
@@ -15846,6 +15853,7 @@
           "text": "notes",
           "category": true,
           "children": [
+            "[Gemini 1.5 Pro](https://arxiv.org/pdf/2403.05530#page=5) builds on Google’s sparse MoE research, including Shazeer et al. (2017), GShard, Switch and GLaM",
             "`described online distillation from the Pro MoE model to Gemini 1.5 Flash`",
             "Gemini 1.5 Flash runs attention and the FFN in parallel and uses [higher-order preconditioning](https://arxiv.org/pdf/2403.05530#page=6). The authors do not name the exact optimizer"
           ]
@@ -15858,7 +15866,7 @@
               "text": "mlp",
               "children": [
                 "moe",
-                "MoE is mentioned: Gemini 1.5 Pro described as a sparse mixture-of-experts (MoE) model"
+                "Gemini 1.5 Pro uses sparse experts. The report leaves the routing rule and expert count unspecified"
               ]
             }
           ]
@@ -17107,7 +17115,12 @@
           "text": "notes",
           "category": true,
           "children": [
-            "`scaled up DeepSeekMoE (fine-grained MoE)`, [DeepSeekMoE](https://arxiv.org/abs/2401.06066)",
+            {
+              "text": "scaled up [DeepSeekMoE](https://arxiv.org/abs/2401.06066) with `fine-grained routed experts and always-active shared experts`",
+              "children": [
+                "[V2’s expert-level balancing loss](https://arxiv.org/pdf/2405.04434#page=10) follows GShard and Switch. V2 also balances load across devices and limits communication"
+              ]
+            },
             "`introduced and popularized a new attention method, Multi-head Latent Attention (MLA)`",
             "`also integrated GRPO` from [DeepSeekMath](https://arxiv.org/abs/2402.03300), which subsequently gained wider adoption"
           ]
@@ -17281,7 +17294,7 @@
         }
       ],
       "highlightNotes": [
-        "`scaled up DeepSeekMoE (fine-grained MoE)`, [DeepSeekMoE](https://arxiv.org/abs/2401.06066)",
+        "scaled up [DeepSeekMoE](https://arxiv.org/abs/2401.06066) with `fine-grained routed experts and always-active shared experts`",
         "`introduced and popularized a new attention method, Multi-head Latent Attention (MLA)`",
         "`also integrated GRPO` from [DeepSeekMath](https://arxiv.org/abs/2402.03300), which subsequently gained wider adoption",
         "`Multi-head Latent Attention (MLA) introduced`",
@@ -19612,7 +19625,13 @@
           "category": true,
           "children": [
             "`Scaled up DeepSeek-V2 with fine-grained FP8 mixed-precision training and efficient MoE routing to bring open-weight models closer to frontier performance`",
-            "helped popularize fine-grained MoE, [auxiliary-loss-free MoE load balancing](https://arxiv.org/abs/2408.15664), [Multi-Token Prediction (MTP)](https://arxiv.org/abs/2404.19737), MLA and GRPO"
+            {
+              "text": "inherited fine-grained and shared experts from V2. [V3](https://arxiv.org/pdf/2412.19437#page=9) popularized [bias-based load balancing](https://arxiv.org/abs/2408.15664) at scale",
+              "children": [
+                "`the bias changes which experts are selected`. The original scores determine their output weights. A small sequence-level balancing loss remains"
+              ]
+            },
+            "also helped popularize [Multi-Token Prediction (MTP)](https://arxiv.org/abs/2404.19737), MLA and GRPO"
           ]
         },
         {
@@ -19826,6 +19845,7 @@
       ],
       "highlightNotes": [
         "`Scaled up DeepSeek-V2 with fine-grained FP8 mixed-precision training and efficient MoE routing to bring open-weight models closer to frontier performance`",
+        "`the bias changes which experts are selected`. The original scores determine their output weights. A small sequence-level balancing loss remains",
         "`renormalize selected scores by their sum + 1e-20, then multiply by 2.5 (routed_scaling_factor)`"
       ],
       "scope": "Timeline uses arXiv v1 (Dec 27th 2024); the model announcement or initial report was Dec 26th 2024.",
@@ -39906,10 +39926,13 @@
       "fromId": "dsv2",
       "toId": "dsv3",
       "kind": "family",
-      "note": "V3 retains MLA and DeepSeekMoE. It adjusts expert selection with a balancing bias and adds multi-token prediction.",
+      "note": "V3 keeps V2’s MLA and DeepSeekMoE structure. It uses a load-dependent bias to select experts and the original sigmoid scores to weight their outputs. A small sequence-level loss remains.",
       "source": "https://arxiv.org/abs/2412.19437",
       "also": [
-        "https://arxiv.org/abs/2405.04434"
+        "https://arxiv.org/abs/2405.04434",
+        "https://arxiv.org/abs/2401.06066",
+        "https://arxiv.org/abs/2408.15664",
+        "https://arxiv.org/pdf/2412.19437#page=9"
       ],
       "originOf": "MLA"
     },
@@ -40083,12 +40106,14 @@
       "fromId": "gshard",
       "toId": "switch",
       "kind": "design",
-      "note": "Switch simplifies top-2 routing to a single expert per token. Noam Shazeer coauthored the GShard and Switch papers.",
+      "note": "Switch simplified GShard’s top-2 routing to one expert per token to reduce communication. Noam Shazeer co-authored both papers and the 2017 Google study of sparsely gated MoE layers in LSTMs.",
       "source": "https://arxiv.org/abs/2101.03961",
       "also": [
-        "https://arxiv.org/abs/2006.16668"
+        "https://arxiv.org/abs/2006.16668",
+        "https://arxiv.org/pdf/1701.06538#page=6"
       ],
-      "lineage": "design"
+      "lineage": "design",
+      "moeTopic": "Top-1 routing"
     },
     {
       "fromId": "gshard",
@@ -40099,17 +40124,20 @@
       "also": [
         "https://arxiv.org/pdf/2006.16668#page=6",
         "https://arxiv.org/abs/1701.06538"
-      ]
+      ],
+      "moeTopic": "Top-2 routing"
     },
     {
       "fromId": "mistral7b",
       "toId": "mixtral",
       "kind": "family",
-      "note": "Mixtral follows Mistral 7B with MoE FFNs and full-context attention.",
+      "note": "Mixtral follows Mistral 7B’s block design, switches to full 32K attention and replaces every dense FFN with a top-2 mixture of eight experts.",
       "source": "https://arxiv.org/abs/2401.04088",
       "also": [
         "https://mistral.ai/news/announcing-mistral-7b/",
-        "https://mistral.ai/news/mixtral-of-experts/"
+        "https://mistral.ai/news/mixtral-of-experts/",
+        "https://arxiv.org/pdf/2401.04088#page=2",
+        "https://arxiv.org/abs/2310.06825"
       ]
     },
     {
@@ -40770,10 +40798,15 @@
     {
       "fromId": "llama1",
       "toId": "mistral7b",
-      "kind": "design",
-      "note": "Mistral §2 describes changes relative to the Llama architecture. The link starts at the LLaMA-family root; the paper does not specify a particular Llama generation as its parent.",
-      "source": "https://arxiv.org/html/2310.06825v1#S2",
-      "lineage": "design"
+      "kind": "sibling",
+      "note": "LLaMA and Mistral 7B share four authors, including Mistral co-founders Guillaume Lample and Timothée Lacroix. Both use rmsnorm, RoPE and SwiGLU. Mistral pairs GQA with a sliding window. The link reflects shared research roots.",
+      "source": "https://arxiv.org/abs/2302.13971",
+      "also": [
+        "https://arxiv.org/pdf/2310.06825#page=1",
+        "https://arxiv.org/pdf/2310.06825#page=2",
+        "https://mistral.ai/about/",
+        "https://lsvp.com/stories/meet-europes-next-great-generative-ai-startup-mistral-ai/"
+      ]
     },
     {
       "fromId": "llama2",
@@ -40788,7 +40821,10 @@
       "kind": "design",
       "note": "MiniMax-01 credits GShard for its global router and load-balancing loss. Module-level influence; the Lightning Attention backbone is a separate design.",
       "source": "https://arxiv.org/html/2501.08313v1#S2",
-      "lineage": "design"
+      "also": [
+        "https://arxiv.org/abs/2006.16668"
+      ],
+      "moeTopic": "Expert balancing"
     },
     {
       "fromId": "gopher",
@@ -40838,7 +40874,8 @@
       "source": "https://arxiv.org/abs/2602.17004",
       "also": [
         "https://arxiv.org/abs/2412.19437"
-      ]
+      ],
+      "moeTopic": "Sigmoid routing"
     },
     {
       "fromId": "transformer",
@@ -41013,12 +41050,14 @@
       "fromId": "gshard",
       "toId": "glam",
       "kind": "design",
-      "note": "GLaM follows GShard in replacing alternating dense feed-forward layers with sparsely routed experts, now in an autoregressive decoder.",
+      "note": "GLaM carried GShard’s alternating dense and top-2 MoE layers into a decoder-only language model. The largest version had 1.2T total parameters.",
       "source": "https://arxiv.org/abs/2112.06905",
       "also": [
-        "https://arxiv.org/abs/2006.16668"
+        "https://arxiv.org/abs/2006.16668",
+        "https://arxiv.org/pdf/2112.06905#page=3"
       ],
-      "lineage": "design"
+      "lineage": "design",
+      "moeTopic": "Top-2 routing"
     },
     {
       "fromId": "gshard",
@@ -41027,9 +41066,12 @@
       "note": "The Gemini 1.5 report cites GShard and its sharded expert layers in the MoE work behind Pro. It leaves the exact routing rule open. See §2.",
       "source": "https://arxiv.org/abs/2403.05530",
       "also": [
-        "https://arxiv.org/abs/2006.16668"
+        "https://arxiv.org/abs/2006.16668",
+        "https://arxiv.org/pdf/2403.05530#page=5",
+        "https://arxiv.org/abs/1701.06538"
       ],
-      "onFocus": true
+      "onFocus": true,
+      "moeTopic": "Sharded experts"
     },
     {
       "fromId": "glam",
@@ -41038,8 +41080,11 @@
       "note": "The Gemini 1.5 report cites GLaM and its sparse decoder in the MoE work behind Pro. It leaves the exact routing rule open. See §2.",
       "source": "https://arxiv.org/abs/2403.05530",
       "also": [
-        "https://arxiv.org/abs/2112.06905"
-      ]
+        "https://arxiv.org/abs/2112.06905",
+        "https://arxiv.org/pdf/2403.05530#page=5",
+        "https://arxiv.org/abs/1701.06538"
+      ],
+      "moeTopic": "Sparse decoder"
     },
     {
       "fromId": "switch",
@@ -41048,9 +41093,12 @@
       "note": "The Gemini 1.5 report cites Switch and its simplified routing in the MoE work behind Pro. It leaves the exact routing rule open. See §2.",
       "source": "https://arxiv.org/abs/2403.05530",
       "also": [
-        "https://arxiv.org/abs/2101.03961"
+        "https://arxiv.org/abs/2101.03961",
+        "https://arxiv.org/pdf/2403.05530#page=5",
+        "https://arxiv.org/abs/1701.06538"
       ],
-      "onFocus": true
+      "onFocus": true,
+      "moeTopic": "Top-1 routing"
     },
     {
       "fromId": "instructgpt",
@@ -41194,11 +41242,12 @@
     {
       "fromId": "llama2",
       "toId": "mistral7b",
-      "kind": "parallel",
-      "note": "Llama 2 70B and Mistral 7B both use grouped-query attention. Mistral 7B combines it with a sliding window.",
-      "source": "https://arxiv.org/pdf/2310.06825#page=1",
+      "kind": "sibling",
+      "note": "Marie-Anne Lachaux and Thibaut Lavril co-authored both reports. Llama 2 70B and Mistral 7B use GQA with eight KV heads. Mistral uses sliding-window attention throughout. The reports do not establish shared weights.",
+      "source": "https://arxiv.org/abs/2307.09288",
       "also": [
-        "https://arxiv.org/abs/2307.09288",
+        "https://arxiv.org/abs/2310.06825",
+        "https://github.com/meta-llama/llama/blob/main/MODEL_CARD.md",
         "https://arxiv.org/abs/2305.13245"
       ],
       "onFocus": true
@@ -41281,7 +41330,7 @@
       "also": [
         "https://arxiv.org/abs/2412.19437"
       ],
-      "lineage": "design"
+      "moeTopic": "Routing bias"
     },
     {
       "fromId": "dsv3",
@@ -41292,7 +41341,8 @@
       "also": [
         "https://arxiv.org/abs/2412.19437"
       ],
-      "onFocus": true
+      "onFocus": true,
+      "moeTopic": "Routing bias"
     },
     {
       "fromId": "kimik3",
@@ -42251,13 +42301,15 @@
     {
       "fromId": "switch",
       "toId": "glam",
-      "kind": "parallel",
-      "note": "Switch routes each token to one expert in a sequence-to-sequence Transformer. GLaM selects two experts per token in a decoder-only model.",
+      "kind": "research",
+      "note": "Google pursued two approaches in 2021. Switch used top-1 routing in an encoder-decoder. GLaM used top-2 routing in alternating decoder layers and explicitly compared its design with Switch-C.",
       "source": "https://arxiv.org/pdf/2112.06905#page=4",
       "also": [
-        "https://arxiv.org/pdf/2101.03961#page=5"
+        "https://arxiv.org/pdf/2101.03961#page=5",
+        "https://arxiv.org/pdf/2112.06905#page=2"
       ],
-      "onFocus": true
+      "onFocus": true,
+      "moeTopic": "Top-1 comparison"
     },
     {
       "fromId": "palm",
@@ -42306,7 +42358,8 @@
       "also": [
         "https://arxiv.org/pdf/2401.04088#page=3"
       ],
-      "onFocus": true
+      "onFocus": true,
+      "moeTopic": "Top-2 comparison"
     },
     {
       "fromId": "commandr7b",
@@ -42583,7 +42636,8 @@
         "https://arxiv.org/pdf/2412.19437#page=8",
         "https://arxiv.org/pdf/2508.06471#page=5"
       ],
-      "onFocus": true
+      "onFocus": true,
+      "moeTopic": "Sigmoid routing"
     },
     {
       "fromId": "kimik2",
@@ -42650,7 +42704,8 @@
       "kind": "design",
       "note": "NVIDIA credits DeepSeek for the expert-balancing bias update. Nemotron 3 Nano combines the 0.001 bias step with an auxiliary loss.",
       "source": "https://arxiv.org/pdf/2512.20848#page=9",
-      "onFocus": true
+      "onFocus": true,
+      "moeTopic": "Routing bias"
     },
     {
       "fromId": "r1",
@@ -42669,7 +42724,8 @@
       "also": [
         "https://arxiv.org/pdf/2006.16668"
       ],
-      "onFocus": true
+      "onFocus": true,
+      "moeTopic": "Expert balancing"
     },
     {
       "fromId": "llama3",
@@ -43254,6 +43310,72 @@
         "https://arxiv.org/abs/2006.16668"
       ],
       "onFocus": true
+    },
+    {
+      "fromId": "chinchilla",
+      "toId": "mistral7b",
+      "kind": "people",
+      "note": "Arthur Mensch co-authored Chinchilla at DeepMind, then co-founded Mistral and co-authored Mistral 7B. This connection records a researcher’s move between labs.",
+      "source": "https://arxiv.org/pdf/2203.15556#page=1",
+      "also": [
+        "https://arxiv.org/pdf/2310.06825#page=1",
+        "https://mistral.ai/about/",
+        "https://lsvp.com/stories/meet-europes-next-great-generative-ai-startup-mistral-ai/"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "gshard",
+      "toId": "dsv2",
+      "kind": "design",
+      "note": "DeepSeek-V2 cites GShard for its expert-level balancing loss. DeepSeekMoE also uses GShard as a baseline when testing finer-grained routed experts and always-active shared experts.",
+      "source": "https://arxiv.org/pdf/2405.04434#page=10",
+      "also": [
+        "https://arxiv.org/pdf/2401.06066#page=10",
+        "https://arxiv.org/abs/2006.16668"
+      ],
+      "onFocus": true,
+      "moeTopic": "Top-2 baseline"
+    },
+    {
+      "fromId": "switch",
+      "toId": "dsv2",
+      "kind": "design",
+      "note": "DeepSeek-V2 cites Switch for expert-level load balancing. Switch routes each token to one expert. V2 selects six of 160 routed experts and also runs two shared experts.",
+      "source": "https://arxiv.org/pdf/2405.04434#page=10",
+      "also": [
+        "https://arxiv.org/abs/2101.03961",
+        "https://arxiv.org/pdf/2401.06066#page=23"
+      ],
+      "onFocus": true,
+      "moeTopic": "Expert balancing"
+    },
+    {
+      "fromId": "gshard",
+      "toId": "dsv3",
+      "kind": "research",
+      "note": "V3 cites GShard as a conventional MoE baseline. V3 keeps the fine-grained and shared experts of DeepSeekMoE, which V2 had already scaled up.",
+      "source": "https://arxiv.org/pdf/2412.19437#page=8",
+      "also": [
+        "https://arxiv.org/abs/2006.16668",
+        "https://arxiv.org/abs/2401.06066",
+        "https://arxiv.org/pdf/2405.04434#page=9"
+      ],
+      "onFocus": true,
+      "moeTopic": "Top-2 baseline"
+    },
+    {
+      "fromId": "switch",
+      "toId": "dsv3",
+      "kind": "research",
+      "note": "V3 discusses the balancing loss used in Switch. V3 instead adjusts per-expert selection biases using recent loads and keeps a small sequence-level loss. The biases do not enter the mixture weights.",
+      "source": "https://arxiv.org/pdf/2412.19437#page=9",
+      "also": [
+        "https://arxiv.org/abs/2101.03961",
+        "https://arxiv.org/abs/2408.15664"
+      ],
+      "onFocus": true,
+      "moeTopic": "Balancing loss"
     }
   ],
   "diagramReviews": {
@@ -47569,9 +47691,7 @@
     [
       "gptj",
       "palm",
-      "llama1",
-      "mistral7b",
-      "mixtral"
+      "llama1"
     ],
     [
       "gpt3",
@@ -47700,6 +47820,37 @@
     [
       "instructgpt",
       "commandbeta"
+    ],
+    [
+      "llama1",
+      "mistral7b",
+      "mixtral"
+    ],
+    [
+      "gshard",
+      "switch",
+      "gemini15",
+      "gemini2",
+      "gemini3",
+      "gemini4"
+    ],
+    [
+      "gshard",
+      "dsv2",
+      "dsv3"
+    ],
+    [
+      "switch",
+      "dsv2",
+      "dsv3"
+    ],
+    [
+      "gshard",
+      "mixtral",
+      "mistral1",
+      "mistral2",
+      "mistral3",
+      "mistral4"
     ]
   ],
   "modulePapers": [
@@ -47714,7 +47865,7 @@
       ]
     },
     {
-      "label": "Sparsely gated MoE",
+      "label": "Sparsely gated MoE · Shazeer et al. (2017)",
       "url": "https://arxiv.org/abs/1701.06538",
       "models": [
         "gshard",
@@ -47722,7 +47873,10 @@
         "glam",
         "pangusigma",
         "grok1",
-        "mixtral"
+        "mixtral",
+        "gemini15",
+        "dsv2",
+        "dsv3"
       ]
     },
     {
@@ -47828,7 +47982,8 @@
       "models": [
         "dsv2",
         "dsv3",
-        "kimik2"
+        "kimik2",
+        "trinitylarge"
       ]
     },
     {
@@ -48115,6 +48270,10 @@
       "url": "https://arxiv.org/abs/2101.03961",
       "models": [
         "switch",
+        "glam",
+        "gemini15",
+        "dsv2",
+        "dsv3",
         "llama4"
       ]
     },
@@ -48129,6 +48288,30 @@
         "commandr7b",
         "commanda",
         "commandaplus"
+      ]
+    },
+    {
+      "label": "GShard · top-2 routing",
+      "url": "https://arxiv.org/abs/2006.16668",
+      "models": [
+        "gshard",
+        "switch",
+        "glam",
+        "mixtral",
+        "gemini15",
+        "dsv2",
+        "dsv3",
+        "minimax01",
+        "nemotron3nano"
+      ]
+    },
+    {
+      "label": "GLaM · decoder-only MoE",
+      "url": "https://arxiv.org/abs/2112.06905",
+      "models": [
+        "glam",
+        "mixtral",
+        "gemini15"
       ]
     }
   ]

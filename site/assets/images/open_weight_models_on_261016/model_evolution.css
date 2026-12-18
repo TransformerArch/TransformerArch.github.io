@@ -606,6 +606,9 @@ div.flow-store{cursor:default}
 .tree-link.is-traced{stroke:#34739d;stroke-opacity:.88;stroke-width:1.9}
 .tree-link.research,.history-edge.research{stroke-dasharray:4 4}
 .tree-link.context,.history-edge.context{stroke:#ae7441;stroke-dasharray:2 5}
+.tree-link.sibling,.history-edge.sibling{stroke:#a24971;stroke-dasharray:6 3;stroke-width:2}
+.line-sample.sibling{border-top:2px dashed #a24971}
+.relation-kind.sibling{color:#953961}
 .tree-link.people,.history-edge.people{stroke:#8a529b;stroke-dasharray:7 3 1 3}
 .line-sample.people{border-top:2px dashed #8a529b}
 .relation-kind.people{color:#804998}

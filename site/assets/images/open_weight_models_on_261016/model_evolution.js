@@ -213,9 +213,10 @@
     const other=e=>e.toId===model.id?e.fromId:e.toId;
     const jump=(id,label=name(id),hint='')=>`<button type="button" data-trace-model="${esc(id)}" title="${esc([name(id),byId.get(id).dateLabel,hint].filter(Boolean).join(' · '))}">${esc(label)}</button>`;
     const row=e=>{
-      const divider=['people','parallel','context','chronology'].includes(e.kind)?' · ':' → ';
+      const divider=e.kind==='sibling'?' ↔ ':['people','parallel','context','chronology'].includes(e.kind)?' · ':' → ';
       const refs=[e.source,...(e.also||[])].map((url,i)=>safeLink(url,'Source '+(i+1))).join(' ');
-      const badge=relationLabels[e.kind]+(e.originOf?' · '+e.originOf+' origin':'');
+      const method=e.originOf?e.originOf+' origin':e.moeTopic;
+      const badge=relationLabels[e.kind]+(method?' · '+method:'');
       return `<li><div><span class="relation-kind ${e.kind}">${esc(badge)}</span> ${jump(e.fromId)}${divider}${jump(e.toId)}</div>${esc(e.note)} <span class="trace-refs">${refs}</span></li>`;
     };
     const short=window.ModelHistoryMap.compactName;
@@ -231,6 +232,7 @@
       if(e.kind==='transfer')return e.toId===model.id?'Base / teacher':'Derived models';
       if(e.kind==='family'||['series','branch','flagship'].includes(e.lineage))return 'Series';
       if(e.kind==='chronology')return 'Lab order';
+      if(e.moeTopic)return e.toId===model.id?'Earlier MoE work':'Later MoE work';
       if(e.kind==='parallel')return 'Shared method';
       if(e.kind==='design')return e.toId===model.id?'Earlier designs':'Later designs';
       return relationLabels[e.kind];
@@ -239,7 +241,8 @@
       const e=direct.get(id);
       chip(e?focus(e):'Earlier paths',id,e?.note);
     }
-    const priority=['Series','Lab order','Base / teacher','Derived models','Earlier designs','Later designs',
+    const priority=['Series',relationLabels.sibling,'Lab order','Base / teacher','Derived models',
+      'Earlier MoE work','Later MoE work','Earlier designs','Later designs',
       'Shared method',relationLabels.foundation,relationLabels.research,relationLabels.context,relationLabels.people,'Earlier paths'];
     const rank=k=>k.endsWith(' from')?-1:k.endsWith(' in')?1.5:priority.indexOf(k);
     const sorted=[...groups.keys()].sort((a,b)=>rank(a)-rank(b));

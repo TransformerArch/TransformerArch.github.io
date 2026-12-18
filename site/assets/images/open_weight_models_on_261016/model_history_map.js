@@ -29,7 +29,7 @@
   // A paper, a shared technique and a person establish different relationships.
   // Only walk editor-reviewed paths. Never infer a new edge by transitivity.
   const kinds={foundation:'Transformer origin',family:'Family',design:'Design',transfer:'Checkpoint / teacher',
-    people:'Researchers',research:'Research',parallel:'Shared method',context:'Family context',chronology:'Lab order'};
+    people:'Researchers',sibling:'Sibling designs',research:'Research',parallel:'Shared method',context:'Family context',chronology:'Lab order'};
   const endpoints=e=>e.fromId+'>'+e.toId;
   const pair=(a,b)=>a+'>'+b;
   function trace(data,selected){
@@ -101,7 +101,7 @@
   // The header and both maps use the same source records. An architecture
   // comparison, a teacher or adjacent dates alone cannot establish descent.
   function lineage(data){
-    const index=new Map(data.models.map(m=>[m.id,{previous:[],next:[],labPrevious:[],labNext:[],bases:[]}]));
+    const index=new Map(data.models.map(m=>[m.id,{previous:[],next:[],labPrevious:[],labNext:[],bases:[],siblings:[],moePrior:[],moeLater:[]}]));
     const byId=new Map(data.models.map(m=>[m.id,m]));
     for(const e of data.edges){
       const a=index.get(e.fromId),b=index.get(e.toId);
@@ -110,6 +110,18 @@
       const distill=e.kind==='transfer'&&kind==='series';
       const prev={model:byId.get(e.fromId),kind,note:e.note,badge:distill?'Teacher':''};
       const next={model:byId.get(e.toId),kind,note:e.note,badge:distill?'Student':''};
+      // A sibling edge is stored once in date order and displayed symmetrically.
+      if(e.kind==='sibling'){
+        a.siblings.push(next);
+        b.siblings.push(prev);
+        continue;
+      }
+      if(e.moeTopic){
+        b.moePrior.push({...prev,badge:e.moeTopic});
+        // Keep the lab's research thread visible across product families.
+        // Cross-lab follow-ups remain available on the full history map.
+        if(prev.model.lab===next.model.lab)a.moeLater.push(next);
+      }
       if(e.labOrder){
         a.labNext.push({...next,kind:'lab'});
         b.labPrevious.push({...prev,kind:'lab'});
@@ -121,7 +133,11 @@
       }
     }
     const order={series:0,flagship:1,branch:2,base:3};
-    for(const {previous,next,bases} of index.values()){
+    for(const {previous,next,bases,moePrior,moeLater,siblings} of index.values()){
+      const byDate=(a,b)=>a.model.date.localeCompare(b.model.date);
+      moePrior.sort(byDate);
+      moeLater.sort(byDate);
+      siblings.sort(byDate);
       if(!previous.length)previous.push(...bases);
       previous.sort((a,b)=>order[a.kind]-order[b.kind]||b.model.date.localeCompare(a.model.date));
       next.sort((a,b)=>order[a.kind]-order[b.kind]||a.model.date.localeCompare(b.model.date));
@@ -155,7 +171,12 @@
       const additional=links.filter(l=>!main.some(m=>m.model.id===l.model.id));
       return additional.length?side(label,additional):'';
     };
-    return side('Predecessor',entry.previous)+side('Successor',entry.next)
+    const siblings=extra(kinds.sibling,entry.siblings,[]);
+    const prior=extra('Earlier MoE work',entry.moePrior,entry.previous);
+    const later=extra('Later MoE work',entry.moeLater,entry.next);
+    const predecessor=entry.previous.length||!(siblings||prior)?side('Predecessor',entry.previous):'';
+    const successor=entry.next.length||!later?side('Successor',entry.next):'';
+    return predecessor+siblings+successor+prior+later
       +extra('Base checkpoint',entry.bases,entry.previous)
       +extra('Previous in lab',entry.labPrevious,[...entry.previous,...entry.bases])
       +extra('Next in lab',entry.labNext,entry.next);
