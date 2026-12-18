@@ -8,14 +8,14 @@
 .architecture-atlas .atlas-contact a{color:#0e32ef;font-weight:700;text-underline-offset:.16em}
 .architecture-atlas .atlas-header h1{font-size:clamp(28px,3vw,40px);line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
 .architecture-atlas .atlas-header h1 span{display:block;margin-top:5px;font-size:clamp(21px,2vw,29px);line-height:1.2;font-weight:550;letter-spacing:-.02em}
-.architecture-atlas .atlas-header .eyebrow{font-size:16px;letter-spacing:.09em;margin-bottom:5px;text-wrap:balance}
+.atlas-header .atlas-byline{margin-top:4px;font-size:17px;line-height:1.5}
+.atlas-header .atlas-byline a{color:var(--blue-ink);font-weight:600;text-underline-offset:.16em}
 .architecture-atlas .atlas-header .date-range{font-size:14px}
 .architecture-atlas .atlas-header .knowledge-cutoff{margin-top:8px;font-size:18px;font-weight:700;line-height:1.5;color:var(--blue-ink)}
 .architecture-atlas #atlas>.intro{font-size:16px;line-height:1.6;max-width:60rem;margin:10px 0 16px}
 @media(max-width:600px){
   .architecture-atlas #atlas{padding-top:14px}
   .architecture-atlas .atlas-contact{font-size:18px;padding:10px 12px}
-  .architecture-atlas .atlas-header .eyebrow{font-size:14px}
   .architecture-atlas .atlas-header h1{font-size:28px}
   .architecture-atlas .atlas-header .date-range{margin-top:0}
 }
