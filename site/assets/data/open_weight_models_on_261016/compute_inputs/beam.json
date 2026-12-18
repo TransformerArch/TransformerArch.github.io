@@ -1,0 +1,2469 @@
+{
+  "id": "beam",
+  "label": "Reflection Beam",
+  "family_label": "Beam",
+  "date": "2026-10-05",
+  "open_weights": true,
+  "labs": [
+    "reflection"
+  ],
+  "parameters": {
+    "totalB": 501.3,
+    "activeB": 23.4
+  },
+  "estimate_kind": "attention_bounds",
+  "scope": "23.8T initial pre-training tokens, packed at 16,384. Explicit Q/K/V/O and elementwise-gate projections, three dense SwiGLU FFNs, 49 top-8 MoEs including routers. Document-level causal masks block cross-document attention; the document-length histogram is unavailable. Excludes 950B subsequent midtraining, RL, embedding/head, normalization and residual scaling.",
+  "scenario_note": "Lower limit counts projection/FFN/router matmuls only, with zero attention-core cost; it is not an actual sequence length. Upper limit lets each packed 16,384-token sequence be one document, retaining the 43 SWA512 / 9 global layer pattern. Actual document-masked attention lies between these limits.",
+  "model": {
+    "name": "Beam",
+    "layers": [
+      {
+        "name": "Layer 1",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 5120,
+            "intermediate_size": 20480,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 2",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 5120,
+            "intermediate_size": 20480,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 3",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 5120,
+            "intermediate_size": 20480,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 4",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 5",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 6",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 7",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 8",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 9",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 10",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 11",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 12",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 13",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 14",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 15",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 16",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 17",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 18",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 19",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 20",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 21",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 22",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 23",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 24",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 25",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 26",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 27",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 28",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 29",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 30",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 31",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 32",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 33",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 34",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 35",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 36",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 37",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 38",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 39",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 40",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 41",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 42",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 43",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 44",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 45",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 46",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 47",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 48",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 49",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 50",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 51",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 52",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://reflection.ai/documents/beam-model-tech-report",
+      "https://huggingface.co/reflection/Beam-1.0-501B-A23B/blob/12950ae640b48cbbe9b5bb7735bf197507d6383f/config.json",
+      "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/beam/modeling_beam.py"
+    ],
+    "scope": "23.8T initial pre-training tokens, packed at 16,384. Explicit Q/K/V/O and elementwise-gate projections, three dense SwiGLU FFNs, 49 top-8 MoEs including routers. Document-level causal masks block cross-document attention; the document-length histogram is unavailable. Excludes 950B subsequent midtraining, RL, embedding/head, normalization and residual scaling."
+  },
+  "upper_model": {
+    "name": "Beam (attention upper limit)",
+    "layers": [
+      {
+        "name": "Layer 1",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 5120,
+            "intermediate_size": 20480,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 2",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 5120,
+            "intermediate_size": 20480,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 3",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 5120,
+            "intermediate_size": 20480,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 4",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 5",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 6",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 7",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 8",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 9",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 10",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 11",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 12",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 13",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 14",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 15",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 16",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 17",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 18",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 19",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 20",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 21",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 22",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 23",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 24",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 25",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 26",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 27",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 28",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 29",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 30",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 31",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 32",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 33",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 34",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 35",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 36",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 37",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 38",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 39",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 40",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 41",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 42",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 43",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 44",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 45",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 46",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 47",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 48",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 49",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 50",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 51",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "Layer 52",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "exact": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 2560,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://reflection.ai/documents/beam-model-tech-report",
+      "https://huggingface.co/reflection/Beam-1.0-501B-A23B/blob/12950ae640b48cbbe9b5bb7735bf197507d6383f/config.json",
+      "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/beam/modeling_beam.py"
+    ],
+    "scope": "23.8T initial pre-training tokens, packed at 16,384. Explicit Q/K/V/O and elementwise-gate projections, three dense SwiGLU FFNs, 49 top-8 MoEs including routers. Document-level causal masks block cross-document attention; the document-length histogram is unavailable. Excludes 950B subsequent midtraining, RL, embedding/head, normalization and residual scaling."
+  },
+  "phases": [
+    {
+      "name": "Initial pre-training",
+      "tokens": 23800000000000.0,
+      "sequence_length": 16384
+    }
+  ]
+}

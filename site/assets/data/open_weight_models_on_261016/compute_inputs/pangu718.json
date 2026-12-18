@@ -1,0 +1,91 @@
+{
+  "id": "pangu718",
+  "family_label": "openPangu Ultra MoE",
+  "date": "2025-05-07",
+  "labs": [
+    "huawei"
+  ],
+  "open_weights": true,
+  "parameters": {
+    "totalB": 718,
+    "activeB": 39
+  },
+  "scope": "718B report, expanded using the V1.1 backbone. 61 unabsorbed MLA layers. Three dense then 58 MoE layers, each with eight of 256 routed plus one shared expert. Excludes MTP. Neither 6K NPUs nor 1.46M tokens/s determines total tokens without the training duration.",
+  "model": {
+    "name": "pangu718",
+    "layers": [
+      {
+        "repeat": 3,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7680,
+            "num_heads": 128,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 7680,
+            "intermediate_size": 18432,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 58,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7680,
+            "num_heads": 128,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7680,
+            "expert_size": 2048,
+            "num_experts": 256,
+            "top_k": 8,
+            "shared_experts": 1,
+            "shared_expert_size": 2048
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2505.04519",
+      "https://arxiv.org/pdf/2505.04519#page=5",
+      "https://arxiv.org/pdf/2505.04519#page=10",
+      "https://arxiv.org/pdf/2505.04519#page=16",
+      "https://www.hiascend.com/developer/techArticles/20251015-5",
+      "https://huggingface.co/openpangu/openPangu-Ultra-MoE-718B-V1.1/blob/main/config.json",
+      "https://huggingface.co/openpangu/openPangu-Ultra-MoE-718B-V1.1/blob/main/README_EN.md",
+      "https://huggingface.co/openpangu/openPangu-Ultra-MoE-718B-V1.1/blob/main/modeling_openpangu_moe.py#L188"
+    ],
+    "scope": "718B report, expanded using the V1.1 backbone. 61 unabsorbed MLA layers. Three dense then 58 MoE layers, each with eight of 256 routed plus one shared expert. Excludes MTP. Neither 6K NPUs nor 1.46M tokens/s determines total tokens without the training duration."
+  },
+  "phases": [
+    {
+      "name": "4K example",
+      "tokens": 1,
+      "sequence_length": 4096
+    }
+  ],
+  "per_token_only": true,
+  "upper_phases": [
+    {
+      "name": "32K example",
+      "tokens": 1,
+      "sequence_length": 32768
+    }
+  ],
+  "scenario_note": "4K and 32K are per-token examples. The 128K capacity does not establish the training workload."
+}

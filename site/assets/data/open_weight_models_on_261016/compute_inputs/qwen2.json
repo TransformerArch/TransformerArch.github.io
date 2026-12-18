@@ -1,0 +1,59 @@
+{
+  "id": "qwen2",
+  "family_label": "Qwen 2",
+  "label": "Qwen 2",
+  "date": "2024-06-07",
+  "open_weights": true,
+  "parameters": {
+    "totalB": 72,
+    "activeB": 72
+  },
+  "scope": "Largest Qwen2 dense checkpoint. Rounded 7T token budget; training context grows from 4K to 32K. Allocation across the stages is undisclosed. Not the 128K inference extrapolation length.",
+  "model": {
+    "name": "Qwen 2",
+    "layers": [
+      {
+        "repeat": 80,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 8192,
+            "num_heads": 64,
+            "head_dim": 128,
+            "num_kv_heads": 8
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 8192,
+            "intermediate_size": 29568,
+            "gated": true
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2407.10671",
+      "https://huggingface.co/Qwen/Qwen2-72B/blob/main/config.json"
+    ],
+    "scope": "Largest Qwen2 dense checkpoint. Rounded 7T token budget; training context grows from 4K to 32K. Allocation across the stages is undisclosed. Not the 128K inference extrapolation length."
+  },
+  "phases": [
+    {
+      "name": "Pre-training",
+      "tokens": 7000000000000.0,
+      "sequence_length": 4096
+    }
+  ],
+  "upper_phases": [
+    {
+      "name": "Context-allocation sensitivity",
+      "tokens": 7000000000000.0,
+      "sequence_length": 32768
+    }
+  ],
+  "estimate_kind": "conditional",
+  "scenario_note": "All tokens at the initial vs final training length; the actual per-stage token allocation is undisclosed. These scenarios are not the actual schedule.",
+  "labs": [
+    "alibaba"
+  ]
+}

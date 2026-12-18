@@ -1,0 +1,42 @@
+{
+  "id": "beam2",
+  "label": "Beam 2",
+  "family_label": "Beam 2",
+  "date": "2026-12-08",
+  "open_weights": false,
+  "parameters": {
+    "totalB": 839,
+    "activeB": 39
+  },
+  "labs": [
+    "reflection"
+  ],
+  "basis": "chart-derived",
+  "reported_flops": 4.375221051582503e+24,
+  "tokens": 30700000000000.0,
+  "phases": [
+    {
+      "name": "Reported pre-training (32K context)",
+      "tokens": 30700000000000.0,
+      "sequenceHistogram": [
+        [
+          32768,
+          1
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    "https://reflection.ai/blog/pretraining-beam2",
+    "https://reflection.ai/api/interactive-app/file-a0f360b429b6dbd31b84a675442ccefbb7ff44e7-html"
+  ],
+  "scope": "Pre-training FLOPs read from the official Figure 3 chart data.",
+  "chart_derivation": {
+    "transform": "log10",
+    "log10Flops": 24.641,
+    "unitVerified": true,
+    "checkedAt": "2026-12-08",
+    "coordinatePath": "C.obs[0] (also C.pred[0])",
+    "note": "Read from the official chart: log10(FLOPs) = 24.641."
+  }
+}

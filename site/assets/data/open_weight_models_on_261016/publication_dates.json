@@ -1,0 +1,730 @@
+{
+  "checkedOn": "2026-12-18",
+  "arxiv": {
+    "1706.03762": {
+      "date": "12 Jun 2017",
+      "source": "https://arxiv.org/abs/1706.03762"
+    },
+    "2001.08361": {
+      "date": "23 Jan 2020",
+      "source": "https://arxiv.org/abs/2001.08361"
+    },
+    "1910.02054": {
+      "date": "4 Oct 2019",
+      "source": "https://arxiv.org/abs/1910.02054"
+    },
+    "2005.14165": {
+      "date": "28 May 2020",
+      "source": "https://arxiv.org/abs/2005.14165"
+    },
+    "2006.16668": {
+      "date": "30 Jun 2020",
+      "source": "https://arxiv.org/abs/2006.16668"
+    },
+    "2101.03961": {
+      "date": "11 Jan 2021",
+      "source": "https://arxiv.org/abs/2101.03961"
+    },
+    "2012.00413": {
+      "date": "1 Dec 2020",
+      "source": "https://arxiv.org/abs/2012.00413"
+    },
+    "2103.10360": {
+      "date": "18 Mar 2021",
+      "source": "https://arxiv.org/abs/2103.10360"
+    },
+    "1909.08053": {
+      "date": "17 Sep 2019",
+      "source": "https://arxiv.org/abs/1909.08053"
+    },
+    "2201.08239": {
+      "date": "20 Jan 2022",
+      "source": "https://arxiv.org/abs/2201.08239"
+    },
+    "2106.10715": {
+      "date": "20 Jun 2021",
+      "source": "https://arxiv.org/abs/2106.10715"
+    },
+    "2201.11990": {
+      "date": "28 Jan 2022",
+      "source": "https://arxiv.org/abs/2201.11990"
+    },
+    "2112.11446": {
+      "date": "8 Dec 2021",
+      "source": "https://arxiv.org/abs/2112.11446"
+    },
+    "2203.15556": {
+      "date": "29 Mar 2022",
+      "source": "https://arxiv.org/abs/2203.15556"
+    },
+    "2112.06905": {
+      "date": "13 Dec 2021",
+      "source": "https://arxiv.org/abs/2112.06905"
+    },
+    "2112.09332": {
+      "date": "17 Dec 2021",
+      "source": "https://arxiv.org/abs/2112.09332"
+    },
+    "2203.02155": {
+      "date": "4 Mar 2022",
+      "source": "https://arxiv.org/abs/2203.02155"
+    },
+    "2204.06745": {
+      "date": "14 Apr 2022",
+      "source": "https://arxiv.org/abs/2204.06745"
+    },
+    "2204.02311": {
+      "date": "5 Apr 2022",
+      "source": "https://arxiv.org/abs/2204.02311"
+    },
+    "2205.01068": {
+      "date": "2 May 2022",
+      "source": "https://arxiv.org/abs/2205.01068"
+    },
+    "2302.13971": {
+      "date": "27 Feb 2023",
+      "source": "https://arxiv.org/abs/2302.13971"
+    },
+    "2303.08774": {
+      "date": "15 Mar 2023",
+      "source": "https://arxiv.org/abs/2303.08774"
+    },
+    "2306.11644": {
+      "date": "20 Jun 2023",
+      "source": "https://arxiv.org/abs/2306.11644"
+    },
+    "2307.09288": {
+      "date": "18 Jul 2023",
+      "source": "https://arxiv.org/abs/2307.09288"
+    },
+    "2310.06825": {
+      "date": "10 Oct 2023",
+      "source": "https://arxiv.org/abs/2310.06825"
+    },
+    "2401.02954": {
+      "date": "5 Jan 2024",
+      "source": "https://arxiv.org/abs/2401.02954"
+    },
+    "2312.11805": {
+      "date": "19 Dec 2023",
+      "source": "https://arxiv.org/abs/2312.11805"
+    },
+    "2401.04088": {
+      "date": "8 Jan 2024",
+      "source": "https://arxiv.org/abs/2401.04088"
+    },
+    "2404.06395": {
+      "date": "9 Apr 2024",
+      "source": "https://arxiv.org/abs/2404.06395"
+    },
+    "2403.05530": {
+      "date": "8 Mar 2024",
+      "source": "https://arxiv.org/abs/2403.05530"
+    },
+    "2402.16819": {
+      "date": "26 Feb 2024",
+      "source": "https://arxiv.org/abs/2402.16819"
+    },
+    "2407.21783": {
+      "date": "31 Jul 2024",
+      "source": "https://arxiv.org/abs/2407.21783"
+    },
+    "2405.04434": {
+      "date": "7 May 2024",
+      "source": "https://arxiv.org/abs/2405.04434"
+    },
+    "2412.08905": {
+      "date": "12 Dec 2024",
+      "source": "https://arxiv.org/abs/2412.08905"
+    },
+    "2412.19437": {
+      "date": "27 Dec 2024",
+      "source": "https://arxiv.org/abs/2412.19437"
+    },
+    "2501.08313": {
+      "date": "14 Jan 2025",
+      "source": "https://arxiv.org/abs/2501.08313"
+    },
+    "2501.12948": {
+      "date": "22 Jan 2025",
+      "source": "https://arxiv.org/abs/2501.12948"
+    },
+    "2501.12599": {
+      "date": "22 Jan 2025",
+      "source": "https://arxiv.org/abs/2501.12599"
+    },
+    "2506.07900": {
+      "date": "9 Jun 2025",
+      "source": "https://arxiv.org/abs/2506.07900"
+    },
+    "2506.13585": {
+      "date": "16 Jun 2025",
+      "source": "https://arxiv.org/abs/2506.13585"
+    },
+    "2507.20534": {
+      "date": "28 Jul 2025",
+      "source": "https://arxiv.org/abs/2507.20534"
+    },
+    "2508.10925": {
+      "date": "8 Aug 2025",
+      "source": "https://arxiv.org/abs/2508.10925"
+    },
+    "2508.14444": {
+      "date": "20 Aug 2025",
+      "source": "https://arxiv.org/abs/2508.14444"
+    },
+    "2605.26494": {
+      "date": "26 May 2026",
+      "source": "https://arxiv.org/abs/2605.26494"
+    },
+    "2602.15763": {
+      "date": "17 Feb 2026",
+      "source": "https://arxiv.org/abs/2602.15763"
+    },
+    "2604.12374": {
+      "date": "14 Apr 2026",
+      "source": "https://arxiv.org/abs/2604.12374"
+    },
+    "2512.20856": {
+      "date": "24 Dec 2025",
+      "source": "https://arxiv.org/abs/2512.20856"
+    },
+    "2606.19348": {
+      "date": "26 Apr 2026",
+      "source": "https://arxiv.org/abs/2606.19348"
+    },
+    "2606.13392": {
+      "date": "11 Jun 2026",
+      "source": "https://arxiv.org/abs/2606.13392"
+    },
+    "2607.24653": {
+      "date": "27 Jul 2026",
+      "source": "https://arxiv.org/abs/2607.24653"
+    },
+    "2610.24628": {
+      "date": "17 Oct 2026",
+      "source": "https://arxiv.org/abs/2610.24628"
+    },
+    "2609.19969": {
+      "date": "17 Sep 2026",
+      "source": "https://arxiv.org/abs/2609.19969"
+    },
+    "2612.07395": {
+      "date": "4 Dec 2026",
+      "source": "https://arxiv.org/abs/2612.07395"
+    },
+    "2602.17004": {
+      "date": "19 Feb 2026",
+      "source": "https://arxiv.org/abs/2602.17004"
+    },
+    "2210.02414": {
+      "date": "5 Oct 2022",
+      "source": "https://arxiv.org/abs/2210.02414"
+    },
+    "2504.03624": {
+      "date": "4 Apr 2025",
+      "source": "https://arxiv.org/abs/2504.03624"
+    },
+    "2505.09388": {
+      "date": "14 May 2025",
+      "source": "https://arxiv.org/abs/2505.09388"
+    },
+    "2508.06471": {
+      "date": "8 Aug 2025",
+      "source": "https://arxiv.org/abs/2508.06471"
+    },
+    "2504.07866": {
+      "date": "10 Apr 2025",
+      "source": "https://arxiv.org/abs/2504.07866"
+    },
+    "2104.12369": {
+      "date": "26 Apr 2021",
+      "source": "https://arxiv.org/abs/2104.12369"
+    },
+    "2303.10845": {
+      "date": "20 Mar 2023",
+      "source": "https://arxiv.org/abs/2303.10845"
+    },
+    "2312.17276": {
+      "date": "27 Dec 2023",
+      "source": "https://arxiv.org/abs/2312.17276"
+    },
+    "2505.21411": {
+      "date": "27 May 2025",
+      "source": "https://arxiv.org/abs/2505.21411"
+    },
+    "2411.02265": {
+      "date": "04 Nov 2024",
+      "source": "https://arxiv.org/abs/2411.02265"
+    },
+    "2505.04519": {
+      "date": "07 May 2025",
+      "source": "https://arxiv.org/abs/2505.04519"
+    },
+    "2504.00698": {
+      "date": "1 Apr 2025",
+      "source": "https://arxiv.org/abs/2504.00698"
+    },
+    "2501.18795": {
+      "date": "30 Jan 2025",
+      "source": "https://arxiv.org/abs/2501.18795"
+    },
+    "2406.12793": {
+      "date": "18 Jun 2024",
+      "source": "https://arxiv.org/abs/2406.12793"
+    },
+    "2309.16609": {
+      "date": "28 Sep 2023",
+      "source": "https://arxiv.org/abs/2309.16609"
+    },
+    "2407.10671": {
+      "date": "15 Jul 2024",
+      "source": "https://arxiv.org/abs/2407.10671"
+    },
+    "2404.14219": {
+      "date": "22 Apr 2024",
+      "source": "https://arxiv.org/abs/2404.14219"
+    },
+    "2406.11704": {
+      "date": "17 Jun 2024",
+      "source": "https://arxiv.org/abs/2406.11704"
+    },
+    "2410.21276": {
+      "date": "25 Oct 2024",
+      "source": "https://arxiv.org/abs/2410.21276"
+    },
+    "2412.04261": {
+      "date": "5 Dec 2024",
+      "source": "https://arxiv.org/abs/2412.04261"
+    },
+    "2412.16720": {
+      "date": "21 Dec 2024",
+      "source": "https://arxiv.org/abs/2412.16720"
+    },
+    "2512.20848": {
+      "date": "23 Dec 2025",
+      "source": "https://arxiv.org/abs/2512.20848"
+    },
+    "2606.15007": {
+      "date": "12 Jun 2026",
+      "source": "https://arxiv.org/abs/2606.15007"
+    },
+    "2606.12429": {
+      "date": "14 May 2026",
+      "source": "https://arxiv.org/abs/2606.12429"
+    },
+    "2601.03267": {
+      "date": "19 Dec 2025",
+      "source": "https://arxiv.org/abs/2601.03267"
+    },
+    "2603.12201": {
+      "date": "12 Mar 2026",
+      "source": "https://arxiv.org/abs/2603.12201"
+    },
+    "2512.02556": {
+      "date": "2 Dec 2025",
+      "source": "https://arxiv.org/abs/2512.02556"
+    },
+    "2601.07372": {
+      "date": "12 Jan 2026",
+      "source": "https://arxiv.org/abs/2601.07372"
+    },
+    "2601.11659": {
+      "date": "15 Jan 2026",
+      "source": "https://arxiv.org/abs/2601.11659"
+    },
+    "2612.11484": {
+      "date": "7 Dec 2026",
+      "source": "https://arxiv.org/abs/2612.11484"
+    }
+  },
+  "events": {
+    "gpt2": {
+      "https://github.com/openai/gpt-2": {
+        "date": "2019-11-05",
+        "dateBasis": "Final stage of the GPT-2 weight release, not the initial February announcement",
+        "dateSource": "https://openai.com/index/gpt-2-1-5b-release/",
+        "label": "Weights · 1.5B"
+      }
+    },
+    "gptneox": {
+      "https://github.com/EleutherAI/website-legacy/blob/master/content-blog/announcing-20B.md": {
+        "date": "2022-02-02",
+        "dateBasis": "Announcement frontmatter; checkpoints released February 9, 2022",
+        "dateSource": "https://github.com/EleutherAI/website-legacy/blob/master/content-blog/announcing-20B.md"
+      },
+      "https://huggingface.co/EleutherAI/gpt-neox-20b": {
+        "date": "2022-02-09",
+        "dateBasis": "Release event recorded in the source audit; distinct from arXiv v1",
+        "dateSource": "https://github.com/EleutherAI/website-legacy/blob/master/content-blog/announcing-20B.md"
+      }
+    },
+    "phi4": {
+      "https://huggingface.co/microsoft/phi-4": {
+        "date": "2025-01-08",
+        "dateBasis": "Public Hugging Face release; distinct from the December 2024 model announcement",
+        "dateSource": "https://huggingface.co/microsoft/phi-4/commits/main"
+      }
+    },
+    "mixtral": {
+      "https://huggingface.co/mistralai/Mixtral-8x7B-v0.1": {
+        "date": "2023-12-11",
+        "dateBasis": "Hugging Face release; earlier torrent distribution is a separate event",
+        "dateSource": "https://huggingface.co/blog/mixtral"
+      }
+    },
+    "qwen4max": {
+      "https://qwen.ai/blog?id=qwen4-max": {
+        "date": "2026-11-16",
+        "dateBasis": "Official Qwen Team blog publication date: 2026/11/16",
+        "dateSource": "https://qwen.ai/blog?id=qwen4-max",
+        "label": "Announcement"
+      }
+    },
+    "llama2": {
+      "https://huggingface.co/meta-llama/Llama-2-70b-hf": {
+        "date": "2023-07-18",
+        "dateBasis": "Release event recorded in the source audit; distinct from arXiv v1",
+        "dateSource": "https://ai.meta.com/blog/llama-2/"
+      }
+    },
+    "mistral7b": {
+      "https://huggingface.co/mistralai/Mistral-7B-v0.1": {
+        "date": "2023-09-27",
+        "dateBasis": "Release event recorded in the source audit; distinct from arXiv v1",
+        "dateSource": "https://mistral.ai/news/announcing-mistral-7b/"
+      }
+    },
+    "dsv1": {
+      "https://huggingface.co/deepseek-ai/deepseek-llm-67b-base": {
+        "date": "2023-11-29",
+        "dateBasis": "Release event recorded in the source audit; distinct from arXiv v1",
+        "dateSource": "https://github.com/deepseek-ai/DeepSeek-LLM"
+      }
+    },
+    "dsv2": {
+      "https://huggingface.co/deepseek-ai/DeepSeek-V2": {
+        "date": "2024-05-06",
+        "dateBasis": "Release event recorded in the source audit; distinct from arXiv v1",
+        "dateSource": "https://github.com/deepseek-ai/DeepSeek-V2"
+      }
+    },
+    "mistral2": {
+      "https://huggingface.co/mistralai/Mistral-Large-Instruct-2407": {
+        "date": "2024-07-24",
+        "dateBasis": "Release event recorded in the source audit; distinct from arXiv v1",
+        "dateSource": "https://mistral.ai/news/mistral-large-2407/"
+      }
+    },
+    "dsv3": {
+      "https://huggingface.co/deepseek-ai/DeepSeek-V3": {
+        "date": "2024-12-26",
+        "dateBasis": "Release event recorded in the source audit; distinct from arXiv v1",
+        "dateSource": "https://github.com/deepseek-ai/DeepSeek-V3"
+      }
+    },
+    "minimax01": {
+      "https://huggingface.co/MiniMaxAI/MiniMax-Text-01": {
+        "date": "2025-01-14",
+        "dateBasis": "Release event recorded in the source audit; distinct from arXiv v1",
+        "dateSource": "https://www.minimax.io/news/minimax-01-series-1"
+      }
+    },
+    "r1": {
+      "https://huggingface.co/deepseek-ai/DeepSeek-R1": {
+        "date": "2025-01-20",
+        "dateBasis": "Release event recorded in the source audit; distinct from arXiv v1",
+        "dateSource": "https://github.com/deepseek-ai/DeepSeek-R1"
+      }
+    },
+    "kimik2": {
+      "https://huggingface.co/moonshotai/Kimi-K2-Base": {
+        "date": "2025-07-11",
+        "dateBasis": "Release event recorded in the source audit; distinct from arXiv v1",
+        "dateSource": "https://github.com/moonshotai/Kimi-K2"
+      }
+    },
+    "gptoss": {
+      "https://huggingface.co/openai/gpt-oss-120b": {
+        "date": "2025-08-05",
+        "dateBasis": "Release event recorded in the source audit; distinct from arXiv v1",
+        "dateSource": "https://openai.com/index/introducing-gpt-oss/"
+      }
+    },
+    "mistral3": {
+      "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512": {
+        "date": "2025-12-02",
+        "dateBasis": "Release event recorded in the source audit; distinct from arXiv v1",
+        "dateSource": "https://mistral.ai/news/mistral-3"
+      }
+    },
+    "museglimmer": {
+      "https://huggingface.co/meta-models/Muse-Glimmer-30B": {
+        "date": "2026-08-10",
+        "dateBasis": "Release event recorded in the source audit; distinct from arXiv v1",
+        "dateSource": "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model"
+      }
+    },
+    "mistral4": {
+      "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B": {
+        "date": "2026-10-29",
+        "dateBasis": "Release event recorded in the source audit; distinct from arXiv v1",
+        "dateSource": "https://mistral.ai/news/mistral-large-4-oss/"
+      }
+    },
+    "inkling2mini": {
+      "https://huggingface.co/thinkingmachines/Inkling-2-Mini": {
+        "date": "2026-11-20",
+        "dateBasis": "Release event recorded in the source audit; distinct from arXiv v1",
+        "dateSource": "https://thinkingmachines.ai/news/inkling-2-mini/"
+      },
+      "https://thinkingmachines.ai/news/inkling-2-mini-base": {
+        "date": "2026-12-11",
+        "dateSource": "https://thinkingmachines.ai/news/inkling-2-mini-base/",
+        "dateBasis": "Mini Base release after expert pruning and healing"
+      },
+      "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base": {
+        "date": "2026-12-11",
+        "dateSource": "https://thinkingmachines.ai/news/inkling-2-mini-base/",
+        "dateBasis": "Mini Base release after expert pruning and healing"
+      }
+    },
+    "minicpm3": {
+      "https://github.com/OpenBMB/MiniCPM": {
+        "date": "2024-09-05",
+        "dateBasis": "Dated model entry in the official MiniCPM changelog",
+        "dateSource": "https://github.com/OpenBMB/MiniCPM#-changelog",
+        "label": "Release history"
+      },
+      "https://huggingface.co/openbmb/MiniCPM3-4B": {
+        "date": "2024-09-05",
+        "dateBasis": "Dated model release in the official MiniCPM changelog",
+        "dateSource": "https://github.com/OpenBMB/MiniCPM#-changelog"
+      }
+    },
+    "minicpm4": {
+      "https://github.com/OpenBMB/MiniCPM": {
+        "date": "2025-06-06",
+        "dateBasis": "Dated model entry in the official MiniCPM changelog",
+        "dateSource": "https://github.com/OpenBMB/MiniCPM#-changelog",
+        "label": "Release history"
+      }
+    },
+    "minicpm5": {
+      "https://github.com/OpenBMB/MiniCPM": {
+        "date": "2026-05-19",
+        "dateBasis": "Dated model entry in the official MiniCPM changelog",
+        "dateSource": "https://github.com/OpenBMB/MiniCPM#-changelog",
+        "label": "Release history"
+      },
+      "https://huggingface.co/openbmb/MiniCPM5-1B": {
+        "date": "2026-05-19",
+        "dateBasis": "Dated model release in the official MiniCPM changelog",
+        "dateSource": "https://github.com/OpenBMB/MiniCPM#-changelog"
+      }
+    },
+    "minicpm5_2b": {
+      "https://github.com/OpenBMB/MiniCPM": {
+        "date": "2026-09-07",
+        "dateBasis": "Dated model entry in the official MiniCPM changelog",
+        "dateSource": "https://github.com/OpenBMB/MiniCPM#-changelog",
+        "label": "Release history"
+      },
+      "https://huggingface.co/openbmb/MiniCPM5-2B": {
+        "date": "2026-09-07",
+        "dateBasis": "Dated model release in the official MiniCPM changelog",
+        "dateSource": "https://github.com/OpenBMB/MiniCPM#-changelog"
+      }
+    },
+    "qwen2": {
+      "https://qwenlm.github.io/blog/qwen2": {
+        "date": "2024-06-07",
+        "dateBasis": "Dated official announcement explicitly releases the weights",
+        "dateSource": "https://qwenlm.github.io/blog/qwen2/",
+        "label": "Announcement / weights"
+      }
+    },
+    "qwen3": {
+      "https://qwenlm.github.io/blog/qwen3": {
+        "date": "2025-04-29",
+        "dateBasis": "Dated official announcement explicitly releases the weights",
+        "dateSource": "https://qwenlm.github.io/blog/qwen3/",
+        "label": "Announcement / weights"
+      }
+    },
+    "minimaxm2": {
+      "https://www.minimax.io/news/why-did-m2-end-up-as-a-full-attention-model": {
+        "date": "2025-10-29",
+        "dateBasis": "Publication date on the official MiniMax article",
+        "dateSource": "https://www.minimax.io/news/why-did-m2-end-up-as-a-full-attention-model"
+      }
+    },
+    "marin535b": {
+      "https://openathena.ai/blog/marin-535b-architecture": {
+        "date": "2026-11-09",
+        "dateBasis": "Architecture report publication; not a verified model-release date",
+        "dateSource": "https://openathena.ai/blog/marin-535b-architecture/"
+      }
+    },
+    "talkie1930": {
+      "https://talkie-lm.com/introducing-talkie": {
+        "date": "2026-04",
+        "dateBasis": "Official announcement gives April 2026; day not specified",
+        "dateSource": "https://talkie-lm.com/introducing-talkie"
+      }
+    },
+    "minimaxm4": {
+      "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf": {
+        "date": "2026-12-03",
+        "dateBasis": "Official repository report commit history",
+        "dateSource": "https://github.com/MiniMax-AI/MiniMax-M4/commit/834ee3a9b3e95d3412c7429e762e7474cf3809ee"
+      },
+      "https://github.com/MiniMax-AI/MiniMax-M4/blob/8ec83a291b93a335f62850d78fb46895af75c4b7/docs/MiniMax_M4_Technical_Report.pdf": {
+        "date": "2026-12-03",
+        "dateBasis": "Pinned report revision commit timestamp",
+        "dateSource": "https://github.com/MiniMax-AI/MiniMax-M4/commit/8ec83a291b93a335f62850d78fb46895af75c4b7"
+      },
+      "https://www.minimax.io/blog/m4": {
+        "date": "2026-12-04",
+        "dateBasis": "Official MiniMax investor news listing",
+        "dateSource": "https://ir.minimax.io/news-events/new-releases"
+      }
+    },
+    "trinitylarge": {
+      "https://www.arcee.ai/blog/trinity-large": {
+        "date": "2026-01-27",
+        "dateBasis": "Official announcement date",
+        "dateSource": "https://www.arcee.ai/blog/trinity-large"
+      },
+      "https://huggingface.co/arcee-ai/Trinity-Large-Base": {
+        "date": "2026-01-27",
+        "dateBasis": "Official initial release commit",
+        "dateSource": "https://huggingface.co/arcee-ai/Trinity-Large-Base/commit/d2854aa9797bf317f40b367874c69c6d2cc3042f"
+      }
+    },
+    "pangu718": {
+      "https://www.hiascend.com/developer/techArticles/20251015-5": {
+        "date": "2025-10-15",
+        "dateBasis": "Dated source or release log",
+        "dateSource": "https://www.hiascend.com/developer/techArticles/20251015-5"
+      }
+    },
+    "pangu2pro": {
+      "https://www.huawei.com/cn/news/2026/7/openpangu": {
+        "date": "2026-07-31",
+        "dateBasis": "Dated source or release log",
+        "dateSource": "https://www.huawei.com/cn/news/2026/7/openpangu"
+      },
+      "https://www.huawei.com/cn/news/2026/9/open-pangu": {
+        "date": "2026-09-28",
+        "dateBasis": "Huawei training code release",
+        "dateSource": "https://www.huawei.com/cn/news/2026/9/open-pangu"
+      },
+      "https://huggingface.co/openpangu/openPangu-2.0-Pro/resolve/main/openPangu-2.0%20Tech%20Report.pdf": {
+        "date": "2026-07-31",
+        "dateBasis": "Joint technical report released with Pro",
+        "dateSource": "https://www.huawei.com/cn/news/2026/7/openpangu"
+      }
+    },
+    "hunyuan": {
+      "https://www.tencent.com/tencent-unveils-hunyuan-its-proprietary-large-foundation-model-on-tencent-cloud": {
+        "date": "2023-09-07",
+        "dateBasis": "Tencent announcement at the Global Digital Ecosystem Summit",
+        "dateSource": "https://www.tencent.com/tencent-unveils-hunyuan-its-proprietary-large-foundation-model-on-tencent-cloud/"
+      },
+      "https://developer.cloud.tencent.com/article/2332825": {
+        "date": "2023-09-25",
+        "dateBasis": "Tencent Cloud publication date of the retrospective Q&A",
+        "dateSource": "https://developer.cloud.tencent.com/article/2332825"
+      }
+    },
+    "pangupro": {
+      "https://www.huawei.com/cn/news/2025/7/pangu-opensource": {
+        "date": "2025-06-30",
+        "dateBasis": "Huawei weight release",
+        "dateSource": "https://www.huawei.com/cn/news/2025/7/pangu-opensource"
+      }
+    },
+    "hy3": {
+      "https://hy.tencent.com/research/hy3": {
+        "date": "2026-07-06",
+        "dateBasis": "Model release date from the Tencent newsroom",
+        "dateSource": "https://www.tencent.com/en-us/articles/2202386.html"
+      }
+    },
+    "hy4preview": {
+      "https://hy.tencent.ai/research/hy4-preview": {
+        "date": "2026-08-28",
+        "dateBasis": "Model release date from the Tencent newsroom",
+        "dateSource": "https://www.tencent.com/zh-cn/tencent-releases-and-open-sources-tencent-hy4-preview/"
+      }
+    },
+    "commandr": {
+      "https://cohere.com/newsroom?page=8": {
+        "date": "2024-03-11",
+        "dateBasis": "Cohere announcement",
+        "dateSource": "https://cohere.com/newsroom?page=8"
+      }
+    },
+    "commandrplus": {
+      "https://cohere.com/blog/command-r-plus-microsoft-azure": {
+        "date": "2024-04-04",
+        "dateBasis": "Cohere announcement",
+        "dateSource": "https://cohere.com/blog/command-r-plus-microsoft-azure"
+      },
+      "https://huggingface.co/CohereLabs/c4ai-command-r-plus": {
+        "date": "2024-04-04",
+        "dateBasis": "Launch day, with public checkpoint use documented the same day",
+        "dateSource": "https://huggingface.co/CohereLabs/c4ai-command-r-plus/discussions/6"
+      }
+    },
+    "commandr7b": {
+      "https://docs.cohere.com/v2/changelog/command-r-7b": {
+        "date": "2024-12-13",
+        "dateBasis": "Cohere announcement",
+        "dateSource": "https://docs.cohere.com/v2/changelog/command-r-7b"
+      },
+      "https://huggingface.co/CohereLabs/c4ai-command-r7b-12-2024": {
+        "date": "2024-12-13",
+        "dateBasis": "Model and weight release",
+        "dateSource": "https://huggingface.co/CohereLabs/c4ai-command-r7b-12-2024"
+      }
+    },
+    "commanda": {
+      "https://cohere.com/blog/command-a": {
+        "date": "2025-03-13",
+        "dateBasis": "Cohere announcement",
+        "dateSource": "https://cohere.com/blog/command-a"
+      },
+      "https://huggingface.co/CohereLabs/c4ai-command-a-03-2025": {
+        "date": "2025-03-13",
+        "dateBasis": "Model and weight release",
+        "dateSource": "https://huggingface.co/CohereLabs/c4ai-command-a-03-2025"
+      }
+    },
+    "commandaplus": {
+      "https://cohere.com/blog/command-a-plus": {
+        "date": "2026-05-20",
+        "dateBasis": "Cohere announcement",
+        "dateSource": "https://cohere.com/blog/command-a-plus"
+      },
+      "https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16": {
+        "date": "2026-05-20",
+        "dateBasis": "Model and weight release",
+        "dateSource": "https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16"
+      }
+    },
+    "ayaexpanse": {
+      "https://cohere.com/blog/aya-expanse-connecting-our-world": {
+        "date": "2024-10-24",
+        "dateBasis": "Cohere release announcement",
+        "dateSource": "https://cohere.com/blog/aya-expanse-connecting-our-world"
+      },
+      "https://huggingface.co/CohereLabs/aya-expanse-32b": {
+        "date": "2024-10-24",
+        "dateBasis": "Cohere release announcement",
+        "dateSource": "https://cohere.com/blog/aya-expanse-connecting-our-world"
+      }
+    }
+  }
+}

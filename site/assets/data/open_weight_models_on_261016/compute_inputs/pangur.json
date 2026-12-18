@@ -1,0 +1,84 @@
+{
+  "id": "pangur",
+  "family_label": "openPangu R-72B",
+  "date": "2025-12-01",
+  "labs": [
+    "huawei"
+  ],
+  "open_weights": true,
+  "parameters": {
+    "totalB": 74,
+    "activeB": 15
+  },
+  "scope": "GQA with 192-wide Q/K, 128-wide V and 128 learned KV slots in every row. Two shared widths plus eight routed experts in each sparse FFN. Excludes MTP.",
+  "model": {
+    "name": "pangur",
+    "layers": [
+      {
+        "repeat": 4,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 64,
+            "num_kv_heads": 4,
+            "head_dim": 192,
+            "value_dim": 128,
+            "sink_tokens": 128
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 4608,
+            "intermediate_size": 10240,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 46,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 64,
+            "num_kv_heads": 4,
+            "head_dim": 192,
+            "value_dim": 128,
+            "sink_tokens": 128
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 1280,
+            "num_experts": 80,
+            "top_k": 8,
+            "shared_experts": 2,
+            "shared_expert_size": 1280
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://huggingface.co/openpangu/openPangu-R-72B-2512",
+      "https://huggingface.co/openpangu/openPangu-R-72B-2512/blob/main/config.json",
+      "https://huggingface.co/openpangu/openPangu-R-72B-2512/blob/main/README_EN.md"
+    ],
+    "scope": "GQA with 192-wide Q/K, 128-wide V and 128 learned KV slots in every row. Two shared widths plus eight routed experts in each sparse FFN. Excludes MTP."
+  },
+  "phases": [
+    {
+      "name": "24T scenario · 4K",
+      "tokens": 24000000000000,
+      "sequence_length": 4096
+    }
+  ],
+  "estimate_kind": "scenario_range",
+  "upper_phases": [
+    {
+      "name": "24T scenario · 32K",
+      "tokens": 24000000000000,
+      "sequence_length": 32768
+    }
+  ],
+  "scenario_note": "Assume one pass over the reported 24T corpus. Compare 4K and 32K examples because the training length mix is unknown. Neither endpoint is a measured budget."
+}

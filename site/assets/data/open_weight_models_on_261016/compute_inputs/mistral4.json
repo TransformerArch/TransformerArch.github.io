@@ -1,0 +1,53 @@
+{
+  "id": "mistral4",
+  "family_label": "Mistral Large 4",
+  "date": "2026-10-06",
+  "labs": [
+    "mistral"
+  ],
+  "parameters": {
+    "activeB": 52,
+    "totalB": 1050
+  },
+  "parameter_label": "52B/1T",
+  "open_weights": true,
+  "basis": "hardware",
+  "estimate_kind": "conditional",
+  "tokens": null,
+  "hardware_budget": {
+    "gpus": 3840,
+    "days": 45,
+    "dense_bf16_flops_per_gpu": 2500000000000000.0,
+    "mfu": 0.36,
+    "goodput": 0.941
+  },
+  "scope": "Hardware-derived pre-training budget, not a phase-resolved operator estimate. Coverage of the surgery rerun and DSA adaptation within the reported 45 days is unspecified. Report MFU includes matmul and attention, excludes recomputation; embedding/head treatment is unspecified. SFT and RL are excluded.",
+  "scenario_note": "Upper: 3,840 x 45 x 86,400 x 2.5e15 x 0.36 = 1.344e25 FLOPs. Lower: additionally multiply by 0.941 goodput = 1.264e25. The report does not specify whether MFU already includes goodput; applying it twice would undercount. Total backbone tokens cannot be uniquely inferred across SWA, surgery and context-length stages. The interval varies only the MFU/goodput accounting, not architecture-phase coverage. DSA tokens are not added to the hardware budget because overlap is unknown.",
+  "sources": [
+    "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/af26e7869af601441d5cdf75a1272469ddc3d059/assets/technical_report.pdf",
+    "https://www.nvidia.com/en-us/data-center/gb200-nvl72/"
+  ],
+  "phases": [],
+  "phase_accounting": [
+    {
+      "stage": "Initial pre-training",
+      "architecture": "SWA512 / global MLA (3:1), CLA + YOCO",
+      "workload": "Total backbone tokens and tokens by sequence length undisclosed."
+    },
+    {
+      "stage": "Surgery and resumed training",
+      "architecture": "Full-context MLA; remove SWA / CLA, retain YOCO",
+      "workload": "Restart at end of phase 1; approximately two-thirds of original phase 2 before midtraining. Absolute workload and discarded-run accounting unspecified."
+    },
+    {
+      "stage": "DSA indexer warmup",
+      "architecture": "Frozen backbone with full attention; train indexers",
+      "workload": "15.1B tokens. Not a full-backbone forward + backward workload."
+    },
+    {
+      "stage": "Joint DSA adaptation",
+      "architecture": "Sparse backbone + indexers + auxiliary KL loss",
+      "workload": "198B tokens. Phase-specific sequence lengths and complete auxiliary FLOPs accounting are not reconstructed."
+    }
+  ]
+}

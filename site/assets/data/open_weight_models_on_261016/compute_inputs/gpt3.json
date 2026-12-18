@@ -1,0 +1,120 @@
+{
+  "id": "gpt3",
+  "label": "GPT-3",
+  "date": "2020-05-28",
+  "open_weights": false,
+  "scope": "Plotted value is the paper-reported approximation from Appendix D, Table D.1, which explicitly omits attention score/value matmuls. The independent estimate includes 48 global and 48 local layers; local width is undisclosed.",
+  "model": {
+    "name": "gpt3",
+    "layers": [
+      {
+        "repeat": 48,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 12288,
+            "num_heads": 96,
+            "head_dim": 128
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 12288,
+            "intermediate_size": 49152,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 48,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 12288,
+            "num_heads": 96,
+            "head_dim": 128,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 12288,
+            "intermediate_size": 49152,
+            "gated": false
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2005.14165",
+      "https://openai.com/index/language-models-are-few-shot-learners/",
+      "https://arxiv.org/pdf/2005.14165v4#page=8",
+      "https://arxiv.org/pdf/2005.14165v4#page=43"
+    ],
+    "scope": "Plotted value is the paper-reported approximation from Appendix D, Table D.1, which explicitly omits attention score/value matmuls. The independent estimate includes 48 global and 48 local layers; local width is undisclosed."
+  },
+  "phases": [
+    {
+      "name": "Main pre-training",
+      "tokens": 300000000000.0,
+      "sequence_length": 2048
+    }
+  ],
+  "basis": "reported",
+  "reported_flops": 3.14e+23,
+  "comparison": {
+    "note": "Local attention pair count ranges from a zero-cost limiting lower bound to full causal. No fixed local window is asserted. Projection-only cost and the independent range are recorded in the validation dataset."
+  },
+  "upper_model": {
+    "name": "gpt3",
+    "layers": [
+      {
+        "repeat": 48,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 12288,
+            "num_heads": 96,
+            "head_dim": 128
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 12288,
+            "intermediate_size": 49152,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 48,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 12288,
+            "num_heads": 96,
+            "head_dim": 128
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 12288,
+            "intermediate_size": 49152,
+            "gated": false
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2005.14165",
+      "https://openai.com/index/language-models-are-few-shot-learners/",
+      "https://arxiv.org/pdf/2005.14165v4#page=8",
+      "https://arxiv.org/pdf/2005.14165v4#page=43"
+    ],
+    "scope": "Plotted value is the paper-reported approximation from Appendix D, Table D.1, which explicitly omits attention score/value matmuls. The independent estimate includes 48 global and 48 local layers; local width is undisclosed."
+  },
+  "parameters": {
+    "totalB": 175,
+    "activeB": 175
+  },
+  "family_label": "GPT-3",
+  "labs": [
+    "openai"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "llama2",
+  "label": "Llama 2",
+  "date": "2023-07-18",
+  "open_weights": true,
+  "scope": "Nominal processed tokens and training sequence length; embedding/LM head excluded. No replay or post-training overhead.",
+  "model": {
+    "name": "llama2",
+    "layers": [
+      {
+        "repeat": 80,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 8192,
+            "num_heads": 64,
+            "head_dim": 128,
+            "num_kv_heads": 8
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 8192,
+            "intermediate_size": 28672,
+            "gated": true
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2307.09288",
+      "https://ai.meta.com/blog/llama-2/",
+      "https://arxiv.org/pdf/2307.09288#page=5",
+      "https://arxiv.org/pdf/2307.09288#page=6",
+      "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/sku_list.py"
+    ],
+    "scope": "Nominal processed tokens and training sequence length; embedding/LM head excluded. No replay or post-training overhead."
+  },
+  "phases": [
+    {
+      "name": "Main pre-training",
+      "tokens": 2000000000000.0,
+      "sequence_length": 4096
+    }
+  ],
+  "parameters": {
+    "totalB": 70,
+    "activeB": 70
+  },
+  "family_label": "Llama 2",
+  "labs": [
+    "meta"
+  ]
+}

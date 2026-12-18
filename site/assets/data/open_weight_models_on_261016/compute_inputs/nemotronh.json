@@ -1,0 +1,186 @@
+{
+  "id": "nemotronh",
+  "family_label": "Nemotron-H",
+  "date": "2025-03-21",
+  "labs": [
+    "nvidia"
+  ],
+  "parameters": {
+    "totalB": 56,
+    "activeB": 56
+  },
+  "open_weights": true,
+  "scope": "56B main chart entry. The architecture panel shows the 8B sibling, priced separately below. The 56B model has 54 Mamba-2 blocks, 10 GQA blocks and 54 squared-ReLU FFNs. Only GQA has full-sequence attention. SSD uses grouped CBᵀ in 128-token chunks.",
+  "model": {
+    "name": "Nemotron-H 56B",
+    "layers": [
+      {
+        "repeat": 54,
+        "modules": [
+          {
+            "kind": "mamba2",
+            "hidden_size": 8192,
+            "inner_size": 16384,
+            "num_heads": 256,
+            "state_dim": 256,
+            "num_groups": 8,
+            "algorithm": "chunked",
+            "chunk_size": 128,
+            "conv_kernel": 4
+          }
+        ]
+      },
+      {
+        "repeat": 10,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 8192,
+            "num_heads": 64,
+            "num_kv_heads": 8,
+            "head_dim": 128
+          }
+        ]
+      },
+      {
+        "repeat": 54,
+        "modules": [
+          {
+            "kind": "mlp",
+            "hidden_size": 8192,
+            "intermediate_size": 32768,
+            "gated": false
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/pdf/2504.03624#page=4",
+      "https://arxiv.org/pdf/2504.03624#page=10",
+      "https://huggingface.co/nvidia/Nemotron-H-8B-Base-8K/blob/main/config.json",
+      "https://huggingface.co/nvidia/Nemotron-H-56B-Base-8K/blob/main/config.json",
+      "https://github.com/state-spaces/mamba/blob/main/mamba_ssm/ops/triton/ssd_combined.py#L2746-L2825",
+      "https://github.com/state-spaces/mamba/blob/main/mamba_ssm/modules/mamba2.py#L91-L104"
+    ]
+  },
+  "phases": [
+    {
+      "name": "56B main pre-training",
+      "tokens": 20000000000000,
+      "sequence_length": 8192
+    }
+  ],
+  "audit_cases": [
+    {
+      "name": "Nemotron-H 8B · independent run",
+      "note": "24 Mamba-2 / 4 GQA / 24 FFN. This 15T-token run with state size 128 corresponds to the diagram. The 56B run has a separate token budget.",
+      "phases": [
+        {
+          "name": "Main pre-training",
+          "tokens": 15000000000000,
+          "sequence_length": 8192
+        }
+      ],
+      "model": {
+        "name": "Nemotron-H 8B",
+        "layers": [
+          {
+            "repeat": 24,
+            "modules": [
+              {
+                "kind": "mamba2",
+                "hidden_size": 4096,
+                "inner_size": 8192,
+                "num_heads": 128,
+                "state_dim": 128,
+                "num_groups": 8,
+                "algorithm": "chunked",
+                "chunk_size": 128,
+                "conv_kernel": 4
+              }
+            ]
+          },
+          {
+            "repeat": 4,
+            "modules": [
+              {
+                "kind": "attention",
+                "hidden_size": 4096,
+                "num_heads": 32,
+                "num_kv_heads": 8,
+                "head_dim": 128
+              }
+            ]
+          },
+          {
+            "repeat": 24,
+            "modules": [
+              {
+                "kind": "mlp",
+                "hidden_size": 4096,
+                "intermediate_size": 21504,
+                "gated": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "SSD · full CBᵀ tiles",
+      "note": "Full-square CBᵀ per group, triangular mixing of X. Same training tokens as the first scenario. Tile utilization and scan arithmetic are outside this estimate.",
+      "phases": [
+        {
+          "name": "56B main pre-training",
+          "tokens": 20000000000000,
+          "sequence_length": 8192
+        }
+      ],
+      "model": {
+        "name": "Nemotron-H 56B · full CB tiles",
+        "layers": [
+          {
+            "repeat": 54,
+            "modules": [
+              {
+                "kind": "mamba2",
+                "hidden_size": 8192,
+                "inner_size": 16384,
+                "num_heads": 256,
+                "state_dim": 256,
+                "num_groups": 8,
+                "algorithm": "chunked",
+                "chunk_size": 128,
+                "conv_kernel": 4,
+                "chunk_mask": "dense_cb"
+              }
+            ]
+          },
+          {
+            "repeat": 10,
+            "modules": [
+              {
+                "kind": "attention",
+                "hidden_size": 8192,
+                "num_heads": 64,
+                "num_kv_heads": 8,
+                "head_dim": 128
+              }
+            ]
+          },
+          {
+            "repeat": 54,
+            "modules": [
+              {
+                "kind": "mlp",
+                "hidden_size": 8192,
+                "intermediate_size": 32768,
+                "gated": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

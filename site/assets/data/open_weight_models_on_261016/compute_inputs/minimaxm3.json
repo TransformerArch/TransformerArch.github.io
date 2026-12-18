@@ -1,0 +1,83 @@
+{
+  "id": "minimaxm3",
+  "family_label": "MiniMax-M3",
+  "date": "2026-06-01",
+  "labs": [
+    "minimax"
+  ],
+  "parameters": {
+    "totalB": 428,
+    "activeB": 23
+  },
+  "open_weights": true,
+  "scope": "Text backbone only. Three global GQA layers and 57 MSA layers. Per group, one of 16 slots holds the causal prefix of the current 128-token block. The indexer scores all causal candidates, with detached inputs and selected-token KL gradients. Excludes MTP, vision and recomputation. Production token budget and training lengths are unknown. The 109B pilot does not supply them.",
+  "model": {
+    "name": "MiniMax-M3 text backbone",
+    "layers": [
+      {
+        "repeat": 3,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "num_kv_heads": 4,
+            "head_dim": 128,
+            "exact": true
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6144,
+            "intermediate_size": 12288
+          }
+        ]
+      },
+      {
+        "repeat": 57,
+        "modules": [
+          {
+            "kind": "msa",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "num_kv_heads": 4,
+            "head_dim": 128,
+            "index_dim": 128,
+            "block_size": 128,
+            "top_blocks": 16
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 3072,
+            "num_experts": 128,
+            "top_k": 4,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/pdf/2606.13392#page=6",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/d95e30cb912fe3021bb9c2ba66a8ce60b6c937a9/config.json",
+      "https://github.com/huggingface/transformers/blob/56fd5419aac407c9b8312c6df98748e97a914480/src/transformers/models/minimax_m3_vl/modeling_minimax_m3_vl.py"
+    ]
+  },
+  "phases": [
+    {
+      "name": "8K example",
+      "tokens": 1,
+      "sequence_length": 8192
+    }
+  ],
+  "upper_phases": [
+    {
+      "name": "128K example",
+      "tokens": 1,
+      "sequence_length": 131072
+    }
+  ],
+  "per_token_only": true,
+  "estimate_kind": "conditional",
+  "scenario_note": "8K and 128K illustrate scaling of the same text backbone."
+}

@@ -1,0 +1,181 @@
+{
+  "id": "minimaxm2",
+  "label": "MiniMax-M2",
+  "family_label": "MiniMax-M2",
+  "date": "2025-10-27",
+  "open_weights": true,
+  "labs": [
+    "minimax"
+  ],
+  "parameters": {
+    "totalB": 229.9,
+    "activeB": 9.8
+  },
+  "estimate_kind": "scenario_range",
+  "scope": "29.2T-token pre-training and decay/context extension; 62 full-context GQA + top-8 MoE layers. Includes MTP concat projection and decoder blocks, excluding embedding/head throughout. Context-length and MTP-transition allocations during the final 9.3T tokens are undisclosed. Scenarios assume joint training; the short, unquantified frozen-backbone MTP stabilization interval is not reconstructed. RL is excluded.",
+  "scenario_note": "Context/MTP scenarios, not a measured total or confidence interval: first 19.9T tokens at 8,192 with one MTP block; final 9.3T tokens range from 8,192/one MTP to 196,608/three MTP. The report mixes short and long data; the actual sequence histogram and transition timing are unknown.",
+  "model": {
+    "name": "MiniMax-M2",
+    "layers": [
+      {
+        "name": "Main decoder",
+        "repeat": 62,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 3072,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 3072,
+            "expert_size": 1536,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "MTP auxiliary blocks",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "custom_matmuls",
+            "source": "MiniMax-M2 report Fig.2 (PDF p.7): concatenate normalized hidden state and next-token embedding, then 2d -> d projection.",
+            "operations": [
+              {
+                "name": "mtp_concat",
+                "m": 1,
+                "n": 3072,
+                "k": 6144,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ]
+          },
+          {
+            "kind": "attention",
+            "hidden_size": 3072,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 3072,
+            "expert_size": 1536,
+            "num_experts": 256,
+            "top_k": 8,
+            "gated": true
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2605.26494",
+      "https://arxiv.org/pdf/2605.26494#page=7",
+      "https://huggingface.co/MiniMaxAI/MiniMax-M2/blob/04312f0cfbdeefb912575595b7c045512a29293c/config.json"
+    ],
+    "scope": "29.2T-token pre-training and decay/context extension; 62 full-context GQA + top-8 MoE layers. Includes MTP concat projection and decoder blocks, excluding embedding/head throughout. Context-length and MTP-transition allocations during the final 9.3T tokens are undisclosed. Scenarios assume joint training; the short, unquantified frozen-backbone MTP stabilization interval is not reconstructed. RL is excluded."
+  },
+  "phases": [
+    {
+      "name": "Constant phase",
+      "tokens": 19900000000000.0,
+      "sequence_length": 8192
+    },
+    {
+      "name": "Decay/context extension (short-context scenario)",
+      "tokens": 9300000000000.0,
+      "sequence_length": 8192
+    }
+  ],
+  "upper_phases": [
+    {
+      "name": "Constant phase",
+      "tokens": 19900000000000.0,
+      "sequence_length": 8192
+    },
+    {
+      "name": "Decay/context extension (long-context scenario)",
+      "tokens": 9300000000000.0,
+      "sequence_length": 196608,
+      "layers": [
+        {
+          "name": "Main decoder",
+          "repeat": 62,
+          "modules": [
+            {
+              "kind": "attention",
+              "hidden_size": 3072,
+              "num_heads": 48,
+              "num_kv_heads": 8,
+              "head_dim": 128
+            },
+            {
+              "kind": "moe",
+              "hidden_size": 3072,
+              "expert_size": 1536,
+              "num_experts": 256,
+              "top_k": 8,
+              "gated": true
+            }
+          ]
+        },
+        {
+          "name": "MTP auxiliary blocks",
+          "repeat": 3,
+          "modules": [
+            {
+              "kind": "custom_matmuls",
+              "source": "MiniMax-M2 report Fig.2 (PDF p.7): concatenate normalized hidden state and next-token embedding, then 2d -> d projection.",
+              "operations": [
+                {
+                  "name": "mtp_concat",
+                  "m": 1,
+                  "n": 3072,
+                  "k": 6144,
+                  "batches_per_token": 1,
+                  "backward_operands": 2
+                }
+              ]
+            },
+            {
+              "kind": "attention",
+              "hidden_size": 3072,
+              "num_heads": 48,
+              "num_kv_heads": 8,
+              "head_dim": 128
+            },
+            {
+              "kind": "moe",
+              "hidden_size": 3072,
+              "expert_size": 1536,
+              "num_experts": 256,
+              "top_k": 8,
+              "gated": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sensitivity": {
+    "phase_index": 1,
+    "sequence_lengths": [
+      8192,
+      32768,
+      196608
+    ],
+    "auxiliary_layer_index": 1,
+    "auxiliary_counts": [
+      1,
+      3
+    ],
+    "auxiliary_label": "MTP blocks",
+    "note": "All cells include the same initial 19.9T tokens at 8K with one MTP block. Only the final 9.3T tokens vary. The report mixes short and long sequences and increases MTP depth during decay; it does not disclose the token allocation or transition timing. Putting the entire tail at 192K is a scenario, not the reported schedule. The brief frozen-backbone MTP stabilization stage is not reconstructed."
+  }
+}

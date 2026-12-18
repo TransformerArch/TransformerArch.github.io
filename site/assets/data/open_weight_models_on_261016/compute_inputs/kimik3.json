@@ -1,0 +1,3393 @@
+{
+  "id": "kimik3",
+  "label": "Kimi K3",
+  "date": "2026-07-16",
+  "open_weights": true,
+  "scope": "Verified 93-layer text-decoder backbone: 69 KDA + 24 gated MLA, LatentMoE, full-width shared experts and Attention Residuals. Total processed tokens are undisclosed, so no total-compute point is fabricated. Excludes vision and the paper’s one MTP layer, absent from released config; KDA chunk-64 backward is an explicit algorithm estimate.",
+  "model": {
+    "name": "kimik3",
+    "layers": [
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 7168,
+            "intermediate_size": 33792,
+            "gated": true
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 2
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 3
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 4
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 5
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 6
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 7
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 8
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 9
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 9
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 9
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 9
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 9
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 9
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 9
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 9
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 9
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 9
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 9
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "gated_delta",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "head_dim": 128,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "conv_kernel": 4,
+            "decay_gate_rank": 128,
+            "output_gate_rank": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 9
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 9
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 9
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 9
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 96,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 896,
+            "top_k": 16,
+            "latent_size": 3584,
+            "shared_experts": 2,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 9
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 9
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention_residual",
+            "hidden_size": 7168,
+            "sources": 9
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2607.24653",
+      "https://www.kimi.ai/blog/kimi-k3",
+      "https://arxiv.org/pdf/2607.24653",
+      "https://huggingface.co/moonshotai/Kimi-K3/blob/f831ab66814297da540d832a5235f8e904f29d06/config.json",
+      "https://huggingface.co/moonshotai/Kimi-K3/blob/f831ab66814297da540d832a5235f8e904f29d06/modeling_kimi_linear.py#L335-L1045"
+    ],
+    "scope": "Verified 93-layer text-decoder backbone: 69 KDA + 24 gated MLA, LatentMoE, full-width shared experts and Attention Residuals. Total processed tokens are undisclosed, so no total-compute point is fabricated. Excludes vision and the paper’s one MTP layer, absent from released config; KDA chunk-64 backward is an explicit algorithm estimate."
+  },
+  "phases": [
+    {
+      "name": "8K backbone FLOPs/token",
+      "tokens": 1,
+      "sequence_length": 8192
+    }
+  ],
+  "per_token_only": true,
+  "upper_phases": [
+    {
+      "name": "64K backbone FLOPs/token",
+      "tokens": 1,
+      "sequence_length": 65536
+    }
+  ],
+  "scenario_note": "Per-token backbone budget at 8K and 64K; not the total training cost.",
+  "parameters": {
+    "totalB": 2800,
+    "activeB": 104
+  },
+  "family_label": "Kimi K3",
+  "labs": [
+    "moonshot"
+  ]
+}

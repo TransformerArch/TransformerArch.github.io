@@ -1,0 +1,34 @@
+{
+  "id": "gptoss",
+  "family_label": "GPT-OSS",
+  "date": "2025-08-05",
+  "labs": [
+    "openai"
+  ],
+  "parameters": {
+    "activeB": 5.13,
+    "totalB": 116.83
+  },
+  "open_weights": true,
+  "basis": "hardware",
+  "estimate_kind": "conditional",
+  "tokens": null,
+  "hardware_budget": {
+    "gpu_hours": 2100000,
+    "gpu_model": "NVIDIA H100 SXM",
+    "gpu_model_assumed": true,
+    "dense_bf16_flops_per_gpu": 989500000000000,
+    "mfu_range": [
+      0.25,
+      0.4
+    ],
+    "mfu_assumed": true
+  },
+  "scope": "Conditional pre-training estimate from the 2.1M H100 GPU-hours reported in model card section 2.4. H100 SXM and MFU 25–40% are assumptions, not reported measurements. SFT/RL are excluded; the source does not specify an operator ledger, so embedding / LM-head exclusions cannot be verified.",
+  "scenario_note": "C = 2.1M GPU-hours * 3,600 * 989.5e12 FLOP/s * MFU. Assumed MFU 25% gives 1.870155e24 FLOPs; 40% gives 2.992248e24. MFU is averaged over the reported GPU-hours; no separate goodput factor is applied. BF16 peak is only the reference denominator, not evidence of training precision. Actual H100 variant and MFU remain undisclosed.",
+  "sources": [
+    "https://arxiv.org/html/2508.10925v1#S2.SS4",
+    "https://www.nvidia.com/en-us/data-center/h100/"
+  ],
+  "phases": []
+}

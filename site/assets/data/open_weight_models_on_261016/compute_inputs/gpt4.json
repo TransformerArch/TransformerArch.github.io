@@ -1,0 +1,58 @@
+{
+  "id": "gpt4",
+  "label": "GPT-4",
+  "date": "2023-03-15",
+  "family_label": "GPT-4",
+  "open_weights": false,
+  "parameters": {
+    "totalB": 1800,
+    "activeB": 280,
+    "rumor": true
+  },
+  "basis": "chart-derived",
+  "reported_flops": 1.2352483261755431e+25,
+  "tokens": 13000000000000.0,
+  "phases": [
+    {
+      "name": "Rumored pre-training",
+      "tokens": 13000000000000.0,
+      "sequenceHistogram": [
+        [
+          8192,
+          1
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    "https://openai.com/index/gpt-4-research/",
+    "https://api.observablehq.com/d/ee52c8c90aa8010a.js?v=3",
+    "https://api.observablehq.com/d/a915a3aee4c87ed8.js?v=3",
+    "https://ridgerzhu.com/gpt4-scaling-ladder/",
+    "https://x.com/RidgerZhu/status/2124649826679939180",
+    "https://www.reddit.com/r/mlscaling/comments/14wcy7m/gpt4s_details_are_leaked/"
+  ],
+  "scope": "Public-chart reconstruction: both Observable notebooks contain raw compute 142968.5562703175. Assuming PF-days gives 1.2352483261755432e25 FLOPs. The unit is inferred and the source FLOPs accounting is unspecified; this is not an operator estimate or an explicit OpenAI total-compute disclosure. The 280B active / 1.8T total size, 13T tokens and 8K context remain separate unverified leak claims.",
+  "labs": [
+    "openai"
+  ],
+  "parameter_label": "280B/1.8T (size rumor)",
+  "tokens_rumor": true,
+  "chart_derivation": {
+    "rawCompute": 142968.5562703175,
+    "assumedUnit": "PF-days",
+    "flopsPerUnit": 8.64e+19,
+    "unitVerified": false,
+    "checkedAt": "2026-11-23",
+    "attribution": "Rui-Jie Zhu (RidgerZhu)",
+    "discoveryUrl": "https://ridgerzhu.com/gpt4-scaling-ladder/",
+    "notebooks": [
+      "https://api.observablehq.com/d/ee52c8c90aa8010a.js?v=3",
+      "https://api.observablehq.com/d/a915a3aee4c87ed8.js?v=3"
+    ]
+  },
+  "prior_rumor": {
+    "flops": 2.15e+25,
+    "source": "https://www.reddit.com/r/mlscaling/comments/14wcy7m/gpt4s_details_are_leaked/"
+  }
+}

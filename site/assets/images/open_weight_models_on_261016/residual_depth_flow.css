@@ -1,0 +1,83 @@
+.fundamental-depth,.depth-merge-flow{min-width:0;margin:10px 0;padding:9px;background:#fffdf9;border:1px solid #e5ddd2;border-radius:7px}
+.df-heading{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;font:12px/1.5 system-ui,sans-serif;color:#48606e}.df-heading strong{color:#765030}
+.depth-flow-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.depth-flow-svg{display:block;width:100%;min-width:520px;height:auto}.depth-flow-svg text{font:12px system-ui,sans-serif;fill:#3d525e}.depth-flow-svg .df-small{font-size:10px}.depth-flow-svg .df-section{font-size:12px;font-weight:700}.depth-flow-svg .df-weight{fill:#39825a;font-size:11px}.depth-flow-svg .df-coefficient{fill:#77519b;font-size:10px}
+.df-box,.df-sum{fill:#fff0db;stroke:#cd9964;stroke-width:1.2}.df-blue{fill:#e6f1fc;stroke:#75a4cd}.df-orange{fill:#fff0db;stroke:#cd9964}.df-green{fill:#e5f3e9;stroke:#73a789}.df-purple{fill:#f0e6fa;stroke:#a482c2}
+.df-wire{fill:none;stroke:#c79258;stroke-width:1.6}.df-read-wire{stroke:#6b9dca}.df-carry-wire{stroke:#ca975c}.df-write-wire{stroke:#cc9858;stroke-width:2}.df-sharing{stroke:#5791bd;stroke-dasharray:5 4}
+.df-block{fill:#f4f9ff;stroke:#97b9d6;stroke-dasharray:5 4}.df-step{cursor:pointer}.df-step.is-selected .df-box{stroke:#2f7ebc;stroke-width:2.4}.df-step:focus-visible .df-box{stroke:#0e32ef;stroke-width:3}.df-step:hover .df-box{stroke-width:2.4}
+.df-caption,.residual-map .df-caption{font:11px/1.5 system-ui,sans-serif;color:#687982;margin:7px 0 0;overflow-wrap:anywhere}.df-equation{color:#79529b}.df-sharing-note{color:#346f9c}
+.depth-merge-flow.is-reading .df-read-wire{stroke:#397fae;stroke-width:2.5}.depth-merge-flow.is-writing .df-write-wire{stroke:#bd7933;stroke-width:3}
+.df-message-wire{stroke:#57916b;stroke-dasharray:5 3}
+.depth-loop-read.is-mixing .df-green-wire{stroke-width:3;stroke:#34825a}
+.depth-loop-read .depth-flow-svg{min-width:620px}
+.df-order-wire{stroke:#7c8993;stroke-dasharray:3 3}
+.depth-rule-detail,.depth-loop-detail{margin-top:8px;padding:7px;background:#fff;border:1px solid #dbe4e9;border-radius:7px}
+.df-rule-formula,.residual-map .df-rule-formula{margin:9px 0 0;color:#0e32ef;font:600 12px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
+.depth-flow-svg .df-green-text{fill:#39825a;font-size:11px}.df-green-wire{stroke:#4f976f}.df-sphere{fill:#f3f9f6;stroke:#83b69b;stroke-width:2}.df-axis{fill:none;stroke:#d8e3dd;stroke-width:1}.df-sphere-step{fill:none;stroke:#4e936c;stroke-width:4;stroke-dasharray:3 2}
+.depth-norm-detail{margin-top:10px;padding:8px;background:#fffaf2;border:1px solid #e8d5b9;border-radius:7px}.df-norm-band{fill:#efb46b;fill-opacity:.6;stroke:#ca985e;stroke-width:1}.df-norm-center{fill:none;stroke-width:2;stroke-dasharray:9 7;animation:df-current 2s linear infinite}.df-norm-reset{fill:#b2dac1;stroke:#4e8c68;fill-opacity:.9}.df-toy-scope{margin-top:8px;color:#677b75;font:11px/1.6 system-ui,sans-serif}.df-toy-scope summary{cursor:pointer}
+.df-norm-reference{fill:none;stroke:#72848f;stroke-width:1.4;stroke-dasharray:5 4}
+@keyframes df-current{to{stroke-dashoffset:-32}}@media(prefers-reduced-motion:reduce){.df-norm-center{animation:none}}
+.df-purple-text{color:#79549b}
+.df-ngpt-geometry{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:16px;align-items:start;margin-top:9px}
+.df-ngpt-geometry figure{margin:0;min-width:0}.df-ngpt-sphere{display:block;width:100%;max-width:330px;height:auto;margin:auto}
+.df-ngpt-rules{min-width:0;font:12px/1.6 system-ui,sans-serif;color:#35566b}.df-ngpt-rules strong{color:#285c87}
+.df-ngpt-training{margin:12px 0 0;padding:10px 12px;background:#edf6ee;border:1px solid #bbd7c3;border-radius:6px;color:#306a46;font:12px/1.6 system-ui,sans-serif}
+.df-ngpt-equation{margin:9px 0;overflow-x:auto;color:#0e32ef;font:12px/1.6 ui-monospace,monospace}
+.df-ngpt-slerp{margin-top:12px;padding-top:8px;border-top:1px solid #dce6ee}.df-ngpt-slerp summary{cursor:pointer;color:#285c87}
+.rsm-setting-detail .df-ngpt-geometry{grid-template-columns:1fr}
+@media(max-width:700px){.df-ngpt-geometry{grid-template-columns:1fr;gap:10px}.df-ngpt-sphere{max-width:290px}}
+
+.df-scale-comparison{margin-top:10px;padding:10px;border:1px solid #c5d6e4;border-radius:7px;background:#fff}
+.df-scale-comparison select{font:inherit;padding:3px 7px;margin-left:6px;border:1px solid #becdd9;border-radius:4px;background:#fff;color:#3d525e}
+.df-compare-legend{display:flex;flex-wrap:wrap;gap:5px 20px;margin-top:9px;font:600 11px/1.5 system-ui,sans-serif}
+.df-compare-beam-text{color:#2777ae}.df-compare-fixed-text{color:#8754af}
+.df-compare-grid{fill:none;stroke:#e0e7ed;stroke-width:1}
+.df-compare-beam{fill:none;stroke:#2777ae;stroke-width:2.5}
+.df-compare-fixed{fill:none;stroke:#8754af;stroke-width:2.5;stroke-dasharray:7 3}
+.df-compare-dot{fill:#fff}
+.df-compare-table{width:100%;border-collapse:collapse;font:12px/1.5 system-ui,sans-serif;text-align:left;color:#425966}
+.df-compare-table th,.df-compare-table td{padding:6px 8px;border-bottom:1px solid #e3e9ee;white-space:nowrap}
+
+/* Value shortcuts end at attention, outside the main residual additions. */
+.df-value-resformer{color:#25689f}
+.df-value-ripple{color:#207556}
+.df-value-path .df-wire{stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.df-value-path circle{fill:currentColor}
+.df-value-path .df-box{stroke:currentColor}
+.df-value-path .is-current .df-box{stroke-width:2.25}
+.depth-flow-svg .df-value-path text{fill:currentColor}
+.depth-flow-svg .df-value-path text:not(.df-small){font-weight:650}
+.residual-map .df-value-note{color:#35546a}
+/* Execution paths in Appendix B share the same colors as the depth reader. */
+.df-pass-frame{fill:#f8fafc;stroke:#b7c8d6;stroke-dasharray:5 4}
+.df-pass-frame.is-current{fill:#eef6fd;stroke:#5886aa;stroke-width:1.5}
+.df-step.is-twin .df-box{stroke:#226398;stroke-width:2;stroke-dasharray:4 3}
+.df-step[aria-pressed=true] .df-box{stroke:#1f689e;stroke-width:2.4;fill:#cee8ff}
+.df-transfer{stroke:#287657;stroke-width:2.2;stroke-linejoin:round}
+.residual-map .df-selection{padding:8px 11px;margin:6px 0 0;background:#edf5fc;border-radius:5px;font:600 12px/1.55 system-ui,sans-serif;color:#224d73}
+.df-loop-demo .depth-flow-svg,.df-token-delay .depth-flow-svg{min-width:0;margin:auto}
+.df-token-delay{padding:5px;background:#f7fafc;border:1px solid #dbe4e9;border-radius:7px;margin-top:8px}
+.df-gate-demo label{display:flex;align-items:center;gap:12px;font:600 12px/1.5 system-ui,sans-serif;color:#235676;margin:10px 0}
+.df-gate-demo input{flex:1;min-width:0;accent-color:#236d55}
+.df-damp-track{position:relative;margin:36px 16px 12px;height:4px;background:#91b4a6}
+.df-damp-track span{position:absolute;transform:translateX(-50%);top:-30px;font:700 14px/1.4 system-ui,sans-serif;color:#24614b}
+.df-damp-track span::after{content:"";display:block;width:12px;height:12px;border-radius:50%;background:#236d55;margin:6px auto 0}
+
+/* Two-stream projection of the carry path, independent of the full layer flow. */
+.df-carry-demo{container-type:inline-size;margin:14px auto;padding:12px;max-width:780px;border:1px solid #dae3ec;border-radius:7px;background:white;color:#415468;font:13px/1.5 system-ui,sans-serif}
+.df-carry-head{font-size:14px;font-weight:650;color:#233d58}
+.df-carry-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:16px;margin:9px 0}
+.df-carry-demo [data-carry-plot]{width:100%;max-width:416px;margin:0 auto}
+.df-carry-demo svg{width:100%;height:auto;min-width:0;display:block}
+.df-carry-demo label{display:block;margin:5px 0 0;font:600 12px/1.4 system-ui,sans-serif;color:#285681}
+.df-carry-demo output{float:right;font-variant-numeric:tabular-nums}
+.df-carry-demo input[type=range]{display:block;width:100%;margin:0;height:28px;accent-color:#2366ab;cursor:pointer}
+.df-carry-axis{display:flex;justify-content:space-between;color:#556a80;font-size:11px}
+.df-carry-notes p,.residual-map .df-carry-notes p{font:12px/1.5 system-ui,sans-serif;color:#415468;margin:0 0 7px}
+.df-carry-notes p:last-child{margin-bottom:0}
+.df-id-color{color:#176453}.df-mix-color{color:#2366ab}.df-other-color{color:#a3450d}.df-unit-color{color:#7252a7}
+.df-carry-demo details{border-top:1px solid #e1e8ef;padding-top:6px;font:12px/1.5 system-ui,sans-serif}
+.df-carry-demo summary{cursor:pointer;font-weight:600;color:#285681}
+.df-carry-demo a{color:#235a8c}
+@container (max-width:590px){.df-carry-body{grid-template-columns:minmax(0,1fr);gap:12px}}
+#stream-carry-example>details>summary{margin:10px 0;color:#27567f;cursor:pointer;font:600 13px/1.6 system-ui,sans-serif}

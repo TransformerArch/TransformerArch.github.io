@@ -1,0 +1,1604 @@
+{
+  "id": "mai1",
+  "label": "MAI-Base-1",
+  "date": "2026-08-12",
+  "open_weights": false,
+  "scope": "30T pre-training + 3.55T mid-training. All three token/context phases are disclosed. 39 dense and 39 LatentMoE layers; 5 local / 1 global attention; FFN widths account for the report’s fused SwiGLU convention.",
+  "model": {
+    "name": "mai1",
+    "layers": [
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": 512
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6656,
+            "intermediate_size": 6656,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6656,
+            "num_heads": 80,
+            "head_dim": 128,
+            "num_kv_heads": 8,
+            "window": null
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6656,
+            "expert_size": 5120,
+            "num_experts": 512,
+            "top_k": 8,
+            "latent_size": 3072
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://microsoft.ai/news/introducing-mai-thinking-1/",
+      "https://microsoft.ai/pdf/mai-thinking-1.pdf",
+      "https://microsoft.ai/pdf/mai-thinking-1.pdf#page=21",
+      "https://microsoft.ai/pdf/mai-thinking-1.pdf#page=22"
+    ],
+    "scope": "30T pre-training + 3.55T mid-training. All three token/context phases are disclosed. 39 dense and 39 LatentMoE layers; 5 local / 1 global attention; FFN widths account for the report’s fused SwiGLU convention."
+  },
+  "phases": [
+    {
+      "name": "Main pre-training",
+      "tokens": 30000000000000.0,
+      "sequence_length": 16384
+    },
+    {
+      "name": "Mid-training 1",
+      "tokens": 3400000000000.0,
+      "sequence_length": 65536
+    },
+    {
+      "name": "Mid-training 2",
+      "tokens": 150000000000.0,
+      "sequence_length": 262144
+    }
+  ],
+  "parameters": {
+    "totalB": 1000,
+    "activeB": 35
+  },
+  "family_label": "MAI-Base-1",
+  "labs": [
+    "microsoft"
+  ]
+}

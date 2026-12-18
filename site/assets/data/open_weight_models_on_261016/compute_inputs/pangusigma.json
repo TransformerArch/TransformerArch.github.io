@@ -1,0 +1,73 @@
+{
+  "id": "pangusigma",
+  "family_label": "PanGu-Σ",
+  "date": "2023-03-20",
+  "labs": [
+    "huawei"
+  ],
+  "open_weights": false,
+  "parameters": {
+    "totalB": 1085,
+    "activeB": null
+  },
+  "scope": "329B new tokens at 1,024. One FFN per sparse layer via a fixed table, no router matmul. Assume 40 full-width causal MHA blocks including a same-cost proxy for the final query layer. Excludes the inherited PanGu-α run.",
+  "model": {
+    "name": "pangusigma",
+    "layers": [
+      {
+        "repeat": 32,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 40,
+            "num_kv_heads": 40,
+            "head_dim": 128
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 5120,
+            "intermediate_size": 20480,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 8,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 40,
+            "num_kv_heads": 40,
+            "head_dim": 128
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 20480,
+            "num_experts": 640,
+            "top_k": 1,
+            "gated": false,
+            "router": "hash"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2303.10845",
+      "https://arxiv.org/pdf/2303.10845#page=5",
+      "https://arxiv.org/pdf/2303.10845#page=8",
+      "https://arxiv.org/pdf/2303.10845#page=9",
+      "https://arxiv.org/pdf/2303.10845#page=11"
+    ],
+    "scope": "329B new tokens at 1,024. One FFN per sparse layer via a fixed table, no router matmul. Assume 40 full-width causal MHA blocks including a same-cost proxy for the final query layer. Excludes the inherited PanGu-α run."
+  },
+  "phases": [
+    {
+      "name": "Inheritance training",
+      "tokens": 329000000000,
+      "sequence_length": 1024
+    }
+  ]
+}

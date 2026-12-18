@@ -1,0 +1,265 @@
+{
+  "id": "nemotron3super",
+  "family_label": "Nemotron 3 Super",
+  "date": "2026-03-10",
+  "open_weights": true,
+  "parameters": {
+    "totalB": 120.6,
+    "activeB": 12.7,
+    "note": "Report counts including embeddings; marketed as 120B-A12B."
+  },
+  "parameter_label": "12B/120B",
+  "estimate_kind": "conditional",
+  "scope": "25T main pre-training plus 51B long-context extension; 40 Mamba-2, 8 GQA, 40 LatentMoE backbone sublayers and two executions of the shared attention/MoE MTP head. Embedding/LM heads and SFT/RL excluded. Mamba uses 128-token chunks. Each of 8 groups forms CBᵀ once, then 128 heads mix values. The main estimate uses triangular chunks.",
+  "scenario_note": "The final 17B-token extension alternates 1M and 4K, but its allocation is undisclosed. Endpoints assign it entirely to 4K or 1M. Rounded processed-token budgets and full packed-sequence masks are used.",
+  "phases": [
+    {
+      "name": "Main pre-training",
+      "tokens": 25000000000000.0,
+      "sequence_length": 8192
+    },
+    {
+      "name": "Long-context extension 1",
+      "tokens": 34000000000.0,
+      "sequence_length": 1048576
+    },
+    {
+      "name": "Mixed 1M/4K extension · all-4K limiting scenario",
+      "tokens": 17000000000.0,
+      "sequence_length": 4096
+    }
+  ],
+  "upper_phases": [
+    {
+      "name": "Main pre-training",
+      "tokens": 25000000000000.0,
+      "sequence_length": 8192
+    },
+    {
+      "name": "Long-context extension 1",
+      "tokens": 34000000000.0,
+      "sequence_length": 1048576
+    },
+    {
+      "name": "Mixed 1M/4K extension · all-1M limiting scenario",
+      "tokens": 17000000000.0,
+      "sequence_length": 1048576
+    }
+  ],
+  "model": {
+    "name": "Nemotron 3 Super 120B-A12B",
+    "layers": [
+      {
+        "name": "Mamba-2 backbone",
+        "repeat": 40,
+        "modules": [
+          {
+            "kind": "mamba2",
+            "hidden_size": 4096,
+            "inner_size": 8192,
+            "num_heads": 128,
+            "state_dim": 128,
+            "num_groups": 8,
+            "algorithm": "chunked",
+            "chunk_size": 128,
+            "conv_kernel": 4
+          }
+        ]
+      },
+      {
+        "name": "GQA backbone",
+        "repeat": 8,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4096,
+            "num_heads": 32,
+            "num_kv_heads": 2,
+            "head_dim": 128
+          }
+        ]
+      },
+      {
+        "name": "LatentMoE backbone",
+        "repeat": 40,
+        "modules": [
+          {
+            "kind": "moe",
+            "hidden_size": 4096,
+            "expert_size": 2688,
+            "num_experts": 512,
+            "top_k": 22,
+            "gated": false,
+            "shared_experts": 1,
+            "shared_expert_size": 5376,
+            "latent_size": 1024
+          }
+        ]
+      },
+      {
+        "name": "Two shared-weight MTP prediction depths",
+        "repeat": 2,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4096,
+            "num_heads": 32,
+            "num_kv_heads": 2,
+            "head_dim": 128
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4096,
+            "expert_size": 2688,
+            "num_experts": 512,
+            "top_k": 22,
+            "gated": false,
+            "shared_experts": 1,
+            "shared_expert_size": 5376,
+            "latent_size": 1024
+          },
+          {
+            "kind": "custom_matmuls",
+            "source": "https://github.com/NVIDIA/Megatron-LM/blob/78b2236ef85a1c9857fbfcb02861bdbf4086ae88/megatron/core/transformer/multi_token_prediction.py#L1728-L1744",
+            "operations": [
+              {
+                "name": "mtp_concat_projection",
+                "m": 1,
+                "n": 4096,
+                "k": 8192,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2604.12374",
+      "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/blob/2dc98e2afe4face0e4ce40972a915c45368bd34a/config.json",
+      "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/blob/2dc98e2afe4face0e4ce40972a915c45368bd34a/modeling_nemotron_h.py#L278-L1183",
+      "https://github.com/NVIDIA-NeMo/Megatron-Bridge/blob/57fa5e41a3a100fa0059d1c9ccdc0d58bb169cec/src/megatron/bridge/recipes/nemotronh/h100/nemotron_3_super.py#L124-L129",
+      "https://github.com/NVIDIA/Megatron-LM/blob/78b2236ef85a1c9857fbfcb02861bdbf4086ae88/megatron/core/transformer/multi_token_prediction.py#L1728-L1744",
+      "https://github.com/state-spaces/mamba/blob/main/mamba_ssm/ops/triton/ssd_combined.py#L2746-L2825",
+      "https://github.com/state-spaces/mamba/blob/main/mamba_ssm/modules/mamba2.py#L91-L104"
+    ]
+  },
+  "labs": [
+    "nvidia"
+  ],
+  "audit_cases": [
+    {
+      "name": "SSD · full CBᵀ tiles",
+      "note": "Full-square CBᵀ per group, triangular mixing of X. Same training tokens as the first scenario. Tile utilization and scan arithmetic are outside this estimate.",
+      "phases": [
+        {
+          "name": "Main pre-training",
+          "tokens": 25000000000000.0,
+          "sequence_length": 8192
+        },
+        {
+          "name": "Long-context extension 1",
+          "tokens": 34000000000.0,
+          "sequence_length": 1048576
+        },
+        {
+          "name": "Mixed 1M/4K extension · all-4K limiting scenario",
+          "tokens": 17000000000.0,
+          "sequence_length": 4096
+        }
+      ],
+      "model": {
+        "name": "Nemotron 3 Super 120B-A12B · full CB tiles",
+        "layers": [
+          {
+            "name": "Mamba-2 backbone",
+            "repeat": 40,
+            "modules": [
+              {
+                "kind": "mamba2",
+                "hidden_size": 4096,
+                "inner_size": 8192,
+                "num_heads": 128,
+                "state_dim": 128,
+                "num_groups": 8,
+                "algorithm": "chunked",
+                "chunk_size": 128,
+                "conv_kernel": 4,
+                "chunk_mask": "dense_cb"
+              }
+            ]
+          },
+          {
+            "name": "GQA backbone",
+            "repeat": 8,
+            "modules": [
+              {
+                "kind": "attention",
+                "hidden_size": 4096,
+                "num_heads": 32,
+                "num_kv_heads": 2,
+                "head_dim": 128
+              }
+            ]
+          },
+          {
+            "name": "LatentMoE backbone",
+            "repeat": 40,
+            "modules": [
+              {
+                "kind": "moe",
+                "hidden_size": 4096,
+                "expert_size": 2688,
+                "num_experts": 512,
+                "top_k": 22,
+                "gated": false,
+                "shared_experts": 1,
+                "shared_expert_size": 5376,
+                "latent_size": 1024
+              }
+            ]
+          },
+          {
+            "name": "Two shared-weight MTP prediction depths",
+            "repeat": 2,
+            "modules": [
+              {
+                "kind": "attention",
+                "hidden_size": 4096,
+                "num_heads": 32,
+                "num_kv_heads": 2,
+                "head_dim": 128
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 4096,
+                "expert_size": 2688,
+                "num_experts": 512,
+                "top_k": 22,
+                "gated": false,
+                "shared_experts": 1,
+                "shared_expert_size": 5376,
+                "latent_size": 1024
+              },
+              {
+                "kind": "custom_matmuls",
+                "source": "https://github.com/NVIDIA/Megatron-LM/blob/78b2236ef85a1c9857fbfcb02861bdbf4086ae88/megatron/core/transformer/multi_token_prediction.py#L1728-L1744",
+                "operations": [
+                  {
+                    "name": "mtp_concat_projection",
+                    "m": 1,
+                    "n": 4096,
+                    "k": 8192,
+                    "batches_per_token": 1,
+                    "backward_operands": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

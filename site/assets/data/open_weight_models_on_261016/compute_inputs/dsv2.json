@@ -1,0 +1,97 @@
+{
+  "id": "dsv2",
+  "label": "DeepSeek-V2",
+  "date": "2024-05-07",
+  "open_weights": true,
+  "scope": "Main pre-training only; later context-extension and post-training are excluded. Top-6 assignments before token dropping: expert-work upper estimate because the surviving assignment rate is not reported.",
+  "model": {
+    "name": "dsv2",
+    "layers": [
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 5120,
+            "num_heads": 128,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 5120,
+            "intermediate_size": 12288,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 59,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 5120,
+            "num_heads": 128,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 1536,
+            "num_experts": 160,
+            "top_k": 6,
+            "shared_experts": 2,
+            "shared_expert_size": 1536
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2405.04434",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V2/blob/4461458f186c35188585855f28f77af5661ad489/config.json",
+      "https://arxiv.org/pdf/2405.04434#page=13"
+    ],
+    "scope": "Main pre-training only; later context-extension and post-training are excluded. Top-6 assignments before token dropping: expert-work upper estimate because the surviving assignment rate is not reported."
+  },
+  "phases": [
+    {
+      "name": "Main pre-training",
+      "tokens": 8100000000000.0,
+      "sequence_length": 4096
+    }
+  ],
+  "estimate_kind": "upper_assignment_estimate",
+  "parameters": {
+    "totalB": 236,
+    "activeB": 21
+  },
+  "family_label": "DeepSeek-V2",
+  "labs": [
+    "deepseek"
+  ],
+  "audit_cases": [
+    {
+      "name": "Main + later text stages",
+      "note": "Assumes the same pre-drop expert budget. Full-length causal attention at each listed length. The plotted point keeps the main stage only.",
+      "phases": [
+        {
+          "name": "Main pre-training",
+          "tokens": 8100000000000.0,
+          "sequence_length": 4096
+        },
+        {
+          "name": "32K · 1,000 × 576 sequences",
+          "tokens": 18874368000,
+          "sequence_length": 32768
+        }
+      ]
+    }
+  ]
+}

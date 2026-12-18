@@ -1,0 +1,70 @@
+{
+  "id": "qwen1",
+  "family_label": "Qwen 1",
+  "parameter_label": "72B",
+  "date": "2023-11-30",
+  "labs": [
+    "alibaba"
+  ],
+  "open_weights": true,
+  "parameters": {
+    "totalB": 72,
+    "activeB": 72
+  },
+  "estimate_kind": "conditional",
+  "scope": "Nominal 3T pre-training tokens from the November 30, 2023 official release announcement. Released 72B dimensions: 80 layers, width 8192, 64-head MHA and SwiGLU intermediate width 24576. The code halves intermediate_size=49152 for each gate/up projection. Embedding/head and post-training excluded.",
+  "scenario_note": "All-token 2K and 32K full causal attention are sensitivity scenarios, not a reconstructed training schedule or bounds on actual execution. The report’s 2K recipe covers smaller models, not 72B; the 72B card calls 32K extrapolation. The 72B training-length allocation is unverified. The announcement rounds workload to 3T while the model card says over 3T.",
+  "model": {
+    "name": "Qwen-72B (Qwen 1)",
+    "layers": [
+      {
+        "repeat": 80,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 8192,
+            "num_heads": 64,
+            "num_kv_heads": 64,
+            "head_dim": 128
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 8192,
+            "intermediate_size": 24576,
+            "gated": true
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://github.com/QwenLM/Qwen#news",
+      "https://huggingface.co/Qwen/Qwen-72B/blob/b8e18ac61df64d35308695769ff46b976b6a00f4/config.json",
+      "https://huggingface.co/Qwen/Qwen-72B/blob/b8e18ac61df64d35308695769ff46b976b6a00f4/modeling_qwen.py#L248-L275",
+      "https://huggingface.co/Qwen/Qwen-72B/blob/b8e18ac61df64d35308695769ff46b976b6a00f4/modeling_qwen.py#L558-L575",
+      "https://huggingface.co/Qwen/Qwen-72B/blob/b8e18ac61df64d35308695769ff46b976b6a00f4/README.md",
+      "https://arxiv.org/abs/2309.16609"
+    ]
+  },
+  "phases": [
+    {
+      "name": "Conditional 2K scenario · nominal 3T tokens",
+      "tokens": 3000000000000.0,
+      "sequence_length": 2048
+    }
+  ],
+  "upper_phases": [
+    {
+      "name": "Conditional 32K scenario · same nominal 3T tokens",
+      "tokens": 3000000000000.0,
+      "sequence_length": 32768
+    }
+  ],
+  "sources": [
+    "https://github.com/QwenLM/Qwen#news",
+    "https://huggingface.co/Qwen/Qwen-72B/blob/b8e18ac61df64d35308695769ff46b976b6a00f4/config.json",
+    "https://huggingface.co/Qwen/Qwen-72B/blob/b8e18ac61df64d35308695769ff46b976b6a00f4/modeling_qwen.py#L248-L275",
+    "https://huggingface.co/Qwen/Qwen-72B/blob/b8e18ac61df64d35308695769ff46b976b6a00f4/modeling_qwen.py#L558-L575",
+    "https://huggingface.co/Qwen/Qwen-72B/blob/b8e18ac61df64d35308695769ff46b976b6a00f4/README.md",
+    "https://arxiv.org/abs/2309.16609"
+  ]
+}

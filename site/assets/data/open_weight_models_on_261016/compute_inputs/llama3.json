@@ -1,0 +1,79 @@
+{
+  "id": "llama3",
+  "label": "Llama 3",
+  "date": "2024-04-18",
+  "open_weights": true,
+  "scope": "Context-allocation scenarios, not confidence bounds: 800B extension tokens at 8K–128K. Full-sequence proxy; block-diagonal document masks can reduce attention work. Last annealing allocation is not separately resolved.",
+  "model": {
+    "name": "llama3",
+    "layers": [
+      {
+        "repeat": 126,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 16384,
+            "num_heads": 128,
+            "head_dim": 128,
+            "num_kv_heads": 8
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 16384,
+            "intermediate_size": 53248,
+            "gated": true
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2407.21783"
+    ],
+    "scope": "Context-allocation scenarios, not confidence bounds: 800B extension tokens at 8K–128K. Full-sequence proxy; block-diagonal document masks can reduce attention work. Last annealing allocation is not separately resolved."
+  },
+  "phases": [
+    {
+      "name": "Initial context",
+      "tokens": 252000000.0,
+      "sequence_length": 4096
+    },
+    {
+      "name": "Main context",
+      "tokens": 14799748000000.0,
+      "sequence_length": 8192
+    },
+    {
+      "name": "Long-context lower scenario",
+      "tokens": 800000000000.0,
+      "sequence_length": 8192
+    }
+  ],
+  "upper_phases": [
+    {
+      "name": "Initial context",
+      "tokens": 252000000.0,
+      "sequence_length": 4096
+    },
+    {
+      "name": "Main context",
+      "tokens": 14799748000000.0,
+      "sequence_length": 8192
+    },
+    {
+      "name": "Long-context upper scenario",
+      "tokens": 800000000000.0,
+      "sequence_length": 131072
+    }
+  ],
+  "estimate_kind": "scenario_range",
+  "reported_compute": 3.8e+25,
+  "parameters": {
+    "totalB": 405,
+    "activeB": 405
+  },
+  "family_label": "Llama 3",
+  "scenario_note": "The extension’s 800B tokens use 8K vs 128K full-sequence scenarios; not statistical uncertainty or measured bounds.",
+  "labs": [
+    "meta"
+  ]
+}

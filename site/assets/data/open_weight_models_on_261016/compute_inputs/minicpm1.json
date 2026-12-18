@@ -1,0 +1,56 @@
+{
+  "id": "minicpm1",
+  "label": "MiniCPM 1",
+  "family_label": "MiniCPM 1",
+  "parameter_label": "2.72B",
+  "date": "2024-02-01",
+  "open_weights": true,
+  "labs": [
+    "openbmb"
+  ],
+  "parameters": {
+    "totalB": 2.724880896,
+    "activeB": 2.724880896,
+    "note": "2.442057984B non-embedding + 0.282822912B tied embedding parameters; derived from the released configuration."
+  },
+  "scope": "Nominal 1.1T pre-training tokens (rounded Table 2 total), including decay with mixed SFT data. Separate SFT, later 128K/MoE variants, embedding and LM head excluded. All tokens modeled at the original 4,096-token context; packing lengths and exact checkpoint token count are not disclosed.",
+  "estimate_kind": "nominal",
+  "model": {
+    "name": "minicpm1",
+    "layers": [
+      {
+        "repeat": 40,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2304,
+            "num_heads": 36,
+            "num_kv_heads": 36,
+            "head_dim": 64
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2304,
+            "intermediate_size": 5760,
+            "gated": true
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/pdf/2404.06395v3#page=11",
+      "https://arxiv.org/pdf/2404.06395v3#page=12",
+      "https://huggingface.co/openbmb/MiniCPM-2B-sft-bf16/blob/4ec16344ac13e6ef5010aeecaa533369ac8eb53c/config.json",
+      "https://huggingface.co/openbmb/MiniCPM-2B-sft-bf16/blob/4ec16344ac13e6ef5010aeecaa533369ac8eb53c/modeling_minicpm.py#L252-L454"
+    ],
+    "scope": "Nominal 1.1T pre-training tokens (rounded Table 2 total), including decay with mixed SFT data. Separate SFT, later 128K/MoE variants, embedding and LM head excluded. All tokens modeled at the original 4,096-token context; packing lengths and exact checkpoint token count are not disclosed."
+  },
+  "phases": [
+    {
+      "name": "Nominal original-context pre-training, including decay",
+      "tokens": 1100000000000.0,
+      "sequence_length": 4096
+    }
+  ],
+  "scenario_note": "The paper reports a rounded 1.1T total, not an exact processed-token ledger. The original 4K context is used throughout this estimate; no per-document packing distribution is reconstructed."
+}

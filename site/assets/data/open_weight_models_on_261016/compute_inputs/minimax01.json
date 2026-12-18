@@ -1,0 +1,1793 @@
+{
+  "id": "minimax01",
+  "label": "MiniMax-01",
+  "date": "2025-01-14",
+  "open_weights": true,
+  "scope": "Initial pre-training: 7.2T + 3.2T + 1T tokens at 8K; excludes 358B context-extension tokens and vision training. Lightning: causal-discounted chunk-256 contraction estimate. Published inference reference uses full-square within-chunk matmuls; training tile details may differ. Dropless top-2 assignment estimate.",
+  "model": {
+    "name": "minimax01",
+    "layers": [
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "num_kv_heads": 8
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "num_kv_heads": 8
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "num_kv_heads": 8
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "num_kv_heads": 8
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "num_kv_heads": 8
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "num_kv_heads": 8
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "num_kv_heads": 8
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "num_kv_heads": 8
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "num_kv_heads": 8
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "lightning",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "output_gate": true,
+            "algorithm": "chunked",
+            "chunk_size": 256,
+            "chunk_mask": "causal"
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 128,
+            "num_kv_heads": 8
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 9216,
+            "num_experts": 32,
+            "top_k": 2
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2501.08313",
+      "https://huggingface.co/MiniMaxAI/MiniMax-Text-01/blob/a7351bf2bee0e1253919d349f1ad304e6dac13e9/config.json",
+      "https://huggingface.co/MiniMaxAI/MiniMax-Text-01/blob/a7351bf2bee0e1253919d349f1ad304e6dac13e9/modeling_minimax_text_01.py#L210-L337",
+      "https://arxiv.org/pdf/2501.08313#page=25"
+    ],
+    "scope": "Initial pre-training: 7.2T + 3.2T + 1T tokens at 8K; excludes 358B context-extension tokens and vision training. Lightning: causal-discounted chunk-256 contraction estimate. Published inference reference uses full-square within-chunk matmuls; training tile details may differ. Dropless top-2 assignment estimate."
+  },
+  "phases": [
+    {
+      "name": "Main pre-training",
+      "tokens": 11400000000000.0,
+      "sequence_length": 8192
+    }
+  ],
+  "estimate_kind": "algorithm_estimate",
+  "parameters": {
+    "totalB": 456,
+    "activeB": 45.9
+  },
+  "family_label": "MiniMax-01",
+  "labs": [
+    "minimax"
+  ],
+  "audit_cases": [
+    {
+      "name": "Main + later text stages",
+      "note": "Table 6 mixes document lengths. Full packed attention is a proxy. The vision phase stays out. Full-length causal attention at each listed length. The plotted point keeps the main stage only.",
+      "phases": [
+        {
+          "name": "Main pre-training",
+          "tokens": 11400000000000.0,
+          "sequence_length": 8192
+        },
+        {
+          "name": "128K",
+          "tokens": 300000000000,
+          "sequence_length": 131072
+        },
+        {
+          "name": "512K",
+          "tokens": 32000000000,
+          "sequence_length": 524288
+        },
+        {
+          "name": "1M",
+          "tokens": 26000000000,
+          "sequence_length": 1048576
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "gpt2",
+  "family_label": "GPT-2",
+  "parameter_label": "1.5B",
+  "date": "2019-02-14",
+  "labs": [
+    "openai"
+  ],
+  "open_weights": true,
+  "parameters": {
+    "totalB": 1.5,
+    "activeB": 1.5
+  },
+  "per_token_only": true,
+  "batch_tokens": 524288,
+  "scope": "GPT-2 XL. The report gives batch 512 and context 1,024, but no total steps or epochs. With U updates, D = U x 524,288 tokens and total FLOPs = FLOPs/step x U. The 40 GB WebText corpus is not the processed training workload; reproduction runs do not establish the original run length. Forward + backward projection and causal attention matmuls; embedding/LM head, norms, bias and non-matmul operations excluded.",
+  "model": {
+    "name": "GPT-2",
+    "layers": [
+      {
+        "repeat": 48,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 1600,
+            "num_heads": 25,
+            "num_kv_heads": 25,
+            "head_dim": 64
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 1600,
+            "intermediate_size": 6400,
+            "gated": false
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf#page=4",
+      "https://github.com/openai/gpt-2/blob/9b63575ef42771a015060c964af2c3da4cf7c8ab/src/model.py#L62-L130"
+    ]
+  },
+  "phases": [
+    {
+      "name": "Known pre-training context; one-token normalization",
+      "tokens": 1,
+      "sequence_length": 1024
+    }
+  ],
+  "sources": [
+    "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf#page=4",
+    "https://github.com/openai/gpt-2/blob/9b63575ef42771a015060c964af2c3da4cf7c8ab/src/model.py#L62-L130"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "id": "qwen3next",
+  "label": "Qwen3-Next",
+  "date": "2025-09-10",
+  "labs": [
+    "alibaba"
+  ],
+  "open_weights": true,
+  "parameters": {
+    "activeB": 3,
+    "totalB": 80
+  },
+  "basis": "estimate",
+  "estimate_kind": "conditional",
+  "scope": "Conditional 15T-token backbone estimate: assumed uniform 4K or 32K causal sequences, not a disclosed training schedule. 36 grouped-Q/K DeltaNet + 12 gated global GQA + 48 MoEs. MTP and embedding/head excluded; actual total pre-training FLOPs remain unverified.",
+  "scenario_note": "4,096 and 32,768 are illustrative sequence-length scenarios, not measured endpoints or bounds on the real run. The 262,144 deployment context and Qwen3 training schedule are not evidence of Qwen3-Next training length. DeltaNet uses the released dense chunk-64 reference algorithm; the production kernel and MTP workload are undisclosed.",
+  "model": {
+    "name": "Qwen3-Next 80B-A3B",
+    "sources": [
+      "https://qwen.ai/blog?id=qwen3-next",
+      "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct/blob/9c7f2fbe84465e40164a94cc16cd30b6999b0cc7/config.json",
+      "https://github.com/huggingface/transformers/blob/v4.57.1/src/transformers/models/qwen3_next/modeling_qwen3_next.py#L442"
+    ],
+    "layers": [
+      {
+        "name": "Gated DeltaNet",
+        "repeat": 36,
+        "modules": [
+          {
+            "kind": "gated_deltanet",
+            "hidden_size": 2048,
+            "num_key_heads": 16,
+            "num_value_heads": 32,
+            "key_head_dim": 128,
+            "value_head_dim": 128,
+            "conv_kernel": 4,
+            "algorithm": "chunked",
+            "chunk_size": 64,
+            "padded_chunks": true
+          }
+        ]
+      },
+      {
+        "name": "Gated global attention",
+        "repeat": 12,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2048,
+            "num_heads": 16,
+            "num_kv_heads": 2,
+            "head_dim": 256,
+            "output_gate": true
+          }
+        ]
+      },
+      {
+        "name": "MoE in every layer",
+        "repeat": 48,
+        "modules": [
+          {
+            "kind": "moe",
+            "hidden_size": 2048,
+            "expert_size": 512,
+            "num_experts": 512,
+            "top_k": 10,
+            "shared_experts": 1,
+            "shared_expert_size": 512,
+            "shared_gate": true
+          }
+        ]
+      }
+    ]
+  },
+  "phases": [
+    {
+      "name": "Assumed 4K sequences; actual schedule undisclosed",
+      "tokens": 15000000000000.0,
+      "sequence_length": 4096
+    }
+  ],
+  "upper_phases": [
+    {
+      "name": "Assumed 32K sequences; actual schedule undisclosed",
+      "tokens": 15000000000000.0,
+      "sequence_length": 32768
+    }
+  ],
+  "family_label": "Qwen3-Next"
+}

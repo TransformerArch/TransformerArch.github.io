@@ -1,0 +1,124 @@
+/* Scoped to the interactive figures. Desktop diagram scale stays unchanged. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.diagram-viewport-tools,.atlas-jump-nav,.mobile-selection-links,.compute-model-picker{display:none}
+.rsm-controls>summary{cursor:pointer;font-size:16px;font-weight:650;padding:10px 0}
+.rsm-diagram-viewport{min-width:0}
+/* Live labels and graph replacements must not become page scroll anchors. */
+.architecture-atlas{overflow-anchor:none}
+
+@media(max-width:760px),(max-width:950px) and (pointer:coarse){
+  .architecture-atlas{font-size:16px;line-height:1.6}
+  .architecture-atlas main,.embedded .architecture-atlas main{padding:20px 10px 12px;min-width:0}
+  .architecture-atlas h1{font-size:36px;line-height:1.12;overflow-wrap:anywhere}
+  .architecture-atlas .eyebrow{font-size:12px}
+  .architecture-atlas .intro{font-size:16px;margin:14px 0 18px}
+  .architecture-atlas .date-range{font-size:15px}
+  .architecture-atlas .model-header{gap:12px;align-items:flex-start}
+  .architecture-atlas .model-header>div{min-width:0}
+  .architecture-atlas .model-header h2{font-size:30px;overflow-wrap:anywhere}
+  .architecture-atlas .model-meta{font-size:15px;overflow-wrap:anywhere}
+  .architecture-atlas .model-navigation{flex-shrink:0;gap:6px}
+  .architecture-atlas .model-navigation button{width:44px;height:44px;font-size:18px}
+  .architecture-atlas .model-notes,.architecture-atlas .detail-description{font-size:16px}
+  .architecture-atlas .detail-description strong{font-size:20px}
+  .architecture-atlas .notes-columns h3,.architecture-atlas .general-notes>h3{font-size:23px}
+  .architecture-atlas .notes-columns{grid-template-columns:minmax(0,1fr);grid-template-areas:"architecture" "optimization" "compute" "infra"}
+  .architecture-atlas .notes-columns>section{border-left:0;padding-left:0}
+  .architecture-atlas .model-notes ul{padding-left:16px}
+  .architecture-atlas .column-number,.architecture-atlas .training-key{font-size:12px}
+  .architecture-atlas .sources,.architecture-atlas .flow-source,
+  .architecture-atlas .module-dimensions,.architecture-atlas .atlas-footer{font-size:14px;overflow-wrap:anywhere}
+  .architecture-atlas .detail-unimplemented{overflow-wrap:anywhere}
+  .architecture-atlas .detail-unimplemented h3{font-size:21px}
+  .architecture-atlas .detail-unimplemented p{font-size:16px}
+  .architecture-atlas .rumor-alert{font-size:18px}
+  .architecture-atlas .explorer-grid,.architecture-atlas .architecture-pane{min-width:0;max-width:100%;width:100%}
+  .architecture-atlas .explorer-grid{grid-template-columns:minmax(0,1fr)}
+  .architecture-atlas .notes-pane{border-left:0;padding-left:0}
+  .architecture-atlas .breadcrumbs{flex-wrap:wrap;font-size:15px}
+  .architecture-atlas .breadcrumbs button,.architecture-atlas .layer-options button,.architecture-atlas .mla-modes button{font-size:15px;min-height:44px;max-width:100%;white-space:normal}
+  .architecture-atlas .comparison,.architecture-atlas .diagram-legend,.architecture-atlas .projection-legend,
+  .architecture-atlas .diagram-notation,.architecture-atlas .diagram-topology{font-size:13px;line-height:1.5}
+  .architecture-atlas .diagram-legend{gap:8px}
+  .architecture-atlas .history-key{max-width:none;justify-content:flex-start;font-size:12px}
+  .architecture-atlas .history-scroll{height:440px;height:min(65svh,520px);overscroll-behavior:auto;overscroll-behavior-x:contain}
+  .architecture-atlas .history-footer{gap:10px}
+  .architecture-atlas .history-footer button{min-height:44px;padding:7px 10px;border:1px solid var(--line);border-radius:5px}
+  .architecture-atlas .model-finder{grid-template-columns:minmax(0,1fr)}
+  .architecture-atlas .model-search-results{grid-template-columns:minmax(0,1fr);max-height:320px;overflow-y:auto}
+  .architecture-atlas .model-finder label{min-width:0}
+  .architecture-atlas .model-finder select,.architecture-atlas .model-finder input{font-size:16px;min-width:0;max-width:100%}
+  .architecture-atlas .edge-note{font-size:13px}
+  .atlas-jump-nav,.mobile-selection-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+  .atlas-jump-nav button,.mobile-selection-links button{min-height:44px;padding:9px 12px;border:1px solid #abc4db;border-radius:7px;background:#f1f7fd;color:#285c87;font:600 14px/1.3 system-ui,sans-serif}
+  .atlas-jump-nav button{flex:1 1 calc(50% - 8px)}
+  .architecture-atlas .stack-overview,.architecture-atlas .openness,.architecture-atlas .training-timeline{padding:14px 10px}
+  .architecture-atlas .stack-heading,.architecture-atlas .parameter-label,.architecture-atlas .training-timeline>summary{font-size:17px}
+  .architecture-atlas .stack-heading>span,.architecture-atlas .parameter-label>span,.architecture-atlas .stack-legend,
+  .architecture-atlas .stack-note,.architecture-atlas .parameter-caption,.architecture-atlas .schedule-caption{font-size:14px}
+  .architecture-atlas .openness-item{font-size:14px}
+  .architecture-atlas .openness-score{font-size:20px!important}
+  .architecture-atlas .schedule-charts{grid-template-columns:minmax(0,1fr)}
+  .architecture-atlas .schedule-chart h4{font-size:16px}
+  .architecture-atlas .schedule-chart{overflow-x:auto;padding-bottom:8px}
+  .architecture-atlas .schedule-chart svg{width:100%;min-width:0}
+  .architecture-atlas .compute-section{padding:16px 10px}
+  .architecture-atlas .compute-heading h2{font-size:25px}
+  .architecture-atlas .compute-intro,.architecture-atlas .compute-method,.architecture-atlas .compute-legend,
+  .architecture-atlas .compute-detail,.architecture-atlas .compute-table,.architecture-atlas .compute-axis-note{font-size:15px;overflow-wrap:anywhere}
+  .architecture-atlas .compute-detail{padding:14px 10px}
+  .architecture-atlas .compute-detail-title{min-width:0}
+  .architecture-atlas .compute-detail-columns{grid-template-columns:minmax(0,1fr)}
+  .architecture-atlas .compute-detail-title>strong{font-size:20px}
+  .architecture-atlas .compute-metric-picker{gap:7px;font-size:16px}
+  .architecture-atlas .compute-metric-picker button{flex:1 1 100%;min-height:44px;padding:9px 10px}
+  .architecture-atlas .compute-lab-picker{font-size:16px}
+  .architecture-atlas .compute-lab-picker label{width:100%;gap:6px}
+  .architecture-atlas .compute-lab-select{width:100%}
+  .compute-model-picker{display:grid;gap:6px;margin:16px 0;font:600 16px/1.5 system-ui,sans-serif}
+  .compute-model-select{width:100%;min-width:0;background:white;color:#303b46;border:1px solid #c3cbd3;border-radius:6px;padding:9px;font:400 16px/1.5 system-ui,sans-serif}
+  .architecture-atlas .compute-sensitivity{padding:12px 8px;overflow-x:auto}
+  .architecture-atlas .compute-scroll{margin:10px 0}
+  .architecture-atlas .compute-explanation:not([open])>:not(summary){display:none!important}
+  .architecture-atlas .forward-controls{padding:12px 9px}
+  .architecture-atlas .forward-actions{gap:8px}
+  .architecture-atlas .forward-actions button,.architecture-atlas .forward-actions select{min-height:44px;font-size:16px;padding:8px 10px}
+  .architecture-atlas .forward-actions label{font-size:14px}
+  .architecture-atlas #forward-progress{height:44px}
+  .architecture-atlas #forward-progress::-webkit-slider-thumb{width:24px;height:24px;margin-top:-8.5px}
+  .architecture-atlas .forward-status{font-size:14px;overflow-wrap:anywhere}
+  .architecture-atlas .forward-guide,.architecture-atlas .forward-operation{min-width:0;overflow-wrap:anywhere}
+  .architecture-atlas .forward-operation{height:188px}
+  .architecture-atlas .depth-propagation{overflow-x:auto}
+  .architecture-atlas .depth-map{width:100%;min-width:0}
+  .architecture-atlas :is(select,input:not([type=range])){font-size:16px;min-height:44px}
+  .architecture-atlas summary{padding-top:10px;padding-bottom:10px}
+
+  .residual-map{min-width:0;padding:17px 9px;font-size:15px}
+  .rsm-controls{width:100%;border-top:1px solid #dfe5e3;border-bottom:1px solid #dfe5e3}
+  .rsm-controls>summary{min-height:44px;color:#285c87}
+  .rsm-categories{grid-template-columns:minmax(0,1fr);padding:8px 0 14px}
+  .residual-map .rsm-setting select{font-size:16px;min-height:44px}
+  .residual-map .rsm-setting button,.residual-map .rsm-baseline button{min-height:44px;font-size:14px}
+  .residual-map .rsm-setting label>span{font-size:14px}
+  .residual-map .rsm-detail{padding:15px 12px;display:block}
+  .residual-map .rsm-detail dl,.residual-map .rsm-scope,.residual-map .rsm-detail>a{font-size:14px}
+  .residual-map .rsm-key{font-size:12px;gap:7px}
+  .residual-map .rsm-stage{overflow:visible;padding:10px 4px}
+  .residual-map .rsm-stage-heading{font-size:11px;flex-wrap:wrap}
+  .residual-map .rsm-stage [data-map-diagram]{min-width:0;max-width:none}
+  .rsm-focus{overflow-x:auto}
+  .rsm-focus .rsm-diagram{width:100%;min-width:0}
+  .depth-flow-scroll>.depth-flow-svg{width:100%!important;min-width:0!important}
+  .edm2-explorer .edm2-plot{width:100%;min-width:0}
+
+  .diagram-viewport-tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0;font:14px/1.4 system-ui,sans-serif;color:#526673}
+  .diagram-viewport-tools button{min-width:48px;min-height:44px;padding:8px 10px;border:1px solid #b7cbdc;border-radius:6px;background:#fff;color:#285c87;font:600 14px/1.4 system-ui,sans-serif}
+  .diagram-viewport-tools button[aria-pressed=true]{background:#e8f3ff;border-color:#548bbb}
+  .diagram-viewport-tools small{flex-basis:100%;font-size:12px}
+  [data-diagram-viewport]{max-width:100%;min-width:0;overflow:auto!important;touch-action:pan-x pan-y pinch-zoom!important;overscroll-behavior-x:contain;border:1px solid #e3e6e6;border-radius:6px}
+  [data-diagram-viewport][data-view-scale=fit]>svg,[data-diagram-viewport][data-view-scale=fit]>[data-diagram-canvas]{width:100%!important;min-width:0!important;max-width:none!important}
+  [data-diagram-viewport]:not([data-view-scale=fit]){max-height:600px;max-height:min(72svh,600px)}
+  [data-diagram-viewport]:not([data-view-scale=fit])>svg,[data-diagram-viewport]:not([data-view-scale=fit])>[data-diagram-canvas]{width:var(--diagram-readable-width,800px)!important;min-width:100%!important;max-width:none!important}
+  .compute-scroll[data-diagram-viewport][data-view-scale="0.5"]>svg{min-width:0!important;margin-inline:auto}
+}

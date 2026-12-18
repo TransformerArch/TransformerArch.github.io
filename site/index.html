@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head><link rel="stylesheet" href="assets/images/open_weight_models_on_261016/atlas_math.css?v=c77fd1ea1386"><script defer src="assets/images/open_weight_models_on_261016/atlas_math.js?v=5fc96f5cc88c"></script><script defer src="assets/vendor/mathjax/tex-svg.js?v=d4295dc33744"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Progress of Autoregressive Language Models · Architecture and Training Dynamics in Detail · TransformerArch</title>
+  <meta name="description" content="Explore the history, architecture, pre-training compute and residual-stream dynamics of language models.">
+  <link rel="canonical" href="https://transformerarch.github.io/">
+  <meta property="og:title" content="Progress of Autoregressive Language Models · Architecture and Training Dynamics in Detail · TransformerArch">
+  <meta property="og:description" content="Interactive model history, architecture diagrams, pre-training compute and residual-stream dynamics.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://transformerarch.github.io/">
+  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/model_evolution.css?v=99e286fd0454">
+  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/residual_stream_map.css?v=a9dd58dbf465"><link rel="stylesheet" href="assets/images/open_weight_models_on_261016/edm2_explorer.css?v=e6b2a97c4e2a"><link rel="stylesheet" href="assets/images/open_weight_models_on_261016/residual_depth_flow.css?v=1242a698bd2a">
+  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/interactive_mobile.css?v=9eee80b81e2f">
+  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/model_note_hierarchy.css?v=addef9d4e56d">
+  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/model_compute_code.css?v=7f3b374058e1">
+  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/model_architecture_statistics.css?v=361de5b4a3bf">
+  <script defer src="assets/images/open_weight_models_on_261016/model_flow_overview.js?v=5711f5894449"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/residual_depth_flow.js?v=a8c59843d9c4"></script><script defer src="assets/images/open_weight_models_on_261016/edm2_explorer.js?v=3a9f5345f153"></script><script defer src="assets/images/open_weight_models_on_261016/residual_stream_map.js?v=2ea580717978"></script>
+  <script defer src="assets/data/open_weight_models_on_261016/model_evolution_data.js?v=60625af369ac"></script>
+  <script defer src="assets/data/open_weight_models_on_261016/model_flops_data.js?v=a7237228bebf"></script>
+  <script defer src="assets/data/open_weight_models_on_261016/model_compute_inspector_data.js?v=9e6b924027b9"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/model_evolution_core.js?v=69bf0b55b9e3"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/model_history_map.js?v=c44187760097"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/model_evolution_forward.js?v=261b464b3228"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/model_evolution_depth.js?v=da49e69514a8"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/model_evolution_overview.js?v=74f79289ef74"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/model_evolution_compute.js?v=8f8e73db8190"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/model_evolution_navigation.js?v=4da9085c8412"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/model_evolution.js?v=f8777b9eb31b"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/model_architecture_statistics.js?v=0ed0943d968b"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/model_compute_code.js?v=3bd99e60bc44"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/interactive_viewports.js?v=a53e4b0683c5"></script>
+<link rel="stylesheet" href="assets/images/open_weight_models_on_261016/standalone_scope.css?v=8c2f073aec66">
+</head>
+<body class="architecture-atlas" data-timeline-density="compact">
+<main id="atlas">
+  <header class="atlas-header">
+    <div>
+      <p class="eyebrow">TRANSFORMERARCH · A FIELD GUIDE TO LANGUAGE MODELS</p>
+      <h1>Progress of Autoregressive Language Models <span>Architecture and Training Dynamics in Detail</span></h1>
+      <p class="knowledge-cutoff">Knowledge cutoff: <time datetime="2026-12-08">December 8th, 2026</time> (KST) · Last updated: <time datetime="2026-12-18">December 18th, 2026</time></p>
+    </div>
+    <span class="date-range">2017 -> 2026.12</span>
+  </header>
+  <p class="intro">Explore the full tree, zoom into a region, or select a model to see its compute and architecture.</p>
+
+  <nav class="atlas-jump-nav" aria-label="Jump to a section">
+    <button type="button" data-atlas-jump="history">History</button>
+    <button type="button" data-atlas-jump="compute">Compute</button>
+    <button type="button" data-atlas-jump="selected">Selected model</button>
+    <button type="button" data-atlas-jump="statistics">Statistics</button>
+    <button type="button" data-atlas-jump="modules">Modules</button>
+    <button type="button" data-atlas-jump="code">Code &amp; config</button>
+  </nav>
+
+  <section id="history-section" class="history-section" aria-label="Model history by region and research lab">
+    <div class="history-top"><h2>Model history</h2><div class="history-key"><span><i class="line-sample foundation"></i>Transformer origin</span><span><i class="line-sample"></i>Family successor</span><span><i class="line-sample dotted"></i>Design / research</span><span><i class="line-sample people"></i>Researchers</span><span><i class="line-sample parallel"></i>Shared method</span><span><i class="line-sample transfer"></i>Checkpoint / teacher</span><span><i class="diamond-sample"></i>Research / training</span><span><i class="tree-box-sample"></i>Notes available</span><span><i class="timeline-only-sample"></i>Timeline only</span></div></div>
+    <div class="model-finder" aria-label="Find a model">
+      <label for="model-list">Browse models · by date<select id="model-list"></select></label>
+      <label for="model-search">Search models<input id="model-search" type="search" placeholder="Model or lab name" autocomplete="off" spellcheck="false" aria-controls="model-search-results" aria-describedby="model-search-status"></label>
+    </div>
+    <div id="model-search-panel" class="model-search-panel" hidden>
+      <p id="model-search-status" role="status" aria-live="polite"></p>
+      <ul id="model-search-results" class="model-search-results" aria-label="Matching models"></ul>
+    </div>
+    <div class="tree-tools" role="group" aria-label="History view">
+      <button type="button" id="tree-home" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6V2H6M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg>Full tree</button>
+      <button type="button" id="tree-region" hidden>Zoomed view</button>
+      <button type="button" id="tree-prev-lab" hidden aria-label="Pan one lab left" title="Pan left">←</button>
+      <button type="button" id="tree-next-lab" hidden aria-label="Pan one lab right" title="Pan right">→</button>
+      <span id="tree-summary" aria-describedby="tree-count-note" role="status" aria-live="polite"></span>
+      <button type="button" id="tree-detail" aria-pressed="false">Detailed view</button>
+      <button type="button" data-atlas-jump="keywords" aria-controls="history-keywords">Keywords ↓</button>
+    </div>
+    <p class="tree-count-note" id="tree-count-note"><span aria-hidden="true">⚠</span> Counts include only models with detailed architecture or training notes in this guide. They do not represent all models released during this period.</p>
+    <p class="tree-guide" id="tree-guide">Select a region to zoom in. Select a dot to explore a model.</p>
+    <div class="history-connections">
+      <nav id="history-trace" aria-label="Models connected to the selection"></nav>
+      <details id="history-evidence">
+        <summary id="history-evidence-label">Connection sources</summary>
+        <p class="history-method">Each link has a source and a reason. Family links show release order. Checkpoint and teacher links indicate transfer. The map shows direct links and selected earlier paths reviewed for this guide. Shared keywords do not create links.</p>
+        <div class="edge-note" id="edge-note"></div>
+      </details>
+    </div>
+    <div class="tree-window" id="tree-window" aria-describedby="tree-guide">
+      <div id="tree-map"></div>
+      <div id="tree-tip" class="tree-tip" aria-hidden="true" hidden></div>
+    </div>
+    <div class="history-scroll" id="history-scroll" tabindex="0" hidden aria-label="Detailed timeline by region and lab. Scroll down for later years and select a model dot.">
+      <div class="history-canvas" id="history-canvas">
+        <div class="lab-headings" id="lab-headings"></div>
+        <div id="history-regions" aria-hidden="true"></div>
+        <div id="history-lanes" aria-hidden="true"></div>
+        <div id="history-years"></div>
+        <svg id="history-edges" aria-hidden="true"></svg>
+        <div id="history-nodes"></div>
+      </div>
+    </div>
+    <div class="history-footer"><label> Year <select id="history-year" aria-label="Jump to year in detailed view"></select></label><span id="history-position"></span><button type="button" id="locate-model">Locate selected model</button></div>
+    <div class="mobile-selection-links"><button type="button" data-atlas-jump="selected">View selected model</button><button type="button" data-atlas-jump="compute">View compute</button></div>
+    <p class="edge-note" id="date-policy">Dates use arXiv v1 when the report and model announcement are only a few days apart. For substantial gaps, including Grok-1 and Muse Spark, the original model announcement is used rather than the later weight release. Source dates are kept without conversion to KST.</p>
+  </section>
+
+  <div id="history-keywords" class="history-keywords" hidden></div>
+  <section id="compute-section" class="compute-section" aria-labelledby="compute-heading"></section>
+
+  <p id="unknown-model" class="model-section" role="status" hidden></p>
+  <section id="selected-model-section" class="model-section" aria-labelledby="model-name">
+    <div class="mobile-selection-links"><button type="button" data-atlas-jump="history">Choose another model</button><button type="button" data-atlas-jump="compute">View compute</button></div>
+    <header class="model-header">
+      <div><p class="eyebrow" id="model-lab"></p><h2 id="model-name">GPT-2</h2><p class="model-meta" id="model-meta"></p><nav id="model-lineage" aria-label="Model family and flagship succession" hidden></nav><nav id="model-publication-links" class="model-publication-links" aria-label="Model publications and release links"></nav>
+      </div>
+      <nav class="model-navigation" aria-label="Model navigation"><button type="button" id="previous-model" aria-label="Previous model">&lt;-</button><button type="button" id="next-model" aria-label="Next model">-></button></nav>
+      <div id="model-keywords" class="model-keywords" hidden></div>
+    </header>
+    <section id="detail-unimplemented" class="detail-unimplemented" role="status" hidden>
+      <h3><code>NotImplementedError</code></h3>
+      <p id="detail-unimplemented-message"></p>
+    </section>
+    <section id="model-overview" aria-label="Layer arrangement and active parameters"></section>
+    <div class="explorer-grid" id="model-explorer">
+      <section class="architecture-pane" id="architecture-pane" aria-label="Selected model architecture">
+        <div id="flow-mode" class="flow-mode" role="group" aria-label="Diagram detail" hidden>
+          <button type="button" id="flow-simple" aria-pressed="true">Model + layer</button>
+          <button type="button" id="flow-full" aria-pressed="false">Full playback</button>
+        </div>
+        <div class="diagram-toolbar"><div id="breadcrumbs" class="breadcrumbs"></div></div>
+        <div id="mla-modes" class="mla-modes" role="group" aria-label="MLA computation" hidden></div>
+        <div class="layer-options" id="layer-options" aria-label="Layer type"></div>
+        <p class="diagram-topology" id="diagram-topology" hidden></p>
+        <section class="forward-controls" id="forward-controls" aria-label="Forward pass playback">
+          <div class="forward-heading"><strong id="forward-counter">Forward pass</strong><div class="forward-actions"><button type="button" id="forward-previous" aria-label="Previous operation">Back</button><button type="button" id="forward-play" aria-pressed="true">Pause</button><button type="button" id="forward-next" aria-label="Next operation">Step</button><button type="button" id="forward-reset" aria-label="Restart from input embedding">Restart</button><label>Speed <select id="forward-speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option><option value="4">4x</option></select></label></div></div>
+          <div id="forward-layer-bars" class="forward-layer-bars" aria-label="Layer-by-layer forward progress"></div>
+          <div id="depth-propagation" class="depth-propagation" aria-label="Depth propagation and source layers" hidden></div>
+          <div id="forward-guide" class="forward-guide" aria-label="Current operation and information sources" hidden></div>
+          <label class="sr-only" for="forward-progress">Forward pass progress</label>
+          <input id="forward-progress" type="range" min="0" max="1000" value="0" step="1" aria-describedby="forward-scope">
+          <p class="forward-status" id="forward-status">Ready</p>
+          <p class="forward-scope" id="forward-scope">Drag to inspect a stage, or play the forward pass.</p>
+        </section>
+        <div class="flow-pair">
+          <section id="flow-summary" class="flow-left" aria-labelledby="flow-title" hidden>
+            <h3 id="flow-title">Model flow</h3>
+            <div id="flow-intro"></div>
+            <div id="flow-map"></div>
+            <div id="flow-read" hidden>
+              <h4 id="flow-read-title">Attention residuals</h4>
+              <div id="flow-depth"></div>
+            </div>
+            <nav id="flow-links" class="flow-links" aria-label="Explore modules" hidden></nav>
+          </section>
+          <div class="flow-right">
+            <header id="flow-layer" hidden>
+              <h3>Residual stream</h3>
+              <div id="flow-layer-label"></div>
+              <div id="flow-layers" aria-label="Choose a layer" role="group"></div>
+            </header>
+            <div class="scene" id="scene" data-diagram-viewport="Architecture" tabindex="0" aria-label="Architecture diagram; use the size controls to enlarge, then scroll inside the diagram">
+              <div class="diagram-plane" id="diagram-plane" data-diagram-canvas></div>
+            </div>
+          </div>
+        </div>
+        <div class="diagram-footer"><span class="tap-hint">Select a block -></span></div>
+        <p id="flow-source" class="flow-source" hidden>Residual stream view inspired by <a href="https://transformer-circuits.pub/2021/framework/index.html" target="_blank" rel="noopener noreferrer">Transformer Circuits -></a></p>
+        <div id="stream-carry-example" hidden></div>
+        <details class="module-dimensions" id="dimension-panel" hidden>
+          <summary>Dimension sources</summary>
+          <div id="dimension-evidence"></div>
+        </details>
+        <div class="comparison" id="comparison-label"><span>In the model notes, <strong class="legend-blue">blue</strong> highlights notable architectural changes and <strong class="legend-green">green</strong> highlights optimizer changes relative to the model’s predecessor.</span></div>
+        <div class="diagram-legend" aria-label="Block color meanings">
+          <span class="legend-orange"><i class="swatch orange" aria-hidden="true"></i>Orange: established blocks / residual stream</span>
+          <span class="legend-blue"><i class="swatch blue" aria-hidden="true"></i>Blue: notable architectural changes / residual rules</span>
+          <span class="legend-green"><i class="swatch green" aria-hidden="true"></i>Green: normalization / gate projections / learned scales &amp; gains</span>
+          <span class="legend-purple"><i class="swatch purple" aria-hidden="true"></i>Purple: activations (including gate sigmoid) / fixed scales</span>
+          <span class="legend-fused"><i class="swatch fused" aria-hidden="true"></i>Pale red: fused input / output projections</span>
+          <span class="legend-gray"><i class="swatch gray" aria-hidden="true"></i>Gray: unselected / removed experts (labeled)</span>
+        </div>
+        <p class="projection-legend">Projection shapes: wider output = expansion; narrower output = compression; equal widths = unchanged. B = batch, T = tokens. Reshape splits channels into heads; merge joins them. Shapes are logical: kernels may fuse operations or use another axis order.</p>
+        <p class="diagram-notation">* = multiplication · rms(x) = x / sqrt(mean(x^2) + eps). W_g is a learned channel gain; (1 + W_g) denotes zero-centered gain.</p>
+        <details class="diagram-references" id="diagram-references" hidden></details>
+      </section>
+      <aside class="notes-pane" aria-label="Model architecture, optimization, compute, training infra and sources">
+        <div class="notes-heading"><span class="eyebrow">MODEL NOTES</span><span id="model-count"></span></div>
+        <p class="rumor-alert" id="rumor-alert" hidden>*rumor alert</p>
+        <div id="detail-description" class="detail-description" hidden></div>
+        <section id="general-notes-section" class="general-notes" hidden><h3>Notes</h3><ul class="model-notes" id="general-notes"></ul></section>
+        <div class="notes-columns" id="technical-notes">
+          <section class="architecture-notes" aria-labelledby="architecture-notes-heading">
+            <p class="column-number">01 / BUILDING BLOCKS</p>
+            <h3 id="architecture-notes-heading">Building blocks</h3>
+            <ul class="model-notes" id="model-notes"></ul>
+          </section>
+          <section class="training-notes" aria-labelledby="training-notes-heading">
+            <p class="column-number">02 / OPTIMIZATION</p>
+            <h3 id="training-notes-heading">Optimization</h3>
+            <p class="training-key"><i class="swatch green"></i>Notable training changes · standard settings stay plain</p>
+            <ul class="model-notes" id="training-notes"></ul>
+            <details class="training-timeline" id="training-section" open><summary>Learning rate &amp; batch size over training</summary><div id="training-timeline"></div></details>
+          </section>
+          <section class="compute-notes" aria-labelledby="compute-notes-heading">
+            <p class="column-number">03 / COMPUTE</p>
+            <h3 id="compute-notes-heading">Compute</h3>
+            <ul class="model-notes" id="compute-notes"></ul>
+          </section>
+          <section class="infra-notes" aria-labelledby="infra-notes-heading">
+            <p class="column-number">04 / TRAINING INFRA</p>
+            <h3 id="infra-notes-heading">Training infra</h3>
+            <ul class="model-notes" id="infra-notes"></ul>
+          </section>
+        </div>
+        <details class="sources" id="sources-panel"><summary id="sources-heading">Sources & scope</summary><p id="source-scope"></p><ul id="model-sources"></ul></details>
+      </aside>
+    </div>
+  </section>
+  <section id="statistics-section" class="architecture-statistics" aria-labelledby="statistics-heading"></section>
+  <section id="modules-section" data-residual-map aria-label="Map of architecture contributions"></section>
+
+  <!-- scope:begin -->
+  <section id="selection-criteria" class="selection-criteria" aria-labelledby="selection-criteria-title"><p class="eyebrow">ABOUT THIS HISTORY</p><h2 id="selection-criteria-title">Appendix C. Selection criteria &amp; scope</h2><details id="scope-details" open><summary>Model selection, research labs and release dates</summary><p>I compiled this history to trace how decoder-only autoregressive models have evolved, from their architecture to their training dynamics.</p>
+<p>My selection criteria are as follows:</p>
+<ul>
+<li>Works that, in my judgment, substantially influenced later models.</li>
+<li>For recent flagship models, I generally look for at least 100B total parameters and 10T training tokens. Earlier models and influential smaller releases are also included.</li>
+<li>Primarily works from labs that continue to train flagship models.</li>
+<li>Works outside major model releases, such as DeepSeekMoE, are excluded because their features are incorporated into subsequent generations.</li>
+<li>The focus is pre-training, including model architecture and optimization dynamics. RL post-training is outside the scope.<ul>
+<li>Given the blurred boundary, I treat exceptionally long mid-training phases as pre-training and include them in pre-training compute.</li>
+</ul>
+</li>
+<li>Coverage centers on flagship-scale models and major versions.</li>
+<li>I cover architectural ideas on the timeline through the production-scale models that use them. Appendix B also explores research ideas outside that scope.<ul>
+<li>MiniMax-01, Kimi K3 and Nemotron 3 Super / Ultra show linear attention or Mamba at flagship scale. I include Nemotron-H to show how the hybrid layer order developed.</li>
+<li>I treat <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2507.07955">H-Net</a> and <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2608.08888">Full Bandwidth Transformer</a> as research architectures and omit them from the timeline.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://thinkingmachines.ai/news/inkling-2-mini/">Inkling 2 Mini</a> and <a target="_blank" rel="noopener noreferrer" href="https://z.ai/blog/glm-5.4?lang=en">GLM-5.4</a> illustrate two ways to reuse a shared core in a <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/1807.03819">looped Transformer</a>.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2609.19969">DeepSeek-V4.1 Flash</a> and <a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/tencent/Hy4-flash-base">Tencent Hy4 Flash</a> use <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2601.07372">Engram</a> to retrieve features for local token sequences. <a target="_blank" rel="noopener noreferrer" href="https://qwen.ai/blog?id=qwen4-max">Qwen4-Max</a> adds N-gram Embedding at layer 2. I group all three under auxiliary memory because they use token sequences for lookup. Qwen has not confirmed that its implementation matches Engram.</li>
+</ul>
+</li>
+<li>To provide an overview of autoregressive LLM development, I also include works such as scaling laws and o1 as milestone entries.</li>
+</ul>
+<p>The selection reflects my own priorities. It leaves out notable work from labs such as Ai2 (OLMo), StepFun and Xiaomi (MiMo). Blue marks the labs and projects represented on the timeline. The ETC column groups independent projects, each with its own history.</p>
+<div class="selection-labs"><table>
+<thead>
+<tr>
+<th>Region or group</th>
+<th>Research labs and projects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US/Canada</td>
+<td>Ai2, Amazon AGI, <span style="color: #0000ff; font-weight: 700">Anthropic</span>, <span style="color: #0000ff; font-weight: 700">Arcee AI</span>, <span style="color: #0000ff; font-weight: 700">Cohere</span>, <span style="color: #0000ff; font-weight: 700">EleutherAI</span>, <span style="color: #0000ff; font-weight: 700">Google DeepMind</span>, <span style="color: #0000ff; font-weight: 700">Meta</span>, <span style="color: #0000ff; font-weight: 700">Microsoft AI</span>, <span style="color: #0000ff; font-weight: 700">NVIDIA</span>, <span style="color: #0000ff; font-weight: 700">OpenAI</span>, Poolside, <span style="color: #0000ff; font-weight: 700">Reflection AI</span>, <span style="color: #0000ff; font-weight: 700">Thinking Machines</span>, <span style="color: #0000ff; font-weight: 700">xAI</span>, ...</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td><span style="color: #0000ff; font-weight: 700">Mistral</span>, ...</td>
+</tr>
+<tr>
+<td>China</td>
+<td><span style="color: #0000ff; font-weight: 700">Alibaba (Qwen)</span>, Ant (Ling), Baidu (ERNIE), ByteDance (Seed), <span style="color: #0000ff; font-weight: 700">DeepSeek</span>, <span style="color: #0000ff; font-weight: 700">Huawei (Pangu)</span>, Meituan (LongCat), <span style="color: #0000ff; font-weight: 700">MiniMax</span>, <span style="color: #0000ff; font-weight: 700">Moonshot AI (Kimi)</span>, <span style="color: #0000ff; font-weight: 700">OpenBMB (ModelBest / Tsinghua)</span>, StepFun, <span style="color: #0000ff; font-weight: 700">Tencent Hunyuan</span>, Xiaomi (MiMo), <span style="color: #0000ff; font-weight: 700">Z.ai (GLM)</span>, ...</td>
+</tr>
+<tr>
+<td>ETC</td>
+<td><span style="color: #0000ff; font-weight: 700">Open Athena (Marin)</span>, <span style="color: #0000ff; font-weight: 700">Talkie</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>I use arXiv v1 when the report and announcement are only a few days apart. For substantial gaps, I use the original model announcement, as with Grok-1 and Muse Spark Open. If the announcement date is unavailable, I use arXiv v1.
+Dates follow the original sources without conversion to KST. The cutoff applies to model releases. Later checkpoint measurements and clarifications are dated separately.</p></details></section>
+  <!-- scope:end -->
+
+  <section id="compute-code-section" class="compute-code-section" aria-labelledby="compute-code-heading">
+    <p class="eyebrow">CODE &amp; INPUTS</p>
+    <h2 id="compute-code-heading">Appendix D. Pre-training FLOPs estimation</h2>
+    <p class="compute-code-intro">Each model’s JSON lists its dimensions and training phases. The operator estimate covers forward and backward contractions. Published totals, hardware estimates and public chart values retain their original scope.</p>
+    <details class="compute-formulas">
+      <summary>How the chart counts training FLOPs</summary>
+      <p>One multiply-add counts as two FLOPs. For each stage, multiply the per-token cost by processed tokens. Sum across stages and layer executions, including shared blocks each time they run. With one weight gradient and one input gradient, a linear map from d to f costs 6df per token.</p>
+      <dl>
+        <dt>Attention</dt><dd>QK and AV cost <code>6P Hq (dk + dv)</code> per sequence, with P visible query–key pairs per head. Add Q/K/V/O projections separately. GQA reduces K/V projections. All Hq query heads still attend.</dd>
+        <dt>Causal and local masks</dt><dd>For length S and window w ≤ S including the current token, <code>P ≈ Sw − w²/2</code>. Including the diagonal exactly adds w/2. Set w = S for full causal attention. Count independently masked documents separately.</dd>
+        <dt>Sparse attention</dt><dd>Price the selector over its candidate set and the main attention over selected pairs. A partial current block contributes only its visible prefix. A detached index projection receives a weight gradient only. During indexer-only warm-up the frozen backbone runs forward.</dd>
+        <dt>Mamba-2</dt><dd>With inner width I, state size N, G groups and chunk length C, the forward SSD core per token is <code>4IN + C(GN + I)</code> for full triangular chunks. The CBᵀ product is shared within each group. Add input, output and depthwise convolution separately. The reference is an algorithm estimate.</dd>
+        <dt>MoE and MTP</dt><dd>Count each activated expert, every shared expert, routing projections and any latent adapters. An ungated FFN uses two matrices, a gated FFN uses three. MTP depth determines execution count even with shared weights.</dd>
+      </dl>
+      <p>Excluded from operator totals are embeddings, vocabulary heads, norms, elementwise operations, optimizer steps, communication, recomputation and post-training. Unreported packing, dropped expert assignments and fused kernels can change measured work.</p>
+    </details>
+    <div class="compute-code-grid">
+      <section class="compute-code-pane" aria-labelledby="compute-python-label">
+        <div class="compute-code-toolbar">
+          <label id="compute-python-label" for="compute-python-file">Python source<select id="compute-python-file" disabled><option>Loading source…</option></select></label>
+          <button type="button" id="compute-python-copy" disabled>Copy Python</button>
+          <a id="compute-python-download" class="compute-code-download" href="flops_estimate.py?v=b477feb8807a" download="flops_estimate.py">Download .py</a>
+        </div>
+        <p class="compute-code-context" id="compute-python-context">Module-level forward + backward FLOPs.</p>
+        <pre class="compute-code-scroll" tabindex="0" aria-label="Python source; scroll to read"><code id="compute-python-code" class="language-python">Loading Python source…</code></pre>
+      </section>
+      <section class="compute-code-pane" aria-labelledby="compute-config-label">
+        <label class="compute-model-search" for="compute-config-search">Find a model<input id="compute-config-search" type="search" placeholder="e.g. Inkling 2 Small" autocomplete="off"></label>
+        <div class="compute-code-toolbar">
+          <label id="compute-config-label" for="compute-config-model">Model config · JSON<select id="compute-config-model" disabled><option>Loading models…</option></select></label>
+          <button type="button" id="compute-config-copy" disabled>Copy JSON</button>
+        </div>
+        <p class="compute-code-context" id="compute-config-context" aria-live="polite"></p>
+        <pre class="compute-code-scroll" tabindex="0" aria-label="Model config JSON; scroll to read"><code id="compute-config-code" class="language-json">Loading model config…</code></pre>
+        <details class="compute-code-details">
+          <summary>Calculation details &amp; scope</summary>
+          <div id="compute-config-details"></div>
+        </details>
+      </section>
+    </div>
+    <p class="compute-code-status" id="compute-code-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="atlas-contact-section" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Contact &amp; Acknowledgments</h2>
+    <p class="atlas-contact">
+      <strong>X: <a href="https://x.com/SeunghyunSEO7" target="_blank" rel="noopener noreferrer">SeunghyunSeo</a></strong>
+      <span>(DMs are open, corrections and discussion are welcome)</span>
+    </p>
+  </section>
+
+  <footer class="atlas-footer"><span>2017 -> 2026 · Architecture Atlas</span></footer>
+  <p class="sr-only" id="selection-announcement" role="status" aria-live="polite"></p>
+  <noscript><p>Enable JavaScript to explore the timeline, model diagrams and compute charts. Selection criteria remain available below.</p></noscript>
+</main>
+<script>if (window.parent !== window) document.documentElement.classList.add('embedded');</script>
+</body>
+</html>

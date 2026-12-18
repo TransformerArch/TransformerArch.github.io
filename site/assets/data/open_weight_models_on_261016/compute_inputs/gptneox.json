@@ -1,0 +1,51 @@
+{
+  "id": "gptneox",
+  "label": "GPT-NeoX",
+  "date": "2022-02-02",
+  "open_weights": true,
+  "scope": "Published recipe: 150,000 steps * 1,536 sequences * 2,048 tokens = 471.8592B processed tokens. Appendix B / released config resolve the body typo of 1,538. Explicit attention and GELU MLP matmuls, forward + backward, with causal attention. Embedding/LM head, norms, bias, optimizer, recomputation and post-training excluded.",
+  "model": {
+    "name": "gptneox",
+    "layers": [
+      {
+        "repeat": 44,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6144,
+            "num_heads": 64,
+            "head_dim": 96
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 6144,
+            "intermediate_size": 24576,
+            "gated": false
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2204.06745",
+      "https://github.com/EleutherAI/gpt-neox/blob/v1.0/configs/20B.yml",
+      "https://github.com/EleutherAI/gpt-neox/blob/v1.0/megatron/model/transformer.py"
+    ],
+    "scope": "Published recipe: 150,000 steps * 1,536 sequences * 2,048 tokens = 471.8592B processed tokens. Appendix B / released config resolve the body typo of 1,538. Explicit attention and GELU MLP matmuls, forward + backward, with causal attention. Embedding/LM head, norms, bias, optimizer, recomputation and post-training excluded."
+  },
+  "phases": [
+    {
+      "name": "Main pre-training · released recipe",
+      "tokens": 471859200000,
+      "sequence_length": 2048
+    }
+  ],
+  "parameters": {
+    "totalB": 20,
+    "activeB": 20
+  },
+  "family_label": "GPT-NeoX",
+  "parameter_label": "20B",
+  "labs": [
+    "eleutherai"
+  ]
+}

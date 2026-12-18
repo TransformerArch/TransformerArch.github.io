@@ -1,0 +1,26 @@
+{
+  "id": "lamda",
+  "label": "LaMDA",
+  "date": "2021-05-18",
+  "family_label": "LaMDA",
+  "parameters": {
+    "totalB": 137,
+    "activeB": 137
+  },
+  "open_weights": false,
+  "basis": "reported",
+  "reported_flops": 3.55e+23,
+  "tokens": 768000000000.0,
+  "phases": [],
+  "sources": [
+    "https://arxiv.org/abs/2201.08239",
+    "https://blog.google/innovation-and-ai/products/lamda/",
+    "https://arxiv.org/pdf/2201.08239#page=47",
+    "https://arxiv.org/pdf/2201.08239#page=4",
+    "https://arxiv.org/pdf/2201.08239#page=18"
+  ],
+  "scope": "Paper-reported total from §10. The report does not specify training sequence length, so no operator-based reproduction is claimed. Table 27 reports 256K tokens/batch. Decimal K gives 3M steps x 256,000 = 768B processed tokens. The FLOPs value comes directly from the report. The published 56.5% × 123 TFLOP/s × 1,024 TPU-v3 × 57.7 days gives 3.548e23 FLOPs. This reproduces the hardware arithmetic only. The nominal 137B × 768B gives about 6.31e23 under a rough 6ND cross-check. The gap is unresolved.",
+  "labs": [
+    "google"
+  ]
+}

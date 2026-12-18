@@ -1,0 +1,66 @@
+{
+  "id": "pangupro",
+  "family_label": "Pangu Pro MoE",
+  "date": "2025-05-27",
+  "labs": [
+    "huawei"
+  ],
+  "open_weights": true,
+  "parameters": {
+    "totalB": 71.99,
+    "activeB": 16.5
+  },
+  "scope": "48 GQA blocks. Two pipeline padding slots do no work. One 64-way router, 8 × top-1 plus four shared experts per token. Each expert is modeled with three 5,120 × 1,344 matrices. Grouping changes placement, not the number of FFN calls. Full causal sequences.",
+  "model": {
+    "name": "pangupro",
+    "layers": [
+      {
+        "repeat": 48,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 40,
+            "num_kv_heads": 8,
+            "head_dim": 128
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 1344,
+            "num_experts": 64,
+            "top_k": 8,
+            "shared_experts": 4,
+            "shared_expert_size": 1344
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2505.21411",
+      "https://arxiv.org/pdf/2505.21411#page=4",
+      "https://arxiv.org/pdf/2505.21411#page=6",
+      "https://arxiv.org/pdf/2505.21411#page=7",
+      "https://arxiv.org/pdf/2505.21411#page=9",
+      "https://huggingface.co/IntervitensInc/pangu-pro-moe-model/blob/main/config.json"
+    ],
+    "scope": "48 GQA blocks. Two pipeline padding slots do no work. One 64-way router, 8 × top-1 plus four shared experts per token. Each expert is modeled with three 5,120 × 1,344 matrices. Grouping changes placement, not the number of FFN calls. Full causal sequences."
+  },
+  "phases": [
+    {
+      "name": "General",
+      "tokens": 9600000000000,
+      "sequence_length": 4096
+    },
+    {
+      "name": "Reasoning",
+      "tokens": 3000000000000,
+      "sequence_length": 32768
+    },
+    {
+      "name": "Annealing",
+      "tokens": 400000000000,
+      "sequence_length": 32768
+    }
+  ]
+}

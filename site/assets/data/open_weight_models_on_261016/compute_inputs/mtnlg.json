@@ -1,0 +1,51 @@
+{
+  "id": "mtnlg",
+  "label": "MT-NLG",
+  "date": "2021-10-11",
+  "open_weights": false,
+  "scope": "MT-NLG 530B, 270B processed training tokens at 2,048 context; includes causal attention, excludes embedding/head.",
+  "model": {
+    "name": "mtnlg",
+    "layers": [
+      {
+        "repeat": 105,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 20480,
+            "num_heads": 128,
+            "head_dim": 160
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 20480,
+            "intermediate_size": 81920,
+            "gated": false
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2201.11990",
+      "https://developer.nvidia.com/blog/using-deepspeed-and-megatron-to-train-megatron-turing-nlg-530b-the-worlds-largest-and-most-powerful-generative-language-model",
+      "https://arxiv.org/pdf/2201.11990#page=10"
+    ],
+    "scope": "MT-NLG 530B, 270B processed training tokens at 2,048 context; includes causal attention, excludes embedding/head."
+  },
+  "phases": [
+    {
+      "name": "Main pre-training",
+      "tokens": 270000000000.0,
+      "sequence_length": 2048
+    }
+  ],
+  "parameters": {
+    "totalB": 530,
+    "activeB": 530
+  },
+  "family_label": "MT-NLG",
+  "labs": [
+    "nvidia",
+    "microsoft"
+  ]
+}

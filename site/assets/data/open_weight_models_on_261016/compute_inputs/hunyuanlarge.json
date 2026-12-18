@@ -1,0 +1,83 @@
+{
+  "id": "hunyuanlarge",
+  "family_label": "Hunyuan-Large",
+  "date": "2024-11-04",
+  "labs": [
+    "tencent"
+  ],
+  "open_weights": true,
+  "parameters": {
+    "totalB": 389,
+    "activeB": 52
+  },
+  "scope": "32 CLA pairs. Both layers pay for Q, O, QK and AV, only the first projects K and V. One shared and one specialized SwiGLU per layer. The 7T length mix is unknown. Excludes separate long-context extension to avoid double counting.",
+  "model": {
+    "name": "hunyuanlarge",
+    "layers": [
+      {
+        "repeat": 32,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6400,
+            "num_heads": 80,
+            "num_kv_heads": 8,
+            "head_dim": 80
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6400,
+            "expert_size": 18304,
+            "num_experts": 16,
+            "top_k": 1,
+            "shared_experts": 1,
+            "shared_expert_size": 18304
+          },
+          {
+            "kind": "attention",
+            "hidden_size": 6400,
+            "num_heads": 80,
+            "num_kv_heads": 8,
+            "head_dim": 80,
+            "reuse_kv": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6400,
+            "expert_size": 18304,
+            "num_experts": 16,
+            "top_k": 1,
+            "shared_experts": 1,
+            "shared_expert_size": 18304
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2411.02265",
+      "https://huggingface.co/tencent/Tencent-Hunyuan-Large/blob/main/Hunyuan-A52B-Instruct/config.json",
+      "https://arxiv.org/pdf/2411.02265#page=4",
+      "https://arxiv.org/pdf/2411.02265#page=6",
+      "https://arxiv.org/pdf/2411.02265#page=7",
+      "https://arxiv.org/pdf/2411.02265#page=8",
+      "https://huggingface.co/tencent/Tencent-Hunyuan-Large/blob/main/Hunyuan-A52B-Instruct/modeling_hunyuan.py"
+    ],
+    "scope": "32 CLA pairs. Both layers pay for Q, O, QK and AV, only the first projects K and V. One shared and one specialized SwiGLU per layer. The 7T length mix is unknown. Excludes separate long-context extension to avoid double counting."
+  },
+  "phases": [
+    {
+      "name": "7T scenario · 4K",
+      "tokens": 7000000000000,
+      "sequence_length": 4096
+    }
+  ],
+  "estimate_kind": "scenario_range",
+  "upper_phases": [
+    {
+      "name": "7T scenario · 8K",
+      "tokens": 7000000000000,
+      "sequence_length": 8192
+    }
+  ],
+  "scenario_note": "4K and 8K are illustrative fixed contexts. The report also describes about 10B tokens each at 32K and 256K. Eq. 2 gives a separate scaling-law approximation of 3.49e24 FLOPs at 52B active and 7T tokens."
+}

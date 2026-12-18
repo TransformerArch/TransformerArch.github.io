@@ -1,0 +1,612 @@
+{
+  "id": "gptneo",
+  "label": "GPT-Neo",
+  "date": "2021-03-21",
+  "open_weights": true,
+  "scope": "GPT-Neo 2.7B: 16 global + 16 local layers. Nominal tokens from the final checkpoint, not the size of The Pile.",
+  "model": {
+    "name": "gptneo",
+    "layers": [
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": null
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": 256
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": null
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": 256
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": null
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": 256
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": null
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": 256
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": null
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": 256
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": null
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": 256
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": null
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": 256
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": null
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": 256
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": null
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": 256
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": null
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": 256
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": null
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": 256
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": null
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": 256
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": null
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": 256
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": null
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": 256
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": null
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": 256
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": null
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 20,
+            "head_dim": 128,
+            "window": 256
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://github.com/EleutherAI/gpt-neo",
+      "https://huggingface.co/EleutherAI/gpt-neo-2.7B",
+      "https://github.com/EleutherAI/gpt-neo",
+      "https://github.com/EleutherAI/gpt-neo/blob/master/GPTNeo_example_notebook.ipynb",
+      "https://huggingface.co/EleutherAI/gpt-neo-2.7B/blob/main/config.json",
+      "https://arankomatsuzaki.wordpress.com/2021/06/04/gpt-j/"
+    ],
+    "scope": "GPT-Neo 2.7B: 16 global + 16 local layers. Nominal tokens from the final checkpoint, not the size of The Pile."
+  },
+  "phases": [
+    {
+      "name": "Main pre-training",
+      "tokens": 419430400000,
+      "sequence_length": 2048
+    }
+  ],
+  "parameters": {
+    "totalB": 2.7,
+    "activeB": 2.7
+  },
+  "family_label": "GPT-Neo",
+  "labs": [
+    "eleutherai"
+  ]
+}

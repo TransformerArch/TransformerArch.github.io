@@ -1,0 +1,129 @@
+{
+  "id": "glm45",
+  "family_label": "GLM-4.5",
+  "date": "2025-07-28",
+  "labs": [
+    "zai"
+  ],
+  "open_weights": true,
+  "parameters": {
+    "totalB": 355,
+    "activeB": 32
+  },
+  "scope": "Pre-training plus substantial mid-training from Figure 3: 23.1T nominal tokens (headline: about 23T). Includes 3 dense + 89 MoE backbone blocks and one MTP block with its 2d -> d fusion projection. Embedding/all LM heads, normalization, activation, optimizer, recomputation and SFT/RL excluded.",
+  "scenario_note": "Each stage is modeled as full causal sequences at its published context length; the packed-document length histogram is unavailable. Parameter labels follow Table 1: they include MTP weights and exclude embedding/output weights. MTP structure is checked against released vLLM inference code; its training count comes from the report.",
+  "model": {
+    "name": "GLM-4.5",
+    "layers": [
+      {
+        "name": "Dense prefix",
+        "repeat": 3,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 96,
+            "num_kv_heads": 8,
+            "head_dim": 128
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 5120,
+            "intermediate_size": 12288,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "name": "MoE backbone",
+        "repeat": 89,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 96,
+            "num_kv_heads": 8,
+            "head_dim": 128
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 1536,
+            "num_experts": 160,
+            "top_k": 8,
+            "shared_experts": 1,
+            "shared_expert_size": 1536
+          }
+        ]
+      },
+      {
+        "name": "One MTP decoder + fusion projection",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "custom_matmuls",
+            "source": "https://github.com/vllm-project/vllm/blob/62966a7e00c4903e3b8b46e09761e42ff102f697/vllm/model_executor/models/glm4_moe_mtp.py",
+            "operations": [
+              {
+                "name": "mtp_concat",
+                "m": 1,
+                "n": 5120,
+                "k": 10240,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ]
+          },
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 96,
+            "num_kv_heads": 8,
+            "head_dim": 128
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 1536,
+            "num_experts": 160,
+            "top_k": 8,
+            "shared_experts": 1,
+            "shared_expert_size": 1536
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/html/2508.06471v1#S2",
+      "https://huggingface.co/zai-org/GLM-4.5/blob/cbb2c7cfb52fa128a9660cb1a7a78e017899e115/config.json",
+      "https://github.com/vllm-project/vllm/blob/62966a7e00c4903e3b8b46e09761e42ff102f697/vllm/model_executor/models/glm4_moe_mtp.py"
+    ]
+  },
+  "phases": [
+    {
+      "name": "General pre-training",
+      "tokens": 15000000000000.0,
+      "sequence_length": 4096
+    },
+    {
+      "name": "Code / math / science pre-training",
+      "tokens": 7000000000000.0,
+      "sequence_length": 4096
+    },
+    {
+      "name": "Repo-level code mid-training",
+      "tokens": 500000000000.0,
+      "sequence_length": 32768
+    },
+    {
+      "name": "Synthetic reasoning mid-training",
+      "tokens": 500000000000.0,
+      "sequence_length": 32768
+    },
+    {
+      "name": "Long-context / agent mid-training",
+      "tokens": 100000000000.0,
+      "sequence_length": 131072
+    }
+  ]
+}

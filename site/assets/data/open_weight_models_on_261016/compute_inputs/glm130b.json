@@ -1,0 +1,81 @@
+{
+  "id": "glm130b",
+  "family_label": "GLM",
+  "date": "2022-08-20",
+  "labs": [
+    "zai"
+  ],
+  "open_weights": true,
+  "parameters": {
+    "totalB": 130,
+    "activeB": 130
+  },
+  "scope": "400B-token pre-training; 70 dense blocks, MHA and GeGLU. The GLM blank-infilling mask combines bidirectional context and autoregressive targets, with 512-token examples packed into 2,048 for some objectives. Attention costs are bounded explicitly; the causal coefficient is not applied to the entire mixed mask. Embedding/head, norm, activation, optimizer, recomputation and post-training excluded.",
+  "scenario_note": "Limiting mask bounds, not two training recipes: projection-only floor (zero score/value pairs) to full 2,048 x 2,048 attention. The actual mask/packing histogram is unavailable; both endpoints keep all Q/K/V/O and GeGLU projection work. The plotted lower endpoint is not an asserted realized training cost.",
+  "model": {
+    "name": "GLM-130B",
+    "layers": [
+      {
+        "name": "70 dense blocks",
+        "repeat": 70,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 12288,
+            "num_heads": 96,
+            "num_kv_heads": 96,
+            "head_dim": 128,
+            "pairs_per_token": 0
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 12288,
+            "intermediate_size": 32768,
+            "gated": true
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/html/2210.02414v2#S2",
+      "https://github.com/zai-org/GLM-130B/blob/main/configs/model_glm_130b.sh"
+    ]
+  },
+  "phases": [
+    {
+      "name": "400B tokens; packed sequence length 2,048",
+      "tokens": 400000000000.0,
+      "sequence_length": 2048
+    }
+  ],
+  "estimate_kind": "conditional",
+  "upper_model": {
+    "name": "GLM-130B",
+    "layers": [
+      {
+        "name": "70 dense blocks",
+        "repeat": 70,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 12288,
+            "num_heads": 96,
+            "num_kv_heads": 96,
+            "head_dim": 128,
+            "pairs_per_token": 2048
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 12288,
+            "intermediate_size": 32768,
+            "gated": true
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/html/2210.02414v2#S2",
+      "https://github.com/zai-org/GLM-130B/blob/main/configs/model_glm_130b.sh"
+    ]
+  }
+}

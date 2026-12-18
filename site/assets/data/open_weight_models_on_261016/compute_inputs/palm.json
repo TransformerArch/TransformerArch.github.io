@@ -1,0 +1,53 @@
+{
+  "id": "palm",
+  "label": "PaLM",
+  "date": "2022-04-05",
+  "open_weights": false,
+  "scope": "PaLM 540B, 780B tokens at 2,048 context. Parallel MQA + SwiGLU; independent comparison to reported FLOPs is in the validation dataset.",
+  "model": {
+    "name": "palm",
+    "layers": [
+      {
+        "repeat": 118,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 18432,
+            "num_heads": 48,
+            "head_dim": 256,
+            "num_kv_heads": 1
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 18432,
+            "intermediate_size": 73728,
+            "gated": true
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2204.02311",
+      "https://research.google/blog/pathways-language-model-palm-scaling-to-540-billion-parameters-for-breakthrough-performance/",
+      "https://arxiv.org/pdf/2204.02311#page=3",
+      "https://arxiv.org/pdf/2204.02311#page=10",
+      "https://arxiv.org/pdf/2204.02311#page=7"
+    ],
+    "scope": "PaLM 540B, 780B tokens at 2,048 context. Parallel MQA + SwiGLU; independent comparison to reported FLOPs is in the validation dataset."
+  },
+  "phases": [
+    {
+      "name": "Main pre-training",
+      "tokens": 780000000000.0,
+      "sequence_length": 2048
+    }
+  ],
+  "parameters": {
+    "totalB": 540,
+    "activeB": 540
+  },
+  "family_label": "PaLM",
+  "labs": [
+    "google"
+  ]
+}

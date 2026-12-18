@@ -1,0 +1,140 @@
+{
+  "id": "dsv3",
+  "label": "DeepSeek-V3",
+  "date": "2024-12-27",
+  "open_weights": true,
+  "scope": "Main pre-training only; later context-extension and post-training are excluded. Includes one MTP decoder and its 2d -> d projection; MTP LM head also excluded.",
+  "model": {
+    "name": "dsv3",
+    "layers": [
+      {
+        "repeat": 3,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 7168,
+            "intermediate_size": 18432,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 58,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 2048,
+            "num_experts": 256,
+            "top_k": 8,
+            "shared_experts": 1,
+            "shared_expert_size": 2048
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "custom_matmuls",
+            "source": "DeepSeek-V3 §2.2 / §4.2: one MTP module; concat projection 2d -> d.",
+            "operations": [
+              {
+                "name": "mtp_concat",
+                "m": 1,
+                "n": 7168,
+                "k": 14336,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ]
+          },
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 2048,
+            "num_experts": 256,
+            "top_k": 8,
+            "shared_experts": 1,
+            "shared_expert_size": 2048
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2412.19437",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/e815299b0bcbac849fa540c768ef21845365c9eb/config.json",
+      "https://arxiv.org/pdf/2412.19437#page=23"
+    ],
+    "scope": "Main pre-training only; later context-extension and post-training are excluded. Includes one MTP decoder and its 2d -> d projection; MTP LM head also excluded."
+  },
+  "phases": [
+    {
+      "name": "Main pre-training",
+      "tokens": 14800000000000.0,
+      "sequence_length": 4096
+    }
+  ],
+  "estimate_kind": "estimate",
+  "parameters": {
+    "totalB": 671,
+    "activeB": 37
+  },
+  "family_label": "DeepSeek-V3",
+  "labs": [
+    "deepseek"
+  ],
+  "audit_cases": [
+    {
+      "name": "Main + later text stages",
+      "note": "Assumes the same one-depth MTP workload. Full-length causal attention at each listed length. The plotted point keeps the main stage only.",
+      "phases": [
+        {
+          "name": "Main pre-training",
+          "tokens": 14800000000000.0,
+          "sequence_length": 4096
+        },
+        {
+          "name": "32K · 1,000 × 1,920 sequences",
+          "tokens": 62914560000,
+          "sequence_length": 32768
+        },
+        {
+          "name": "128K · 1,000 × 480 sequences",
+          "tokens": 62914560000,
+          "sequence_length": 131072
+        }
+      ]
+    }
+  ]
+}

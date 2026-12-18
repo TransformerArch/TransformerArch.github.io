@@ -1,0 +1,22 @@
+.architecture-atlas #atlas{--atlas-gutter:clamp(60px,12.5vw,240px);--modules-gutter:clamp(20px,2.5vw,48px);width:100%;max-width:none;margin-inline:0;padding-inline:var(--atlas-gutter)}
+@media(max-width:900px){.architecture-atlas #atlas{--atlas-gutter:32px;--modules-gutter:20px}}
+@media(max-width:600px){.architecture-atlas #atlas{--atlas-gutter:20px;--modules-gutter:16px}}
+.architecture-atlas #modules-section.residual-map{width:calc(100% + var(--atlas-gutter) + var(--atlas-gutter) - var(--modules-gutter) - var(--modules-gutter));max-width:none;margin-inline:calc(var(--modules-gutter) - var(--atlas-gutter));padding-inline:0;border-inline:0;border-radius:0}
+.architecture-atlas .history-node strong{font-size:13px;line-height:1.25}
+.architecture-atlas .history-node small{font-size:10.5px;line-height:1.3}
+.architecture-atlas .history-node-label{left:30px;padding:4px 3px}
+.architecture-atlas .lab-heading{font-size:12px;line-height:1.2;white-space:normal;padding:0 8px 0 calc(var(--lane-dot) + 17px)}
+.architecture-atlas .history-node .model-dot{left:11px;top:39px;width:10px;height:10px;border-width:1.5px;box-shadow:0 0 0 2px var(--block)}
+.architecture-atlas .history-node:hover .model-dot,.architecture-atlas .history-node:focus-visible .model-dot,.architecture-atlas .history-node[aria-pressed=true] .model-dot{box-shadow:0 0 0 3px var(--blue)}
+.architecture-atlas .notes-pane .model-notes{font-size:17px;line-height:1.65}
+.architecture-atlas .notes-pane .notes-columns h3{font-size:24px}
+.architecture-atlas .notes-pane .general-notes>h3{font-size:22px}
+.architecture-atlas .notes-pane .notes-heading>.eyebrow,.architecture-atlas .notes-pane .notes-heading>span:last-child{font-size:13px}
+.architecture-atlas .notes-pane .column-number,.architecture-atlas .notes-pane .training-key{font-size:12px}
+.architecture-atlas .notes-pane .model-summary{font-size:24px}
+.architecture-atlas .notes-pane .detail-description{font-size:17px}
+.architecture-atlas .notes-pane .detail-description strong,.architecture-atlas .notes-pane .rumor-alert{font-size:19px}
+.architecture-atlas .notes-pane .sources>summary,.architecture-atlas .notes-pane .training-timeline>summary{font-size:16px}
+.architecture-atlas .notes-pane .sources p{font-size:14px}
+.architecture-atlas .notes-pane .sources ul{font-size:15px}
+@media(max-width:600px){.architecture-atlas .notes-pane .model-notes,.architecture-atlas .notes-pane .detail-description{font-size:16px}.architecture-atlas .notes-pane .notes-columns h3{font-size:22px}}

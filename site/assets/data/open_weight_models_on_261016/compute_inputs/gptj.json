@@ -1,0 +1,53 @@
+{
+  "id": "gptj",
+  "label": "GPT-J",
+  "date": "2021-06-04",
+  "open_weights": true,
+  "scope": "Nominal processed tokens and training sequence length; embedding/LM head excluded. No replay or post-training overhead.",
+  "model": {
+    "name": "gptj",
+    "layers": [
+      {
+        "repeat": 28,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4096,
+            "num_heads": 16,
+            "head_dim": 256
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 4096,
+            "intermediate_size": 16384,
+            "gated": false
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arankomatsuzaki.wordpress.com/2021/06/04/gpt-j/",
+      "https://huggingface.co/EleutherAI/gpt-j-6b",
+      "https://github.com/kingoflolz/mesh-transformer-jax",
+      "https://github.com/kingoflolz/mesh-transformer-jax/blob/master/configs/6B_roto_256.json",
+      "https://github.com/kingoflolz/mesh-transformer-jax/blob/f2aa66e0925de6593dcbb70e72399b97b4130482/mesh_transformer/layers.py"
+    ],
+    "scope": "Nominal processed tokens and training sequence length; embedding/LM head excluded. No replay or post-training overhead."
+  },
+  "phases": [
+    {
+      "name": "Main pre-training",
+      "tokens": 402128896000,
+      "sequence_length": 2048
+    }
+  ],
+  "parameters": {
+    "totalB": 6.053381344,
+    "activeB": 6.053381344
+  },
+  "family_label": "GPT-J",
+  "parameter_label": "6B",
+  "labs": [
+    "eleutherai"
+  ]
+}

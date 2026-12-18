@@ -1,0 +1,55 @@
+{
+  "id": "gpt1",
+  "family_label": "GPT-1",
+  "parameter_label": "117M",
+  "date": "2018-06-11",
+  "labs": [
+    "openai"
+  ],
+  "open_weights": true,
+  "parameters": {
+    "totalB": 0.116534784,
+    "activeB": 0.116534784
+  },
+  "per_token_only": true,
+  "batch_tokens": 32768,
+  "scope": "The report specifies 100 epochs, but not the BPE-token count per epoch or total updates. If E is the number of processed BPE tokens per epoch, D = 100 x E and total FLOPs = FLOPs/token x D. BooksCorpus word counts are not substituted for BPE tokens; task-specific fine-tuning is excluded. Forward + backward projection and causal attention matmuls; embedding/LM head, norms, bias and non-matmul operations excluded.",
+  "model": {
+    "name": "GPT-1",
+    "layers": [
+      {
+        "repeat": 12,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 768,
+            "num_heads": 12,
+            "num_kv_heads": 12,
+            "head_dim": 64
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 768,
+            "intermediate_size": 3072,
+            "gated": false
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf#page=5",
+      "https://github.com/openai/finetune-transformer-lm/blob/a69b5c43b0452462890bca8ff92fb75dee9290cf/train.py#L66-L177"
+    ]
+  },
+  "phases": [
+    {
+      "name": "Known pre-training context; one-token normalization",
+      "tokens": 1,
+      "sequence_length": 512
+    }
+  ],
+  "sources": [
+    "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf#page=5",
+    "https://github.com/openai/finetune-transformer-lm/blob/a69b5c43b0452462890bca8ff92fb75dee9290cf/train.py#L66-L177"
+  ]
+}

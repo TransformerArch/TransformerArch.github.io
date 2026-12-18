@@ -1,0 +1,50 @@
+{
+  "id": "dsv1",
+  "label": "DeepSeek",
+  "date": "2023-11-29",
+  "open_weights": true,
+  "scope": "Main pre-training at 4,096 tokens; all 95 dense layers. No post-training.",
+  "model": {
+    "name": "dsv1",
+    "layers": [
+      {
+        "repeat": 95,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 8192,
+            "num_heads": 64,
+            "head_dim": 128,
+            "num_kv_heads": 8
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 8192,
+            "intermediate_size": 22016,
+            "gated": true
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2401.02954",
+      "https://huggingface.co/deepseek-ai/deepseek-llm-67b-base/blob/c3f813a1121c95488a20132d3a4da89f4a46452f/config.json"
+    ],
+    "scope": "Main pre-training at 4,096 tokens; all 95 dense layers. No post-training."
+  },
+  "phases": [
+    {
+      "name": "Main pre-training",
+      "tokens": 2000000000000.0,
+      "sequence_length": 4096
+    }
+  ],
+  "parameters": {
+    "totalB": 67,
+    "activeB": 67
+  },
+  "family_label": "DeepSeek",
+  "labs": [
+    "deepseek"
+  ]
+}

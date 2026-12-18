@@ -1,0 +1,3961 @@
+{
+  "id": "inkling2",
+  "label": "Inkling 2 Small",
+  "family_label": "Inkling 2 Small",
+  "date": "2026-11-05",
+  "parameters": {
+    "totalB": 594,
+    "activeB": 17
+  },
+  "known_training_tokens": 12200000000000.0,
+  "scope": "Conditional text-decoder forward + backward estimate at an assumed sequence length of 8,192 for both stages. Lower endpoint: H1 only, 8.4T tokens. Upper endpoint: H1 + H2, 12.2T tokens. H2 is reported at 512K context, so the 8K assumption does not reconstruct its long-context attention cost. Excludes vision, draft/MTP, H3/H4 and RL, plus estimator-wide exclusions.",
+  "model": {
+    "name": "Inkling 2 Small text decoder",
+    "layers": [
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 2
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 2
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 2
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 2
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "dynamic_kv_kernel_projection",
+                "m": 1,
+                "n": 32,
+                "k": 4608,
+                "batches_per_token": 2,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 2
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 2
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 2
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 2
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 2
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 3
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 3
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 3
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 3
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 3
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 3
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 3
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 3
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 3
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "dynamic_kv_kernel_projection",
+                "m": 1,
+                "n": 32,
+                "k": 4608,
+                "batches_per_token": 2,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 3
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 3
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 3
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 3
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 3
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 4
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 4
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 4
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 4
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 4
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 4
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 4
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 4
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 4
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "dynamic_kv_kernel_projection",
+                "m": 1,
+                "n": 32,
+                "k": 4608,
+                "batches_per_token": 2,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 4
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 4
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 4
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 4
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 4
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 5
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 5
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 5
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 5
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 5
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 5
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 5
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 5
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 5
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "dynamic_kv_kernel_projection",
+                "m": 1,
+                "n": 32,
+                "k": 4608,
+                "batches_per_token": 2,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 5
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 5
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 5
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 5
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 5
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 6
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 6
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 6
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 6
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 6
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 6
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 6
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 6
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 6
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "dynamic_kv_kernel_projection",
+                "m": 1,
+                "n": 32,
+                "k": 4608,
+                "batches_per_token": 2,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 6
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 6
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 6
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 6
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 6
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 7
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 7
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 7
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 7
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 7
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 7
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 7
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 7
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 7
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "dynamic_kv_kernel_projection",
+                "m": 1,
+                "n": 32,
+                "k": 4608,
+                "batches_per_token": 2,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 7
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 7
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 7
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 7
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 7
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 8
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 8
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 8
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 8
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 8
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 8
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 8
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 8
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 8
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "dynamic_kv_kernel_projection",
+                "m": 1,
+                "n": 32,
+                "k": 4608,
+                "batches_per_token": 2,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 8
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 8
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 8
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 8
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 8
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 9
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 9
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 9
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 9
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 9
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 9
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 9
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true,
+            "window": 1024
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 9
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 9
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4608,
+            "num_heads": 48,
+            "num_kv_heads": 8,
+            "head_dim": 128,
+            "output_gate": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4608,
+            "expert_size": 2304,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "kv_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 2048,
+                "backward_operands": 2
+              },
+              {
+                "name": "output_depthwise_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 9216,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_projection",
+                "m": 1,
+                "n": 768,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "relative_profile_mix",
+                "m": 1,
+                "n": 1024,
+                "k": 16,
+                "batches_per_token": 48,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_sink_projection",
+                "m": 1,
+                "n": 48,
+                "k": 4608,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "dynamic_kv_kernel_projection",
+                "m": 1,
+                "n": 32,
+                "k": 4608,
+                "batches_per_token": 2,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py"
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 9
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 9
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 9
+          },
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 9
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "attention_residual",
+            "hidden_size": 4608,
+            "sources": 9
+          }
+        ]
+      }
+    ]
+  },
+  "phases": [
+    {
+      "name": "H1 · seqlen 8,192 assumed",
+      "tokens": 8400000000000.0,
+      "sequence_length": 8192
+    }
+  ],
+  "sources": [
+    "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py",
+    "https://huggingface.co/thinkingmachines/Inkling-2-Small/blob/1df2d97d45210d94f781f42a6521392e5a539e46/config.json",
+    "https://huggingface.co/thinkingmachines/Inkling-2-Small"
+  ],
+  "labs": [
+    "thinking"
+  ],
+  "open_weights": true,
+  "estimate_kind": "scenario_range",
+  "basis": "estimate",
+  "scenario_note": "Band endpoints differ only in phase coverage: H1 (8.4T) versus H1 + H2 (8.4T + 3.8T). Both use the same 8,192-token reference length; this is not a sequence-length uncertainty band.",
+  "coverage_band": [
+    {
+      "label": "H1 only",
+      "tokens": 8400000000000.0
+    },
+    {
+      "label": "H1 + H2",
+      "tokens": 12200000000000.0
+    }
+  ],
+  "upper_phases": [
+    {
+      "name": "H1 · seqlen 8,192 assumed",
+      "tokens": 8400000000000.0,
+      "sequence_length": 8192
+    },
+    {
+      "name": "H2 · also assumed 8,192; reported context 512K",
+      "tokens": 3800000000000.0,
+      "sequence_length": 8192
+    }
+  ],
+  "audit_cases": [
+    {
+      "name": "H1 + H2 · full 512K H2",
+      "note": "8K for H1, all 3.8T H2 tokens in full 512K sequences. H2 mask and document lengths are unknown. The 8K coverage band is separate.",
+      "phases": [
+        {
+          "name": "H1 · seqlen 8,192 assumed",
+          "tokens": 8400000000000.0,
+          "sequence_length": 8192
+        },
+        {
+          "name": "H2 · full 512K proxy",
+          "tokens": 3800000000000,
+          "sequence_length": 524288
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6328 @@
+{
+  "id": "dsv4",
+  "label": "DeepSeek-V4 Pro",
+  "date": "2026-04-24",
+  "open_weights": true,
+  "scope": "61 backbone layers + 1 MTP, CSA/HCA + SWA, low-rank grouped output, hash-router score projections and mHC. 33T tokens are disclosed; stage token allocation and packed-document lengths are not. Scenarios use full sequences and the Megatron indexer backward convention, not an exact reproduction of the run.",
+  "model": {
+    "name": "dsv4",
+    "layers": [
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 0,
+            "dense_mode": true
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "custom_matmuls",
+            "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/model.py#L738-L765",
+            "operations": [
+              {
+                "name": "mtp_next_token_projection",
+                "m": 1,
+                "n": 7168,
+                "k": 7168,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "mtp_hidden_projection",
+                "m": 1,
+                "n": 7168,
+                "k": 7168,
+                "batches_per_token": 4,
+                "backward_operands": 2
+              }
+            ]
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168,
+            "readout": true
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168,
+            "readout": true
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2606.19348",
+      "https://api-docs.deepseek.com/news/news260424/",
+      "https://arxiv.org/pdf/2606.19348#page=25",
+      "https://arxiv.org/pdf/2606.19348#page=14",
+      "https://arxiv.org/pdf/2606.19348#page=26",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/model.py#L738-L765",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/config.json",
+      "https://github.com/NVIDIA/Megatron-LM/blob/78b2236ef85a1c9857fbfcb02861bdbf4086ae88/megatron/core/transformer/experimental_attention_variant/deepseek_v4_hybrid_attention.py#L553-L608",
+      "https://arxiv.org/pdf/2512.02556#page=4"
+    ],
+    "scope": "61 backbone layers + 1 MTP, CSA/HCA + SWA, low-rank grouped output, hash-router score projections and mHC. 33T tokens are disclosed; stage token allocation and packed-document lengths are not. Scenarios use full sequences and the Megatron indexer backward convention, not an exact reproduction of the run."
+  },
+  "phases": [
+    {
+      "name": "All-token 4K dense-CSA scenario",
+      "tokens": 33000000000000.0,
+      "sequence_length": 4096
+    }
+  ],
+  "estimate_kind": "conditional",
+  "upper_phases": [
+    {
+      "name": "All-token 1M sparse-CSA scenario",
+      "tokens": 33000000000000.0,
+      "sequence_length": 1048576
+    }
+  ],
+  "scenario_note": "The two endpoints apply 4K dense CSA or 1M sparse CSA to all 33T tokens. They illustrate sensitivity only. The run transitioned through 4K, 16K, 64K and 1M with sample-level masking. Phase allocations and backward implementation remain unknown.",
+  "upper_model": {
+    "name": "dsv4",
+    "layers": [
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 128,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 4,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "compressed_attention",
+            "hidden_size": 7168,
+            "num_heads": 128,
+            "head_dim": 512,
+            "q_rank": 1536,
+            "output_groups": 16,
+            "output_rank": 1024,
+            "compression": 0,
+            "dense_mode": false
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 6,
+            "shared_experts": 1,
+            "shared_expert_size": 3072
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168
+          }
+        ]
+      },
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "custom_matmuls",
+            "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/model.py#L738-L765",
+            "operations": [
+              {
+                "name": "mtp_next_token_projection",
+                "m": 1,
+                "n": 7168,
+                "k": 7168,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "mtp_hidden_projection",
+                "m": 1,
+                "n": 7168,
+                "k": 7168,
+                "batches_per_token": 4,
+                "backward_operands": 2
+              }
+            ]
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168,
+            "readout": true
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 7168,
+            "readout": true
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2606.19348",
+      "https://api-docs.deepseek.com/news/news260424/",
+      "https://arxiv.org/pdf/2606.19348#page=25",
+      "https://arxiv.org/pdf/2606.19348#page=14",
+      "https://arxiv.org/pdf/2606.19348#page=26",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/model.py#L738-L765",
+      "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/config.json",
+      "https://github.com/NVIDIA/Megatron-LM/blob/78b2236ef85a1c9857fbfcb02861bdbf4086ae88/megatron/core/transformer/experimental_attention_variant/deepseek_v4_hybrid_attention.py#L553-L608"
+    ],
+    "scope": "61 backbone layers + 1 MTP, CSA/HCA + SWA, low-rank grouped output, hash-router score projections and mHC. 33T tokens are disclosed; stage token allocation and packed-document lengths are not. Scenarios use full sequences and the Megatron indexer backward convention, not an exact reproduction of the run."
+  },
+  "parameters": {
+    "totalB": 1600,
+    "activeB": 49
+  },
+  "family_label": "DeepSeek-V4 Pro",
+  "labs": [
+    "deepseek"
+  ],
+  "audit_cases": [
+    {
+      "name": "1M CSA · selected index gradients",
+      "note": "Same 33T at 1M as the long scenario. All compressed keys are scored, with detached index projections and score gradients only on the selected 1,024 keys. A V3.2-style sensitivity check. The actual V4 backward is undisclosed.",
+      "phases": [
+        {
+          "name": "All-token 1M sparse-CSA scenario",
+          "tokens": 33000000000000.0,
+          "sequence_length": 1048576
+        }
+      ],
+      "model": {
+        "name": "DeepSeek-V4 Pro · selected KL proxy",
+        "layers": [
+          {
+            "repeat": 2,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 128,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 4,
+                "dense_mode": false,
+                "selected_index_loss": true
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "compressed_attention",
+                "hidden_size": 7168,
+                "num_heads": 128,
+                "head_dim": 512,
+                "q_rank": 1536,
+                "output_groups": 16,
+                "output_rank": 1024,
+                "compression": 0,
+                "dense_mode": false
+              },
+              {
+                "kind": "moe",
+                "hidden_size": 7168,
+                "expert_size": 3072,
+                "num_experts": 384,
+                "top_k": 6,
+                "shared_experts": 1,
+                "shared_expert_size": 3072
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168
+              }
+            ]
+          },
+          {
+            "repeat": 1,
+            "modules": [
+              {
+                "kind": "custom_matmuls",
+                "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/model.py#L738-L765",
+                "operations": [
+                  {
+                    "name": "mtp_next_token_projection",
+                    "m": 1,
+                    "n": 7168,
+                    "k": 7168,
+                    "batches_per_token": 1,
+                    "backward_operands": 2
+                  },
+                  {
+                    "name": "mtp_hidden_projection",
+                    "m": 1,
+                    "n": 7168,
+                    "k": 7168,
+                    "batches_per_token": 4,
+                    "backward_operands": 2
+                  }
+                ]
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168,
+                "readout": true
+              },
+              {
+                "kind": "mhc",
+                "hidden_size": 7168,
+                "readout": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

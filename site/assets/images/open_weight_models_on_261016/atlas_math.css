@@ -1,0 +1,11 @@
+/* Self-contained MathJax SVG paths: no remote fonts or foreignObject in diagrams. */
+.atlas-math{display:inline-block;max-width:100%;vertical-align:baseline;font-family:inherit;line-height:1.5;color:inherit}
+.atlas-math>svg{display:inline;vertical-align:middle;min-width:0!important;max-width:none;height:auto;margin:0;padding:0}
+.atlas-svg-math{pointer-events:none}
+.atlas-svg-math>svg{min-width:0!important;max-width:none!important;display:block;overflow:visible}
+.atlas-math svg path,.atlas-math svg rect,.atlas-svg-math path,.atlas-svg-math rect{fill:currentColor!important;stroke:none!important;stroke-width:0!important}
+.atlas-math svg [fill="none"],.atlas-svg-math [fill="none"]{fill:none!important}
+.atlas-math svg rect{rx:0;ry:0}
+.rsm-formula .atlas-math,.rsm-norm-equations code .atlas-math,.df-rule-formula .atlas-math{font-size:1.12em;margin:3px 1px}
+.atlas-math[data-math-error]{font-family:ui-monospace,monospace}
+@media(max-width:760px){.rsm-formula,.df-rule-formula,.rsm-norm-equations code{overflow-x:auto;overscroll-behavior-x:contain}.atlas-math{max-width:none}}

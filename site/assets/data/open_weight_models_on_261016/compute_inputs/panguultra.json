@@ -1,0 +1,104 @@
+{
+  "id": "panguultra",
+  "label": "Pangu Ultra",
+  "family_label": "Pangu Ultra",
+  "date": "2025-04-10",
+  "open_weights": false,
+  "scope": "135B dense GQA + SwiGLU. Assumes 128 dimensions per head and full causal sequences. The 13.2T data recipe extends 0.4T beyond the explicit 12.8T schedule. These are hypothetical allocations. Packed document lengths and actual kernel work are unknown.",
+  "model": {
+    "name": "panguultra",
+    "layers": [
+      {
+        "repeat": 94,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 12288,
+            "num_heads": 96,
+            "head_dim": 128,
+            "num_kv_heads": 8
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 12288,
+            "intermediate_size": 28672,
+            "gated": true
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2504.07866",
+      "https://arxiv.org/pdf/2504.07866#page=2",
+      "https://arxiv.org/pdf/2504.07866#page=5",
+      "https://arxiv.org/pdf/2504.07866#page=6"
+    ],
+    "scope": "135B dense GQA + SwiGLU. Assumes 128 dimensions per head and full causal sequences. The 13.2T data recipe extends 0.4T beyond the explicit 12.8T schedule. These are hypothetical allocations. Packed document lengths and actual kernel work are unknown."
+  },
+  "phases": [
+    {
+      "name": "General",
+      "tokens": 12000000000000,
+      "sequence_length": 4096
+    },
+    {
+      "name": "Reasoning",
+      "tokens": 800000000000,
+      "sequence_length": 8192
+    },
+    {
+      "name": "Annealing assumption · 8K",
+      "tokens": 400000000000,
+      "sequence_length": 8192
+    }
+  ],
+  "upper_phases": [
+    {
+      "name": "General",
+      "tokens": 12000000000000,
+      "sequence_length": 4096
+    },
+    {
+      "name": "Reasoning",
+      "tokens": 800000000000,
+      "sequence_length": 8192
+    },
+    {
+      "name": "Annealing assumption · 128K",
+      "tokens": 400000000000,
+      "sequence_length": 131072
+    }
+  ],
+  "estimate_kind": "scenario_range",
+  "parameters": {
+    "totalB": 135,
+    "activeB": 135
+  },
+  "labs": [
+    "huawei"
+  ],
+  "scenario_note": "Keep 12T at 4K and 0.8T at 8K fixed. Assign the last 0.4T to 8K vs 128K. §3.2 gives no 32K/128K token counts. No extension tokens are added on top of 13.2T.",
+  "audit_cases": [
+    {
+      "name": "Final 0.4T at 32K",
+      "note": "Alternative allocation of the same 13.2T tokens.",
+      "phases": [
+        {
+          "name": "General",
+          "tokens": 12000000000000,
+          "sequence_length": 4096
+        },
+        {
+          "name": "Reasoning",
+          "tokens": 800000000000,
+          "sequence_length": 8192
+        },
+        {
+          "name": "Annealing assumption · 32K",
+          "tokens": 400000000000,
+          "sequence_length": 32768
+        }
+      ]
+    }
+  ]
+}

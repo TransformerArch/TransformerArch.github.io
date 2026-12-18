@@ -1,0 +1,54 @@
+{
+  "id": "gopher",
+  "label": "Gopher",
+  "date": "2021-12-08",
+  "open_weights": false,
+  "scope": "Causal body matmuls with Transformer-XL query/relative-position score contractions; position embeddings, normalization and LM head excluded. Full 2,048-token sequences. The Gopher budget used by Chinchilla is 5.76e23 FLOPs and Appendix F discusses a revised 6.3e23. Neither figure is an exact match for this restricted calculation. The source counts vocabulary matrices, full attention squares and softmax. The cost of projecting relative-position tables is excluded here.",
+  "model": {
+    "name": "gopher",
+    "layers": [
+      {
+        "repeat": 80,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 16384,
+            "num_heads": 128,
+            "head_dim": 128,
+            "relative_position_scores": true
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 16384,
+            "intermediate_size": 65536,
+            "gated": false
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2112.11446",
+      "https://deepmind.google/blog/language-modelling-at-scale-gopher-ethical-considerations-and-retrieval/",
+      "https://arxiv.org/pdf/2112.11446#page=5",
+      "https://arxiv.org/pdf/2112.11446#page=6",
+      "https://arxiv.org/html/2203.15556v1#S4",
+      "https://arxiv.org/pdf/2203.15556#page=28"
+    ],
+    "scope": "Causal body matmuls with Transformer-XL query/relative-position score contractions; position embeddings, normalization and LM head excluded. Full 2,048-token sequences. The Gopher budget used by Chinchilla is 5.76e23 FLOPs and Appendix F discusses a revised 6.3e23. Neither figure is an exact match for this restricted calculation. The source counts vocabulary matrices, full attention squares and softmax. The cost of projecting relative-position tables is excluded here."
+  },
+  "phases": [
+    {
+      "name": "Main pre-training",
+      "tokens": 300000000000.0,
+      "sequence_length": 2048
+    }
+  ],
+  "parameters": {
+    "totalB": 280,
+    "activeB": 280
+  },
+  "family_label": "Gopher",
+  "labs": [
+    "google"
+  ]
+}

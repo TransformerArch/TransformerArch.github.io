@@ -1,0 +1,51 @@
+{
+  "id": "phi4",
+  "label": "Phi-4",
+  "date": "2024-12-12",
+  "open_weights": true,
+  "scope": "Approximately 10T processed tokens at 4K, report §3; excludes later 16K midtraining and post-training. Nominal rounded token count.",
+  "estimate_kind": "rounded_tokens",
+  "model": {
+    "name": "phi4",
+    "scope": "Approximately 10T processed tokens at 4K, report §3; excludes later 16K midtraining and post-training. Nominal rounded token count.",
+    "sources": [
+      "https://arxiv.org/abs/2412.08905",
+      "https://huggingface.co/microsoft/phi-4/blob/2db69c1c3e91a05d2c64a3185acfbaf36f744e25/config.json"
+    ],
+    "layers": [
+      {
+        "repeat": 40,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 5120,
+            "num_heads": 40,
+            "num_kv_heads": 10,
+            "head_dim": 128
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 5120,
+            "intermediate_size": 17920,
+            "gated": true
+          }
+        ]
+      }
+    ]
+  },
+  "phases": [
+    {
+      "name": "Main pre-training",
+      "tokens": 10000000000000.0,
+      "sequence_length": 4096
+    }
+  ],
+  "parameters": {
+    "totalB": 14,
+    "activeB": 14
+  },
+  "family_label": "Phi-4",
+  "labs": [
+    "microsoft"
+  ]
+}

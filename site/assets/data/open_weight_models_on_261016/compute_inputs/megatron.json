@@ -1,0 +1,51 @@
+{
+  "id": "megatron",
+  "label": "Megatron-LM",
+  "date": "2019-08-13",
+  "open_weights": false,
+  "scope": "GPT-2 8.3B experiment (Table 2, not the differently headed scaling benchmark). 300k steps x 512 sequences x 1,024 tokens.",
+  "model": {
+    "name": "megatron",
+    "layers": [
+      {
+        "repeat": 72,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 3072,
+            "num_heads": 24,
+            "head_dim": 128
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 3072,
+            "intermediate_size": 12288,
+            "gated": false
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/1909.08053",
+      "https://research.nvidia.com/labs/adlr/MegatronLM/",
+      "https://arxiv.org/pdf/1909.08053#page=5",
+      "https://arxiv.org/pdf/1909.08053#page=6"
+    ],
+    "scope": "GPT-2 8.3B experiment (Table 2, not the differently headed scaling benchmark). 300k steps x 512 sequences x 1,024 tokens."
+  },
+  "phases": [
+    {
+      "name": "Main pre-training",
+      "tokens": 157286400000,
+      "sequence_length": 1024
+    }
+  ],
+  "parameters": {
+    "totalB": 8.3,
+    "activeB": 8.3
+  },
+  "family_label": "Megatron-LM",
+  "labs": [
+    "nvidia"
+  ]
+}

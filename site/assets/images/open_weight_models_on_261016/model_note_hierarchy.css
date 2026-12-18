@@ -1,0 +1,102 @@
+/* The first item level in each category uses squares; deeper details use circles. */
+.notes-pane .general-notes > .model-notes {
+  display: block;
+  gap: normal;
+}
+
+/* Author marks color the label alone; Notes has no blanket colored cards. */
+.notes-pane .general-notes > .model-notes > li {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.notes-columns .model-notes > .note-category > ul,
+.notes-pane .general-notes > .model-notes,
+#model-evolution-timeline-notes > ul > li > ul > li > ul {
+  list-style-type: square;
+  padding-left: 1.2em;
+}
+
+.notes-columns .model-notes > .note-category > ul > li,
+.notes-pane .general-notes > .model-notes > li,
+#model-evolution-timeline-notes > ul > li > ul > li > ul > li {
+  margin-block: .75em;
+  padding: 0 0 0 .15em;
+}
+
+.notes-columns .model-notes > .note-category > ul > li::marker,
+.notes-pane .general-notes > .model-notes > li::marker,
+#model-evolution-timeline-notes > ul > li > ul > li > ul > li::marker {
+  color: #52677b;
+  font-size: .85em;
+}
+
+/* Group labels stay bold without making their nested descriptions bold. */
+.notes-columns .model-notes > .note-category > ul > li:has(> ul),
+.notes-pane .general-notes > .model-notes > li:has(> ul),
+#model-evolution-timeline-notes > ul > li > ul > li > ul > li:has(> ul) {
+  font-weight: 700;
+  margin-top: 1.1em;
+}
+
+.notes-columns .model-notes > .note-category > ul > li > ul,
+.notes-pane .general-notes > .model-notes > li > ul,
+#model-evolution-timeline-notes > ul > li > ul > li > ul > li > ul {
+  list-style-type: disc;
+  font-weight: 400;
+  border-left: 1px solid #dce2e8;
+  margin: .45em 0 .9em;
+  padding-left: 1.2em;
+}
+
+.notes-columns .model-notes > .note-category > ul > li > ul > li > ul,
+.notes-pane .general-notes > .model-notes > li > ul > li > ul,
+#model-evolution-timeline-notes > ul > li > ul > li > ul > li > ul > li > ul {
+  list-style-type: circle;
+}
+
+#model-evolution-timeline-notes > ul > li > ul > li {
+  font-weight: 700;
+  margin-top: 1.2em;
+}
+
+#model-evolution-timeline-notes > ul > li > ul > li > ul {
+  font-weight: 400;
+}
+
+.model-notes .note-table {
+  list-style: none;
+  margin: .75em 0;
+  min-width: 0;
+}
+.note-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.note-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .82em;
+  line-height: 1.5;
+}
+.note-table th, .note-table td {
+  padding: .55em .7em;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.note-table thead th {
+  background: #f0f4f8;
+  color: #334e68;
+}
+.note-table tbody th {font-weight: 500;}
+#model-evolution-timeline-notes table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}

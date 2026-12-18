@@ -1,0 +1,257 @@
+{
+  "id": "marin535b",
+  "family_label": "Marin",
+  "date": "2026-11-09",
+  "labs": [
+    "marin"
+  ],
+  "open_weights": true,
+  "parameters": {
+    "totalB": 535.3,
+    "activeB": 22.76
+  },
+  "scope": "Main pre-training plus one 3,240-step context-extension run; excludes the alternative extension recipe, SFT and RL. Explicit forward + backward Q/K/V/O, causal SWA/global attention, latent adapters, top-8 SwiGLU experts, two full-width shared experts, router, GatedNorm/head gates, ShortConv and XSA contractions. Embedding tables, LM-head projection, normalization, activations, optimizer and recomputation excluded.",
+  "scenario_note": "Step boundaries and constant 46,137,344 tokens/update come from the pinned production-run README. Assumes full packed causal sequences: document-boundary masking can reduce attention work. Assumes all top-8 assignments execute; early token dropping is not quantified. Counts the reference code’s 12-head K/V projections before global layers select 6 distinct heads; compiler pruning is not assumed. The launch estimate (~2.70e24) is a different, initial 4K-sequence accounting scope.",
+  "sources": [
+    "https://openathena.ai/blog/marin-535b-architecture/",
+    "https://github.com/marin-community/marin/blob/12d8b6f09f96ad4f0277445765c1a00dbc81d5be/experiments/grug/moe_hero_ep/model.py",
+    "https://github.com/marin-community/marin/blob/63af807dc27e1379cfdbb8f915cf182d519893a1/experiments/grug/moe_hero_ep/README.md"
+  ],
+  "phases": [
+    {
+      "name": "4,096-token context pre-training",
+      "tokens": 11882811359232,
+      "sequence_length": 4096
+    },
+    {
+      "name": "16,384-token context pre-training",
+      "tokens": 5280280608768,
+      "sequence_length": 16384
+    },
+    {
+      "name": "65,536-token context pre-training",
+      "tokens": 842052665344,
+      "sequence_length": 65536
+    },
+    {
+      "name": "262,144-token context extension",
+      "tokens": 149484994560,
+      "sequence_length": 262144
+    }
+  ],
+  "model": {
+    "name": "Marin 535B-A23B",
+    "layers": [
+      {
+        "name": "SWA blocks",
+        "repeat": 36,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6144,
+            "num_heads": 48,
+            "num_kv_heads": 12,
+            "head_dim": 128,
+            "window": 2048
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true,
+            "shared_experts": 2,
+            "shared_expert_size": 3072,
+            "latent_size": 3072,
+            "shared_input": "full",
+            "router_input": "full"
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "read_gate_down",
+                "m": 1,
+                "n": 128,
+                "k": 6144,
+                "batches_per_token": 2,
+                "backward_operands": 2
+              },
+              {
+                "name": "read_gate_up",
+                "m": 1,
+                "n": 6144,
+                "k": 128,
+                "batches_per_token": 2,
+                "backward_operands": 2
+              },
+              {
+                "name": "head_gate",
+                "m": 1,
+                "n": 48,
+                "k": 6144,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "k_causal_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 1536,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_output_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 6144,
+                "backward_operands": 2
+              },
+              {
+                "name": "moe_output_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 6144,
+                "backward_operands": 2
+              },
+              {
+                "name": "xsa_inner_products",
+                "m": 1,
+                "n": 1,
+                "k": 128,
+                "batches_per_token": 96,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/marin-community/marin/blob/12d8b6f09f96ad4f0277445765c1a00dbc81d5be/experiments/grug/moe_hero_ep/model.py"
+          }
+        ]
+      },
+      {
+        "name": "Global blocks",
+        "repeat": 12,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 6144,
+            "num_heads": 48,
+            "num_kv_heads": 12,
+            "head_dim": 128
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 6144,
+            "expert_size": 3072,
+            "num_experts": 384,
+            "top_k": 8,
+            "gated": true,
+            "shared_experts": 2,
+            "shared_expert_size": 3072,
+            "latent_size": 3072,
+            "shared_input": "full",
+            "router_input": "full"
+          },
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "read_gate_down",
+                "m": 1,
+                "n": 128,
+                "k": 6144,
+                "batches_per_token": 2,
+                "backward_operands": 2
+              },
+              {
+                "name": "read_gate_up",
+                "m": 1,
+                "n": 6144,
+                "k": 128,
+                "batches_per_token": 2,
+                "backward_operands": 2
+              },
+              {
+                "name": "head_gate",
+                "m": 1,
+                "n": 48,
+                "k": 6144,
+                "batches_per_token": 1,
+                "backward_operands": 2
+              },
+              {
+                "name": "k_causal_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 1536,
+                "backward_operands": 2
+              },
+              {
+                "name": "attention_output_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 6144,
+                "backward_operands": 2
+              },
+              {
+                "name": "moe_output_conv",
+                "m": 1,
+                "n": 1,
+                "k": 4,
+                "batches_per_token": 6144,
+                "backward_operands": 2
+              },
+              {
+                "name": "xsa_inner_products",
+                "m": 1,
+                "n": 1,
+                "k": 128,
+                "batches_per_token": 96,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/marin-community/marin/blob/12d8b6f09f96ad4f0277445765c1a00dbc81d5be/experiments/grug/moe_hero_ep/model.py"
+          }
+        ]
+      },
+      {
+        "name": "Input and final GatedNorm projections",
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "custom_matmuls",
+            "operations": [
+              {
+                "name": "outer_gate_down",
+                "m": 1,
+                "n": 128,
+                "k": 6144,
+                "batches_per_token": 2,
+                "backward_operands": 2
+              },
+              {
+                "name": "outer_gate_up",
+                "m": 1,
+                "n": 6144,
+                "k": 128,
+                "batches_per_token": 2,
+                "backward_operands": 2
+              }
+            ],
+            "source": "https://github.com/marin-community/marin/blob/12d8b6f09f96ad4f0277445765c1a00dbc81d5be/experiments/grug/moe_hero_ep/model.py"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://openathena.ai/blog/marin-535b-architecture/",
+      "https://github.com/marin-community/marin/blob/12d8b6f09f96ad4f0277445765c1a00dbc81d5be/experiments/grug/moe_hero_ep/model.py",
+      "https://github.com/marin-community/marin/blob/63af807dc27e1379cfdbb8f915cf182d519893a1/experiments/grug/moe_hero_ep/README.md"
+    ]
+  }
+}

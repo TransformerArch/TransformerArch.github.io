@@ -1,0 +1,102 @@
+{
+  "id": "kimik2",
+  "label": "Kimi K2",
+  "date": "2025-07-11",
+  "open_weights": true,
+  "scope": "Main pre-training only; later context-extension and post-training are excluded. 15.5T-token phase at 4K; later 400B annealing / 60B long-context phases are not added to this point.",
+  "model": {
+    "name": "kimik2",
+    "layers": [
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 64,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 7168,
+            "intermediate_size": 18432,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 60,
+        "modules": [
+          {
+            "kind": "mla",
+            "hidden_size": 7168,
+            "num_heads": 64,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 7168,
+            "expert_size": 2048,
+            "num_experts": 384,
+            "top_k": 8,
+            "shared_experts": 1,
+            "shared_expert_size": 2048
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2507.20534",
+      "https://huggingface.co/moonshotai/Kimi-K2-Base/blob/ce72df012259dcc55d945e890f815fe7ef69159c/config.json",
+      "https://arxiv.org/pdf/2507.20534#page=9"
+    ],
+    "scope": "Main pre-training only; later context-extension and post-training are excluded. 15.5T-token phase at 4K; later 400B annealing / 60B long-context phases are not added to this point."
+  },
+  "phases": [
+    {
+      "name": "Main pre-training",
+      "tokens": 15500000000000.0,
+      "sequence_length": 4096
+    }
+  ],
+  "estimate_kind": "estimate",
+  "parameters": {
+    "totalB": 1000,
+    "activeB": 32
+  },
+  "family_label": "Kimi K2",
+  "labs": [
+    "moonshot"
+  ],
+  "audit_cases": [
+    {
+      "name": "Main + later text stages",
+      "note": "Assumes the 400B anneal and 60B activation are additional to the 15.5T WSD run. Full-length causal attention at each listed length. The plotted point keeps the main stage only.",
+      "phases": [
+        {
+          "name": "Main pre-training",
+          "tokens": 15500000000000.0,
+          "sequence_length": 4096
+        },
+        {
+          "name": "4K anneal",
+          "tokens": 400000000000,
+          "sequence_length": 4096
+        },
+        {
+          "name": "32K activation",
+          "tokens": 60000000000,
+          "sequence_length": 32768
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "id": "pangu2pro",
+  "family_label": "openPangu 2.0 Pro",
+  "date": "2026-07-31",
+  "labs": [
+    "huawei"
+  ],
+  "open_weights": true,
+  "parameters": {
+    "totalB": 505,
+    "activeB": 18
+  },
+  "scope": "Main 34.4T curriculum only. Full causal MLA at future DSA positions, 512-token SWA elsewhere, 128 learned KV slots per query. Two four-stream mHC operations per layer. Assumes full-length examples. Excludes MTP, ModAttn convolutions and subsequent DSA replay (8B warm-up + 100B sparse).",
+  "model": {
+    "name": "pangu2pro",
+    "layers": [
+      {
+        "repeat": 1,
+        "modules": [
+          {
+            "kind": "mhc",
+            "hidden_size": 5120,
+            "streams": 4
+          },
+          {
+            "kind": "mla",
+            "hidden_size": 5120,
+            "num_heads": 64,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "sink_tokens": 128
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 5120,
+            "streams": 4
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 5120,
+            "intermediate_size": 16128,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 2,
+        "modules": [
+          {
+            "kind": "mhc",
+            "hidden_size": 5120,
+            "streams": 4
+          },
+          {
+            "kind": "mla",
+            "hidden_size": 5120,
+            "num_heads": 64,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "sink_tokens": 128,
+            "window": 512
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 5120,
+            "streams": 4
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 5120,
+            "intermediate_size": 16128,
+            "gated": true
+          }
+        ]
+      },
+      {
+        "repeat": 17,
+        "modules": [
+          {
+            "kind": "mhc",
+            "hidden_size": 5120,
+            "streams": 4
+          },
+          {
+            "kind": "mla",
+            "hidden_size": 5120,
+            "num_heads": 64,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "sink_tokens": 128
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 5120,
+            "streams": 4
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 1792,
+            "num_experts": 384,
+            "top_k": 8,
+            "shared_experts": 1,
+            "shared_expert_size": 1792
+          }
+        ]
+      },
+      {
+        "repeat": 30,
+        "modules": [
+          {
+            "kind": "mhc",
+            "hidden_size": 5120,
+            "streams": 4
+          },
+          {
+            "kind": "mla",
+            "hidden_size": 5120,
+            "num_heads": 64,
+            "qk_nope_dim": 128,
+            "qk_rope_dim": 64,
+            "value_dim": 128,
+            "kv_rank": 512,
+            "q_rank": 1536,
+            "sink_tokens": 128,
+            "window": 512
+          },
+          {
+            "kind": "mhc",
+            "hidden_size": 5120,
+            "streams": 4
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 5120,
+            "expert_size": 1792,
+            "num_experts": 384,
+            "top_k": 8,
+            "shared_experts": 1,
+            "shared_expert_size": 1792
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://www.huawei.com/cn/news/2026/7/openpangu",
+      "https://huggingface.co/openpangu/openPangu-2.0-Pro/blob/main/config.json",
+      "https://huggingface.co/openpangu/openPangu-2.0-Pro/resolve/main/openPangu-2.0%20Tech%20Report.pdf#page=3",
+      "https://huggingface.co/openpangu/openPangu-2.0-Pro/resolve/main/openPangu-2.0%20Tech%20Report.pdf#page=4",
+      "https://huggingface.co/openpangu/openPangu-2.0-Pro/resolve/main/openPangu-2.0%20Tech%20Report.pdf#page=6",
+      "https://huggingface.co/openpangu/openPangu-2.0-Pro/resolve/main/openPangu-2.0%20Tech%20Report.pdf#page=8",
+      "https://huggingface.co/openpangu/openPangu-2.0-Pro/resolve/main/openPangu-2.0%20Tech%20Report.pdf#page=9"
+    ],
+    "scope": "Main 34.4T curriculum only. Full causal MLA at future DSA positions, 512-token SWA elsewhere, 128 learned KV slots per query. Two four-stream mHC operations per layer. Assumes full-length examples. Excludes MTP, ModAttn convolutions and subsequent DSA replay (8B warm-up + 100B sparse)."
+  },
+  "phases": [
+    {
+      "name": "General",
+      "tokens": 25000000000000,
+      "sequence_length": 4096
+    },
+    {
+      "name": "Reasoning",
+      "tokens": 8000000000000,
+      "sequence_length": 8192
+    },
+    {
+      "name": "Anneal 32K",
+      "tokens": 800000000000,
+      "sequence_length": 32768
+    },
+    {
+      "name": "Anneal 128K",
+      "tokens": 400000000000,
+      "sequence_length": 131072
+    },
+    {
+      "name": "Anneal 512K",
+      "tokens": 200000000000,
+      "sequence_length": 524288
+    }
+  ]
+}

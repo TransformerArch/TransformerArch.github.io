@@ -1,0 +1,53 @@
+{
+  "id": "turing",
+  "label": "Turing-NLG",
+  "date": "2020-02-13",
+  "open_weights": false,
+  "scope": "Turing-NLG 17B. Price the 300k-step ZeRO comparison assuming Megatron’s 512 × 1,024 batch. The processed-token count is inferred from that recipe.",
+  "model": {
+    "name": "turing",
+    "layers": [
+      {
+        "repeat": 78,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4256,
+            "num_heads": 28,
+            "head_dim": 152
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 4256,
+            "intermediate_size": 17024,
+            "gated": false
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/1910.02054v3",
+      "https://www.microsoft.com/en-us/research/blog/turing-nlg-a-17-billion-parameter-language-model-by-microsoft/",
+      "https://arxiv.org/abs/1909.08053",
+      "https://www.deepspeed.ai/tutorials/megatron/",
+      "https://aiichironakano.github.io/cs596/Rajbhandari-ZeRO-SC20.pdf#page=14"
+    ],
+    "scope": "Turing-NLG 17B. Price the 300k-step ZeRO comparison assuming Megatron’s 512 × 1,024 batch. The processed-token count is inferred from that recipe."
+  },
+  "phases": [
+    {
+      "name": "Main pre-training",
+      "tokens": 157286400000,
+      "sequence_length": 1024
+    }
+  ],
+  "parameters": {
+    "totalB": 17,
+    "activeB": 17
+  },
+  "family_label": "Turing-NLG",
+  "labs": [
+    "microsoft"
+  ],
+  "estimate_kind": "conditional"
+}

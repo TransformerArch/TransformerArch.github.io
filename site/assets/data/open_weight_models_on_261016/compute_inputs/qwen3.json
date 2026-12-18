@@ -1,0 +1,51 @@
+{
+  "id": "qwen3",
+  "family_label": "Qwen 3",
+  "label": "Qwen 3",
+  "date": "2025-04-29",
+  "open_weights": true,
+  "parameters": {
+    "totalB": 235,
+    "activeB": 22
+  },
+  "scope": "Largest original Qwen3 checkpoint. Approximate S1 (30T) + S2 (5T) budget at 4,096 context. The report says over 30T for S1; rounded values are used. Excludes the hundreds-of-billions-token 32K stage because its exact token count is undisclosed. No shared experts.",
+  "model": {
+    "name": "Qwen 3",
+    "layers": [
+      {
+        "repeat": 94,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 4096,
+            "num_heads": 64,
+            "head_dim": 128,
+            "num_kv_heads": 4
+          },
+          {
+            "kind": "moe",
+            "hidden_size": 4096,
+            "expert_size": 1536,
+            "num_experts": 128,
+            "top_k": 8
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2505.09388",
+      "https://huggingface.co/Qwen/Qwen3-235B-A22B/blob/main/config.json"
+    ],
+    "scope": "Largest original Qwen3 checkpoint. Approximate S1 (30T) + S2 (5T) budget at 4,096 context. The report says over 30T for S1; rounded values are used. Excludes the hundreds-of-billions-token 32K stage because its exact token count is undisclosed. No shared experts."
+  },
+  "phases": [
+    {
+      "name": "Pre-training",
+      "tokens": 35000000000000.0,
+      "sequence_length": 4096
+    }
+  ],
+  "labs": [
+    "alibaba"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "phi2",
+  "family_label": "Phi-2",
+  "label": "Phi-2",
+  "date": "2023-12-12",
+  "open_weights": true,
+  "parameters": {
+    "totalB": 2.7,
+    "activeB": 2.7
+  },
+  "scope": "Largest dense member of the original Phi-2 family; disclosed pre-training token count and original context configuration. Post-training and 128K extension excluded. Family announcement date is used on the timeline.",
+  "model": {
+    "name": "Phi-2",
+    "layers": [
+      {
+        "repeat": 32,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 2560,
+            "num_heads": 32,
+            "head_dim": 80,
+            "num_kv_heads": 32
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 2560,
+            "intermediate_size": 10240,
+            "gated": false
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://huggingface.co/microsoft/phi-2",
+      "https://huggingface.co/microsoft/phi-2/blob/main/config.json"
+    ],
+    "scope": "Largest dense member of the original Phi-2 family; disclosed pre-training token count and original context configuration. Post-training and 128K extension excluded. Family announcement date is used on the timeline."
+  },
+  "phases": [
+    {
+      "name": "Pre-training",
+      "tokens": 1400000000000.0,
+      "sequence_length": 2048
+    }
+  ],
+  "labs": [
+    "microsoft"
+  ]
+}

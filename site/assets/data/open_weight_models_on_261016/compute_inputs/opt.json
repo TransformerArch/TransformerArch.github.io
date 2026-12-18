@@ -1,0 +1,50 @@
+{
+  "id": "opt",
+  "label": "OPT",
+  "date": "2022-05-02",
+  "open_weights": true,
+  "scope": "Nominal processed tokens and training sequence length; embedding/LM head excluded. No replay or post-training overhead.",
+  "model": {
+    "name": "opt",
+    "layers": [
+      {
+        "repeat": 96,
+        "modules": [
+          {
+            "kind": "attention",
+            "hidden_size": 12288,
+            "num_heads": 96,
+            "head_dim": 128
+          },
+          {
+            "kind": "mlp",
+            "hidden_size": 12288,
+            "intermediate_size": 49152,
+            "gated": false
+          }
+        ]
+      }
+    ],
+    "sources": [
+      "https://arxiv.org/abs/2205.01068",
+      "https://github.com/facebookresearch/metaseq",
+      "https://github.com/facebookresearch/metaseq/blob/main/projects/OPT/chronicles/final_update.md"
+    ],
+    "scope": "Nominal processed tokens and training sequence length; embedding/LM head excluded. No replay or post-training overhead."
+  },
+  "phases": [
+    {
+      "name": "Main pre-training",
+      "tokens": 300000000000.0,
+      "sequence_length": 2048
+    }
+  ],
+  "parameters": {
+    "totalB": 175,
+    "activeB": 175
+  },
+  "family_label": "OPT",
+  "labs": [
+    "meta"
+  ]
+}
