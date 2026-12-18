@@ -540,8 +540,6 @@
 .flow-pair h3{font-size:clamp(21px,1.8vw,29px);line-height:1.25;margin:0 0 12px;letter-spacing:-.025em}
 #flow-read-title{margin:20px 0 6px;font-size:18px;color:#233e55;line-height:1.4}
 #flow-layer-label{font:600 15px/1.45 system-ui,sans-serif;color:#42627c;margin:0 0 12px}
-#flow-intro p{font-size:clamp(16px,1.13vw,19px);line-height:1.52;margin:0 0 10px;color:#36495b}
-#flow-intro p:first-child{font-weight:550;color:var(--ink)}
 #flow-map{margin-top:18px}
 #flow-map .flow-outline{display:block;width:100%;max-width:580px;height:auto;margin:auto;font-family:system-ui,sans-serif}
 #flow-map .flow-box[role=button]{cursor:pointer;outline:none}
@@ -571,11 +569,7 @@ div.flow-store{cursor:default}
 .flow-cell:is(:hover,:focus-visible),.flow-store:is(button):hover{outline:2px solid #225d87}
 #atlas .outline-active .scene{padding:0 0 4px;background:none}
 #atlas .outline-active .scene .forward-pending{opacity:.8}
-#atlas .outline-active .notes-pane{display:flex;flex-direction:column;padding:20px 0 0;border-left:0;border-top:1px solid var(--line)}
-#atlas .outline-active .notes-pane>*{min-width:0}
-#atlas .outline-active .notes-heading{order:-2}
-#atlas .outline-active .general-notes.notes-first{order:-1}
-#atlas .outline-active .notes-columns{order:-1}
+#atlas .outline-active .notes-pane{padding:20px 0 0;border-left:0;border-top:1px solid var(--line)}
 #atlas .outline-active .model-notes{font-size:clamp(17px,1.18vw,21px);line-height:1.6}
 #atlas .outline-active .notes-pane h3{font-size:clamp(23px,1.85vw,29px)}
 @media(max-width:880px){

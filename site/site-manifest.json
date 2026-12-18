@@ -97,8 +97,8 @@
     "assets/images/open_weight_models_on_261016/model_architecture_statistics.js": "0ed0943d968be0a1e8b1438ab39c5f54e5e036b1adcd3fbb2315ab552c5fc738",
     "assets/images/open_weight_models_on_261016/model_compute_code.css": "7f3b374058e16ce42dd36e1a022924fd37236c2223036cc19723dbf174d176a0",
     "assets/images/open_weight_models_on_261016/model_compute_code.js": "3bd99e60bc44b38258d73d7e3a6fdd489b1f32cc347e2bda23a0d6a1dbbb5769",
-    "assets/images/open_weight_models_on_261016/model_evolution.css": "8ec167e35f6c1a4255af5c8e0b8be26c2f74e49115a501bdee1ea9a5597683b0",
-    "assets/images/open_weight_models_on_261016/model_evolution.js": "f8777b9eb31b7dcda45b917ce0c7d1e3243f2110754b9ffbb995262017db365a",
+    "assets/images/open_weight_models_on_261016/model_evolution.css": "0271dafcc48d58a39ca93ac5d0742762a6a78bf578d64fba5f6b3a61c18a417c",
+    "assets/images/open_weight_models_on_261016/model_evolution.js": "11789d02485fe886fe06d482b4e3bed789134b5800aa1c7860dc12e257ca13c7",
     "assets/images/open_weight_models_on_261016/model_evolution_compute.js": "8f8e73db8190333de71da18a9ebcee4ad6193e7727f74052f61b2e4857d41555",
     "assets/images/open_weight_models_on_261016/model_evolution_core.js": "69bf0b55b9e3db2811eaeeb708569df497b3076a41fc0b20175493dfd233dfe1",
     "assets/images/open_weight_models_on_261016/model_evolution_depth.js": "da49e69514a8d9a04fd0a45d15ddacb62d0b79724c125fe8644f9b8ceac40156",
@@ -126,6 +126,6 @@
     "assets/vendor/mathjax/tex-svg.js": "d4295dc33744836935c1399feece5159577b34c5c8ffb9f1c6324cd82e03a882",
     "build_model_flops.py": "3ef6d27d49d20fb2df0e38a501ab84d45839efdadab9f56d0f1e35abf7f18309",
     "flops_estimate.py": "b477feb8807a801eae45fab7afbfe5e47f878b12434563ad159a1af2c7588763",
-    "index.html": "fcfd467d4344dee2b560d261c4d24ed6390ecea74f1c65589d60f2cd02ef474e"
+    "index.html": "e82a4bde668546c5512af57da2b0d05b1b76192726fb9efeb07b68b0a4945216"
   }
 }

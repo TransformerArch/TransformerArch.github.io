@@ -407,7 +407,7 @@
     el('flow-full').setAttribute('aria-pressed',String(!outlineActive));
     el('model-explorer').classList.toggle('outline-active',outlineActive);
     el('flow-layer').hidden=el('flow-links').hidden=el('flow-summary').hidden=!outlineActive;
-    if(!outlineActive)for(const id of ['flow-map','flow-depth','flow-layers','flow-intro'])el(id).innerHTML='';
+    if(!outlineActive)for(const id of ['flow-map','flow-depth','flow-layers'])el(id).innerHTML='';
     el('flow-links').innerHTML=outlineActive?flowLinks[model.id].map(([view,label])=>`<button type="button" data-detail="${view}">${label} ↗</button>`).join(''):'';
     const notesOnly=!hasDetails(model.id);
     const comparison=el('stream-carry-example');
@@ -435,18 +435,7 @@
     el('rumor-alert').hidden=!model.rumor;
     el('rumor-alert').textContent=model.id==='gpt4'?'*rumor alert · architecture, model size and training tokens; chart-derived compute is labeled separately':'*rumor alert';
     const generalNotes=model.architectureNotes.filter(n=>n.category&&n.text==='notes').flatMap(n=>n.children||[]);
-    // Only lift opening prose. Nested sources and highlighted notes need the full list renderer.
-    let introCount=0;
-    if(outlineActive&&model.id!=='glm54'){
-      for(const note of generalNotes.slice(0,2)){
-        if(typeof note!=='string'||model.highlightNotes?.includes(note))break;
-        introCount++;
-      }
-    }
-    el('flow-intro').innerHTML=generalNotes.slice(0,introCount).map(text=>'<p>'+inlineNote(text)+'</p>').join('');
-    el('flow-intro').hidden=!introCount;
-    el('general-notes-section').classList.toggle('notes-first',!introCount);
-    const generalHTML=noteList(generalNotes.slice(introCount),new Set(model.highlightNotes || []));
+    const generalHTML=noteList(generalNotes,new Set(model.highlightNotes || []));
     el('general-notes-section').hidden=!generalHTML;
     el('general-notes').innerHTML=generalHTML;
     el('sources-heading').textContent=notesOnly?'Sources':'Sources & scope';
