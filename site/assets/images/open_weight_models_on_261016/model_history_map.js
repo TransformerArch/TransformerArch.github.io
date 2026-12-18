@@ -29,7 +29,7 @@
   // A paper, a shared technique and a person establish different relationships.
   // Only walk editor-reviewed paths. Never infer a new edge by transitivity.
   const kinds={foundation:'Transformer origin',family:'Family',design:'Design',transfer:'Checkpoint / teacher',
-    people:'Researchers',research:'Research',parallel:'Shared method',context:'Family context'};
+    people:'Researchers',research:'Research',parallel:'Shared method',context:'Family context',chronology:'Lab order'};
   const endpoints=e=>e.fromId+'>'+e.toId;
   const pair=(a,b)=>a+'>'+b;
   function trace(data,selected){
@@ -48,88 +48,117 @@
     }
     const related=new Set([...neighbors,...prior]);
     const ids=data.models.filter(m=>related.has(m.id)).sort((a,b)=>a.date.localeCompare(b.date)).map(m=>m.id);
-    return {ids,neighbors,direct,earlier,highlight:new Set([...direct,...earlier])};
+    const papers=(data.modulePapers||[]).filter(p=>p.models.includes(selected));
+    return {ids,neighbors,direct,earlier,papers,highlight:new Set([...direct,...earlier])};
   }
   const relationText=(edge,positions)=>{
     const name=id=>positions.get(id).model.label;
     return name(edge.fromId)+' · '+name(edge.toId)+' — '+kinds[edge.kind]+'. '+edge.note;
   };
 
-  // The compute inspector can still open technical articles omitted from the history.
-  function catalog(source){
-    const models=source.models.filter(m=>!m.historyHidden),visible=new Set(models.map(m=>m.id));
-    const edges=source.edges.filter(e=>visible.has(e.fromId)&&visible.has(e.toId));
-    return {...source,models,edges};
-  }
-  // Release order for the header is separate from the graph of influences.
-  // Keep series branches, but use the nearest numbered release across generations.
-  function lineage(data){
-    const index=new Map(data.models.map(m=>[m.id,{previous:[],next:[]}]));
-    const byId=new Map(data.models.map(m=>[m.id,m]));
-    function link(from,to,kind='series'){
-      if(!index.has(from)||!index.has(to))return;
-      if(index.get(from).next.some(t=>t.model.id===to))return;
-      index.get(from).next.push({model:byId.get(to),kind});
-      index.get(to).previous.push({model:byId.get(from),kind});
-    }
-    const nearer={glm5:'glm47'};
-    const branches=new Set(['qwen3next','glm4plus','glm53flash']);
-    for(const edge of data.edges){
-      if(edge.kind!=='family')continue;
-      const prior=nearer[edge.toId];
-      link(index.has(prior)?prior:edge.fromId,edge.toId,branches.has(edge.toId)?'branch':'series');
-    }
-    // Nearby releases that the history graph links by other kinds of evidence.
-    // For instance GLM-5.4 follows 5.3 in release order but uses the GLM-5 base.
-    for(const path of [
-      ['glm53','glm54'],['muse','museglimmer'],['mixtral','mistral1'],
-      ['pangualpha','pangusigma'],['pangualpha','pangupi','panguultra','pangu718'],
-      ['panguultra','pangupro','pangur','pangu2pro'],['kimi15','kimik2']
-    ])for(let i=1;i<path.length;i++)link(path[i-1],path[i]);
-    // Show the next main release before sparse/Flash side branches.
-    for(const {next} of index.values())next.sort((a,b)=>Number(a.kind==='branch')-Number(b.kind==='branch'));
-    // A new Meta flagship family, with no implication of checkpoint reuse.
-    for(const id of ['llama4','llama3'])link(id,'muse','flagship');
-    // Fine-tuned branches have a documented base. Preserve the base model's
-    // main successor in the header and keep all outgoing paths on the map.
-    for(const edge of data.edges){
-      if(edge.kind!=='transfer'||!['webgpt','instructgpt','r1','minimaxm1'].includes(edge.toId))continue;
-      const target=index.get(edge.toId);
-      if(target&&!target.previous.length&&index.has(edge.fromId)){
-        target.previous.push({model:byId.get(edge.fromId),kind:'base',note:edge.note});
+  // Chronology can cross families. Only fill a gap if there is no reviewed
+  // edge for this pair. Joint releases participate in both labs' sequences.
+  function labPairs(models){
+    const lanes=new Map(),pairs=new Map();
+    for(const m of models){
+      if(m.lab==='etc'||m.historyMilestone)continue;
+      for(const lab of m.jointLabs||[m.lab]){
+        if(!lanes.has(lab))lanes.set(lab,[]);
+        lanes.get(lab).push(m);
       }
     }
-    // Only use documented architectural predecessors for directions without
-    // a series link. Never infer descent from dates, shared people or a tag.
-    const designs=[
-      ['transformer','gpt1'],['transformer','gshard'],['transformer','lamda'],
-      ['gpt2','megatron'],['gpt2','gopher'],['gpt2','cpm1'],['megatron','turing'],
-      ['megatron','glm1'],['gpt3','opt'],['gpt3','gptneo'],['gptj','palm'],
-      ['gshard','switch'],['gshard','glam'],['gopher','chinchilla'],['palm','commandr'],
-      ['llama1','qwen1'],['llama1','mistral7b'],['llama2','dsv1']
-    ];
-    for(const [from,to] of designs){
-      const edge=data.edges.find(e=>e.fromId===from&&e.toId===to);
-      if(!edge||!index.has(from)||!index.has(to))continue;
-      const setIfEmpty=(list,id)=>{
-        if(!list.length)list.push({model:byId.get(id),kind:'design',note:edge.note});
-      };
-      setIfEmpty(index.get(to).previous,from);
-      setIfEmpty(index.get(from).next,to);
+    for(const lane of lanes.values()){
+      const dates=new Map();
+      for(const m of lane){
+        if(!dates.has(m.date))dates.set(m.date,[]);
+        dates.get(m.date).push(m);
+      }
+      let previous=[];
+      for(const date of [...dates.keys()].sort()){
+        const current=dates.get(date);
+        for(const a of previous)for(const b of current)pairs.set(pair(a.id,b.id),[a,b]);
+        previous=current;
+      }
+    }
+    return pairs;
+  }
+  function catalog(source){
+    const models=source.models.filter(m=>!m.historyHidden),visible=new Set(models.map(m=>m.id));
+    const pairs=labPairs(models);
+    const edges=source.edges.filter(e=>visible.has(e.fromId)&&visible.has(e.toId)).map(e=>{
+      if(!pairs.delete(endpoints(e)))return e;
+      return {...e,labOrder:true};
+    });
+    const release=m=>m.publicationLinks?.find(p=>p.date===m.date)?.url;
+    for(const [a,b] of pairs.values()){
+      if(!release(a)||!release(b))continue;
+      edges.push({fromId:a.id,toId:b.id,kind:'chronology',onFocus:true,labOrder:true,
+        source:release(a),also:[release(b)],
+        note:`${a.label} (${a.dateLabel}) and ${b.label} (${b.dateLabel}) are consecutive releases in this lab’s timeline. This link records dates only.`});
+    }
+    return {...source,models,edges};
+  }
+  // The header and both maps use the same source records. An architecture
+  // comparison, a teacher or adjacent dates alone cannot establish descent.
+  function lineage(data){
+    const index=new Map(data.models.map(m=>[m.id,{previous:[],next:[],labPrevious:[],labNext:[],bases:[]}]));
+    const byId=new Map(data.models.map(m=>[m.id,m]));
+    for(const e of data.edges){
+      const a=index.get(e.fromId),b=index.get(e.toId);
+      if(!a||!b)continue;
+      const kind=e.lineage||(e.kind==='family'?'series':null);
+      const distill=e.kind==='transfer'&&kind==='series';
+      const prev={model:byId.get(e.fromId),kind,note:e.note,badge:distill?'Teacher':''};
+      const next={model:byId.get(e.toId),kind,note:e.note,badge:distill?'Student':''};
+      if(e.labOrder){
+        a.labNext.push({...next,kind:'lab'});
+        b.labPrevious.push({...prev,kind:'lab'});
+      }
+      if(kind==='base')b.bases.push(prev);
+      else if(kind && kind!=='design'){
+        a.next.push(next);
+        b.previous.push(prev);
+      }
+    }
+    const order={series:0,flagship:1,branch:2,base:3};
+    for(const {previous,next,bases} of index.values()){
+      if(!previous.length)previous.push(...bases);
+      previous.sort((a,b)=>order[a.kind]-order[b.kind]||b.model.date.localeCompare(a.model.date));
+      next.sort((a,b)=>order[a.kind]-order[b.kind]||a.model.date.localeCompare(b.model.date));
+    }
+    for(const e of data.edges){
+      if(e.lineage!=='design')continue;
+      const a=index.get(e.fromId),b=index.get(e.toId);
+      if(!a||!b)continue;
+      if(b.previous.every(t=>t.kind==='design'))b.previous.push({model:byId.get(e.fromId),kind:'design',note:e.note});
+      if(a.next.every(t=>t.kind==='design'))a.next.push({model:byId.get(e.toId),kind:'design',note:e.note});
+    }
+    for(const {previous,next} of index.values()){
+      if(previous[0]?.kind==='design')previous.sort((a,b)=>b.model.date.localeCompare(a.model.date));
+      if(next[0]?.kind==='design')next.sort((a,b)=>a.model.date.localeCompare(b.model.date));
     }
     return index;
   }
   function lineageLinks(entry){
     if(!entry)return '';
     const side=(label,links)=>{
-      const html=links.map(({model,kind,note})=>{
-        const badge=({flagship:'Meta flagship',design:'Architecture',branch:'Branch',base:'Base model'})[kind]||'';
-        const reason=note||(kind==='flagship'?'Meta flagship transition across model families.':'Release order within the series.');
-        return `<a href="#/models/${esc(model.id)}/" data-lineage-model="${esc(model.id)}" title="${esc(reason)}">${esc(model.label)}${badge?' <small>'+badge+'</small>':''}</a>`;
+      const html=links.map(({model,kind,note,badge:hint})=>{
+        const tags={flagship:'Meta flagship',design:'Architecture',branch:'Branch',lab:model.dateLabel};
+        if(label!=='Base checkpoint')tags.base='Base model';
+        const badge=hint||tags[kind];
+        const reason=note||'Release order within the series.';
+        return `<a href="#/models/${esc(model.id)}/" data-lineage-model="${esc(model.id)}" title="${esc(reason)}">${esc(model.label)}${badge?' <small>'+esc(badge)+'</small>':''}</a>`;
       }).join('');
       return `<span><strong>${label}</strong> ${html||'<small title="No direct link recorded in this timeline">—</small>'}</span>`;
     };
-    return side('Predecessor',entry.previous)+side('Successor',entry.next);
+    const extra=(label,links,main)=>{
+      const additional=links.filter(l=>!main.some(m=>m.model.id===l.model.id));
+      return additional.length?side(label,additional):'';
+    };
+    return side('Predecessor',entry.previous)+side('Successor',entry.next)
+      +extra('Base checkpoint',entry.bases,entry.previous)
+      +extra('Previous in lab',entry.labPrevious,[...entry.previous,...entry.bases])
+      +extra('Next in lab',entry.labNext,entry.next);
   }
   function hasCoverage(m,profiles){
     if(m.historyHidden||m.selectable===false||m.detailMode==='notes')return false;
@@ -310,10 +339,12 @@
     }
   }
 
-  const path=(a,b)=>{
+  // Route a skipped release around the intervening dots. A straight line
+  // would make a branch look like a chain, e.g. V3 → R1 → V4.
+  const path=(a,b,offset=0)=>{
     // A curved edge still needs some height for releases sharing a date.
     const bend=a.x===b.x?(b.y-a.y)*.44:Math.max(9,(b.y-a.y)*.44);
-    return `M${a.x} ${a.y} C${a.x} ${a.y+bend} ${b.x} ${b.y-bend} ${b.x} ${b.y}`;
+    return `M${a.x} ${a.y} C${a.x-offset} ${a.y+bend} ${b.x-offset} ${b.y-bend} ${b.x} ${b.y}`;
   };
   function zoomHeading(region,width){
     const {id,label,count}=region;
@@ -330,9 +361,12 @@
     // Draw selected paths last so a crossing cannot cover their evidence style.
     const priority=e=>direct.includes(e)?2:highlight.has(e)?1:0;
     const edges=visibleEdges.sort((a,b)=>priority(a)-priority(b)).map(e=>{
-      const a=g.positions.get(e.fromId),b=g.positions.get(e.toId),d=path(a,b);
+      const a=g.positions.get(e.fromId),b=g.positions.get(e.toId);
+      const skip=a.x===b.x&&g.points.some(p=>p.x===a.x&&p.y>a.y&&p.y<b.y);
+      const offset=skip?Math.min(a.lab.width*.60,e.kind==='transfer'?22:15):0;
+      const d=path(a,b,offset);
       const x=old(a.id),y=old(b.id),cls=direct.includes(e)?' is-related':highlight.has(e)?' is-traced':'';
-      return `<path class="tree-link ${esc(e.kind)}${cls}" data-connection="${esc(e.fromId)} ${esc(e.toId)}" d="${d}"><title>${esc(relationText(e,g.positions))}</title>${x&&y?`<animate attributeName="d" from="${path(x,y)}" to="${d}" ${timing}/>`:''}</path>`;
+      return `<path class="tree-link ${esc(e.kind)}${cls}" data-connection="${esc(e.fromId)} ${esc(e.toId)}" d="${d}"><title>${esc(relationText(e,g.positions))}</title>${x&&y?`<animate attributeName="d" from="${path(x,y,offset)}" to="${d}" ${timing}/>`:''}</path>`;
     }).join('');
     const bands=g.regions.map(r=>{
       const title=r.width<143?(shortRegion[r.id]||r.label):r.label;

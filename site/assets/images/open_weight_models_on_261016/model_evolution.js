@@ -210,21 +210,48 @@
   const relationLabels=window.ModelHistoryMap.kinds;
   function renderTrace(model,trace){
     const name=id=>byId.get(id).label;
-    const jump=(id,label=name(id))=>`<button type="button" data-trace-model="${esc(id)}" title="Select ${esc(name(id))}">${esc(label)}</button>`;
+    const other=e=>e.toId===model.id?e.fromId:e.toId;
+    const jump=(id,label=name(id),hint='')=>`<button type="button" data-trace-model="${esc(id)}" title="${esc([name(id),byId.get(id).dateLabel,hint].filter(Boolean).join(' · '))}">${esc(label)}</button>`;
     const row=e=>{
-      const divider=['people','parallel','context'].includes(e.kind)?' · ':' → ';
+      const divider=['people','parallel','context','chronology'].includes(e.kind)?' · ':' → ';
       const refs=[e.source,...(e.also||[])].map((url,i)=>safeLink(url,'Source '+(i+1))).join(' ');
-      return `<li><div><span class="relation-kind ${e.kind}">${esc(relationLabels[e.kind])}</span> ${jump(e.fromId)}${divider}${jump(e.toId)}</div>${esc(e.note)} <span class="trace-refs">${refs}</span></li>`;
+      const badge=relationLabels[e.kind]+(e.originOf?' · '+e.originOf+' origin':'');
+      return `<li><div><span class="relation-kind ${e.kind}">${esc(badge)}</span> ${jump(e.fromId)}${divider}${jump(e.toId)}</div>${esc(e.note)} <span class="trace-refs">${refs}</span></li>`;
     };
     const short=window.ModelHistoryMap.compactName;
-    const origin=trace.direct.find(e=>e.originOf&&e.toId===model.id);
-    const lineage=origin?`<span>${esc(origin.originOf)} from</span>${jump(origin.fromId)}`:'';
-    const peers=trace.ids.filter(id=>id!==origin?.fromId).map(id=>jump(id,short(name(id)))).join('');
-    el('history-trace').innerHTML=`<strong>${esc(short(model.label))}</strong>${lineage}${peers?'<span>Related</span>'+peers:''}`;
+    const groups=new Map();
+    const chip=(key,id,hint='')=>{
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push(jump(id,short(name(id)),hint));
+    };
+    const direct=new Map(trace.direct.map(e=>[other(e),e]));
+    const focus=e=>{
+      if(e.originOf&&e.toId===model.id)return e.originOf+' from';
+      if(e.originOf&&e.kind!=='family')return e.originOf+' in';
+      if(e.kind==='transfer')return e.toId===model.id?'Base / teacher':'Derived models';
+      if(e.kind==='family'||['series','branch','flagship'].includes(e.lineage))return 'Series';
+      if(e.kind==='chronology')return 'Lab order';
+      if(e.kind==='parallel')return 'Shared method';
+      if(e.kind==='design')return e.toId===model.id?'Earlier designs':'Later designs';
+      return relationLabels[e.kind];
+    };
+    for(const id of trace.ids){
+      const e=direct.get(id);
+      chip(e?focus(e):'Earlier paths',id,e?.note);
+    }
+    const priority=['Series','Lab order','Base / teacher','Derived models','Earlier designs','Later designs',
+      'Shared method',relationLabels.foundation,relationLabels.research,relationLabels.context,relationLabels.people,'Earlier paths'];
+    const rank=k=>k.endsWith(' from')?-1:k.endsWith(' in')?1.5:priority.indexOf(k);
+    const sorted=[...groups.keys()].sort((a,b)=>rank(a)-rank(b));
+    const chips=sorted.map(k=>`<span>${esc(k)}</span>${groups.get(k).join('')}`).join('');
+    el('history-trace').innerHTML=`<strong>${esc(short(model.label))}</strong>${chips}`;
     el('history-trace').scrollLeft=0;
     el('history-evidence-label').textContent='Why connected? ('+(trace.direct.length+trace.earlier.length)+')';
-    const direct=origin?[origin,...trace.direct.filter(e=>e!==origin)]:trace.direct;
-    el('edge-note').innerHTML=`<ul>${direct.map(row).join('')}</ul>`+
+    const ordered=[...direct.values()];
+    ordered.sort((a,b)=>rank(focus(a))-rank(focus(b)));
+    const papers=trace.papers.map(p=>safeLink(p.url,p.label)).join('');
+    el('edge-note').innerHTML=`<ul>${ordered.map(row).join('')}</ul>`+
+      (papers?`<h4>Module papers</h4><div class="module-papers">${papers}</div>`:'')+
       (trace.earlier.length?`<h4>Earlier connections</h4><ul>${trace.earlier.map(row).join('')}</ul>`:'');
   }
   function renderHistory() {
@@ -245,11 +272,14 @@
       const p=layout.positions[m.id],column=layout.columns.find(c=>c.id===id);
       return `<path class="collaboration-link" d="M ${column.x+layout.dotOffset} ${p.dotY-24} Q ${column.x+layout.dotOffset} ${p.dotY} ${p.dotX} ${p.dotY}" style="stroke:${labs.get(id).color}"><title>${esc(labLabel(m)+' · joint work')}</title></path>`;
     })).join('');
+    const dots=Object.values(layout.positions);
     edgeSvg.innerHTML = jointLinks + data.edges.map((edge,i) => {
       const a=layout.positions[edge.fromId],b=layout.positions[edge.toId];
       const ax=a.dotX,ay=a.dotY+10,bx=b.dotX,by=b.dotY-10;
       const bend=Math.max(20,(by-ay)*.4);
-      return `<path class="history-edge ${esc(edge.kind)}${edge.onFocus?' on-focus':''}" data-edge="${i}" d="M ${ax} ${ay} C ${ax} ${ay+bend}, ${bx} ${by-bend}, ${bx} ${by}"><title>${esc(relationLabels[edge.kind]+': '+edge.note)}</title></path>`;
+      const skip=ax===bx&&dots.some(p=>p.dotX===ax&&p.dotY>ay&&p.dotY<by);
+      const offset=skip?(edge.kind==='transfer'?25:18):0;
+      return `<path class="history-edge ${esc(edge.kind)}${edge.onFocus?' on-focus':''}" data-edge="${i}" d="M ${ax} ${ay} C ${ax-offset} ${ay+bend}, ${bx-offset} ${by-bend}, ${bx} ${by}"><title>${esc(relationLabels[edge.kind]+': '+edge.note)}</title></path>`;
     }).join('');
     el('history-nodes').innerHTML = data.models.map(model => {
       const p = layout.positions[model.id];

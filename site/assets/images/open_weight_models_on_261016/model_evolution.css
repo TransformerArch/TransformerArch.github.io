@@ -588,7 +588,7 @@ div.flow-store{cursor:default}
 /* Connections are ordered by date. Only explicitly reviewed paths are highlighted. */
 .history-connections{margin:0 0 12px;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;font-size:13px;line-height:1.45}
 #history-trace{display:flex;align-items:center;flex-wrap:wrap;gap:5px 6px;flex:1 1 460px}
-#history-trace span{color:var(--muted);margin:0 2px}
+#history-trace span{color:var(--muted);margin:0 2px;white-space:nowrap}
 #history-trace strong{font-size:14px;margin-right:4px}
 #history-trace button,#edge-note button{background:transparent;color:#225c86;line-height:1.4;font:inherit}
 #history-trace button{border:1px solid #cbdbe7;border-radius:5px;padding:4px 7px;white-space:nowrap}
@@ -612,6 +612,10 @@ div.flow-store{cursor:default}
 .tree-link.parallel,.history-edge.parallel{stroke:#137c80;stroke-dasharray:2 4}
 .line-sample.parallel{border-top:2px dotted #137c80}
 .relation-kind.parallel{color:#106f71}
+.tree-link.chronology,.history-edge.chronology{stroke:#697d92;stroke-dasharray:1 4;stroke-linecap:round}
+.line-sample.chronology{border-top:2px dotted #697d92}
+#edge-note .module-papers{display:flex;flex-wrap:wrap;gap:4px 16px}
+#edge-note .module-papers a{font-weight:600;color:#205585;text-underline-offset:3px}
 .tree-link.transfer.is-related{stroke:#287247}
 .tree-point.is-neighbor .tree-ring{stroke:#628dac;stroke-width:1.15}
 .tree-point.is-neighbor:hover .tree-ring,.tree-point.is-neighbor:focus-visible .tree-ring{stroke:#155992;stroke-width:1.8}

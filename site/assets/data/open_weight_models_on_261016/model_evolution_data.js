@@ -5889,7 +5889,8 @@
       ],
       "trainingHighlightNotes": [
         "`Adafactor for models above 1B parameters because of memory constraints`"
-      ]
+      ],
+      "historyMilestone": true
     },
     {
       "id": "turing",
@@ -39856,35 +39857,50 @@
       "source": "https://arxiv.org/abs/2006.16668",
       "also": [
         "https://arxiv.org/abs/1706.03762"
-      ]
+      ],
+      "lineage": "design"
     },
     {
       "fromId": "transformer",
       "toId": "gpt1",
       "kind": "foundation",
       "note": "GPT-1 adapts the Transformer decoder for generative pre-training.",
-      "source": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf"
+      "source": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+      "lineage": "design"
     },
     {
       "fromId": "gpt2",
       "toId": "gpt3",
       "kind": "family",
-      "note": "GPT-3 retains the GPT-2 pre-norm design and alternates dense attention with locally banded sparse attention.",
-      "source": "https://arxiv.org/abs/2005.14165"
+      "note": "GPT-3 retains GPT-2’s prenorm decoder and alternates full and locally banded attention. It cites Sparse Transformers for this attention pattern.",
+      "source": "https://arxiv.org/pdf/2005.14165#page=8",
+      "also": [
+        "https://arxiv.org/abs/1904.10509",
+        "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+        "https://arxiv.org/abs/2005.14165"
+      ]
     },
     {
       "fromId": "llama1",
       "toId": "llama2",
       "kind": "family",
-      "note": "Successive releases in the same model family; no checkpoint inheritance or identical architecture implied.",
-      "source": "https://arxiv.org/abs/2307.09288"
+      "note": "Llama 2 retains the LLaMA block, doubles the context length to 4,096 and adds grouped-query attention in its larger variants, including 70B.",
+      "source": "https://arxiv.org/abs/2307.09288",
+      "also": [
+        "https://arxiv.org/abs/2305.13245",
+        "https://arxiv.org/abs/2302.13971"
+      ]
     },
     {
       "fromId": "llama2",
       "toId": "llama3",
       "kind": "family",
-      "note": "Successive releases in the same model family; no checkpoint inheritance or identical architecture implied.",
-      "source": "https://arxiv.org/abs/2407.21783"
+      "note": "Llama 3 keeps the Llama 2 decoder design and uses eight KV heads across its text models. Its document mask prevents attention across document boundaries during pre-training.",
+      "source": "https://arxiv.org/pdf/2407.21783#page=6",
+      "also": [
+        "https://arxiv.org/abs/2307.09288",
+        "https://ai.meta.com/blog/meta-llama-3/"
+      ]
     },
     {
       "fromId": "dsv2",
@@ -39894,7 +39910,8 @@
       "source": "https://arxiv.org/abs/2412.19437",
       "also": [
         "https://arxiv.org/abs/2405.04434"
-      ]
+      ],
+      "originOf": "MLA"
     },
     {
       "fromId": "dsv3",
@@ -39904,7 +39921,8 @@
       "source": "https://arxiv.org/abs/2501.12948",
       "also": [
         "https://arxiv.org/abs/2412.19437"
-      ]
+      ],
+      "lineage": "base"
     },
     {
       "fromId": "kimik2",
@@ -39913,43 +39931,58 @@
       "note": "K2 uses MLA with fine-grained routed experts. K3 interleaves KDA and gated MLA, adds block attention residuals and routes through a smaller latent space.",
       "source": "https://arxiv.org/abs/2607.24653",
       "also": [
-        "https://arxiv.org/abs/2507.20534"
+        "https://arxiv.org/abs/2507.20534",
+        "https://platform.kimi.ai/blog/posts/changelog",
+        "https://www.kimi.ai/blog/kimi-k3"
       ]
     },
     {
       "fromId": "gemini1",
       "toId": "gemini15",
       "kind": "family",
-      "note": "Successive releases in the same model family; no checkpoint inheritance or identical architecture implied.",
-      "source": "https://arxiv.org/abs/2403.05530"
+      "note": "Gemini 1.5 Pro extends multimodal context and discloses a sparse MoE. Google did not publish a block-by-block comparison with Gemini 1.0.",
+      "source": "https://arxiv.org/abs/2403.05530",
+      "also": [
+        "https://arxiv.org/abs/2312.11805",
+        "https://blog.google/innovation-and-ai/technology/ai/google-gemini-ai/",
+        "https://blog.google/innovation-and-ai/products/google-gemini-next-generation-model-february-2024/"
+      ]
     },
     {
       "fromId": "gemini15",
       "toId": "gemini2",
       "kind": "family",
       "note": "Successive releases in the same model family; no checkpoint inheritance or identical architecture implied.",
-      "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/google-gemini-ai-update-december-2024/"
+      "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/google-gemini-ai-update-december-2024/",
+      "also": [
+        "https://blog.google/innovation-and-ai/products/google-gemini-next-generation-model-february-2024/"
+      ]
     },
     {
       "fromId": "gemini2",
       "toId": "gemini3",
       "kind": "family",
       "note": "Successive releases in the same model family; no checkpoint inheritance or identical architecture implied.",
-      "source": "https://blog.google/products-and-platforms/products/gemini/gemini-3/"
+      "source": "https://blog.google/products-and-platforms/products/gemini/gemini-3/",
+      "also": [
+        "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/google-gemini-ai-update-december-2024/"
+      ]
     },
     {
       "fromId": "gpt2",
       "toId": "megatron",
       "kind": "design",
       "note": "Megatron-LM applies model parallelism to a GPT-2-based architecture.",
-      "source": "https://arxiv.org/abs/1909.08053"
+      "source": "https://arxiv.org/abs/1909.08053",
+      "lineage": "design"
     },
     {
       "fromId": "gpt2",
       "toId": "gopher",
       "kind": "design",
       "note": "Gopher changes normalization and positional encoding relative to GPT-2.",
-      "source": "https://arxiv.org/abs/2112.11446"
+      "source": "https://arxiv.org/abs/2112.11446",
+      "lineage": "design"
     },
     {
       "fromId": "gpt2",
@@ -39966,7 +39999,8 @@
       "source": "https://arxiv.org/abs/2112.09332",
       "also": [
         "https://arxiv.org/abs/2005.14165"
-      ]
+      ],
+      "lineage": "base"
     },
     {
       "fromId": "gpt3",
@@ -39976,49 +40010,74 @@
       "source": "https://arxiv.org/abs/2203.02155",
       "also": [
         "https://arxiv.org/abs/2005.14165"
-      ]
+      ],
+      "lineage": "base"
     },
     {
       "fromId": "palm",
       "toId": "llama1",
       "kind": "design",
-      "note": "LLaMA cites the SwiGLU choice in PaLM.",
-      "source": "https://arxiv.org/abs/2302.13971"
+      "note": "LLaMA cites PaLM for its choice of SwiGLU. At a fixed FFN budget, the extra gate reduces the intermediate width from 4d to roughly 8d/3.",
+      "source": "https://arxiv.org/pdf/2302.13971#page=3",
+      "also": [
+        "https://arxiv.org/pdf/2204.02311#page=5",
+        "https://arxiv.org/abs/2002.05202"
+      ],
+      "lineage": "design"
     },
     {
       "fromId": "gpt3",
       "toId": "llama1",
       "kind": "design",
-      "note": "LLaMA cites pre-normalization in GPT-3.",
-      "source": "https://arxiv.org/abs/2302.13971"
+      "note": "LLaMA cites GPT-3 for prenorm. It uses rmsnorm in place of LayerNorm before each residual branch.",
+      "source": "https://arxiv.org/pdf/2302.13971#page=3",
+      "also": [
+        "https://arxiv.org/pdf/2005.14165#page=8",
+        "https://arxiv.org/abs/1910.07467"
+      ],
+      "lineage": "design"
     },
     {
       "fromId": "dsv3",
       "toId": "kimik2",
       "kind": "design",
-      "note": "Kimi K2 §2.3 states that its design is similar to DeepSeek-V3.",
-      "source": "https://arxiv.org/html/2507.20534v1#S2.SS3"
+      "note": "Kimi K2 explicitly follows DeepSeek-V3’s MLA and sparse MoE design. It raises the routed expert count from 256 to 384 and reduces attention heads from 128 to 64.",
+      "source": "https://arxiv.org/pdf/2507.20534#page=6"
     },
     {
       "fromId": "mistral1",
       "toId": "mistral2",
       "kind": "family",
       "note": "Successive releases in the Mistral Large family; this does not imply identical architectures.",
-      "source": "https://mistral.ai/news/mistral-large-2407/"
+      "source": "https://mistral.ai/news/mistral-large-2407/",
+      "also": [
+        "https://mistral.ai/news/mistral-large/"
+      ]
     },
     {
       "fromId": "mistral2",
       "toId": "mistral3",
       "kind": "family",
-      "note": "Successive releases in the Mistral Large family; this does not imply identical architectures.",
-      "source": "https://mistral.ai/news/mistral-3/"
+      "note": "The 123B Mistral Large 2 precedes Large 3, a sparse 675B model with 41B active parameters per token.",
+      "source": "https://mistral.ai/news/mistral-3/",
+      "also": [
+        "https://huggingface.co/mistralai/Mistral-Large-Instruct-2407",
+        "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512",
+        "https://mistral.ai/news/mistral-large-2407/"
+      ]
     },
     {
       "fromId": "mistral3",
       "toId": "mistral4",
       "kind": "family",
-      "note": "Successive releases in the Mistral Large family; this does not imply identical architectures.",
-      "source": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/assets/technical_report.pdf"
+      "note": "Mistral scales its flagship MoE from 675B total and 41B active parameters to about 1T total and 52B active. Large 4 uses MLA with a sparse indexer.",
+      "source": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
+      "also": [
+        "https://mistral.ai/news/mistral-3",
+        "https://huggingface.co/blog/mistral-large4",
+        "https://mistral.ai/news/mistral-3/",
+        "https://mistral.ai/news/mistral-large-4/"
+      ]
     },
     {
       "fromId": "gshard",
@@ -40028,56 +40087,82 @@
       "source": "https://arxiv.org/abs/2101.03961",
       "also": [
         "https://arxiv.org/abs/2006.16668"
-      ]
+      ],
+      "lineage": "design"
     },
     {
       "fromId": "gshard",
       "toId": "mixtral",
       "kind": "design",
-      "note": "Mixtral §2.1 compares its MoE design with GShard.",
-      "source": "https://arxiv.org/abs/2401.04088"
+      "note": "Mixtral §2.1 compares its top-2 router with GShard. Mixtral takes the two highest scores in every FFN. GShard replaces alternating FFNs and samples whether to dispatch to the second expert.",
+      "source": "https://arxiv.org/pdf/2401.04088#page=3",
+      "also": [
+        "https://arxiv.org/pdf/2006.16668#page=6",
+        "https://arxiv.org/abs/1701.06538"
+      ]
     },
     {
       "fromId": "mistral7b",
       "toId": "mixtral",
       "kind": "family",
       "note": "Mixtral follows Mistral 7B with MoE FFNs and full-context attention.",
-      "source": "https://arxiv.org/abs/2401.04088"
+      "source": "https://arxiv.org/abs/2401.04088",
+      "also": [
+        "https://mistral.ai/news/announcing-mistral-7b/",
+        "https://mistral.ai/news/mixtral-of-experts/"
+      ]
     },
     {
       "fromId": "gpt3",
       "toId": "gpt4",
       "kind": "family",
-      "note": "Successive releases in the same model family; no checkpoint inheritance or identical architecture implied.",
-      "source": "https://arxiv.org/abs/2303.08774"
+      "note": "GPT-4 adds image input and emphasizes predictable scaling. Its technical report leaves the internal block design undisclosed.",
+      "source": "https://arxiv.org/abs/2303.08774",
+      "also": [
+        "https://arxiv.org/abs/2005.14165"
+      ]
     },
     {
       "fromId": "gpt4",
       "toId": "gpt4o",
       "kind": "family",
-      "note": "Successive releases in the same model family; no checkpoint inheritance or identical architecture implied.",
-      "source": "https://openai.com/index/hello-gpt-4o/"
+      "note": "GPT-4o trains one end-to-end network across text, vision and audio. OpenAI does not specify the layer-level changes from GPT-4.",
+      "source": "https://openai.com/index/hello-gpt-4o/",
+      "also": [
+        "https://arxiv.org/abs/2303.08774"
+      ]
     },
     {
       "fromId": "gpt4o",
       "toId": "gpt5",
       "kind": "family",
       "note": "Successive releases in the same model family; no checkpoint inheritance or identical architecture implied.",
-      "source": "https://openai.com/index/introducing-gpt-5/"
+      "source": "https://openai.com/index/introducing-gpt-5/",
+      "also": [
+        "https://openai.com/index/hello-gpt-4o/"
+      ]
     },
     {
       "fromId": "gpt5",
       "toId": "gpt6",
       "kind": "family",
       "note": "Successive releases in the same model family; no checkpoint inheritance or identical architecture implied.",
-      "source": "https://openai.com/index/gpt-6-astra/"
+      "source": "https://openai.com/index/gpt-6-astra/",
+      "also": [
+        "https://openai.com/index/introducing-gpt-5/"
+      ]
     },
     {
       "fromId": "llama3",
       "toId": "llama4",
       "kind": "family",
-      "note": "Successive releases in the same model family; no checkpoint inheritance or identical architecture implied.",
-      "source": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/"
+      "note": "The Llama 3 405B text decoder uses dense FFNs. Llama 4 Maverick adds native multimodality, alternating dense and sparse FFNs and interleaved RoPE and NoPE.",
+      "source": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+      "also": [
+        "https://arxiv.org/abs/2407.21783",
+        "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct/blob/main/config.json",
+        "https://ai.meta.com/blog/meta-llama-3/"
+      ]
     },
     {
       "fromId": "dsv1",
@@ -40086,7 +40171,8 @@
       "note": "V2 pairs compressed latent KV with fine-grained shared and routed experts. The original DeepSeek LLM release used dense feed-forward blocks.",
       "source": "https://arxiv.org/abs/2405.04434",
       "also": [
-        "https://arxiv.org/abs/2401.02954"
+        "https://arxiv.org/abs/2401.02954",
+        "https://huggingface.co/deepseek-ai/deepseek-llm-67b-base"
       ]
     },
     {
@@ -40096,7 +40182,8 @@
       "note": "V4 combines compressed sparse attention with multiple residual streams. These are changes from the MLA stack in the original V3.",
       "source": "https://arxiv.org/abs/2606.19348",
       "also": [
-        "https://arxiv.org/abs/2412.19437"
+        "https://arxiv.org/abs/2412.19437",
+        "https://api-docs.deepseek.com/news/news260424/"
       ]
     },
     {
@@ -40106,7 +40193,8 @@
       "note": "V4.1 Flash updates V4’s compression and residual paths with CSA2 and single-pass mHC, and adds conditional memory with Engram.",
       "source": "https://arxiv.org/abs/2609.19969",
       "also": [
-        "https://arxiv.org/abs/2606.19348"
+        "https://arxiv.org/abs/2606.19348",
+        "https://api-docs.deepseek.com/news/news260424/"
       ]
     },
     {
@@ -40116,22 +40204,33 @@
       "note": "MAI-Base-2 changes the KV head count between global and local attention and brings back a shared expert alongside seven selected experts.",
       "source": "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf?v=2#page=2",
       "also": [
-        "https://microsoft.ai/pdf/mai-thinking-1.pdf"
+        "https://microsoft.ai/pdf/mai-thinking-1.pdf",
+        "https://microsoft.ai/news/introducing-mai-thinking-1/",
+        "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/"
       ]
     },
     {
       "fromId": "llama2",
       "toId": "dsv1",
       "kind": "design",
-      "note": "DeepSeek LLM §2.2 explicitly follows the LLaMA architecture.",
-      "source": "https://arxiv.org/abs/2401.02954"
+      "note": "DeepSeek LLM credits the LLaMA family for its block design and Ainslie et al. for GQA. The 67B model uses 64 query heads and 8 KV heads across 95 layers.",
+      "source": "https://arxiv.org/pdf/2401.02954#page=5",
+      "also": [
+        "https://arxiv.org/abs/2307.09288",
+        "https://arxiv.org/abs/2305.13245"
+      ],
+      "lineage": "design"
     },
     {
       "fromId": "claude1",
       "toId": "claude2",
       "kind": "family",
-      "note": "Claude 2 extended input length to 100K tokens. The launch gives context length without disclosing an attention layout.",
-      "source": "https://www.anthropic.com/news/claude-2"
+      "note": "Claude 2 accepted up to 100K input tokens at launch in July 2023. Anthropic had already offered a 100K context window for Claude in May.",
+      "source": "https://www.anthropic.com/news/claude-2",
+      "also": [
+        "https://www.anthropic.com/news/100k-context-windows",
+        "https://www.anthropic.com/news/introducing-claude"
+      ]
     },
     {
       "fromId": "claude2",
@@ -40140,7 +40239,8 @@
       "note": "Anthropic introduced three Claude 3 sizes, Haiku, Sonnet and Opus. Its public interpretability study examines Sonnet.",
       "source": "https://www.anthropic.com/news/claude-3-family",
       "also": [
-        "https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html"
+        "https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html",
+        "https://www.anthropic.com/news/claude-2"
       ]
     },
     {
@@ -40148,91 +40248,141 @@
       "toId": "claude4",
       "kind": "family",
       "note": "Claude Opus 4 and Sonnet 4 offer quick responses and extended thinking. The release describes these modes without specifying internal routing.",
-      "source": "https://www.anthropic.com/news/claude-4"
+      "source": "https://www.anthropic.com/news/claude-4",
+      "also": [
+        "https://www.anthropic.com/news/claude-3-family"
+      ]
     },
     {
       "fromId": "claude4",
       "toId": "claude5",
       "kind": "family",
       "note": "The next numbered family shown here includes Fable 5 and Mythos 5. Anthropic describes the two as deployments of the same underlying model.",
-      "source": "https://www.anthropic.com/news/claude-fable-5-mythos-5"
+      "source": "https://www.anthropic.com/news/claude-fable-5-mythos-5",
+      "also": [
+        "https://www.anthropic.com/news/claude-4"
+      ]
     },
     {
       "fromId": "grok1",
       "toId": "grok2",
       "kind": "family",
-      "note": "Successive releases in the same model family; no checkpoint inheritance or identical architecture implied.",
-      "source": "https://x.ai/news/grok-2"
+      "note": "Both select two of eight experts. Grok-2 adds a dense FFN alongside the routed path and normalizes their combined output before residual addition.",
+      "source": "https://x.ai/news/grok-2",
+      "also": [
+        "https://x.ai/news/grok-os",
+        "https://huggingface.co/xai-org/grok-2",
+        "https://github.com/sgl-project/sglang/blob/937233929aff0759384ed0788a3368e9c8102860/python/sglang/srt/models/grok.py",
+        "https://x.ai/news/grok"
+      ]
     },
     {
       "fromId": "gemini3",
       "toId": "gemini4",
       "kind": "family",
       "note": "Successive releases in the same model family; no checkpoint inheritance or identical architecture implied.",
-      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/"
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
+      "also": [
+        "https://blog.google/products-and-platforms/products/gemini/gemini-3/"
+      ]
     },
     {
       "fromId": "inkling1",
       "toId": "inkling2",
       "kind": "family",
-      "note": "Successive releases in the same model family; no checkpoint inheritance or identical architecture implied.",
-      "source": "https://huggingface.co/thinkingmachines/Inkling-2-Small"
+      "note": "Inkling 1 applies per-head Q/K rmsnorm. Inkling 2 Small caps Q and K by L2 norm, learning a channelwise scale on Q before clipping.",
+      "source": "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/inkling2/modeling_inkling2.py#L516-L573",
+      "also": [
+        "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/inkling/modeling_inkling.py#L199-L240",
+        "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/inkling2/modeling_inkling2.py#L149-L160",
+        "https://thinkingmachines.ai/news/introducing-inkling/",
+        "https://thinkingmachines.ai/news/inkling-2-small/"
+      ]
     },
     {
       "fromId": "gpt3",
       "toId": "opt",
       "kind": "design",
       "note": "OPT §2.1 follows GPT-3 model sizes and hyperparameters; this is design influence, not checkpoint lineage.",
-      "source": "https://arxiv.org/abs/2205.01068"
+      "source": "https://arxiv.org/abs/2205.01068",
+      "lineage": "design"
     },
     {
       "fromId": "gpt3",
       "toId": "gptneo",
       "kind": "design",
-      "note": "GPT-style architectural influence; not checkpoint lineage.",
-      "source": "https://github.com/EleutherAI/gpt-neo"
+      "note": "GPT-Neo implements a GPT-3-style decoder. Its 2.7B configuration alternates global and local attention across 32 layers.",
+      "source": "https://github.com/EleutherAI/gpt-neo",
+      "also": [
+        "https://huggingface.co/EleutherAI/gpt-neo-2.7B/blob/main/config.json",
+        "https://arxiv.org/pdf/2005.14165#page=8",
+        "https://arxiv.org/abs/1904.10509"
+      ],
+      "lineage": "design"
     },
     {
       "fromId": "gpt3",
       "toId": "gptj",
       "kind": "design",
-      "note": "GPT-style architectural influence; not checkpoint lineage.",
-      "source": "https://arankomatsuzaki.wordpress.com/2021/06/04/gpt-j/"
+      "note": "GPT-J takes GPT-3 6.7B as its reference, doubles the attention head width to 256 and runs attention and the MLP in parallel.",
+      "source": "https://arankomatsuzaki.wordpress.com/2021/06/04/gpt-j/",
+      "also": [
+        "https://arxiv.org/pdf/2005.14165#page=8"
+      ]
     },
     {
       "fromId": "gpt1",
       "toId": "gpt2",
       "kind": "family",
-      "note": "GPT-2 keeps autoregressive decoder pre-training and moves normalization to the inputs of the residual branches.",
-      "source": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf"
+      "note": "GPT-2 moves normalization to the inputs of residual branches. Noam Shazeer had already enabled prenorm in Tensor2Tensor in 2017.",
+      "source": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+      "also": [
+        "https://github.com/tensorflow/tensor2tensor/commit/f5c9b17e617ea9179b7d84d36b1e8162cb369f25",
+        "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf"
+      ]
     },
     {
       "fromId": "qwen1",
       "toId": "qwen2",
       "kind": "family",
-      "note": "Qwen major-generation timeline; intermediate releases omitted. No checkpoint inheritance implied.",
-      "source": "https://qwenlm.github.io/blog/qwen2/"
+      "note": "Qwen2 extends grouped-query attention across model sizes. The Qwen2-72B configuration uses full-context attention.",
+      "source": "https://qwenlm.github.io/blog/qwen2/",
+      "also": [
+        "https://github.com/QwenLM/Qwen#news",
+        "https://arxiv.org/abs/2407.10671",
+        "https://huggingface.co/Qwen/Qwen2-72B/blob/main/config.json"
+      ]
     },
     {
       "fromId": "qwen2",
       "toId": "qwen3",
       "kind": "family",
-      "note": "Qwen major-generation timeline; intermediate releases omitted. No checkpoint inheritance implied.",
-      "source": "https://qwenlm.github.io/blog/qwen3/"
+      "note": "Qwen3 drops QKV biases and adds QK normalization. Its MoE models route to eight of 128 experts and omit the shared path used in Qwen2.5-MoE.",
+      "source": "https://arxiv.org/pdf/2505.09388#page=3",
+      "also": [
+        "https://qwenlm.github.io/blog/qwen2/",
+        "https://qwenlm.github.io/blog/qwen3/"
+      ]
     },
     {
       "fromId": "qwen3",
       "toId": "qwen4max",
       "kind": "family",
-      "note": "Qwen major-generation timeline; intermediate releases omitted. No checkpoint inheritance implied.",
-      "source": "https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max?_p_lc=1"
+      "note": "Qwen4-Max follows Qwen3 in the main series. Its hybrid attention schedule also connects it to Qwen3-Next. It adds four gated residual branches and an N-gram lookup at layer 2.",
+      "source": "https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max?_p_lc=1",
+      "also": [
+        "https://arxiv.org/abs/2505.09388",
+        "https://qwen.ai/blog?id=qwen4-max",
+        "https://qwenlm.github.io/blog/qwen3/"
+      ]
     },
     {
       "fromId": "megatron",
       "toId": "turing",
       "kind": "design",
       "note": "Turing-NLG uses Megatron with DeepSpeed / ZeRO; this does not imply checkpoint reuse.",
-      "source": "https://www.microsoft.com/en-us/research/blog/turing-nlg-a-17-billion-parameter-language-model-by-microsoft/"
+      "source": "https://www.microsoft.com/en-us/research/blog/turing-nlg-a-17-billion-parameter-language-model-by-microsoft/",
+      "lineage": "design"
     },
     {
       "fromId": "megatron",
@@ -40246,63 +40396,97 @@
       "toId": "mtnlg",
       "kind": "family",
       "note": "Megatron-Turing follows the Turing-NLG effort; the edge does not imply checkpoint reuse.",
-      "source": "https://developer.nvidia.com/blog/using-deepspeed-and-megatron-to-train-megatron-turing-nlg-530b-the-worlds-largest-and-most-powerful-generative-language-model/"
+      "source": "https://developer.nvidia.com/blog/using-deepspeed-and-megatron-to-train-megatron-turing-nlg-530b-the-worlds-largest-and-most-powerful-generative-language-model/",
+      "also": [
+        "https://www.microsoft.com/en-us/research/blog/turing-nlg-a-17-billion-parameter-language-model-by-microsoft/",
+        "https://developer.nvidia.com/blog/using-deepspeed-and-megatron-to-train-megatron-turing-nlg-530b-the-worlds-largest-and-most-powerful-generative-language-model"
+      ]
     },
     {
       "fromId": "phi1",
       "toId": "phi2",
       "kind": "family",
-      "note": "Major Phi generations; intermediate releases are omitted. This does not assert checkpoint inheritance.",
-      "source": "https://www.microsoft.com/en-us/research/blog/phi-2-the-surprising-power-of-small-language-models/"
+      "note": "Phi-2 continues the Phi series. Microsoft describes knowledge transfer from Phi-1.5, the intermediate release omitted here.",
+      "source": "https://www.microsoft.com/en-us/research/blog/phi-2-the-surprising-power-of-small-language-models/",
+      "also": [
+        "https://arxiv.org/abs/2309.05463",
+        "https://arxiv.org/abs/2306.11644"
+      ]
     },
     {
       "fromId": "phi2",
       "toId": "phi3",
       "kind": "family",
       "note": "Major Phi generations; intermediate releases are omitted. This does not assert checkpoint inheritance.",
-      "source": "https://azure.microsoft.com/en-us/blog/introducing-phi-3-redefining-whats-possible-with-slms/"
+      "source": "https://azure.microsoft.com/en-us/blog/introducing-phi-3-redefining-whats-possible-with-slms/",
+      "also": [
+        "https://www.microsoft.com/en-us/research/blog/phi-2-the-surprising-power-of-small-language-models/"
+      ]
     },
     {
       "fromId": "phi3",
       "toId": "phi4",
       "kind": "family",
-      "note": "Major Phi generations; intermediate releases are omitted. This does not assert checkpoint inheritance.",
-      "source": "https://arxiv.org/abs/2412.08905"
+      "note": "Phi-4 follows Phi-3-medium. It changes the tokenizer and uses full attention over 4K tokens during pre-training, replacing the 2K sliding window.",
+      "source": "https://arxiv.org/pdf/2412.08905#page=7",
+      "also": [
+        "https://azure.microsoft.com/en-us/blog/introducing-phi-3-redefining-whats-possible-with-slms/",
+        "https://arxiv.org/abs/2412.08905"
+      ]
     },
     {
       "fromId": "maipreview1",
       "toId": "mai1",
       "kind": "family",
       "note": "Successive MAI foundation-model releases; this does not establish direct checkpoint inheritance.",
-      "source": "https://microsoft.ai/news/introducing-mai-thinking-1/"
+      "source": "https://microsoft.ai/news/introducing-mai-thinking-1/",
+      "also": [
+        "https://microsoft.ai/news/two-new-in-house-models/"
+      ]
     },
     {
       "fromId": "nemotron3legacy",
       "toId": "nemotron4_15b",
       "kind": "family",
       "note": "Nemotron family progression; independently pretrained models, not a claim of inherited weights.",
-      "source": "https://arxiv.org/abs/2402.16819"
+      "source": "https://arxiv.org/abs/2402.16819",
+      "also": [
+        "https://developer.nvidia.com/blog/nvidia-ai-foundation-models-build-custom-enterprise-chatbots-and-co-pilots-with-production-ready-llms/"
+      ]
     },
     {
       "fromId": "nemotron4_15b",
       "toId": "nemotron4_340b",
       "kind": "family",
-      "note": "Nemotron family progression; independently pretrained models, not a claim of inherited weights.",
-      "source": "https://research.nvidia.com/publication/2024-06_nemotron-4-340b"
+      "note": "NVIDIA describes the 340B architecture as similar to the 15B model. Both use GQA, rotary embeddings and squared ReLU in the FFN.",
+      "source": "https://arxiv.org/pdf/2406.11704#page=3",
+      "also": [
+        "https://arxiv.org/pdf/2402.16819#page=2",
+        "https://arxiv.org/abs/2402.16819",
+        "https://research.nvidia.com/publication/2024-06_nemotron-4-340b"
+      ]
     },
     {
       "fromId": "nemotronh",
       "toId": "nemotronnano2",
       "kind": "family",
-      "note": "Nemotron family progression; independently pretrained models, not a claim of inherited weights.",
-      "source": "https://arxiv.org/abs/2508.14444"
+      "note": "NVIDIA bases the 12B Nano 2 model on Nemotron-H’s mix of Mamba-2, self-attention and squared-ReLU FFNs. The 9B variant is a subsequent pruning step.",
+      "source": "https://arxiv.org/pdf/2508.14444#page=3",
+      "also": [
+        "https://research.nvidia.com/labs/adlr/nemotronh/",
+        "https://arxiv.org/abs/2508.14444"
+      ]
     },
     {
       "fromId": "nemotronnano2",
       "toId": "nemotron3nano",
       "kind": "family",
-      "note": "Nemotron family progression; independently pretrained models, not a claim of inherited weights.",
-      "source": "https://research.nvidia.com/labs/nemotron/Nemotron-3/"
+      "note": "NVIDIA retains the hybrid Mamba-2 and attention stack from Nano 2 and replaces dense FFNs with sparse MoE layers. The experts retain squared ReLU.",
+      "source": "https://arxiv.org/pdf/2512.20848#page=3",
+      "also": [
+        "https://arxiv.org/abs/2508.14444",
+        "https://research.nvidia.com/labs/nemotron/Nemotron-3/"
+      ]
     },
     {
       "fromId": "nemotron3nano",
@@ -40311,7 +40495,9 @@
       "note": "Super keeps the hybrid Mamba and attention backbone and introduces compressed routed experts with LatentMoE. Nano and Super are separate pre-training runs.",
       "source": "https://arxiv.org/abs/2604.12374",
       "also": [
-        "https://arxiv.org/abs/2512.20856"
+        "https://arxiv.org/abs/2512.20856",
+        "https://research.nvidia.com/labs/nemotron/Nemotron-3/",
+        "https://research.nvidia.com/labs/nemotron/Nemotron-3-Super/"
       ]
     },
     {
@@ -40322,7 +40508,8 @@
       "source": "https://research.nvidia.com/labs/nemotron/Nemotron-3-Ultra/",
       "also": [
         "https://arxiv.org/abs/2604.12374",
-        "https://arxiv.org/abs/2512.20856"
+        "https://arxiv.org/abs/2512.20856",
+        "https://research.nvidia.com/labs/nemotron/Nemotron-3-Super/"
       ]
     },
     {
@@ -40330,21 +40517,32 @@
       "toId": "nemotron4super",
       "kind": "family",
       "note": "Nemotron 4 Super opens the next NVIDIA Nemotron generation after the Nemotron 3 releases shown here.",
-      "source": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries/"
+      "source": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries/",
+      "also": [
+        "https://research.nvidia.com/labs/nemotron/Nemotron-3-Ultra/"
+      ]
     },
     {
       "fromId": "cpm1",
       "toId": "cpm2",
       "kind": "family",
-      "note": "Chronological research-family relationship among the entries shown, not a claim of direct checkpoint inheritance or identical architecture.",
-      "source": "https://arxiv.org/abs/2106.10715"
+      "note": "CPM-2 moves from CPM’s decoder-only stack to an encoder and decoder. The separate 198B MoE variant duplicates the bilingual model and uses a frozen random router.",
+      "source": "https://arxiv.org/pdf/2106.10715#page=3",
+      "also": [
+        "https://arxiv.org/pdf/2012.00413#page=2",
+        "https://arxiv.org/abs/2012.00413",
+        "https://arxiv.org/abs/2106.10715"
+      ]
     },
     {
       "fromId": "cpm2",
       "toId": "cpmant",
       "kind": "family",
       "note": "Chronological research-family relationship among the entries shown, not a claim of direct checkpoint inheritance or identical architecture.",
-      "source": "https://github.com/OpenBMB/CPM-Live#whats-new"
+      "source": "https://github.com/OpenBMB/CPM-Live#whats-new",
+      "also": [
+        "https://arxiv.org/abs/2106.10715"
+      ]
     },
     {
       "fromId": "cpmant",
@@ -40357,29 +40555,46 @@
       "fromId": "cpmbee",
       "toId": "minicpm1",
       "kind": "family",
-      "note": "Chronological research-family relationship among the entries shown, not a claim of direct checkpoint inheritance or identical architecture.",
-      "source": "https://arxiv.org/abs/2404.06395"
+      "note": "OpenBMB follows the CPM series with smaller dense models. MiniCPM studies learning-rate transfer across widths and the warmup–stable–decay schedule.",
+      "source": "https://arxiv.org/abs/2404.06395",
+      "also": [
+        "https://github.com/OpenBMB/CPM-Live#whats-new",
+        "https://github.com/OpenBMB/MiniCPM#-changelog"
+      ]
     },
     {
       "fromId": "minicpm1",
       "toId": "minicpm3",
       "kind": "family",
-      "note": "Chronological research-family relationship among the entries shown, not a claim of direct checkpoint inheritance or identical architecture.",
-      "source": "https://github.com/OpenBMB/MiniCPM#-changelog"
+      "note": "MiniCPM3 follows the original MiniCPM series and introduces a compressed KV path in the 4B model. The earlier MiniCPM report describes the training recipe.",
+      "source": "https://github.com/OpenBMB/MiniCPM#-changelog",
+      "also": [
+        "https://arxiv.org/abs/2404.06395",
+        "https://huggingface.co/openbmb/MiniCPM3-4B",
+        "https://huggingface.co/openbmb/MiniCPM3-4B/blob/d6b14ddaefdb11c624dd75c3c779549bc90b08cb/modeling_minicpm.py"
+      ]
     },
     {
       "fromId": "minicpm3",
       "toId": "minicpm4",
       "kind": "family",
-      "note": "Chronological research-family relationship among the entries shown, not a claim of direct checkpoint inheritance or identical architecture.",
-      "source": "https://github.com/OpenBMB/MiniCPM#-changelog"
+      "note": "MiniCPM3 compresses KV projections. MiniCPM4 emphasizes sparse context selection with InfLLM v2 in the long-context variant.",
+      "source": "https://github.com/OpenBMB/MiniCPM#-changelog",
+      "also": [
+        "https://huggingface.co/openbmb/MiniCPM3-4B",
+        "https://arxiv.org/abs/2506.07900"
+      ]
     },
     {
       "fromId": "minicpm5",
       "toId": "minicpm5_2b",
       "kind": "family",
-      "note": "Chronological research-family relationship among the entries shown, not a claim of direct checkpoint inheritance or identical architecture.",
-      "source": "https://github.com/OpenBMB/MiniCPM#-changelog"
+      "note": "OpenBMB scales the MiniCPM5-1B training recipe to a 2B dense Transformer for local deployment.",
+      "source": "https://huggingface.co/openbmb/MiniCPM5-2B",
+      "also": [
+        "https://huggingface.co/openbmb/MiniCPM5-1B",
+        "https://github.com/OpenBMB/MiniCPM#-changelog"
+      ]
     },
     {
       "fromId": "minimax01",
@@ -40389,28 +40604,42 @@
       "source": "https://arxiv.org/abs/2506.13585",
       "also": [
         "https://arxiv.org/abs/2501.08313"
-      ]
+      ],
+      "lineage": "base"
     },
     {
       "fromId": "minimax01",
       "toId": "minimaxm2",
       "kind": "family",
       "note": "Research-family successor; M2 switches to full-context GQA, not checkpoint inheritance.",
-      "source": "https://arxiv.org/abs/2605.26494"
+      "source": "https://arxiv.org/abs/2605.26494",
+      "also": [
+        "https://arxiv.org/abs/2501.08313",
+        "https://huggingface.co/MiniMaxAI/MiniMax-M2"
+      ]
     },
     {
       "fromId": "minimaxm2",
       "toId": "minimaxm3",
       "kind": "family",
       "note": "Research-family successor; M3 introduces group-specific MSA and native multimodality.",
-      "source": "https://arxiv.org/abs/2606.13392"
+      "source": "https://arxiv.org/abs/2606.13392",
+      "also": [
+        "https://huggingface.co/MiniMaxAI/MiniMax-M2",
+        "https://huggingface.co/MiniMaxAI/MiniMax-M3"
+      ]
     },
     {
-      "kind": "family",
       "fromId": "qwen3",
       "toId": "qwen3next",
-      "note": "Related architecture line; no checkpoint inheritance implied.",
-      "source": "https://qwen.ai/blog?id=qwen3-next"
+      "kind": "family",
+      "note": "Qwen3-Next branches from the Qwen3 series. Three Gated DeltaNet layers precede each gated softmax attention layer, and each layer has an MoE.",
+      "source": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "lineage": "branch",
+      "also": [
+        "https://qwenlm.github.io/blog/qwen3/",
+        "https://qwen.ai/blog?id=qwen3-next"
+      ]
     },
     {
       "kind": "family",
@@ -40420,32 +40649,43 @@
       "source": "https://thinkingmachines.ai/news/inkling-2-mini/",
       "also": [
         "https://huggingface.co/thinkingmachines/Inkling-2-Small/blob/1df2d97d45210d94f781f42a6521392e5a539e46/config.json",
-        "https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/b85c3cfa615fc413cc9af3379f491b963f3b586a/config.json"
+        "https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/b85c3cfa615fc413cc9af3379f491b963f3b586a/config.json",
+        "https://thinkingmachines.ai/news/inkling-2-small/"
       ]
     },
     {
       "fromId": "gptj",
       "toId": "gptneox",
       "kind": "family",
-      "note": "GPT-NeoX extends the EleutherAI line to 20B with parallel attention and feed-forward computation and separate normalization for each branch.",
-      "source": "https://arxiv.org/abs/2204.06745",
+      "note": "GPT-NeoX keeps GPT-J’s parallel attention and MLP. Its authors report that the two independent LayerNorms originated in an implementation oversight.",
+      "source": "https://arxiv.org/pdf/2204.06745#page=3",
       "also": [
-        "https://arankomatsuzaki.wordpress.com/2021/06/04/gpt-j/"
+        "https://arankomatsuzaki.wordpress.com/2021/06/04/gpt-j/",
+        "https://github.com/EleutherAI/website-legacy/blob/master/content-blog/announcing-20B.md"
       ]
     },
     {
       "fromId": "glm1",
       "toId": "glm130b",
       "kind": "family",
-      "note": "GLM research-family chronology; does not imply direct checkpoint inheritance.",
-      "source": "https://z.ai/company"
+      "note": "GLM-130B scales the GLM blank-infilling objective and adopts DeepNorm, a postnorm design with a scaled residual and matching initialization.",
+      "source": "https://arxiv.org/pdf/2210.02414#page=4",
+      "also": [
+        "https://arxiv.org/pdf/2210.02414#page=3",
+        "https://arxiv.org/abs/2103.10360",
+        "https://arxiv.org/abs/2203.00555",
+        "https://z.ai/company"
+      ]
     },
     {
       "fromId": "glm130b",
       "toId": "chatglm",
       "kind": "family",
       "note": "GLM research-family chronology; does not imply direct checkpoint inheritance.",
-      "source": "https://keg.cs.tsinghua.edu.cn/yuxiao/papers/slides-2023-chatglm-agent.pdf"
+      "source": "https://keg.cs.tsinghua.edu.cn/yuxiao/papers/slides-2023-chatglm-agent.pdf",
+      "also": [
+        "https://z.ai/company"
+      ]
     },
     {
       "fromId": "chatglm",
@@ -40466,21 +40706,26 @@
       "toId": "glm4",
       "kind": "family",
       "note": "GLM research-family chronology; does not imply direct checkpoint inheritance.",
-      "source": "https://developer.volcengine.com/articles/7324902081213497371"
+      "source": "https://developer.volcengine.com/articles/7324902081213497371",
+      "also": [
+        "https://keg.cs.tsinghua.edu.cn/yuxiao/papers/slides-2023-chatglm-agent.pdf"
+      ]
     },
     {
       "fromId": "glm5",
       "toId": "glm54",
       "kind": "transfer",
-      "note": "The official GLM-5.4 announcement explicitly identifies the pre-trained GLM-5 base as the checkpoint converted to a looped Transformer.",
-      "source": "https://z.ai/blog/glm-5.4"
+      "note": "Z.ai converted the pre-trained GLM-5 base into a looped Transformer through continued training. GLM-5.3 is the previous main release.",
+      "source": "https://z.ai/blog/glm-5.4",
+      "lineage": "base"
     },
     {
       "fromId": "muse",
       "toId": "museglimmer",
       "kind": "transfer",
-      "note": "Teacher -> distilled student: Glimmer pre-training uses logits recorded from Muse Spark. Not a Glimmer-to-Spark architecture succession.",
-      "source": "https://arxiv.org/abs/2610.24628"
+      "note": "Muse Glimmer trains on logits recorded from Muse Spark. This is teacher-to-student distillation.",
+      "source": "https://arxiv.org/abs/2610.24628",
+      "lineage": "series"
     },
     {
       "fromId": "minimaxm3",
@@ -40489,36 +40734,46 @@
       "note": "M3 selects blocks separately for query groups. M4’s MSA2 redesign uses shared-KV multi-query attention over the selected blocks.",
       "source": "https://arxiv.org/abs/2612.07395",
       "also": [
-        "https://arxiv.org/abs/2606.13392"
+        "https://arxiv.org/abs/2606.13392",
+        "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+        "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf"
       ]
     },
     {
       "fromId": "llama1",
       "toId": "qwen1",
       "kind": "design",
-      "note": "Qwen §2.3 explicitly adopts the LLaMA 1 approach: prenorm / RMSNorm, RoPE and SwiGLU. Architectural influence, not reused weights.",
-      "source": "https://arxiv.org/html/2309.16609v1#S2.SS3"
+      "note": "The Qwen family report cites LLaMA for its architecture. The later Qwen-72B release also uses prenorm with rmsnorm, RoPE and SwiGLU.",
+      "source": "https://arxiv.org/pdf/2309.16609#page=6",
+      "also": [
+        "https://arxiv.org/pdf/2309.16609#page=7",
+        "https://huggingface.co/Qwen/Qwen-72B/tree/b8e18ac61df64d35308695769ff46b976b6a00f4"
+      ],
+      "lineage": "design"
     },
     {
       "fromId": "gpt2",
       "toId": "cpm1",
       "kind": "design",
       "note": "CPM §2.1 describes a decoder architecture similar to GPT-2 (Radford et al., 2019).",
-      "source": "https://arxiv.org/html/2012.00413v1#S2.SS1"
+      "source": "https://arxiv.org/html/2012.00413v1#S2.SS1",
+      "lineage": "design"
     },
     {
       "fromId": "megatron",
       "toId": "glm1",
       "kind": "design",
       "note": "GLM uses Megatron-style prenorm (§2.2); its implementation builds on Megatron-LM and DeepSpeed (Appendix A.3).",
-      "source": "https://arxiv.org/html/2103.10360v2#A1.SS3"
+      "source": "https://arxiv.org/html/2103.10360v2#A1.SS3",
+      "lineage": "design"
     },
     {
       "fromId": "llama1",
       "toId": "mistral7b",
       "kind": "design",
       "note": "Mistral §2 describes changes relative to the Llama architecture. The link starts at the LLaMA-family root; the paper does not specify a particular Llama generation as its parent.",
-      "source": "https://arxiv.org/html/2310.06825v1#S2"
+      "source": "https://arxiv.org/html/2310.06825v1#S2",
+      "lineage": "design"
     },
     {
       "fromId": "llama2",
@@ -40532,21 +40787,26 @@
       "toId": "minimax01",
       "kind": "design",
       "note": "MiniMax-01 credits GShard for its global router and load-balancing loss. Module-level influence; the Lightning Attention backbone is a separate design.",
-      "source": "https://arxiv.org/html/2501.08313v1#S2"
+      "source": "https://arxiv.org/html/2501.08313v1#S2",
+      "lineage": "design"
     },
     {
       "fromId": "gopher",
       "toId": "chinchilla",
       "kind": "design",
       "note": "Chinchilla §4.1 retains the Gopher architecture and most training settings, with changes including AdamW and the tokenizer.",
-      "source": "https://arxiv.org/html/2203.15556v1#S4.SS1"
+      "source": "https://arxiv.org/html/2203.15556v1#S4.SS1",
+      "lineage": "design"
     },
     {
       "fromId": "gptneo",
       "toId": "gptj",
       "kind": "family",
       "note": "Successive EleutherAI GPT-style releases; GPT-J changes the block design and training implementation. No checkpoint inheritance implied.",
-      "source": "https://arankomatsuzaki.wordpress.com/2021/06/04/gpt-j/"
+      "source": "https://arankomatsuzaki.wordpress.com/2021/06/04/gpt-j/",
+      "also": [
+        "https://github.com/EleutherAI/gpt-neo"
+      ]
     },
     {
       "fromId": "nemotron4_340b",
@@ -40566,7 +40826,8 @@
       "note": "Beam stabilizes residuals with depth scaling and SandwichNorm. Beam 2 maintains four streams with controlled L2 norms.",
       "source": "https://reflection.ai/blog/pretraining-beam2",
       "also": [
-        "https://reflection.ai/documents/beam-model-tech-report"
+        "https://reflection.ai/documents/beam-model-tech-report",
+        "https://reflection.ai/blog/introducing-beam"
       ]
     },
     {
@@ -40691,7 +40952,8 @@
       "toId": "lamda",
       "kind": "foundation",
       "note": "LaMDA explicitly uses a decoder-only Transformer trained for dialogue. See §3.",
-      "source": "https://arxiv.org/abs/2201.08239"
+      "source": "https://arxiv.org/abs/2201.08239",
+      "lineage": "design"
     },
     {
       "fromId": "transformer",
@@ -40727,11 +40989,14 @@
       "fromId": "gptj",
       "toId": "palm",
       "kind": "design",
-      "note": "PaLM cites the GPT-J parallel formulation. Attention and the MLP consume the same incoming state and add their outputs back together. See §2.",
-      "source": "https://arxiv.org/abs/2204.02311",
+      "note": "PaLM cites GPT-J for parallel attention and MLP branches. Both read the same normalized state, so the input projections can be fused.",
+      "source": "https://arxiv.org/pdf/2204.02311#page=5",
       "also": [
-        "https://arankomatsuzaki.wordpress.com/2021/06/04/gpt-j/"
-      ]
+        "https://arankomatsuzaki.wordpress.com/2021/06/04/gpt-j/",
+        "https://huggingface.co/EleutherAI/gpt-j-6b"
+      ],
+      "originOf": "Parallel branches",
+      "lineage": "design"
     },
     {
       "fromId": "palm",
@@ -40752,7 +41017,8 @@
       "source": "https://arxiv.org/abs/2112.06905",
       "also": [
         "https://arxiv.org/abs/2006.16668"
-      ]
+      ],
+      "lineage": "design"
     },
     {
       "fromId": "gshard",
@@ -40856,7 +41122,8 @@
       "source": "https://arxiv.org/abs/2507.20534",
       "also": [
         "https://arxiv.org/abs/2501.12599"
-      ]
+      ],
+      "lineage": "series"
     },
     {
       "fromId": "mtnlg",
@@ -40887,7 +41154,8 @@
       "source": "https://mistral.ai/news/mistral-large/",
       "also": [
         "https://arxiv.org/abs/2401.04088"
-      ]
+      ],
+      "lineage": "series"
     },
     {
       "fromId": "llama4",
@@ -40898,7 +41166,8 @@
       "also": [
         "https://ai.meta.com/blog/introducing-muse-spark-msl/",
         "https://research.meta.ai/blog/muse-spark-open"
-      ]
+      ],
+      "lineage": "flagship"
     },
     {
       "fromId": "gshard",
@@ -40926,10 +41195,11 @@
       "fromId": "llama2",
       "toId": "mistral7b",
       "kind": "parallel",
-      "note": "Both deploy grouped-query attention. Mistral pairs it with a sliding window at 7B, whereas Llama 2 uses GQA in the larger variants.",
-      "source": "https://arxiv.org/abs/2307.09288",
+      "note": "Llama 2 70B and Mistral 7B both use grouped-query attention. Mistral 7B combines it with a sliding window.",
+      "source": "https://arxiv.org/pdf/2310.06825#page=1",
       "also": [
-        "https://arxiv.org/abs/2310.06825"
+        "https://arxiv.org/abs/2307.09288",
+        "https://arxiv.org/abs/2305.13245"
       ],
       "onFocus": true
     },
@@ -40993,12 +41263,14 @@
       "fromId": "dsv2",
       "toId": "minicpm3",
       "kind": "parallel",
-      "note": "Both compress KV through a low-rank bottleneck and split rotary from non-rotary dimensions. MiniCPM3 configures a KV rank of 256.",
+      "note": "MiniCPM3 uses the MLA design introduced in DeepSeek-V2. Its configuration sets the KV rank to 256 and separates rotary from non-rotary dimensions.",
       "source": "https://arxiv.org/abs/2405.04434",
       "also": [
-        "https://huggingface.co/openbmb/MiniCPM3-4B/blob/main/config.json"
+        "https://huggingface.co/openbmb/MiniCPM3-4B/blob/main/config.json",
+        "https://huggingface.co/openbmb/MiniCPM3-4B/blob/d6b14ddaefdb11c624dd75c3c779549bc90b08cb/modeling_minicpm.py"
       ],
-      "onFocus": true
+      "onFocus": true,
+      "originOf": "MLA"
     },
     {
       "fromId": "dsv3",
@@ -41008,7 +41280,8 @@
       "source": "https://reflection.ai/documents/beam-model-tech-report",
       "also": [
         "https://arxiv.org/abs/2412.19437"
-      ]
+      ],
+      "lineage": "design"
     },
     {
       "fromId": "dsv3",
@@ -41029,7 +41302,8 @@
       "source": "https://openathena.ai/blog/marin-535b-architecture/",
       "also": [
         "https://arxiv.org/abs/2607.24653"
-      ]
+      ],
+      "lineage": "design"
     },
     {
       "fromId": "dsv2",
@@ -41038,9 +41312,11 @@
       "note": "Both compress KV with MLA. GLM-5 adds DeepSeek Sparse Attention from the later V3.2 work to select which entries to read.",
       "source": "https://arxiv.org/abs/2405.04434",
       "also": [
-        "https://arxiv.org/abs/2602.15763"
+        "https://arxiv.org/abs/2602.15763",
+        "https://arxiv.org/abs/2512.02556"
       ],
-      "onFocus": true
+      "onFocus": true,
+      "originOf": "MLA"
     },
     {
       "fromId": "dsv2",
@@ -41049,9 +41325,11 @@
       "note": "Both use low-rank latent KV. Mistral Large 4 describes a later change from its ragged MLA layout to sparse selection.",
       "source": "https://arxiv.org/abs/2405.04434",
       "also": [
-        "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/assets/technical_report.pdf"
+        "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/assets/technical_report.pdf",
+        "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/mistral_large4/modeling_mistral_large4.py"
       ],
-      "onFocus": true
+      "onFocus": true,
+      "originOf": "MLA"
     },
     {
       "fromId": "glm5",
@@ -41191,13 +41469,15 @@
     {
       "fromId": "kimik3",
       "toId": "beam2",
-      "kind": "parallel",
-      "note": "Both replace SwiGLU with SiTU-GLU, bounding both branches before their product. They combine it with different residual mechanisms.",
-      "source": "https://arxiv.org/abs/2607.24653",
+      "kind": "design",
+      "note": "Reflection cites Kimi K3 for SiTU-GLU, which caps both FFN branches. For routing, K3 estimates quantiles from a histogram and Beam 2 computes them exactly.",
+      "source": "https://reflection.ai/blog/pretraining-beam2",
       "also": [
-        "https://reflection.ai/blog/pretraining-beam2"
+        "https://arxiv.org/pdf/2607.24653",
+        "https://arxiv.org/abs/2607.24653"
       ],
-      "onFocus": true
+      "onFocus": true,
+      "originOf": "SiTU-GLU"
     },
     {
       "fromId": "kimik3",
@@ -41426,9 +41706,11 @@
       "note": "Huawei introduced Depth-Scaled Sandwich-Norm in Pangu Ultra. Arcee keeps the normalized branch writes and simplifies the two initial gains (0.283/√L and 0.432/√L) to 1/√L for both branches. Each gain is learned independently.",
       "source": "https://arxiv.org/pdf/2504.07866#page=3",
       "also": [
-        "https://arxiv.org/pdf/2602.17004#page=8"
+        "https://arxiv.org/pdf/2602.17004#page=8",
+        "https://arxiv.org/abs/2504.07866"
       ],
-      "originOf": "DSSN"
+      "originOf": "DSSN",
+      "lineage": "design"
     },
     {
       "fromId": "minicpm4",
@@ -41441,22 +41723,23 @@
       "fromId": "glm4",
       "toId": "glm45",
       "kind": "family",
-      "note": "GLM-4.5 belongs to the GLM-4 family.",
-      "source": "https://z.ai/blog/glm-4.5"
-    },
-    {
-      "fromId": "glm4",
-      "toId": "glm5",
-      "kind": "family",
-      "note": "Successive major GLM generations from Z.ai.",
-      "source": "https://z.ai/blog/glm-5"
+      "note": "GLM-4.5 introduces MoE to the GLM line and combines GQA with an auxiliary multi-token predictor. GLM-4-Plus appears separately in release order.",
+      "source": "https://z.ai/blog/glm-4.5",
+      "also": [
+        "https://developer.volcengine.com/articles/7324902081213497371",
+        "https://arxiv.org/abs/2508.06471"
+      ]
     },
     {
       "fromId": "glm5",
       "toId": "glm53flash",
       "kind": "family",
       "note": "A separate multimodal base in the GLM-5 family. Flash combines linear and sparse attention.",
-      "source": "https://z.ai/blog/glm-5.3-flash"
+      "source": "https://z.ai/blog/glm-5.3-flash",
+      "lineage": "branch",
+      "also": [
+        "https://z.ai/blog/glm-5"
+      ]
     },
     {
       "fromId": "gpt3",
@@ -41477,7 +41760,8 @@
       "also": [
         "https://arxiv.org/abs/2104.12369",
         "https://arxiv.org/abs/2303.10845"
-      ]
+      ],
+      "lineage": "series"
     },
     {
       "fromId": "pangualpha",
@@ -41487,7 +41771,8 @@
       "source": "https://arxiv.org/abs/2312.17276",
       "also": [
         "https://arxiv.org/abs/2104.12369"
-      ]
+      ],
+      "lineage": "series"
     },
     {
       "fromId": "llama1",
@@ -41510,7 +41795,8 @@
       "also": [
         "https://arxiv.org/abs/2312.17276"
       ],
-      "onFocus": true
+      "onFocus": true,
+      "lineage": "series"
     },
     {
       "fromId": "pangusigma",
@@ -41530,7 +41816,8 @@
       "source": "https://arxiv.org/abs/2505.21411",
       "also": [
         "https://arxiv.org/abs/2504.07866"
-      ]
+      ],
+      "lineage": "series"
     },
     {
       "fromId": "pangu718",
@@ -41552,7 +41839,8 @@
       "source": "https://huggingface.co/openpangu/openPangu-R-72B-2512",
       "also": [
         "https://arxiv.org/abs/2505.21411"
-      ]
+      ],
+      "lineage": "series"
     },
     {
       "fromId": "panguultra",
@@ -41587,7 +41875,8 @@
       "also": [
         "https://huggingface.co/openpangu/openPangu-R-72B-2512",
         "https://www.huawei.com/cn/news/2026/7/openpangu"
-      ]
+      ],
+      "lineage": "series"
     },
     {
       "fromId": "dsv4",
@@ -41641,10 +41930,10 @@
       "fromId": "dsv2",
       "toId": "hunyuanlarge",
       "kind": "parallel",
-      "note": "Both retain an always-active expert path while specialized experts compete for assignments. Their attention mechanisms differ.",
-      "source": "https://arxiv.org/abs/2411.02265",
+      "note": "Both combine shared and routed experts. Tencent describes its earlier use of this strategy as concurrent with DeepSeek-V2. Hunyuan-Large chooses one of 16 specialists per token and reroutes overflow tokens.",
+      "source": "https://arxiv.org/pdf/2411.02265#page=5",
       "also": [
-        "https://arxiv.org/abs/2405.04434"
+        "https://arxiv.org/pdf/2405.04434#page=9"
       ],
       "onFocus": true
     },
@@ -41686,49 +41975,71 @@
       "source": "https://huggingface.co/openpangu/openPangu-Ultra-MoE-718B-V1.1/blob/main/README_EN.md",
       "also": [
         "https://arxiv.org/pdf/2504.07866#page=3"
-      ]
+      ],
+      "lineage": "series",
+      "originOf": "DSSN"
     },
     {
       "fromId": "glm4",
       "toId": "glm4plus",
       "kind": "family",
       "note": "GLM-4-Plus followed GLM-4 in the same model family.",
-      "source": "https://z.ai/company"
+      "source": "https://z.ai/company",
+      "lineage": "branch",
+      "also": [
+        "https://developer.volcengine.com/articles/7324902081213497371"
+      ]
     },
     {
       "fromId": "glm45",
       "toId": "glm46",
       "kind": "family",
       "note": "GLM-4.6 followed GLM-4.5 in the same model family.",
-      "source": "https://z.ai/blog/glm-4.6"
+      "source": "https://z.ai/blog/glm-4.6",
+      "also": [
+        "https://z.ai/blog/glm-4.5"
+      ]
     },
     {
       "fromId": "glm46",
       "toId": "glm47",
       "kind": "family",
       "note": "GLM-4.7 followed GLM-4.6 in the same model family.",
-      "source": "https://z.ai/blog/glm-4.7"
+      "source": "https://z.ai/blog/glm-4.7",
+      "also": [
+        "https://z.ai/blog/glm-4.6"
+      ]
     },
     {
       "fromId": "glm5",
       "toId": "glm51",
       "kind": "family",
       "note": "GLM-5.1 followed GLM-5 in the same model family.",
-      "source": "https://z.ai/blog/glm-5.1"
+      "source": "https://z.ai/blog/glm-5.1",
+      "also": [
+        "https://z.ai/blog/glm-5"
+      ]
     },
     {
       "fromId": "glm51",
       "toId": "glm52",
       "kind": "family",
       "note": "GLM-5.2 followed GLM-5.1 in the same model family.",
-      "source": "https://z.ai/blog/glm-5.2"
+      "source": "https://z.ai/blog/glm-5.2",
+      "also": [
+        "https://z.ai/blog/glm-5.1"
+      ]
     },
     {
       "fromId": "glm52",
       "toId": "glm53",
       "kind": "family",
-      "note": "GLM-5.3 followed GLM-5.2 in the same model family.",
-      "source": "https://z.ai/blog/glm-5.3"
+      "note": "Z.ai reused the GLM-5.2 base for GLM-5.3 and attributes all improvements to post-training.",
+      "source": "https://github.com/zai-org/GLM-5",
+      "also": [
+        "https://z.ai/blog/glm-5.3",
+        "https://z.ai/blog/glm-5.2"
+      ]
     },
     {
       "fromId": "hy4preview",
@@ -41737,7 +42048,8 @@
       "note": "Four iHC streams carry multimodal features. Gated sparse MLA reuses selected positions across layers.",
       "source": "https://huggingface.co/tencent/Hy4-base",
       "also": [
-        "https://hy.tencent.ai/research/hy4"
+        "https://hy.tencent.ai/research/hy4",
+        "https://hy.tencent.ai/research/hy4-preview"
       ]
     },
     {
@@ -41747,7 +42059,8 @@
       "note": "IndexPool selects groups of four tokens. LatentMoE narrows the routed path and Engram adds local n-gram features.",
       "source": "https://huggingface.co/tencent/Hy4-flash-base",
       "also": [
-        "https://hy.tencent.ai/research/hy4-flash"
+        "https://hy.tencent.ai/research/hy4-flash",
+        "https://hy.tencent.ai/research/hy4"
       ]
     },
     {
@@ -41764,12 +42077,13 @@
       "fromId": "palm",
       "toId": "commandr",
       "kind": "design",
-      "note": "Architectural successor to PaLM. Both use a shared prenorm for parallel attention and FFN branches and scale tied logits. PaLM uses 1/√d and Command R uses 1/16.",
-      "source": "https://arxiv.org/abs/2204.02311",
+      "note": "Command R and PaLM share a parallel attention and FFN layout with one prenorm and scaled, tied output logits. PaLM scales by 1/√d and Command R by 1/16. This comparison concerns the design.",
+      "source": "https://arxiv.org/pdf/2204.02311#page=10",
       "also": [
         "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/cohere/modeling_cohere.py#L324-L338",
         "https://huggingface.co/mlx-community/c4ai-command-r-v01-4bit/blob/main/config.json"
-      ]
+      ],
+      "lineage": "design"
     },
     {
       "fromId": "commandr",
@@ -41779,7 +42093,9 @@
       "source": "https://huggingface.co/CohereLabs/c4ai-command-r-plus",
       "also": [
         "https://huggingface.co/mlx-community/c4ai-command-r-plus-4bit/blob/main/config.json",
-        "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/cohere/modeling_cohere.py"
+        "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/cohere/modeling_cohere.py",
+        "https://cohere.com/newsroom?page=8",
+        "https://cohere.com/blog/command-r-plus-microsoft-azure"
       ]
     },
     {
@@ -41789,17 +42105,21 @@
       "note": "R7B drops Q/K normalization and alternates local rotary attention with global NoPE attention.",
       "source": "https://huggingface.co/CohereLabs/c4ai-command-r7b-12-2024",
       "also": [
-        "https://arxiv.org/abs/2501.18795"
+        "https://arxiv.org/abs/2501.18795",
+        "https://cohere.com/blog/command-r-plus-microsoft-azure",
+        "https://docs.cohere.com/v2/changelog/command-r-7b"
       ]
     },
     {
       "fromId": "commandr7b",
       "toId": "commanda",
       "kind": "family",
-      "note": "Command A scales the same 3:1 hybrid attention pattern to 111B.",
-      "source": "https://arxiv.org/abs/2504.00698",
+      "note": "Command R7B and Command A interleave three local RoPE layers with one full-context NoPE layer. The larger Command A has 111B parameters.",
+      "source": "https://arxiv.org/pdf/2504.00698#page=3",
       "also": [
-        "https://huggingface.co/CohereLabs/c4ai-command-r7b-12-2024"
+        "https://arxiv.org/pdf/2501.18795#page=7",
+        "https://docs.cohere.com/v2/changelog/command-r-7b",
+        "https://cohere.com/blog/command-a"
       ]
     },
     {
@@ -41809,17 +42129,20 @@
       "note": "Command A+ keeps parallel attention and replaces the dense FFN with a sparse MoE.",
       "source": "https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16",
       "also": [
-        "https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16/blob/main/config.json"
+        "https://huggingface.co/CohereLabs/command-a-plus-05-2026-bf16/blob/main/config.json",
+        "https://cohere.com/blog/command-a",
+        "https://cohere.com/blog/command-a-plus"
       ]
     },
     {
       "fromId": "commandr",
       "toId": "ayaexpanse",
       "kind": "context",
-      "note": "Cohere expanded its multilingual coverage with a dedicated 23-language release.",
-      "source": "https://cohere.com/blog/aya-expanse-connecting-our-world",
+      "note": "Cohere identifies the Command series as the basis for Aya Expanse. The 32B release supports 23 languages. The report leaves the exact Command checkpoint unspecified.",
+      "source": "https://arxiv.org/pdf/2412.04261#page=5",
       "also": [
-        "https://cohere.com/newsroom?page=8"
+        "https://huggingface.co/CohereLabs/c4ai-command-r-v01",
+        "https://arxiv.org/abs/2412.04261"
       ]
     },
     {
@@ -41831,6 +42154,1106 @@
       "also": [
         "https://arxiv.org/abs/2203.02155"
       ]
+    },
+    {
+      "fromId": "megatron",
+      "toId": "gptneox",
+      "kind": "design",
+      "note": "EleutherAI built GPT-NeoX on Megatron-LM and DeepSpeed. Its 20B model computes attention and the MLP in parallel to cut the number of all-reduces.",
+      "source": "https://github.com/EleutherAI/gpt-neox",
+      "also": [
+        "https://arxiv.org/pdf/2204.06745#page=3"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "megatron",
+      "toId": "opt",
+      "kind": "design",
+      "note": "OPT follows the Megatron-LM codebase for weight initialization and combines Megatron tensor parallelism with fully sharded data parallelism.",
+      "source": "https://arxiv.org/pdf/2205.01068#page=2",
+      "also": [
+        "https://arxiv.org/pdf/2205.01068#page=3"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "megatron",
+      "toId": "glm130b",
+      "kind": "design",
+      "note": "GLM-130B cites Megatron-LM for tensor parallelism and combines it with data and pipeline parallelism to train on 40 GB A100s.",
+      "source": "https://arxiv.org/pdf/2210.02414#page=4",
+      "also": [
+        "https://arxiv.org/abs/1909.08053"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "gopher",
+      "toId": "llama1",
+      "kind": "parallel",
+      "note": "Gopher and LLaMA both replace LayerNorm with rmsnorm. Each credits Zhang and Sennrich for the normalization method.",
+      "source": "https://arxiv.org/pdf/2112.11446#page=6",
+      "also": [
+        "https://arxiv.org/pdf/2302.13971#page=3",
+        "https://arxiv.org/abs/1910.07467"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "palm",
+      "toId": "phi1",
+      "kind": "design",
+      "note": "Phi-1 cites PaLM, GPT-NeoX and CodeGen for parallel attention and MLP branches. Its choice of 32 rotary dimensions follows CodeGen.",
+      "source": "https://arxiv.org/pdf/2306.11644#page=7",
+      "also": [
+        "https://arxiv.org/pdf/2204.02311#page=5"
+      ],
+      "onFocus": true,
+      "lineage": "design"
+    },
+    {
+      "fromId": "gptneox",
+      "toId": "phi1",
+      "kind": "design",
+      "note": "Phi-1 cites GPT-NeoX for the parallel layout. Phi-1 shares a normalized input across both branches, while GPT-NeoX has separate LayerNorms.",
+      "source": "https://arxiv.org/pdf/2306.11644#page=7",
+      "also": [
+        "https://arxiv.org/pdf/2204.06745#page=3",
+        "https://github.com/huggingface/transformers/blob/main/src/transformers/models/phi/modeling_phi.py"
+      ],
+      "onFocus": true,
+      "lineage": "design"
+    },
+    {
+      "fromId": "llama1",
+      "toId": "dsv1",
+      "kind": "design",
+      "note": "DeepSeek LLM §2.2 cites both LLaMA releases for its block design, including prenorm with rmsnorm, SwiGLU and RoPE.",
+      "source": "https://arxiv.org/pdf/2401.02954#page=5",
+      "also": [
+        "https://arxiv.org/pdf/2302.13971#page=3"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "palm",
+      "toId": "qwen1",
+      "kind": "design",
+      "note": "Qwen §2.3 credits PaLM for dropping most linear biases. Qwen retains biases on the Q, K and V projections.",
+      "source": "https://arxiv.org/pdf/2309.16609#page=7",
+      "also": [
+        "https://arxiv.org/pdf/2204.02311#page=5",
+        "https://huggingface.co/Qwen/Qwen-72B/tree/b8e18ac61df64d35308695769ff46b976b6a00f4"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "switch",
+      "toId": "glam",
+      "kind": "parallel",
+      "note": "Switch routes each token to one expert in a sequence-to-sequence Transformer. GLaM selects two experts per token in a decoder-only model.",
+      "source": "https://arxiv.org/pdf/2112.06905#page=4",
+      "also": [
+        "https://arxiv.org/pdf/2101.03961#page=5"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "palm",
+      "toId": "glm130b",
+      "kind": "parallel",
+      "note": "GLM-130B’s FFN ablation names PaLM as an example of a gated FFN. GLM-130B uses GeGLU, while PaLM uses SwiGLU.",
+      "source": "https://arxiv.org/pdf/2210.02414#page=25",
+      "also": [
+        "https://arxiv.org/pdf/2204.02311#page=5",
+        "https://arxiv.org/abs/2002.05202"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "gptneox",
+      "toId": "llama1",
+      "kind": "parallel",
+      "note": "Both use rotary position embeddings from RoFormer. GPT-NeoX rotates a quarter of each head, while LLaMA rotates the full head.",
+      "source": "https://arxiv.org/pdf/2204.06745#page=3",
+      "also": [
+        "https://arxiv.org/pdf/2302.13971#page=3",
+        "https://github.com/meta-llama/llama/blob/main/llama/model.py#L135-L142",
+        "https://arxiv.org/abs/2104.09864"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "palm",
+      "toId": "llama2",
+      "kind": "research",
+      "note": "Llama 2 cites PaLM on sharing KV projections. Its ablation compares MHA, PaLM-style single-KV-head MQA and GQA with eight KV heads.",
+      "source": "https://arxiv.org/html/2307.09288",
+      "also": [
+        "https://arxiv.org/pdf/2204.02311#page=5",
+        "https://arxiv.org/abs/1911.02150",
+        "https://arxiv.org/abs/2305.13245"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "glam",
+      "toId": "mixtral",
+      "kind": "parallel",
+      "note": "Both decoder-only models select two experts per token. GLaM alternates sparse and dense FFNs, while Mixtral uses a sparse FFN in every layer.",
+      "source": "https://arxiv.org/pdf/2112.06905#page=4",
+      "also": [
+        "https://arxiv.org/pdf/2401.04088#page=3"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "commandr7b",
+      "toId": "trinitylarge",
+      "kind": "design",
+      "note": "Trinity cites Cohere’s hybrid attention study. Like Command R7B, it alternates three local RoPE layers with one global NoPE layer. Trinity also uses per-head Q/K rmsnorm.",
+      "source": "https://arxiv.org/pdf/2602.17004#page=5",
+      "also": [
+        "https://huggingface.co/CohereLabs/c4ai-command-r7b-12-2024",
+        "https://arxiv.org/abs/2501.18795"
+      ],
+      "onFocus": true,
+      "lineage": "design"
+    },
+    {
+      "fromId": "glm47",
+      "toId": "glm5",
+      "kind": "family",
+      "note": "GLM-5 followed GLM-4.7 in the main series. GLM-5 combines MLA with the sparse indexer from DeepSeek-V3.2.",
+      "source": "https://z.ai/blog/glm-5",
+      "also": [
+        "https://arxiv.org/pdf/2602.15763",
+        "https://z.ai/blog/glm-4.7",
+        "https://arxiv.org/abs/2512.02556",
+        "https://arxiv.org/pdf/2602.15763#page=2"
+      ]
+    },
+    {
+      "fromId": "gptoss",
+      "toId": "dsv4",
+      "kind": "design",
+      "note": "DeepSeek cites gpt-oss for learned attention sinks. In both models a per-head logit takes softmax mass without contributing a value vector.",
+      "source": "https://arxiv.org/pdf/2606.19348#page=13",
+      "also": [
+        "https://arxiv.org/abs/2508.10925"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "minicpm4",
+      "toId": "minimaxm3",
+      "kind": "parallel",
+      "note": "Both InfLLM v2 and MSA select KV blocks before token-level attention. MSA scores blocks separately for each group of query heads.",
+      "source": "https://arxiv.org/pdf/2606.13392#page=4",
+      "also": [
+        "https://arxiv.org/pdf/2506.07900#page=7"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "minimax01",
+      "toId": "kimik3",
+      "kind": "parallel",
+      "note": "Both interleave linear and softmax attention. MiniMax-01 uses seven Lightning Attention layers per softmax layer. K3 repeats three KDA layers and one gated MLA layer, with an extra MLA at the end.",
+      "source": "https://arxiv.org/pdf/2607.24653#page=4",
+      "also": [
+        "https://arxiv.org/pdf/2501.08313#page=8"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "glm5",
+      "toId": "hy4preview",
+      "kind": "design",
+      "note": "Tencent cites DeepSeek and GLM as influences. Hy4 Preview adds gating to DSA and uses IndexCache to reuse selected positions across layers.",
+      "source": "https://huggingface.co/tencent/Hy4-preview",
+      "also": [
+        "https://huggingface.co/tencent/Hy4-base",
+        "https://arxiv.org/abs/2603.12201",
+        "https://arxiv.org/abs/2512.02556"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "dsv4",
+      "toId": "hy4preview",
+      "kind": "parallel",
+      "note": "Both carry four residual streams. V4 learns a mixing matrix across the skip paths. Hy4 Preview uses identity Hyper-Connections, preserving each stream’s own skip path.",
+      "source": "https://huggingface.co/tencent/Hy4-preview",
+      "also": [
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/model.py",
+        "https://arxiv.org/abs/2606.19348"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "inkling1",
+      "toId": "marin535b",
+      "kind": "design",
+      "note": "Marin credits Inkling for ShortConv on keys and on the attention and MLP outputs. Marin leaves values unfiltered so XSA can remove the current token’s value direction without also removing local context.",
+      "source": "https://openathena.ai/blog/marin-535b-architecture/",
+      "also": [
+        "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/inkling/modeling_inkling.py#L210-L239"
+      ],
+      "onFocus": true,
+      "lineage": "design"
+    },
+    {
+      "fromId": "glm53flash",
+      "toId": "hy4flash",
+      "kind": "parallel",
+      "note": "KPool and IndexPool both compress four index keys into one search key. Sparse attention still reads individual KV entries from the selected groups.",
+      "source": "https://github.com/huggingface/transformers/blob/1690a1d3ae778f7e0dc81ee87ba13a9513c8dde9/src/transformers/models/hy_v4_flash/modeling_hy_v4_flash.py#L492-L551",
+      "also": [
+        "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/glm5_next/modeling_glm5_next.py#L1044-L1104",
+        "https://huggingface.co/tencent/Hy4-flash-base",
+        "https://z.ai/blog/glm-5.3-flash"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "nemotron3super",
+      "toId": "hy4flash",
+      "kind": "parallel",
+      "note": "Both use LatentMoE to run routed experts at reduced width. Super combines Mamba and attention. Hy4 Flash interleaves sliding windows with sparse attention.",
+      "source": "https://huggingface.co/tencent/Hy4-flash-base",
+      "also": [
+        "https://arxiv.org/pdf/2604.12374"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "dsv41",
+      "toId": "hy4flash",
+      "kind": "parallel",
+      "note": "Both add Engram memory for local token patterns. V4.1 Flash places it in layers 2 and 15. Hy4 Flash adds bigram and trigram features in layers 2, 12, 22 and 32.",
+      "source": "https://huggingface.co/tencent/Hy4-flash-base",
+      "also": [
+        "https://arxiv.org/pdf/2609.19969#page=13",
+        "https://github.com/huggingface/transformers/blob/1690a1d3ae778f7e0dc81ee87ba13a9513c8dde9/src/transformers/models/hy_v4_flash/modeling_hy_v4_flash.py#L988-L1018",
+        "https://huggingface.co/tencent/Hy4-flash-base/blob/main/config.json"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "glm53",
+      "toId": "glm54",
+      "kind": "family",
+      "note": "GLM-5.4 followed GLM-5.3 in release order. Z.ai identifies the original GLM-5 base as the starting point for continued training.",
+      "source": "https://z.ai/blog/glm-5.4",
+      "also": [
+        "https://z.ai/blog/glm-5.3"
+      ]
+    },
+    {
+      "fromId": "dsv4",
+      "toId": "minimaxm4",
+      "kind": "parallel",
+      "note": "Both share a KV projection. V4 uses the rotated key as the value and reverses the query rotation on the output. MSA2 uses only the non-rotary channels as values.",
+      "source": "https://arxiv.org/html/2612.11484v1",
+      "also": [
+        "https://arxiv.org/pdf/2612.07395#page=8",
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/b5968e9190ef611bbf34a7229255be88a0e937c1/inference/model.py"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "dsv41",
+      "toId": "minimaxm4",
+      "kind": "design",
+      "note": "MiniMax explicitly follows V4.1 Flash in stopping gradients from the DSpark draft loss at the main model. In M4 this starts during the 1M-token context stage.",
+      "source": "https://arxiv.org/html/2612.11484v1",
+      "also": [
+        "https://arxiv.org/pdf/2609.19969"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "marin535b",
+      "toId": "beam2",
+      "kind": "parallel",
+      "note": "Both use MuonH to constrain weight norms. Marin updates the router with Adam. Beam 2 includes the router among the matrices trained with MuonH.",
+      "source": "https://reflection.ai/blog/pretraining-beam2",
+      "also": [
+        "https://openathena.ai/blog/marin-535b-architecture/",
+        "https://arxiv.org/abs/2606.16899"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "scaling",
+      "toId": "hunyuanlarge",
+      "kind": "research",
+      "note": "Tencent starts from the batch-size and learning-rate relationship in Kaplan et al. and accounts for the different token counts seen by shared and routed experts.",
+      "source": "https://arxiv.org/pdf/2411.02265#page=5",
+      "onFocus": true
+    },
+    {
+      "fromId": "gpt4o",
+      "toId": "phi4",
+      "kind": "transfer",
+      "note": "Microsoft identifies GPT-4o as one of Phi-4’s teachers. This link refers to synthetic training examples, with no implication of shared weights.",
+      "source": "https://arxiv.org/pdf/2412.08905#page=2",
+      "onFocus": true
+    },
+    {
+      "fromId": "minicpm1",
+      "toId": "dsv3",
+      "kind": "parallel",
+      "note": "MiniCPM describes warmup, a stable learning rate and decay. DeepSeek-V3 uses a similar schedule, holding the peak until 10T tokens, then applying cosine decay and two final plateaus.",
+      "source": "https://arxiv.org/pdf/2404.06395",
+      "also": [
+        "https://arxiv.org/pdf/2412.19437v2#page=22"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "commandr7b",
+      "toId": "llama4",
+      "kind": "parallel",
+      "note": "Both mix layers with and without rotary position embeddings. Cohere pairs local RoPE with global NoPE. Meta calls its design iRoPE and adds inference-time temperature scaling.",
+      "source": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+      "also": [
+        "https://arxiv.org/pdf/2504.00698#page=3",
+        "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct/blob/main/config.json"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "dsv2",
+      "toId": "pangu718",
+      "kind": "design",
+      "note": "Pangu Ultra MoE cites DeepSeek-V2 for MLA. It caches compressed KV and studies recomputing activations from the up-projections to save training memory.",
+      "source": "https://arxiv.org/pdf/2505.04519#page=14",
+      "also": [
+        "https://arxiv.org/pdf/2405.04434#page=6",
+        "https://arxiv.org/abs/2405.04434"
+      ],
+      "onFocus": true,
+      "originOf": "MLA"
+    },
+    {
+      "fromId": "dsv2",
+      "toId": "pangupro",
+      "kind": "research",
+      "note": "Pangu Pro MoE compares expert loads with DeepSeek-V2 in Figure 10. V2 limits the number of devices reached per token. MoGE gives each expert group an equal quota.",
+      "source": "https://arxiv.org/pdf/2505.21411#page=21",
+      "also": [
+        "https://arxiv.org/pdf/2405.04434#page=9"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "minicpm1",
+      "toId": "minicpm4",
+      "kind": "design",
+      "note": "MiniCPM4 cites the original MiniCPM warmup–stable–decay schedule. It uses 7T tokens for warmup and the plateau, followed by 1.3T for annealing.",
+      "source": "https://arxiv.org/pdf/2506.07900#page=6",
+      "also": [
+        "https://arxiv.org/pdf/2404.06395",
+        "https://arxiv.org/abs/2404.06395"
+      ],
+      "onFocus": true,
+      "originOf": "WSD"
+    },
+    {
+      "fromId": "dsv3",
+      "toId": "minicpm4",
+      "kind": "design",
+      "note": "MiniCPM4 explicitly credits DeepSeek-V3 for multi-token prediction. The extra predictor combines the current hidden state with the next token’s embedding and shares the main output head.",
+      "source": "https://arxiv.org/pdf/2506.07900#page=16",
+      "also": [
+        "https://arxiv.org/pdf/2412.19437#page=9"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "dsv3",
+      "toId": "glm45",
+      "kind": "design",
+      "note": "GLM-4.5 cites V3 for sigmoid expert gates and uses a load-balancing bias for routing. It pairs this MoE with partial-RoPE GQA and QK normalization.",
+      "source": "https://arxiv.org/pdf/2508.06471#page=2",
+      "also": [
+        "https://arxiv.org/pdf/2412.19437#page=8",
+        "https://arxiv.org/pdf/2508.06471#page=5"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "kimik2",
+      "toId": "glm45",
+      "kind": "research",
+      "note": "GLM-4.5 compares its depth and width with Kimi K2 and DeepSeek-V3. It uses more layers, a narrower hidden state and fewer routed experts.",
+      "source": "https://arxiv.org/pdf/2508.06471#page=2",
+      "onFocus": true
+    },
+    {
+      "fromId": "gpt2",
+      "toId": "gptoss",
+      "kind": "design",
+      "note": "OpenAI explicitly compares GPT-OSS with GPT-2 on normalization placement. Both normalize before attention and the FFN. GPT-OSS uses rmsnorm and sparse experts.",
+      "source": "https://arxiv.org/pdf/2508.10925#page=5",
+      "onFocus": true
+    },
+    {
+      "fromId": "dsv3",
+      "toId": "qwen3next",
+      "kind": "parallel",
+      "note": "Both add multi-token prediction to pre-training. Qwen3-Next combines Gated DeltaNet and gated attention, while DeepSeek-V3 uses MLA.",
+      "source": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "also": [
+        "https://arxiv.org/pdf/2412.19437#page=9"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "dsv3",
+      "toId": "minimaxm2",
+      "kind": "design",
+      "note": "MiniMax-M2 follows DeepSeek-V3’s design for one auxiliary multi-token prediction module in pre-training. M2 lowers its loss weight from 0.3 to 0.1 during decay.",
+      "source": "https://arxiv.org/pdf/2605.26494#page=5",
+      "onFocus": true
+    },
+    {
+      "fromId": "dsv3",
+      "toId": "mistral3",
+      "kind": "parallel",
+      "note": "Mistral Large 3 matches V3’s 1,536-channel Q latent and 512-channel KV latent, plus 64 rotary key channels. SGLang reuses its V3 inference class. Large 3 routes to four of 128 experts instead of eight of 256.",
+      "source": "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512/blob/main/params.json",
+      "also": [
+        "https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/config.json",
+        "https://github.com/sgl-project/sglang/blob/937233929aff0759384ed0788a3368e9c8102860/python/sglang/srt/models/mistral_large_3.py#L9-L12"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "llama4",
+      "toId": "mistral3",
+      "kind": "parallel",
+      "note": "Both scale attention with context length. Large 3’s published llama_4_scaling setting uses β = 0.1 and an 8,192-token reference length. vLLM applies the scale to MLA queries.",
+      "source": "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512/blob/main/params.json",
+      "also": [
+        "https://github.com/vllm-project/vllm/blob/main/vllm/model_executor/models/deepseek_v2.py",
+        "https://ai.meta.com/blog/llama-4-multimodal-intelligence/"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "dsv3",
+      "toId": "nemotron3nano",
+      "kind": "design",
+      "note": "NVIDIA credits DeepSeek for the expert-balancing bias update. Nemotron 3 Nano combines the 0.001 bias step with an auxiliary loss.",
+      "source": "https://arxiv.org/pdf/2512.20848#page=9",
+      "onFocus": true
+    },
+    {
+      "fromId": "r1",
+      "toId": "nemotron3nano",
+      "kind": "transfer",
+      "note": "NVIDIA uses responses generated by DeepSeek-R1 for part of its math and coding pre-training data. This is a data-generation link.",
+      "source": "https://arxiv.org/pdf/2512.20848#page=8",
+      "onFocus": true
+    },
+    {
+      "fromId": "gshard",
+      "toId": "nemotron3nano",
+      "kind": "design",
+      "note": "NVIDIA cites GShard for its auxiliary load-balancing loss. Nano uses a 0.0001 loss weight alongside a separate bias update.",
+      "source": "https://arxiv.org/pdf/2512.20848#page=9",
+      "also": [
+        "https://arxiv.org/pdf/2006.16668"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "llama3",
+      "toId": "muse",
+      "kind": "context",
+      "note": "Llama 3 and Llama 4 precede Muse Spark in Meta’s flagship lineup. Muse starts a new series at Meta Superintelligence Labs.",
+      "source": "https://research.meta.ai/blog/muse-spark-open",
+      "also": [
+        "https://arxiv.org/abs/2407.21783",
+        "https://ai.meta.com/blog/introducing-muse-spark-msl/"
+      ],
+      "onFocus": true,
+      "lineage": "flagship"
+    },
+    {
+      "fromId": "dsv2",
+      "toId": "kimik2",
+      "kind": "design",
+      "note": "Kimi K2 credits DeepSeek-V2 for MLA. It follows V3’s broader design and changes the attention head and expert counts.",
+      "source": "https://arxiv.org/abs/2507.20534",
+      "also": [
+        "https://arxiv.org/abs/2405.04434",
+        "https://arxiv.org/pdf/2507.20534#page=6"
+      ],
+      "onFocus": true,
+      "originOf": "MLA"
+    },
+    {
+      "fromId": "dsv2",
+      "toId": "mistral3",
+      "kind": "parallel",
+      "note": "DeepSeek-V2 introduced multi-head latent attention (MLA). Large 3 uses the MLA bottleneck and decoupled rotary path in its released configuration.",
+      "source": "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512",
+      "also": [
+        "https://arxiv.org/abs/2405.04434",
+        "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512/blob/main/config.json"
+      ],
+      "onFocus": true,
+      "originOf": "MLA"
+    },
+    {
+      "fromId": "dsv2",
+      "toId": "kimik3",
+      "kind": "parallel",
+      "note": "DeepSeek-V2 introduced multi-head latent attention (MLA). Kimi K3 interleaves gated MLA with recurrent KDA layers.",
+      "source": "https://arxiv.org/abs/2607.24653",
+      "also": [
+        "https://arxiv.org/abs/2405.04434",
+        "https://huggingface.co/moonshotai/Kimi-K3/blob/0352df43ab9ad7b90c37b473adbcdda2d4a7a66b/modeling_kimi_linear.py"
+      ],
+      "onFocus": true,
+      "originOf": "MLA"
+    },
+    {
+      "fromId": "dsv2",
+      "toId": "glm53flash",
+      "kind": "parallel",
+      "note": "DeepSeek-V2 introduced multi-head latent attention (MLA). Flash uses NoPE MLA in its sparse layers and pools the index keys.",
+      "source": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+      "also": [
+        "https://arxiv.org/abs/2405.04434",
+        "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/glm5_next/modeling_glm5_next.py"
+      ],
+      "onFocus": true,
+      "originOf": "MLA"
+    },
+    {
+      "fromId": "dsv2",
+      "toId": "glm54",
+      "kind": "parallel",
+      "note": "DeepSeek-V2 introduced multi-head latent attention (MLA). The second pass of GLM-5.4 reads first-pass KV latents alongside a new local cache.",
+      "source": "https://z.ai/blog/glm-5.4",
+      "also": [
+        "https://arxiv.org/abs/2405.04434",
+        "https://arxiv.org/abs/2602.15763"
+      ],
+      "onFocus": true,
+      "originOf": "MLA"
+    },
+    {
+      "fromId": "dsv2",
+      "toId": "pangu2pro",
+      "kind": "parallel",
+      "note": "DeepSeek-V2 introduced multi-head latent attention (MLA). Huawei uses MLA in sliding-window and index-selected attention layers.",
+      "source": "https://huggingface.co/openpangu/openPangu-2.0-Pro/resolve/main/openPangu-2.0%20Tech%20Report.pdf",
+      "also": [
+        "https://arxiv.org/abs/2405.04434",
+        "https://gitcode.com/ascend-tribe/openPangu-2.0-Infer/blob/2c16b67fb408ddd1ddfd8da855e2bedd5fc23e15/components/omni-npu/src/omni_npu/v1/models/pangu/pangu_v2_moe.py"
+      ],
+      "onFocus": true,
+      "originOf": "MLA"
+    },
+    {
+      "fromId": "dsv2",
+      "toId": "hy4",
+      "kind": "parallel",
+      "note": "DeepSeek-V2 introduced multi-head latent attention (MLA). Hy4 combines MLA with gated sparse retrieval and reuses indices across layers.",
+      "source": "https://huggingface.co/tencent/Hy4-base",
+      "also": [
+        "https://arxiv.org/abs/2405.04434",
+        "https://github.com/huggingface/transformers/blob/1690a1d3ae778f7e0dc81ee87ba13a9513c8dde9/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py"
+      ],
+      "onFocus": true,
+      "originOf": "MLA"
+    },
+    {
+      "fromId": "dsv2",
+      "toId": "hy4flash",
+      "kind": "parallel",
+      "note": "DeepSeek-V2 introduced multi-head latent attention (MLA). Hy4 Flash interleaves local MLA and sparse MLA with pooled index keys.",
+      "source": "https://huggingface.co/tencent/Hy4-flash-base",
+      "also": [
+        "https://arxiv.org/abs/2405.04434",
+        "https://github.com/huggingface/transformers/blob/1690a1d3ae778f7e0dc81ee87ba13a9513c8dde9/src/transformers/models/hy_v4_flash/modeling_hy_v4_flash.py"
+      ],
+      "onFocus": true,
+      "originOf": "MLA"
+    },
+    {
+      "fromId": "glm5",
+      "toId": "hy4",
+      "kind": "parallel",
+      "note": "Both use DSA over MLA. Hy4 reuses sparse indices across layers with IndexCache and gates the attention output.",
+      "source": "https://huggingface.co/tencent/Hy4-base",
+      "also": [
+        "https://arxiv.org/abs/2602.15763",
+        "https://arxiv.org/abs/2512.02556",
+        "https://arxiv.org/abs/2603.12201"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "glm5",
+      "toId": "pangu2pro",
+      "kind": "parallel",
+      "note": "Both select positions with a DSA indexer and attend to latent KV. Pangu interleaves DSA with sliding-window layers.",
+      "source": "https://huggingface.co/openpangu/openPangu-2.0-Pro/resolve/main/openPangu-2.0%20Tech%20Report.pdf",
+      "also": [
+        "https://arxiv.org/abs/2602.15763",
+        "https://arxiv.org/abs/2512.02556"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "pangu2pro",
+      "toId": "hy4flash",
+      "kind": "parallel",
+      "note": "Both alternate local and content-selected MLA and carry four residual streams. Pangu uses mHC, while Hy4 Flash uses iHC and pools index keys.",
+      "source": "https://huggingface.co/tencent/Hy4-flash-base",
+      "also": [
+        "https://huggingface.co/openpangu/openPangu-2.0-Pro/resolve/main/openPangu-2.0%20Tech%20Report.pdf"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "dsv4",
+      "toId": "hy4",
+      "kind": "parallel",
+      "note": "Both widen the residual path to four streams. V4 uses mHC to mix the streams, while Hy4’s iHC keeps the identity path.",
+      "source": "https://huggingface.co/tencent/Hy4-base",
+      "also": [
+        "https://arxiv.org/abs/2606.19348",
+        "https://arxiv.org/abs/2512.24880"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "dsv41",
+      "toId": "mistral4",
+      "kind": "parallel",
+      "note": "Both draw on YOCO to reuse information across depth. DeepSeek projects the causal encoder state in its decoder. Mistral shares KV across upper layers.",
+      "source": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/assets/technical_report.pdf",
+      "also": [
+        "https://arxiv.org/abs/2609.19969",
+        "https://arxiv.org/abs/2405.05254"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "dsv3",
+      "toId": "glm5",
+      "kind": "parallel",
+      "note": "Both use MLA and a sigmoid router with eight routed experts out of 256 and one shared expert. GLM-5 converts dense attention to DSA for long contexts.",
+      "source": "https://arxiv.org/abs/2602.15763",
+      "also": [
+        "https://arxiv.org/abs/2412.19437"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "dsv3",
+      "toId": "pangu718",
+      "kind": "parallel",
+      "note": "Both pair MLA with eight routed experts out of 256. Pangu uses depth-scaled sandwich normalization and balances loads across its expert-parallel group.",
+      "source": "https://arxiv.org/abs/2505.04519",
+      "also": [
+        "https://arxiv.org/abs/2412.19437"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "glm45",
+      "toId": "minimaxm2",
+      "kind": "parallel",
+      "note": "Both pair full-context GQA and partial RoPE with a sigmoid router and a balancing bias. GLM-4.5 selects eight of 160 routed experts and MiniMax-M2 selects eight of 256.",
+      "source": "https://arxiv.org/abs/2605.26494",
+      "also": [
+        "https://arxiv.org/abs/2508.06471"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "mixtral",
+      "toId": "grok2",
+      "kind": "parallel",
+      "note": "Both route each token to two of eight experts and use GQA. Grok-2 also mixes in a dense FFN before normalizing the combined output.",
+      "source": "https://huggingface.co/xai-org/grok-2",
+      "also": [
+        "https://arxiv.org/abs/2401.04088",
+        "https://github.com/sgl-project/sglang/blob/937233929aff0759384ed0788a3368e9c8102860/python/sglang/srt/models/grok.py"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "mixtral",
+      "toId": "hunyuanlarge",
+      "kind": "parallel",
+      "note": "Both use GQA, rotary positions and sparse SwiGLU blocks. Hunyuan-Large combines a shared expert with one routed expert and reuses KV across layers.",
+      "source": "https://arxiv.org/abs/2411.02265",
+      "also": [
+        "https://arxiv.org/abs/2401.04088"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "hunyuanlarge",
+      "toId": "qwen3",
+      "kind": "parallel",
+      "note": "Both combine GQA, Q/K normalization and sparse SwiGLU blocks. The Qwen3 MoE routes to eight experts and has no shared expert.",
+      "source": "https://arxiv.org/abs/2505.09388",
+      "also": [
+        "https://arxiv.org/abs/2411.02265"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "qwen3",
+      "toId": "pangupro",
+      "kind": "parallel",
+      "note": "Both use GQA and eight routed experts per token. Qwen3 ranks all routed experts together. Pangu Pro takes one from each of eight groups.",
+      "source": "https://arxiv.org/abs/2505.21411",
+      "also": [
+        "https://arxiv.org/abs/2505.09388"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "llama3",
+      "toId": "phi4",
+      "kind": "parallel",
+      "note": "Both are dense, sequential decoders with pre-normalized GQA, RoPE and SwiGLU. Llama 3 uses eight KV heads and Phi-4 uses ten.",
+      "source": "https://arxiv.org/abs/2412.08905",
+      "also": [
+        "https://arxiv.org/abs/2407.21783"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "commandr7b",
+      "toId": "museglimmer",
+      "kind": "parallel",
+      "note": "Both repeat three local RoPE layers and one global NoPE layer. Glimmer also normalizes Q and K with a fixed query scale.",
+      "source": "https://arxiv.org/abs/2610.24628",
+      "also": [
+        "https://huggingface.co/CohereLabs/c4ai-command-r7b-12-2024",
+        "https://arxiv.org/abs/2501.18795"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "commandr7b",
+      "toId": "mistral4",
+      "kind": "parallel",
+      "note": "Both place NoPE every fourth layer. Command R7B uses local RoPE layers in between. The released Mistral model uses sparse MLA with LeRoPE in those positions.",
+      "source": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/assets/technical_report.pdf",
+      "also": [
+        "https://huggingface.co/CohereLabs/c4ai-command-r7b-12-2024",
+        "https://arxiv.org/abs/2501.18795"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "commandr7b",
+      "toId": "mai1",
+      "kind": "parallel",
+      "note": "Both assign RoPE to local attention and NoPE to global attention. Command R7B uses a 3:1 pattern and MAI-Base-1 uses 5:1.",
+      "source": "https://microsoft.ai/pdf/mai-thinking-1.pdf",
+      "also": [
+        "https://huggingface.co/CohereLabs/c4ai-command-r7b-12-2024",
+        "https://arxiv.org/abs/2501.18795"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "museglimmer",
+      "toId": "mai1",
+      "kind": "parallel",
+      "note": "Both apply sandwich normalization around GQA and alternate local RoPE with global NoPE. Glimmer uses dense FFNs and MAI-Base-1 uses LatentMoE.",
+      "source": "https://microsoft.ai/pdf/mai-thinking-1.pdf",
+      "also": [
+        "https://arxiv.org/abs/2610.24628",
+        "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/muse_glimmer/modeling_muse_glimmer.py"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "mai1",
+      "toId": "beam",
+      "kind": "parallel",
+      "note": "Both combine sandwich normalization with five local RoPE layers per global NoPE layer. Beam scales residual updates with depth.",
+      "source": "https://reflection.ai/documents/beam-model-tech-report",
+      "also": [
+        "https://microsoft.ai/pdf/mai-thinking-1.pdf"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "beam",
+      "toId": "mai2",
+      "kind": "parallel",
+      "note": "Both use GQA and five local layers per global layer. MAI-Base-2 changes the number of KV heads between the local and global paths.",
+      "source": "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf?v=2#page=2",
+      "also": [
+        "https://reflection.ai/documents/beam-model-tech-report"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "nemotron3super",
+      "toId": "muse",
+      "kind": "parallel",
+      "note": "Both compress hidden states before routing computation through narrower experts. Spark additionally normalizes the latent input and individual expert outputs.",
+      "source": "https://research.meta.ai/blog/muse-spark-open",
+      "also": [
+        "https://arxiv.org/abs/2604.12374",
+        "https://arxiv.org/abs/2601.18089"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "minimax01",
+      "toId": "qwen3next",
+      "kind": "parallel",
+      "note": "Both interleave recurrent linear attention with global softmax attention. MiniMax-01 uses Lightning Attention, while Qwen3-Next uses Gated DeltaNet.",
+      "source": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "also": [
+        "https://arxiv.org/abs/2501.08313"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "qwen3next",
+      "toId": "glm53flash",
+      "kind": "parallel",
+      "note": "Both repeat three recurrent layers followed by one softmax attention layer. Flash pairs KDA with sparse MLA. Qwen3-Next pairs Gated DeltaNet with full attention.",
+      "source": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+      "also": [
+        "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "qwen3next",
+      "toId": "nemotron3super",
+      "kind": "parallel",
+      "note": "Both mix recurrent and softmax layers in a sparse model. Qwen3-Next uses Gated DeltaNet and Nemotron 3 Super uses Mamba-2.",
+      "source": "https://arxiv.org/abs/2604.12374",
+      "also": [
+        "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "megatron",
+      "toId": "gpt3",
+      "kind": "parallel",
+      "note": "Both scale a GPT-2-style decoder across GPUs. Megatron splits the attention and FFN projections, while the GPT-3 paper describes partitioning within and across layers.",
+      "source": "https://arxiv.org/abs/2005.14165",
+      "also": [
+        "https://arxiv.org/abs/1909.08053"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "gpt2",
+      "toId": "opt",
+      "kind": "parallel",
+      "note": "Both use prenorm, learned absolute positions and tied embeddings. OPT replaces the GELU activation with ReLU.",
+      "source": "https://arxiv.org/abs/2205.01068",
+      "also": [
+        "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+        "https://github.com/openai/gpt-2/blob/9b63575ef42771a015060c964af2c3da4cf7c8ab/src/model.py"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "gptneo",
+      "toId": "gptoss",
+      "kind": "parallel",
+      "note": "Both alternate local and full causal attention. GPT-Neo uses MHA and dense FFNs. The 120B gpt-oss uses GQA and sparse FFNs.",
+      "source": "https://arxiv.org/abs/2508.10925",
+      "also": [
+        "https://huggingface.co/EleutherAI/gpt-neo-2.7B",
+        "https://huggingface.co/EleutherAI/gpt-neo-2.7B/blob/main/config.json"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "llama2",
+      "toId": "commandrplus",
+      "kind": "parallel",
+      "note": "Both Llama 2 70B and Command R+ use eight KV heads. Command R+ adds per-head Q/K LayerNorm and feeds attention and the FFN in parallel.",
+      "source": "https://huggingface.co/CohereLabs/c4ai-command-r-plus",
+      "also": [
+        "https://arxiv.org/abs/2307.09288",
+        "https://huggingface.co/CohereLabs/c4ai-command-r-plus/blob/main/config.json"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "dsv1",
+      "toId": "llama3",
+      "kind": "parallel",
+      "note": "Both are dense decoders with rmsnorm, RoPE, SwiGLU and eight KV heads. DeepSeek 67B uses 64 query heads and Llama 3.1 405B uses 128.",
+      "source": "https://arxiv.org/abs/2407.21783",
+      "also": [
+        "https://arxiv.org/abs/2401.02954"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "trinitylarge",
+      "toId": "museglimmer",
+      "kind": "parallel",
+      "note": "Both use a 3:1 local RoPE to global NoPE pattern with an elementwise gate before the attention output projection. Trinity uses sparse experts and Glimmer is dense.",
+      "source": "https://arxiv.org/abs/2610.24628",
+      "also": [
+        "https://arxiv.org/abs/2602.17004",
+        "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/muse_glimmer/modeling_muse_glimmer.py"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "qwen3next",
+      "toId": "trinitylarge",
+      "kind": "parallel",
+      "note": "The softmax paths in both models apply an input-dependent sigmoid gate to each context channel before the output projection. Trinity alternates local and global attention.",
+      "source": "https://arxiv.org/abs/2602.17004",
+      "also": [
+        "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
+        "https://arxiv.org/abs/2505.06708",
+        "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/qwen3_next/modeling_qwen3_next.py"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "qwen3next",
+      "toId": "inkling2mini",
+      "kind": "parallel",
+      "note": "Both gate each softmax attention output channel before projection. Inkling Mini also gates cross-pass messages, a separate operation.",
+      "source": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+      "also": [
+        "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
+        "https://arxiv.org/abs/2505.06708",
+        "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/inkling2_loop/modeling_inkling2_loop.py",
+        "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/qwen3_next/modeling_qwen3_next.py"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "qwen3next",
+      "toId": "museglimmer",
+      "kind": "parallel",
+      "note": "Both apply elementwise sigmoid gating to the softmax attention output. Glimmer pairs this with a fixed query scale and gain-free Q/K rmsnorm.",
+      "source": "https://arxiv.org/abs/2610.24628",
+      "also": [
+        "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
+        "https://arxiv.org/abs/2505.06708",
+        "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/muse_glimmer/modeling_muse_glimmer.py",
+        "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/qwen3_next/modeling_qwen3_next.py"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "minicpm1",
+      "toId": "kimik2",
+      "kind": "parallel",
+      "note": "Kimi K2 uses warmup, a stable learning rate and decay for the main pre-training run. MiniCPM describes how the stable phase supports multiple training budgets.",
+      "source": "https://arxiv.org/abs/2507.20534",
+      "also": [
+        "https://arxiv.org/abs/2404.06395"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "minicpm1",
+      "toId": "nemotron3super",
+      "kind": "parallel",
+      "note": "Both use warmup, a stable learning rate and a final decay phase. The schedule lets training continue from the stable phase before committing to a cooldown.",
+      "source": "https://arxiv.org/abs/2604.12374",
+      "also": [
+        "https://arxiv.org/abs/2404.06395"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "minicpm1",
+      "toId": "minimaxm4",
+      "kind": "parallel",
+      "note": "MiniMax-M4 uses a warmup–stable–decay learning-rate schedule, the approach described in MiniCPM.",
+      "source": "https://arxiv.org/abs/2612.11484",
+      "also": [
+        "https://arxiv.org/abs/2404.06395"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "commandr7b",
+      "toId": "muse",
+      "kind": "parallel",
+      "note": "Both interleave three local RoPE layers with one global NoPE layer. Spark combines the pattern with latent experts and a gated residual path.",
+      "source": "https://research.meta.ai/blog/muse-spark-open",
+      "also": [
+        "https://huggingface.co/CohereLabs/c4ai-command-r7b-12-2024",
+        "https://github.com/pytorch/torchtitan/blob/dc6e0d78107bc6e2dba95e1cda7645e590e189fb/torchtitan/models/muse_spark/model.py",
+        "https://arxiv.org/abs/2501.18795",
+        "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/cohere2/modeling_cohere2.py"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "glm130b",
+      "toId": "minimax01",
+      "kind": "parallel",
+      "note": "Both use DeepNorm to scale the skip path before postnorm. GLM-130B applies it in a dense Transformer and MiniMax-01 in a hybrid MoE.",
+      "source": "https://arxiv.org/abs/2501.08313",
+      "also": [
+        "https://arxiv.org/abs/2210.02414",
+        "https://arxiv.org/abs/2203.00555"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "llama1",
+      "toId": "minicpm1",
+      "kind": "parallel",
+      "note": "Both use a sequential decoder with RoPE and a gated FFN. MiniCPM adds explicit scaling of residual updates with depth.",
+      "source": "https://arxiv.org/abs/2404.06395",
+      "also": [
+        "https://arxiv.org/abs/2302.13971"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "llama2",
+      "toId": "mixtral",
+      "kind": "parallel",
+      "note": "Both use prenorm, GQA and SwiGLU. Mixtral routes each token to two FFNs, while Llama 2 70B uses a dense FFN.",
+      "source": "https://arxiv.org/abs/2401.04088",
+      "also": [
+        "https://arxiv.org/abs/2307.09288"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "gshard",
+      "toId": "pangusigma",
+      "kind": "parallel",
+      "note": "Both use sparse experts in a Transformer. GShard routes tokens to the top two experts. PanGu-Σ groups experts in a two-level routing scheme.",
+      "source": "https://arxiv.org/abs/2303.10845",
+      "also": [
+        "https://arxiv.org/abs/2006.16668"
+      ],
+      "onFocus": true
     }
   ],
   "diagramReviews": {
@@ -46234,6 +47657,9 @@
     ],
     [
       "glm4",
+      "glm45",
+      "glm46",
+      "glm47",
       "glm5",
       "glm53flash"
     ],
@@ -46275,6 +47701,436 @@
       "instructgpt",
       "commandbeta"
     ]
+  ],
+  "modulePapers": [
+    {
+      "label": "Transformer",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "models": [
+        "transformer",
+        "gpt1",
+        "gshard",
+        "lamda"
+      ]
+    },
+    {
+      "label": "Sparsely gated MoE",
+      "url": "https://arxiv.org/abs/1701.06538",
+      "models": [
+        "gshard",
+        "switch",
+        "glam",
+        "pangusigma",
+        "grok1",
+        "mixtral"
+      ]
+    },
+    {
+      "label": "rmsnorm",
+      "url": "https://arxiv.org/abs/1910.07467",
+      "models": [
+        "gopher",
+        "chinchilla",
+        "palm",
+        "llama1",
+        "dsv1"
+      ]
+    },
+    {
+      "label": "Gated FFNs · SwiGLU / GeGLU",
+      "url": "https://arxiv.org/abs/2002.05202",
+      "models": [
+        "palm",
+        "glm130b",
+        "llama1",
+        "mixtral"
+      ]
+    },
+    {
+      "label": "RoPE",
+      "url": "https://arxiv.org/abs/2104.09864",
+      "models": [
+        "gptj",
+        "gptneox",
+        "palm",
+        "llama1",
+        "llama2",
+        "qwen1",
+        "minicpm1",
+        "talkie1930"
+      ]
+    },
+    {
+      "label": "DeepNorm",
+      "url": "https://arxiv.org/abs/2203.00555",
+      "models": [
+        "glm130b",
+        "minimax01"
+      ]
+    },
+    {
+      "label": "MQA",
+      "url": "https://arxiv.org/abs/1911.02150",
+      "models": [
+        "palm",
+        "gemini1",
+        "dsv4",
+        "dsv41",
+        "minimaxm4"
+      ]
+    },
+    {
+      "label": "GQA",
+      "url": "https://arxiv.org/abs/2305.13245",
+      "models": [
+        "llama2",
+        "mistral7b",
+        "grok1",
+        "dsv1",
+        "mixtral",
+        "commandrplus",
+        "llama3",
+        "qwen2",
+        "grok2",
+        "hunyuanlarge",
+        "phi4",
+        "commandr7b",
+        "minimax01",
+        "commanda",
+        "nemotronh",
+        "panguultra",
+        "qwen3",
+        "pangupro",
+        "glm45",
+        "gptoss",
+        "qwen3next",
+        "minimaxm2",
+        "pangur",
+        "trinitylarge",
+        "nemotron3super",
+        "muse",
+        "commandaplus",
+        "minimaxm3",
+        "nemotron3ultra",
+        "inkling1",
+        "museglimmer",
+        "mai1",
+        "beam",
+        "mai2",
+        "inkling2",
+        "marin535b",
+        "inkling2mini"
+      ]
+    },
+    {
+      "label": "DeepSeekMoE",
+      "url": "https://arxiv.org/abs/2401.06066",
+      "models": [
+        "dsv2",
+        "dsv3",
+        "kimik2"
+      ]
+    },
+    {
+      "label": "MLA · DeepSeek-V2",
+      "url": "https://arxiv.org/abs/2405.04434",
+      "models": [
+        "dsv2",
+        "minicpm3",
+        "dsv3",
+        "pangu718",
+        "kimik2",
+        "mistral3",
+        "glm5",
+        "kimik3",
+        "pangu2pro",
+        "glm53flash",
+        "hy4preview",
+        "mistral4",
+        "hy4",
+        "hy4flash",
+        "glm54"
+      ]
+    },
+    {
+      "label": "CLA",
+      "url": "https://arxiv.org/abs/2405.12981",
+      "models": [
+        "hunyuanlarge",
+        "mistral4"
+      ]
+    },
+    {
+      "label": "YOCO",
+      "url": "https://arxiv.org/abs/2405.05254",
+      "models": [
+        "dsv41",
+        "mistral4"
+      ]
+    },
+    {
+      "label": "Expert bias for load balancing",
+      "url": "https://arxiv.org/abs/2408.15664",
+      "models": [
+        "dsv3",
+        "kimik2",
+        "glm45",
+        "minimaxm2",
+        "nemotron3nano",
+        "trinitylarge"
+      ]
+    },
+    {
+      "label": "WSD · MiniCPM",
+      "url": "https://arxiv.org/abs/2404.06395",
+      "models": [
+        "minicpm1",
+        "dsv3",
+        "minicpm4",
+        "kimik2",
+        "nemotron3super",
+        "nemotron3ultra",
+        "minimaxm4"
+      ]
+    },
+    {
+      "label": "Mamba-2",
+      "url": "https://arxiv.org/abs/2405.21060",
+      "models": [
+        "nemotronh",
+        "nemotronnano2",
+        "nemotron3nano",
+        "nemotron3super",
+        "nemotron3ultra"
+      ]
+    },
+    {
+      "label": "Local RoPE and global NoPE",
+      "url": "https://arxiv.org/abs/2501.18795",
+      "models": [
+        "commandr7b",
+        "commanda",
+        "trinitylarge",
+        "commandaplus",
+        "muse",
+        "museglimmer",
+        "mai1",
+        "beam",
+        "mai2"
+      ]
+    },
+    {
+      "label": "DSSN · Pangu Ultra",
+      "url": "https://arxiv.org/abs/2504.07866",
+      "models": [
+        "panguultra",
+        "pangu718",
+        "trinitylarge"
+      ]
+    },
+    {
+      "label": "Gated DeltaNet",
+      "url": "https://arxiv.org/abs/2412.06464",
+      "models": [
+        "qwen3next",
+        "qwen4max"
+      ]
+    },
+    {
+      "label": "SDPA output gating",
+      "url": "https://arxiv.org/abs/2505.06708",
+      "models": [
+        "qwen3next",
+        "trinitylarge",
+        "kimik3",
+        "museglimmer",
+        "beam",
+        "hy4",
+        "inkling2",
+        "hy4flash",
+        "inkling2mini"
+      ]
+    },
+    {
+      "label": "Kimi Delta Attention",
+      "url": "https://arxiv.org/abs/2510.26692",
+      "models": [
+        "kimik3",
+        "glm53flash"
+      ]
+    },
+    {
+      "label": "DSA · DeepSeek-V3.2",
+      "url": "https://arxiv.org/abs/2512.02556",
+      "models": [
+        "glm5",
+        "pangu2pro",
+        "glm53flash",
+        "hy4preview",
+        "mistral4",
+        "hy4",
+        "hy4flash",
+        "glm54"
+      ]
+    },
+    {
+      "label": "IndexCache",
+      "url": "https://arxiv.org/abs/2603.12201",
+      "models": [
+        "hy4preview",
+        "hy4"
+      ]
+    },
+    {
+      "label": "Canon layers",
+      "url": "https://arxiv.org/abs/2512.17351",
+      "models": [
+        "inkling1",
+        "marin535b"
+      ]
+    },
+    {
+      "label": "Dynamic ShortConv",
+      "url": "https://arxiv.org/abs/2606.03825",
+      "models": [
+        "inkling2",
+        "inkling2mini"
+      ]
+    },
+    {
+      "label": "Hyper-Connections",
+      "url": "https://arxiv.org/abs/2409.19606",
+      "models": [
+        "dsv4",
+        "pangu2pro",
+        "glm53flash",
+        "hy4preview",
+        "dsv41",
+        "hy4",
+        "hy4flash",
+        "beam2"
+      ]
+    },
+    {
+      "label": "mHC",
+      "url": "https://arxiv.org/abs/2512.24880",
+      "models": [
+        "dsv4",
+        "pangu2pro",
+        "glm53flash",
+        "dsv41",
+        "beam2"
+      ]
+    },
+    {
+      "label": "nGPT",
+      "url": "https://arxiv.org/abs/2410.01131",
+      "models": [
+        "beam2"
+      ]
+    },
+    {
+      "label": "Engram",
+      "url": "https://arxiv.org/abs/2601.07372",
+      "models": [
+        "dsv41",
+        "hy4flash"
+      ]
+    },
+    {
+      "label": "LatentMoE",
+      "url": "https://arxiv.org/abs/2601.18089",
+      "models": [
+        "nemotron3super",
+        "muse",
+        "nemotron3ultra",
+        "kimik3",
+        "mai1",
+        "marin535b",
+        "hy4flash"
+      ]
+    },
+    {
+      "label": "Attention Residuals",
+      "url": "https://arxiv.org/abs/2603.15031",
+      "models": [
+        "kimik3",
+        "inkling2",
+        "inkling2mini"
+      ]
+    },
+    {
+      "label": "Value Residual Learning",
+      "url": "https://arxiv.org/abs/2410.17897",
+      "models": [
+        "inkling2",
+        "inkling2mini"
+      ]
+    },
+    {
+      "label": "Universal Transformer",
+      "url": "https://arxiv.org/abs/1807.03819",
+      "models": [
+        "inkling2mini",
+        "glm54"
+      ]
+    },
+    {
+      "label": "SiTU-GLU · Kimi K3",
+      "url": "https://arxiv.org/abs/2607.24653",
+      "models": [
+        "kimik3",
+        "beam2"
+      ]
+    },
+    {
+      "label": "MiniMax Sparse Attention 2",
+      "url": "https://arxiv.org/abs/2612.07395",
+      "models": [
+        "minimaxm4"
+      ]
+    },
+    {
+      "label": "Megatron-LM · tensor parallelism",
+      "url": "https://arxiv.org/abs/1909.08053",
+      "models": [
+        "megatron",
+        "turing",
+        "mtnlg",
+        "gptneox",
+        "opt",
+        "glm130b"
+      ]
+    },
+    {
+      "label": "Sparse Transformer",
+      "url": "https://arxiv.org/abs/1904.10509",
+      "models": [
+        "gpt3",
+        "gptneo"
+      ]
+    },
+    {
+      "label": "Switch Transformer · top-1 routing",
+      "url": "https://arxiv.org/abs/2101.03961",
+      "models": [
+        "switch",
+        "llama4"
+      ]
+    },
+    {
+      "label": "Parallel attention and FFN · PaLM",
+      "url": "https://arxiv.org/abs/2204.02311",
+      "models": [
+        "palm",
+        "phi1",
+        "commandr",
+        "commandrplus",
+        "commandr7b",
+        "commanda",
+        "commandaplus"
+      ]
+    }
   ]
 };
   if (typeof module === 'object' && module.exports) module.exports = data;
