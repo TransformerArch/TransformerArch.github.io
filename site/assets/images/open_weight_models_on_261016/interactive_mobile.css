@@ -13,6 +13,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .architecture-atlas{max-width:100%;overflow-x:hidden;overflow-x:clip;font-size:16px;line-height:1.6}
   .architecture-atlas #atlas{width:100%;overflow-x:clip;overflow-wrap:anywhere}
   .architecture-atlas main,.embedded .architecture-atlas main{padding:20px 10px 12px;min-width:0}
+  /* Leave room for the bottom browser controls when they slide back in. */
+  html:not(.embedded) .architecture-atlas #atlas{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
   .architecture-atlas .atlas-math{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;vertical-align:middle}
   .architecture-atlas .model-notes .note-math{white-space:normal}
   .architecture-atlas h1{font-size:36px;line-height:1.12;overflow-wrap:anywhere}

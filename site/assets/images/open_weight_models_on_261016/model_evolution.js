@@ -665,7 +665,16 @@
   document.addEventListener('visibilitychange',()=>{
     if(!architectureDiff?.open())forward.visibility(document.hidden);
   });
-  if(window.ResizeObserver)new ResizeObserver(scheduleHeight).observe(el('atlas'));
+  if(window.ResizeObserver)new ResizeObserver(([entry])=>{
+    // WebKit can clamp scrollY while a diagram is between two DOM trees.
+    // Keep the last laid-out height on the parent, so the atlas itself stays
+    // free to shrink on a real change (folding a section, rotation, etc.).
+    if(window.parent===window){
+      const size=entry.borderBoxSize?.[0]?.blockSize??entry.target.getBoundingClientRect().height;
+      document.body.style.minHeight=size+'px';
+    }
+    scheduleHeight();
+  }).observe(el('atlas'),{box:'border-box'});
   computeChart=window.ModelComputeChart.mount(el('compute-section'),window.ModelFlopsData,{
     onSelect:id=>selectModel(id),onResize:scheduleHeight,hasArchitecture:hasDetails,getModel:id=>byId.get(id)
   });
