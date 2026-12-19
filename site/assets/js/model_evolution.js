@@ -48,12 +48,12 @@
   const historyScroll = el('history-scroll');
 
   function safeLink(url, label) {
-    const allowed=/^https?:\/\//.test(url)||/^\/assets\/data\/open_weight_models_on_261016\/checkpoint_stats\/[\w.-]+\.json$/.test(url);
+    const allowed=/^https?:\/\//.test(url)||/^\/assets\/data\/(?:checkpoint_stats|compute_inputs)\/[\w.-]+\.json$/.test(url);
     return allowed ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} -></a>` : esc(label);
   }
   function inlineNote(text) {
     // Keep authored LaTeX intact; links/code are separate tokens and raw HTML stays escaped.
-    const tokens=/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/assets\/data\/open_weight_models_on_261016\/checkpoint_stats\/[\w.-]+\.json)\)|`([^`]+)`|(\$\$[\s\S]+?\$\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$(?!\s)[^$]+?\$)/g;
+    const tokens=/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/assets\/data\/(?:checkpoint_stats|compute_inputs)\/[\w.-]+\.json)\)|`([^`]+)`|(\$\$[\s\S]+?\$\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]|\$(?!\s)[^$]+?\$)/g;
     let html='',last=0;
     for(const match of text.matchAll(tokens)) {
       html+=esc(text.slice(last,match.index));
@@ -94,7 +94,7 @@
   function trainingFigures(figures = []) {
     return figures.filter(figure=>/^\/assets\/images\/[\w/.-]+$/.test(figure.src)).map(figure=>{
       const size=Number.isInteger(figure.width)&&Number.isInteger(figure.height)&&figure.width>0&&figure.height>0?` width="${figure.width}" height="${figure.height}"`:'';
-      const statistics=/^\/assets\/data\/open_weight_models_on_261016\/checkpoint_stats\/[\w-]+\.json$/.test(figure.statisticsPath||'')?` · <a href="${esc(figure.statisticsPath)}" target="_blank" rel="noopener noreferrer">Measurement statistics (JSON) -></a>`:'';
+      const statistics=/^\/assets\/data\/checkpoint_stats\/[\w-]+\.json$/.test(figure.statisticsPath||'')?` · <a href="${esc(figure.statisticsPath)}" target="_blank" rel="noopener noreferrer">Measurement statistics (JSON) -></a>`:'';
       return `<li class="note-evidence"><figure class="training-evidence"><a href="${esc(figure.src)}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size figure: ${esc(figure.alt)}"><img src="${esc(figure.src)}" alt="${esc(figure.alt)}"${size} loading="lazy"></a><figcaption>${inlineNote(figure.caption)}<br>${safeLink(figure.source,figure.sourceLabel)} · <a href="${esc(figure.src)}" target="_blank" rel="noopener noreferrer">Full-size figure -></a>${statistics}</figcaption></figure></li>`;
     }).join('');
   }
@@ -404,9 +404,9 @@
     const optimizationNotes=model.trainingNotes.filter(note=>!isCompute(note));
     const computeNotes=model.trainingNotes.filter(isCompute);
     const insertedFigures=new Set(),figures=model.trainingFigures||[];
-    el('training-notes').innerHTML=noteList(model.notesFromPost?optimizationNotes:[...recipeNotes(recipe,fields),...optimizationNotes],new Set(model.trainingHighlightNotes || []),'training-highlight',figures,insertedFigures)+trainingFigures(figures.filter(figure=>!insertedFigures.has(figure)));
-    el('compute-notes').innerHTML=noteList(model.notesFromPost?computeNotes:[...recipeNotes(recipe,{tokens:'Training tokens'}),...computeNotes],new Set(model.highlightNotes || []));
-    const infraNotes=model.notesFromPost?model.infraNotes:[...recipeNotes(model.infra,{hardware:'Hardware',precision:'Precision',duration:'Training time',utilization:'Utilization'}),...model.infraNotes];
+    el('training-notes').innerHTML=noteList(model.notesFromChronology?optimizationNotes:[...recipeNotes(recipe,fields),...optimizationNotes],new Set(model.trainingHighlightNotes || []),'training-highlight',figures,insertedFigures)+trainingFigures(figures.filter(figure=>!insertedFigures.has(figure)));
+    el('compute-notes').innerHTML=noteList(model.notesFromChronology?computeNotes:[...recipeNotes(recipe,{tokens:'Training tokens'}),...computeNotes],new Set(model.highlightNotes || []));
+    const infraNotes=model.notesFromChronology?model.infraNotes:[...recipeNotes(model.infra,{hardware:'Hardware',precision:'Precision',duration:'Training time',utilization:'Utilization'}),...model.infraNotes];
     el('infra-notes').innerHTML=noteList(infraNotes);
   }
   let fullDiagram='',outlineActive=false;
@@ -452,7 +452,7 @@
         ? '<details><summary>Compare with standard mHC and iHC before the write</summary>'+example+'</details>'
         : example;
     }
-    const milestoneNotes=notesOnly&&model.selectable!==false&&model.notesFromPost&&
+    const milestoneNotes=notesOnly&&model.selectable!==false&&model.notesFromChronology&&
       (model.architectureNotes.some(n=>n.category&&n.text==='arch')||model.trainingNotes.length>0||model.infraNotes.length>0);
     const diagramPending=model.diagramAvailable===false;
     renderMlaModes(notesOnly||diagramPending?null:profile);

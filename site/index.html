@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fffdfa">
-  <script src="assets/images/open_weight_models_on_261016/atlas_theme.js?v=30079024dfe4"></script>
-  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/atlas_math.css?v=c77fd1ea1386"><script defer src="assets/images/open_weight_models_on_261016/atlas_math.js?v=5fc96f5cc88c"></script><script defer src="assets/vendor/mathjax/tex-svg.js?v=d4295dc33744"></script>
+  <script src="assets/js/atlas_theme.js?v=30079024dfe4"></script>
+  <link rel="stylesheet" href="assets/css/atlas_math.css?v=c77fd1ea1386"><script defer src="assets/js/atlas_math.js?v=5fc96f5cc88c"></script><script defer src="assets/vendor/mathjax/tex-svg.js?v=d4295dc33744"></script>
   <title>Progress of Autoregressive Language Models · Architecture and Training Dynamics in Detail · TransformerArch</title>
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
@@ -17,34 +17,34 @@
   <meta property="og:description" content="Interactive model history, architecture diagrams, pre-training compute and residual-stream dynamics.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://transformerarch.github.io/">
-  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/model_evolution.css?v=8b5d72a71811">
-  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/residual_stream_map.css?v=23ddd3960d4d"><link rel="stylesheet" href="assets/images/open_weight_models_on_261016/edm2_explorer.css?v=e6b2a97c4e2a"><link rel="stylesheet" href="assets/images/open_weight_models_on_261016/residual_depth_flow.css?v=1242a698bd2a">
-  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/interactive_mobile.css?v=4c474306277f">
-  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/model_note_hierarchy.css?v=c7b5bee94630">
-  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/model_compute_code.css?v=33f1990d428c">
-  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/model_architecture_statistics.css?v=7306d019d5b9">
-  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/atlas_theme.css?v=db7d025602c0">
-  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/model_architecture_diff.css?v=7a5300cd17f7">
-  <script defer src="assets/images/open_weight_models_on_261016/model_flow_overview.js?v=5711f5894449"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/residual_depth_flow.js?v=a8c59843d9c4"></script><script defer src="assets/images/open_weight_models_on_261016/edm2_explorer.js?v=3a9f5345f153"></script><script defer src="assets/images/open_weight_models_on_261016/residual_stream_map.js?v=2b36230adb08"></script>
-  <script defer src="assets/data/open_weight_models_on_261016/model_evolution_data.js?v=7a9a85123646"></script>
-  <script defer src="assets/data/open_weight_models_on_261016/model_flops_data.js?v=a7237228bebf"></script>
-  <script defer src="assets/data/open_weight_models_on_261016/model_compute_inspector_data.js?v=9e6b924027b9"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/model_evolution_core.js?v=8490cfd8a118"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/lineage_spotlight.js?v=4495dd544181"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/model_history_map.js?v=2a4974dad5fb"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/model_evolution_forward.js?v=e28e21c08eb8"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/model_evolution_depth.js?v=da49e69514a8"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/model_evolution_overview.js?v=74f79289ef74"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/model_evolution_compute.js?v=0454b468c97a"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/model_evolution_navigation.js?v=4da9085c8412"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/model_architecture_diff.js?v=a666598975c9"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/model_evolution.js?v=0c300822fa29"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/model_architecture_statistics.js?v=444513c9dc95"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/model_compute_code.js?v=cd392df9bb09"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/interactive_viewports.js?v=6a7fbd675c17"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/chart_reveal.js?v=1d682816ead8"></script>
-<link rel="stylesheet" href="assets/images/open_weight_models_on_261016/standalone_scope.css?v=8c2f073aec66">
+  <link rel="stylesheet" href="assets/css/model_evolution.css?v=8b5d72a71811">
+  <link rel="stylesheet" href="assets/css/residual_stream_map.css?v=23ddd3960d4d"><link rel="stylesheet" href="assets/css/edm2_explorer.css?v=e6b2a97c4e2a"><link rel="stylesheet" href="assets/css/residual_depth_flow.css?v=1242a698bd2a">
+  <link rel="stylesheet" href="assets/css/interactive_mobile.css?v=4c474306277f">
+  <link rel="stylesheet" href="assets/css/model_note_hierarchy.css?v=c7b5bee94630">
+  <link rel="stylesheet" href="assets/css/model_compute_code.css?v=33f1990d428c">
+  <link rel="stylesheet" href="assets/css/model_architecture_statistics.css?v=7306d019d5b9">
+  <link rel="stylesheet" href="assets/css/atlas_theme.css?v=db7d025602c0">
+  <link rel="stylesheet" href="assets/css/model_architecture_diff.css?v=7a5300cd17f7">
+  <script defer src="assets/js/model_flow_overview.js?v=5711f5894449"></script>
+  <script defer src="assets/js/residual_depth_flow.js?v=a8c59843d9c4"></script><script defer src="assets/js/edm2_explorer.js?v=3a9f5345f153"></script><script defer src="assets/js/residual_stream_map.js?v=2b36230adb08"></script>
+  <script defer src="assets/js/model_evolution_data.js?v=5181307e2387"></script>
+  <script defer src="assets/js/model_flops_data.js?v=b8b5e1eb9200"></script>
+  <script defer src="assets/js/model_compute_inspector_data.js?v=a3208c14b083"></script>
+  <script defer src="assets/js/model_evolution_core.js?v=439da5b9821b"></script>
+  <script defer src="assets/js/lineage_spotlight.js?v=4495dd544181"></script>
+  <script defer src="assets/js/model_history_map.js?v=2a4974dad5fb"></script>
+  <script defer src="assets/js/model_evolution_forward.js?v=e28e21c08eb8"></script>
+  <script defer src="assets/js/model_evolution_depth.js?v=da49e69514a8"></script>
+  <script defer src="assets/js/model_evolution_overview.js?v=ac3596c99862"></script>
+  <script defer src="assets/js/model_evolution_compute.js?v=8aba1279a645"></script>
+  <script defer src="assets/js/model_evolution_navigation.js?v=4da9085c8412"></script>
+  <script defer src="assets/js/model_architecture_diff.js?v=a666598975c9"></script>
+  <script defer src="assets/js/model_evolution.js?v=d3416265c0dd"></script>
+  <script defer src="assets/js/model_architecture_statistics.js?v=444513c9dc95"></script>
+  <script defer src="assets/js/model_compute_code.js?v=cd392df9bb09"></script>
+  <script defer src="assets/js/interactive_viewports.js?v=6a7fbd675c17"></script>
+  <script defer src="assets/js/chart_reveal.js?v=47b0e4b01c67"></script>
+<link rel="stylesheet" href="assets/css/standalone_scope.css?v=8c2f073aec66">
 </head>
 <body class="architecture-atlas" data-timeline-density="compact">
 <main id="atlas">
@@ -364,7 +364,7 @@ Dates follow the original sources without conversion to KST. The cutoff applies 
         <div class="compute-code-toolbar">
           <label id="compute-python-label" for="compute-python-file">Python source<select id="compute-python-file" disabled><option>Loading source…</option></select></label>
           <button type="button" id="compute-python-copy" disabled>Copy Python</button>
-          <a id="compute-python-download" class="compute-code-download" href="flops_estimate.py?v=b477feb8807a" download="flops_estimate.py">Download .py</a>
+          <a id="compute-python-download" class="compute-code-download" href="flops_estimate.py?v=cdedbd109fc3" download="flops_estimate.py">Download .py</a>
         </div>
         <p class="compute-code-context" id="compute-python-context">Module-level forward + backward FLOPs.</p>
         <pre class="compute-code-scroll" tabindex="0" aria-label="Python source; scroll to read"><code id="compute-python-code" class="language-python">Loading Python source…</code></pre>

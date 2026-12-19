@@ -2,13 +2,14 @@
 
 The estimator sums the operations specified in each layer. Parameter count is **not an input to the calculation**. A model name, active-parameter count or dataset size alone cannot produce an estimate.
 
-- Implementation: `_scripts/flops_estimate.py` (Python 3.9+, standard library).
-- Reviewed model inputs: `model_flops_configs.json`.
-- Generated chart inputs: `model_flops_data.json` and `model_flops_data.js`.
-- Independent reported-compute comparisons: `model_flops_validation.json`.
-- Rebuild: `python3 _scripts/build_model_flops.py`.
-- Check for stale generated results: `python3 _scripts/build_model_flops.py --check`.
-- Tests: `python3 -m unittest discover -s _tests -p 'test_flops*.py' -v` and `node --test _tests/model-compute.test.js _tests/model-evolution.test.js`.
+Run the examples from `site/`.
+
+- Implementation: [flops_estimate.py](../flops_estimate.py) (Python 3.9+, standard library).
+- Reviewed model inputs: [model_flops_configs.json](../assets/data/model_flops_configs.json).
+- Generated chart inputs: [model_flops_data.json](../assets/data/model_flops_data.json) and [model_flops_data.js](../assets/js/model_flops_data.js).
+- Independent reported-compute comparisons: [model_flops_validation.json](../assets/data/model_flops_validation.json).
+- Rebuild: `python3 build_model_flops.py`.
+- Check for stale generated results: `python3 build_model_flops.py --check`.
 
 ## Counting contract
 
@@ -62,7 +63,7 @@ Use **processed training tokens** and actual training lengths, not unique corpus
 
 ## Audit of training phases and operator scope · 2026-12-13
 
-A chart point may cover only the main run. Open its separate calculations for additional phases, alternative algorithms or another family member. Each calculation is standalone. Do not sum the alternatives. The exact inputs live in `audit_cases` in the model JSON. In Python, call `audit_cases(entry)` from `build_model_flops.py`. The independent row-wise replay is in `_tests/test_flops_replay.py`. It checks all module totals and training phases against the published JSON without importing the estimator. The same dimensions and workload assumptions are inputs to both calculations.
+A chart point may cover only the main run. Open its separate calculations for additional phases, alternative algorithms or another family member. Each calculation is standalone. Do not sum the alternatives. The exact inputs live in `audit_cases` in the model JSON. In Python, call `audit_cases(entry)` from `build_model_flops.py`. An independent row-wise replay checks all module totals and training phases against the published JSON without importing the estimator. The same dimensions and workload assumptions are inputs to both calculations.
 
 ### Mamba-2
 
@@ -177,7 +178,7 @@ No fitted correction factor is used. Weight-release status does not control elig
 ## Use
 
 ```python
-from _scripts.flops_estimate import Workload, attn_flops, moe_flops
+from flops_estimate import Workload, attn_flops, moe_flops
 
 work = Workload.uniform(tokens=1_000_000, sequence_length=4096)
 attention = attn_flops(work, hidden_size=4096, num_heads=32,
@@ -188,8 +189,8 @@ print(attention.total, experts.total)  # forward + backward
 ```
 
 ```sh
-python3 _scripts/flops_estimate.py \
-  assets/data/open_weight_models_on_261016/model_flops_configs.json \
+python3 flops_estimate.py \
+  assets/data/model_flops_configs.json \
   --model-id minimax01 --output /tmp/minimax-flops.json
 ```
 
@@ -201,7 +202,7 @@ The chart uses the announcement date on the horizontal axis. Each logarithmic ve
 
 - **Total parameters** includes inactive experts and separately reported embedding tables. [Qwen 4 Max](https://qwen.ai/blog?id=qwen4-max) has a 2.4T backbone plus 328B in N-gram tables, approximately 2.728T in all. [DeepSeek-V4.1 Flash](https://arxiv.org/pdf/2609.19969#page=7) has 552B backbone and 196B Engram parameters. [Hy4 Flash](https://huggingface.co/tencent/Hy4-flash) already includes Engram in its reported total. Looped layers count once. A greater-than sign marks a published lower bound.
 - **Training tokens** counts processed pre-training tokens. The [GLM-4 family report](https://arxiv.org/abs/2406.12793) gives about 10T without establishing the flagship parameter count. [Inkling 1](https://thinkingmachines.ai/news/introducing-inkling/) reports 45T multimodal tokens. Corpus size, context capacity, data from a single healing stage and post-training tokens do not establish a full training budget. For post-training derivatives the original run stays under the base model.
-- **Coverage audit** starts from the entire timeline. The FLOPs ledger supplies the reviewed run for each model it covers. For the remaining releases the builder joins timeline parameter counts with `axis_disclosures` in `model_flops_configs.json`. The resulting `metricOnly` rows carry source links and scope without an operator estimate. Timeline-only entries remain outside the architecture statistics.
+- **Coverage audit** starts from the entire timeline. The FLOPs ledger supplies the reviewed run for each model it covers. For the remaining releases the builder joins timeline parameter counts with `axis_disclosures` in [model_flops_configs.json](../assets/data/model_flops_configs.json). The resulting `metricOnly` rows carry source links and scope without an operator estimate. Timeline-only entries remain outside the architecture statistics.
 
 Eligibility depends on disclosed architecture and processed-token workload, **not released weights**. Unavailable inputs are recorded in the omission list. Paper-reported totals use hollow purple squares with their original scope. GPT-4 now uses a separate public-chart reconstruction, with a dashed cyan circle and an inferred-unit label. Its 280B active / 1.8T total size and 13T training tokens remain unverified leaks, shown as red rumor diamonds on their respective axes. The same leak's 55B is shared attention, not total active parameters.
 
@@ -213,7 +214,7 @@ Eligibility depends on disclosed architecture and processed-token workload, **no
 
 The [report](https://arxiv.org/abs/2204.06745), [released training config](https://github.com/EleutherAI/gpt-neox/blob/v1.0/configs/20B.yml), and [parallel-block code](https://github.com/EleutherAI/gpt-neox/blob/v1.0/megatron/model/transformer.py) supply 44 layers, width 6,144, 64 attention heads of width 96, and an ungated GELU FFN of width 24,576. The fixed workload is `150,000 * 1,536 * 2,048 = 471.8592B` processed tokens; the paper body's 1,538 sequences conflicts with Appendix B / the config. Full causal attention and both branch matmuls are counted explicitly. Parallel execution changes communication and latency, not the sum of their arithmetic work. Embedding/LM head and post-training remain excluded.
 
-Phi-4 is selectable with a residual-stream architecture and authored notes. Its approximately 10T / 4K calculation describes initial pre-training. The removed 48B-A3B model has no post/timeline/compute entry; the generic KDA calculation and its scholarly reference remain available for Kimi K3.
+Phi-4 is selectable with a residual-stream architecture and authored notes. Its approximately 10T / 4K calculation describes initial pre-training. The removed 48B-A3B model has no notes/timeline/compute entry; the generic KDA calculation and its scholarly reference remain available for Kimi K3.
 
 ## GPT-3 Appendix D comparison
 
@@ -242,7 +243,7 @@ All figures use the existing forward-plus-backward matmul convention, exclude em
 
 GPT-oss uses a different hardware scenario, documented below; its MFU is assumed rather than reported.
 
-The plotted Mistral Large 4 point is **not** produced by the operator ledger and is **not** a reported total FLOPs figure. `hardware_flops()` in `_scripts/build_model_flops.py` calculates explicit hardware accounting scenarios from the [report](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/af26e7869af601441d5cdf75a1272469ddc3d059/assets/technical_report.pdf) and [NVIDIA specifications](https://www.nvidia.com/en-us/data-center/gb200-nvl72/):
+The plotted Mistral Large 4 point is **not** produced by the operator ledger and is **not** a reported total FLOPs figure. `hardware_flops()` in [build_model_flops.py](../build_model_flops.py) calculates explicit hardware accounting scenarios from the [report](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/af26e7869af601441d5cdf75a1272469ddc3d059/assets/technical_report.pdf) and [NVIDIA specifications](https://www.nvidia.com/en-us/data-center/gb200-nvl72/):
 
 ```text
 Dense BF16 per GPU = 10 PFLOP/s per Superchip / 2 GPUs / 2 (sparse-to-dense)

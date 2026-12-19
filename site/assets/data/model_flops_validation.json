@@ -1,0 +1,76 @@
+{
+  "scope": "Independent published-compute comparisons. A discrepancy is recorded, not fitted away.",
+  "comparisons": [
+    {
+      "model": "GPT-3 175B",
+      "reported": 3.14e+23,
+      "estimate": 3.15277443072e+23,
+      "upperEstimate": 3.174517702656e+23,
+      "projectionOnly": 3.131031158784e+23,
+      "differencePercent": 0.40682900382165155,
+      "upperDifferencePercent": 1.0992898935031858,
+      "source": "https://arxiv.org/pdf/2005.14165#page=46",
+      "status": "scope_difference",
+      "explanation": "Appendix D explicitly omits attention score/value matmuls. Our 96-layer Q/K/V/O and FFN ledger excludes embedding/head. 48 local layers have no disclosed window; their pair counts range from a zero-cost limiting lower bound to full causal attention. Neither endpoint is an asserted GPT-3 local window."
+    },
+    {
+      "model": "PaLM 8B",
+      "reported": 4.29e+22,
+      "estimate": 3.674612957184e+22,
+      "differencePercent": -14.344686312727283,
+      "publisherScopeDiagnostic": 4.290974318592e+22,
+      "diagnosticDifferencePercent": 0.022711389090912526,
+      "source": "https://arxiv.org/pdf/2204.02311#page=66",
+      "basis": "Table 1 / Table 22: reported total model training FLOPs, excluding rematerialization.",
+      "status": "scope_difference",
+      "explanation": "Our budget excludes the LM head and halves full-square causal attention. Diagnostic restores those two terms only; printed parameter/vocabulary counts and reported FLOPs are rounded. This does not change flops_estimate()."
+    },
+    {
+      "model": "PaLM 62B",
+      "reported": 3.08e+23,
+      "estimate": 2.9322010165248e+23,
+      "differencePercent": -4.798668294649344,
+      "publisherScopeDiagnostic": 3.0834526519296e+23,
+      "diagnosticDifferencePercent": 0.11209908862337414,
+      "source": "https://arxiv.org/pdf/2204.02311#page=66",
+      "basis": "Table 1 / Table 22: reported total model training FLOPs, excluding rematerialization.",
+      "status": "scope_difference",
+      "explanation": "Our budget excludes the LM head and halves full-square causal attention. Diagnostic restores those two terms only; printed parameter/vocabulary counts and reported FLOPs are rounded. This does not change flops_estimate()."
+    },
+    {
+      "model": "PaLM 540B",
+      "reported": 2.56e+24,
+      "estimate": 2.52067260137472e+24,
+      "differencePercent": -1.5362265087999982,
+      "publisherScopeDiagnostic": 2.55665318658048e+24,
+      "diagnosticDifferencePercent": -0.13073489920000236,
+      "source": "https://arxiv.org/pdf/2204.02311#page=66",
+      "basis": "Table 1 / Table 22: reported total model training FLOPs, excluding rematerialization.",
+      "status": "scope_difference",
+      "explanation": "Our budget excludes the LM head and halves full-square causal attention. Diagnostic restores those two terms only; printed parameter/vocabulary counts and reported FLOPs are rounded. This does not change flops_estimate()."
+    },
+    {
+      "model": "Llama 3 405B",
+      "reported": 3.8e+25,
+      "estimate": 3.91770145892409e+25,
+      "upperEstimate": 4.03946378176569e+25,
+      "differencePercent": 3.0974068137918476,
+      "upperDifferencePercent": 6.301678467518168,
+      "source": "https://arxiv.org/abs/2407.21783",
+      "status": "not_exactly_reconciled",
+      "basis": "Abstract: 3.8e25 FLOPs / 15.6T tokens. Table 3 dimensions; \u00a73.4 context stages.",
+      "explanation": "Full-sequence 8K\u2013128K extension scenarios. Block-diagonal document masks, six-stage token allocation and the publication's exact operation ledger are unavailable; this is a scale check, not an exact match."
+    },
+    {
+      "model": "GLaM 64B/64E",
+      "reported": 180000000000.0,
+      "estimate": 191159599104.0,
+      "differencePercent": 6.199777280000007,
+      "unit": "forward FLOPs / token",
+      "source": "https://arxiv.org/abs/2112.06905",
+      "status": "not_exactly_reconciled",
+      "basis": "Table 1: 180 GFLOPs/token. Table 4 dimensions; \u00a74: gated dense FFNs and ungated routed FFNs; \u00a75.2: 1,024 tokens.",
+      "explanation": "The Table 4 / \u00a74 reconstruction does not exactly reproduce the rounded 180G inference figure. Expert capacity/drop behavior and the reported operation scope are not fully specified. Do not label this a passing validation or infer a measured training total from it."
+    }
+  ]
+}

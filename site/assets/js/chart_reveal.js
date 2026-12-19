@@ -6,7 +6,7 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (reduced.matches || !reduced.addEventListener) return;
 
-  // The implicit root also accounts for clipping outside the blog's tall iframe.
+  // The implicit root also accounts for clipping outside a tall embedded frame.
   function watch(graphic, targets, enter, cleanup, options = {}) {
     const host = graphic.parentElement;
     const {threshold=0, pause, replace} = options;

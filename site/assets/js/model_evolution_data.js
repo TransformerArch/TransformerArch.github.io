@@ -1,6 +1,6 @@
 /* English figure data. Before changing internal modules, visually inspect original paper figures.
  * diagramReviews separates inspected figures, paper text, official implementation and official config.
- * See MODEL_EVOLUTION_SOURCES.md for provenance and editing guidance. */
+ * See docs/MODEL_EVOLUTION_SOURCES.md for provenance and editing guidance. */
 (function(root){
   const data = {
   "schemaVersion": 4,
@@ -4791,7 +4791,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [
         "attention",
         "topology"
@@ -4869,7 +4869,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
@@ -5128,8 +5128,8 @@
           ]
         }
       ],
-      "notesFromPost": true,
-      "postOpenness": null,
+      "notesFromChronology": true,
+      "sourceOpenness": null,
       "trainingHighlightNotes": [],
       "publicationLinks": [
         {
@@ -5300,7 +5300,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [
         "norm"
       ],
@@ -5369,7 +5369,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "trainingHighlightNotes": [
         "`base init std: 0.02`",
         "`depth-scaled initialization for residual-branch output projections`"
@@ -5563,7 +5563,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "infra": {},
       "infraNotes": [
@@ -5668,7 +5668,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "moduleDimensions": [
         {
           "text": "Hidden state: [B, T, 3,072]; B = batch, T = tokens",
@@ -5810,7 +5810,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "infra": {},
       "infraNotes": [],
@@ -5863,7 +5863,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": true
       },
@@ -6105,8 +6105,8 @@
         },
         "dataAsOf": "2026-12-02"
       },
-      "notesFromPost": true,
-      "postOpenness": null,
+      "notesFromChronology": true,
+      "sourceOpenness": null,
       "moduleDimensions": [
         {
           "text": "Hidden state: [B, T, 4,256]; B = batch, T = tokens",
@@ -6330,7 +6330,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [
         "attentionPattern"
       ],
@@ -6467,7 +6467,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": true
       },
@@ -6694,7 +6694,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [
         "moe",
         "layerPattern"
@@ -6794,7 +6794,7 @@
         ],
         "note": "18 layers per stack; 9 MoE + 9 dense FFNs. MoE-first alternation follows the pair depicted in Fig. 3, not a recovered original-run configuration. Decoder layers also include cross-attention."
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "moduleDimensions": [
         {
           "text": "Hidden state: [B, T, 1,024]; B = batch, T = tokens",
@@ -7119,7 +7119,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [
         "moe"
       ],
@@ -7196,7 +7196,7 @@
         "ffn": "MoE",
         "note": "Switch-C (1.6T): 15 layers per stack; every FFN is MoE. Encoder attention is bidirectional; decoder self-attention is causal, with separate cross-attention."
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "trainingHighlightNotes": [
         "`Adafactor optimizer (released T5X configuration)`"
       ],
@@ -7535,7 +7535,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "training": {},
       "infra": {},
       "highlights": [],
@@ -7648,7 +7648,7 @@
           "The saved checkpoint config retains LR 1.6e-4, 3k-step warmup and cosine endpoint 300k. Cosine starts at step 0 and is multiplied by the warmup factor."
         ]
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "moduleDimensions": [
         {
           "text": "Hidden state: [B, T, 2,560]; B = batch, T = tokens",
@@ -7904,7 +7904,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [
         "position",
         "activation"
@@ -7994,7 +7994,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "moduleDimensions": [
         {
           "text": "Hidden state: [B, T, 8,192]; B = batch, T = tokens",
@@ -8238,7 +8238,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "training": {},
       "infra": {},
       "highlights": [
@@ -8356,7 +8356,7 @@
           "The config stops at 350k steps; the model card reports 383,500. The chart extends the published scheduler to that checkpoint horizon; actual late-run changes are not documented."
         ]
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "moduleDimensions": [
         {
           "text": "Hidden state: [B, T, 4,096]; B = batch, T = tokens",
@@ -8652,7 +8652,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "infra": {
         "hardware": "NVIDIA A100 GPUs."
@@ -8778,7 +8778,7 @@
         "nvidia",
         "microsoft"
       ],
-      "postOpenness": null,
+      "sourceOpenness": null,
       "moduleDimensions": [
         {
           "text": "Hidden state: [B, T, 20,480]; B = batch, T = tokens",
@@ -8977,7 +8977,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "infra": {
         "hardware": "TPU v3."
@@ -9106,7 +9106,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": true
       },
@@ -9313,7 +9313,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [
         "moe",
         "layerPattern"
@@ -9493,7 +9493,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": true
       },
@@ -9648,7 +9648,7 @@
       ],
       "training": {},
       "trainingNotes": [],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "infra": {},
       "infraNotes": [],
@@ -9706,7 +9706,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": true
       },
@@ -9770,7 +9770,7 @@
       ],
       "training": {},
       "trainingNotes": [],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "infra": {},
       "infraNotes": [],
@@ -9827,7 +9827,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": true
       },
@@ -10022,7 +10022,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "training": {},
       "infra": {},
       "highlights": [],
@@ -10136,7 +10136,7 @@
           "This reconstructs the published recipe, not a logged training trace."
         ]
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
@@ -10309,7 +10309,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "infra": {},
       "infraNotes": [
@@ -10404,7 +10404,7 @@
       "stack": {
         "attention": "GA"
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": true
       },
@@ -10610,7 +10610,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [
         "activation",
         "topology",
@@ -10764,7 +10764,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": true
       },
@@ -11023,7 +11023,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "training": {},
       "infra": {},
       "highlights": [],
@@ -11132,7 +11132,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "moduleDimensions": [
         {
           "text": "Hidden state: [B, T, 12,288]; B = batch, T = tokens",
@@ -11367,7 +11367,7 @@
           "url": "https://github.com/zai-org/GLM-130B",
           "description": "Released model",
           "date": "2022-08-20",
-          "dateBasis": "Distinct event recorded in the post heading",
+          "dateBasis": "Separate release date in the model chronology",
           "dateSource": "https://github.com/zai-org/GLM-130B",
           "dateLabel": "Aug 20th 2022"
         },
@@ -11395,11 +11395,11 @@
       "trainingHighlightNotes": [
         "`y = 0.1 * x + 0.9 * stop_gradient(x)` gives y = x in the forward pass and dx = 0.1 * dy in the backward pass"
       ],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "trainingSchedule": {
         "totalTokens": 400000000000,
         "lr": [
@@ -11613,7 +11613,7 @@
       "architectureNotes": [],
       "training": {},
       "trainingNotes": [],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "infra": {},
       "infraNotes": [],
@@ -11661,7 +11661,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": false
       },
@@ -11796,7 +11796,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "infra": {},
       "infraNotes": [
@@ -11913,7 +11913,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "moduleDimensions": [
         {
           "text": "Hidden state: [B, T, 8,192]; B = batch, T = tokens",
@@ -12127,11 +12127,11 @@
       "infraNotes": [],
       "highlights": [],
       "highlightNotes": [],
-      "scope": "Timeline date follows the original announcement recorded in the post.",
+      "scope": "Timeline date follows the original announcement recorded in the chronology.",
       "chronologySources": [
         "https://www.anthropic.com/news/introducing-claude"
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "openness": {
         "items": {
           "architecture": {
@@ -12172,7 +12172,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": false
       },
@@ -12294,7 +12294,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "rumor": true,
       "scope": "Working notes below the rumor alert reproduce the draft, including its leaked-page links. These are unverified claims, not the confirmed architecture shown on the left. Timeline uses arXiv v1 (Mar 15th 2023); the model announcement or initial report was Mar 14th 2023.",
       "highlights": [],
@@ -12363,7 +12363,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": false
       },
@@ -12645,11 +12645,11 @@
       },
       "dateLabel": "Mar 20th 2023",
       "trainingHighlightNotes": [],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "publicationLinks": [
         {
           "label": "arXiv v1",
@@ -12966,11 +12966,11 @@
       "infraNotes": [],
       "highlights": [],
       "highlightNotes": [],
-      "scope": "Timeline date follows the original announcement recorded in the post.",
+      "scope": "Timeline date follows the original announcement recorded in the chronology.",
       "chronologySources": [
         "https://www.anthropic.com/news/claude-2"
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "openness": {
         "items": {
           "architecture": {
@@ -13013,7 +13013,7 @@
       },
       "selectable": false,
       "timelineOnlyReason": "undisclosed-without-notes",
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": false
       },
@@ -13140,7 +13140,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [
         "attention"
       ],
@@ -13245,7 +13245,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "moduleDimensions": [
         {
           "text": "Hidden state: [B, T, 8,192]; B = batch, T = tokens",
@@ -13516,7 +13516,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [
         "attentionPattern"
       ],
@@ -13579,7 +13579,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "moduleDimensions": [
         {
           "text": "Hidden state: [B, T, 4,096]; B = batch, T = tokens",
@@ -13911,7 +13911,7 @@
         "`2/ 8 routed experts (very coarse)`",
         "`muP-like LM-head multiplier`"
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "chronologySources": [
         "https://x.ai/news/grok"
       ],
@@ -13963,7 +13963,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "trainingHighlightNotes": [],
       "moduleDimensions": [
         {
@@ -14064,7 +14064,7 @@
           "url": "https://github.com/xai-org/grok-1",
           "description": "Official Grok-1 model specifications",
           "date": "2024-03-17",
-          "dateBasis": "Distinct event recorded in the post heading",
+          "dateBasis": "Separate release date in the model chronology",
           "dateSource": "https://github.com/xai-org/grok-1",
           "dateLabel": "Mar 17th 2024"
         }
@@ -14285,7 +14285,7 @@
       "training": {},
       "infra": {},
       "scope": "Timeline uses the original November 2023 model release; the report was submitted on January 5th, 2024.",
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "highlightNotes": [
         "`marked the rise of DeepSeek and drew attention to hyperparameter scaling laws`",
@@ -14387,7 +14387,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "trainingHighlightNotes": [
         "`base init std: 0.006`",
         "`AdamW optimizer`",
@@ -14634,7 +14634,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "infra": {},
       "infraNotes": [
@@ -14696,7 +14696,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": true
       },
@@ -14808,7 +14808,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [
         "moe",
         "attentionPattern"
@@ -14825,7 +14825,7 @@
       "parameters": {
         "totalB": 47,
         "activeB": 13,
-        "note": "Rounded counts used in the post and paper."
+        "note": "Rounded counts used in the atlas and paper."
       },
       "stack": {
         "attention": "GA",
@@ -14872,7 +14872,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "moduleDimensions": [
         {
           "text": "Hidden state: [B, T, 4,096]; B = batch, T = tokens",
@@ -15276,11 +15276,11 @@
       },
       "dateLabel": "Dec 27th 2023",
       "trainingHighlightNotes": [],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "publicationLinks": [
         {
           "label": "arXiv v1",
@@ -15657,7 +15657,7 @@
       "chronologySources": [
         "https://arxiv.org/abs/2404.06395"
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "parameters": {
         "totalB": 2.724880896,
         "activeB": 2.724880896,
@@ -15696,7 +15696,7 @@
           "The separate approximately 6B-token SFT stage is excluded. The smaller 1.2B model has a 2M -> 4M batch ramp, which is not this schedule."
         ]
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "trainingHighlightNotes": [
         "`muP width and depth scaling`",
         "`WSD lr scheduler`"
@@ -15781,7 +15781,7 @@
           "url": "https://github.com/OpenBMB/MiniCPM#-changelog",
           "description": "Official MiniCPM release history",
           "date": "2024-02-01",
-          "dateBasis": "Distinct event recorded in the post heading",
+          "dateBasis": "Separate release date in the model chronology",
           "dateSource": "https://github.com/OpenBMB/MiniCPM#-changelog",
           "dateLabel": "Feb 1st 2024"
         }
@@ -15858,7 +15858,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "infra": {},
       "infraNotes": [
@@ -15918,7 +15918,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": true
       },
@@ -16115,11 +16115,11 @@
       "infraNotes": [],
       "highlights": [],
       "highlightNotes": [],
-      "scope": "Timeline date follows the original announcement recorded in the post.",
+      "scope": "Timeline date follows the original announcement recorded in the chronology.",
       "chronologySources": [
         "https://www.anthropic.com/news/claude-3-family"
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "openness": {
         "items": {
           "architecture": {
@@ -16162,7 +16162,7 @@
       },
       "selectable": false,
       "timelineOnlyReason": "undisclosed-without-notes",
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": false
       },
@@ -16336,11 +16336,11 @@
       },
       "dateLabel": "Mar 11th 2024",
       "trainingHighlightNotes": [],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "publicationLinks": [
         {
           "label": "Announcement",
@@ -16514,11 +16514,11 @@
       },
       "dateLabel": "Apr 4th 2024",
       "trainingHighlightNotes": [],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "publicationLinks": [
         {
           "label": "Announcement",
@@ -16694,7 +16694,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "infra": {},
       "infraNotes": [
@@ -16849,7 +16849,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "moduleDimensions": [
         {
           "text": "Hidden state: [B, T, 16,384]; B = batch, T = tokens",
@@ -16951,7 +16951,7 @@
           "url": "https://huggingface.co/meta-llama/Meta-Llama-3.1-405B",
           "description": "Released model weights",
           "date": "2024-07-23",
-          "dateBasis": "Distinct event recorded in the post heading",
+          "dateBasis": "Separate release date in the model chronology",
           "dateSource": "https://huggingface.co/meta-llama/Meta-Llama-3.1-405B",
           "dateLabel": "Jul 23rd 2024"
         }
@@ -17239,7 +17239,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [
         "attention",
         "position",
@@ -17374,7 +17374,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "trainingHighlightNotes": [
         "`scaling laws for hyperparameters`",
         "`batch size warmup`",
@@ -17550,7 +17550,7 @@
       ],
       "training": {},
       "trainingNotes": [],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "infra": {},
       "infraNotes": [],
@@ -17598,7 +17598,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "publicationLinks": [
         {
           "label": "Project page",
@@ -18150,7 +18150,7 @@
       "chronologySources": [
         "https://x.ai/news/grok-2"
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "openness": {
         "items": {
           "architecture": {
@@ -18192,7 +18192,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
@@ -18254,7 +18254,7 @@
           "url": "https://huggingface.co/xai-org/grok-2",
           "description": "model weights",
           "date": "2025-08-22",
-          "dateBasis": "Distinct event recorded in the post heading",
+          "dateBasis": "Separate release date in the model chronology",
           "dateSource": "https://huggingface.co/xai-org/grok-2",
           "dateLabel": "Aug 22nd 2025"
         }
@@ -18408,7 +18408,7 @@
       ],
       "training": {},
       "trainingNotes": [],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "infra": {},
       "infraNotes": [],
@@ -18456,7 +18456,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": false
       },
@@ -18932,11 +18932,11 @@
       "trainingHighlightNotes": [
         "`Expert-Specific Learning Rate Scaling`"
       ],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "publicationLinks": [
         {
           "label": "arXiv v1",
@@ -18984,7 +18984,7 @@
       "architectureNotes": [],
       "training": {},
       "trainingNotes": [],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "infra": {},
       "infraNotes": [],
@@ -19034,7 +19034,7 @@
       },
       "selectable": false,
       "timelineOnlyReason": "undisclosed-without-notes",
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": false
       },
@@ -19221,7 +19221,7 @@
       "chronologySources": [
         "https://arxiv.org/abs/2412.08905"
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "parameters": {
         "totalB": 14,
         "activeB": 14
@@ -19249,7 +19249,7 @@
           "16K midtraining and post-training are not included in this schedule."
         ]
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "moduleDimensions": [
         {
           "text": "Hidden state: [B, T, 5,120]; B = batch, T = tokens",
@@ -19515,11 +19515,11 @@
       },
       "dateLabel": "Dec 13th 2024",
       "trainingHighlightNotes": [],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "publicationLinks": [
         {
           "label": "Announcement",
@@ -19770,7 +19770,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [
         "speculation"
       ],
@@ -19920,7 +19920,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "trainingHighlightNotes": [
         "`WSD (from MiniCPM) gained wider attention here, though this was not its first use, because it allows flexibility in when to stop pre-training`",
         "[final 500B tokens](https://arxiv.org/pdf/2412.19437#page=22) at two constant rates, 2.2e-5 for 333B and `7.3e-6 for the last 167B`",
@@ -20268,11 +20268,11 @@
       "chronologySources": [
         "https://arxiv.org/abs/2501.08313"
       ],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "parameters": {
         "activeB": 45.9,
         "totalB": 456,
@@ -20627,7 +20627,7 @@
       ],
       "training": {},
       "trainingNotes": [],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "infra": {},
       "infraNotes": [],
@@ -20689,7 +20689,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
@@ -20790,7 +20790,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "infra": {},
       "infraNotes": [],
@@ -20841,7 +20841,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": true
       },
@@ -21058,11 +21058,11 @@
         "`μP and μTransfer` ([§2.4](https://arxiv.org/pdf/2504.00698#page=4))",
         "`FP8 training with an initial BF16 phase`"
       ],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "publicationLinks": [
         {
           "label": "Announcement",
@@ -21300,7 +21300,7 @@
           "url": "https://huggingface.co/nvidia/Nemotron-H-8B-Base-8K",
           "description": "Released model",
           "date": "2025-03-21",
-          "dateBasis": "Distinct event recorded in the post heading",
+          "dateBasis": "Separate release date in the model chronology",
           "dateSource": "https://huggingface.co/nvidia/Nemotron-H-8B-Base-8K",
           "dateLabel": "Mar 21st 2025"
         }
@@ -21372,11 +21372,11 @@
         "note": "Each set has 5 Mamba-2, 1 GQA and 5 MLP layers with separate weights. 8B uses 4 sets and 56B uses 10. Both end with 4 more Mamba-2 / MLP pairs."
       },
       "trainingHighlightNotes": [],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "trainingSchedule": {
         "totalTokens": 15000000000000,
         "lr": [
@@ -21482,7 +21482,7 @@
       "training": {},
       "infra": {},
       "highlights": [],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlightNotes": [],
       "chronologySources": [
         "https://ai.meta.com/blog/llama-4-multimodal-intelligence/"
@@ -21534,7 +21534,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "trainingHighlightNotes": [
         "`MetaP`"
       ],
@@ -21788,7 +21788,7 @@
         "`TinyInit` for linear weights, $$\\sigma=1/\\sqrt{2dL}\\approx6.58\\cdot10^{-4}$$",
         "`depth-scaled gain initialization` smoothed the loss spikes that remained with plain sandwichnorm in a [94-layer proxy](https://arxiv.org/pdf/2504.07866#page=13)"
       ],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": true
       },
@@ -21899,7 +21899,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "publicationLinks": [
         {
           "label": "arXiv v1",
@@ -22080,7 +22080,7 @@
           "url": "https://huggingface.co/Qwen/Qwen3-235B-A22B",
           "description": "Released model",
           "date": "2025-04-29",
-          "dateBasis": "Distinct event recorded in the post heading",
+          "dateBasis": "Separate release date in the model chronology",
           "dateSource": "https://huggingface.co/Qwen/Qwen3-235B-A22B",
           "dateLabel": "Apr 29th 2025"
         }
@@ -22098,11 +22098,11 @@
         "attention": "GA"
       },
       "trainingHighlightNotes": [],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "modelCode": {
         "source": "Transformers",
         "url": "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py",
@@ -22426,11 +22426,11 @@
         "`expert load-balancing loss`",
         "`dropless routing` keeps the assignments lost to capacity limits in the [drop-and-pad baseline](https://arxiv.org/pdf/2505.04519#page=10) (about 8% at capacity factor 1.5)"
       ],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "modelCode": {
         "source": "openPangu",
         "url": "https://huggingface.co/openpangu/openPangu-Ultra-MoE-718B-V1.1/blob/b3e5fba6891763d810174ab96263ae7d3cb8ac9f/modeling_openpangu_moe.py",
@@ -22459,11 +22459,11 @@
       "infraNotes": [],
       "highlights": [],
       "highlightNotes": [],
-      "scope": "Timeline date follows the original announcement recorded in the post.",
+      "scope": "Timeline date follows the original announcement recorded in the chronology.",
       "chronologySources": [
         "https://www.anthropic.com/news/claude-4"
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "openness": {
         "items": {
           "architecture": {
@@ -22506,7 +22506,7 @@
       },
       "selectable": false,
       "timelineOnlyReason": "undisclosed-without-notes",
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": false
       },
@@ -22792,11 +22792,11 @@
       "trainingHighlightNotes": [
         "`expert-level load balancing`"
       ],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "publicationLinks": [
         {
           "label": "arXiv v1",
@@ -22994,11 +22994,11 @@
         "https://arxiv.org/pdf/2506.13585",
         "https://arxiv.org/abs/2506.13585"
       ],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "detailMode": "notes",
       "publicationLinks": [
         {
@@ -23182,7 +23182,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "infra": {},
       "infraNotes": [
@@ -23296,7 +23296,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "trainingHighlightNotes": [
         "`MuonClip optimizer`",
         "`MuonClip controls attention logits while preserving MLA weight absorption`. Normalizing reconstructed keys per head would require an extra input-dependent operation in the absorbed path",
@@ -23613,7 +23613,7 @@
           "url": "https://huggingface.co/zai-org/GLM-4.5",
           "description": "Released model",
           "date": "2025-07-28",
-          "dateBasis": "Distinct event recorded in the post heading",
+          "dateBasis": "Separate release date in the model chronology",
           "dateSource": "https://huggingface.co/zai-org/GLM-4.5",
           "dateLabel": "Jul 28th 2025"
         }
@@ -23630,11 +23630,11 @@
         "attention": "GA"
       },
       "trainingHighlightNotes": [],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "trainingSchedule": {
         "totalTokens": 23100000000000,
         "lr": [],
@@ -23805,11 +23805,11 @@
         "`SwiGLU with bias and clamping`",
         "`classic softmax router (softmax applied after top-k selection)`"
       ],
-      "scope": "Timeline date follows the original announcement recorded in the post.",
+      "scope": "Timeline date follows the original announcement recorded in the chronology.",
       "chronologySources": [
         "https://openai.com/index/introducing-gpt-oss/"
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "parameters": {
         "totalB": 116.83,
         "activeB": 5.13
@@ -23865,7 +23865,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "moduleDimensions": [
         {
           "text": "Hidden state: [B, T, 2,880]; B = batch, T = tokens",
@@ -24001,7 +24001,7 @@
       "architectureNotes": [],
       "training": {},
       "trainingNotes": [],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "infra": {},
       "infraNotes": [],
@@ -24051,7 +24051,7 @@
       },
       "selectable": false,
       "timelineOnlyReason": "undisclosed-without-notes",
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": false
       },
@@ -24362,7 +24362,7 @@
       },
       "scope": "Timeline uses the official blog date, Sep 10th 2025. Alibaba Model Studio dates the model release Sep 11th 2025.",
       "dateLabel": "Sep 10th 2025",
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
@@ -24510,7 +24510,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "moduleDimensions": [
         "Hidden state: [B, T, 2,048]",
         {
@@ -24547,7 +24547,7 @@
           "url": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
           "description": "Model card",
           "date": "2025-09-11",
-          "dateBasis": "Distinct event recorded in the post heading",
+          "dateBasis": "Separate release date in the model chronology",
           "dateSource": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
           "dateLabel": "Sep 11th 2025"
         },
@@ -24944,11 +24944,11 @@
         ]
       },
       "dateLabel": "Oct 27th 2025",
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "trainingHighlightNotes": [],
       "moduleDimensions": [
         {
@@ -25047,7 +25047,7 @@
           "url": "https://huggingface.co/MiniMaxAI/MiniMax-M2",
           "description": "Released model weights",
           "date": "2025-10-27",
-          "dateBasis": "Distinct event recorded in the post heading",
+          "dateBasis": "Separate release date in the model chronology",
           "dateSource": "https://huggingface.co/MiniMaxAI/MiniMax-M2",
           "dateLabel": "Oct 27th 2025"
         },
@@ -25085,7 +25085,7 @@
       "architectureNotes": [],
       "training": {},
       "trainingNotes": [],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "infra": {},
       "infraNotes": [],
@@ -25135,7 +25135,7 @@
       },
       "selectable": false,
       "timelineOnlyReason": "undisclosed-without-notes",
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": false
       },
@@ -25417,11 +25417,11 @@
       "trainingHighlightNotes": [
         "`adaptive auxiliary-loss-free load balancing`"
       ],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "publicationLinks": [
         {
           "label": "Weight release",
@@ -25963,7 +25963,7 @@
         "`expert overload can stall training without an obvious LM loss spike` ([training failures, §6](https://arxiv.org/pdf/2602.17004#page=15))",
         "`lmhead z-loss went from 0 to 1e-6 during training`"
       ],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
@@ -26136,7 +26136,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "publicationLinks": [
         {
           "label": "Announcement",
@@ -26509,11 +26509,11 @@
           "DSA conversion is a separate later phase: indexer warmup 5e-3 -> 2e-4, then constant 1e-5 for 20B tokens; not included in these axes."
         ]
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "publicationLinks": [
         {
           "label": "Announcement",
@@ -26805,7 +26805,7 @@
       "chronologySources": [
         "https://arxiv.org/abs/2604.12374"
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "parameters": {
         "totalB": 120.6,
         "activeB": 12.7,
@@ -26987,7 +26987,7 @@
           "Separate 51B-token context extension: LR 4.5e-6, batch 16 sequences; 34B at 1M then 17B alternating 1M/4K. Exact alternation allocation is not reconstructed. SFT and RL are excluded."
         ]
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "moduleDimensions": [
         {
           "text": "Hidden state: [B, T, 4,096]; B = batch, T = tokens",
@@ -27162,7 +27162,7 @@
       "kind": "model",
       "profile": "talkie1930",
       "scope": "Talkie 1930 13B. No original internal architecture figure in the announcement; reconstructed independently from official model.py, including all learned gains and the once-per-block embedding skip.",
-      "postOpennessNotes": [
+      "sourceOpennessNotes": [
         "public repository: inference implementation; pre-training code not included"
       ],
       "highlightNotes": [
@@ -27179,7 +27179,7 @@
         "`the effect is a learned global logit scale: increasing positive gain sharpens softmax predictions`"
       ],
       "trainingHighlightNotes": [],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
@@ -27355,7 +27355,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "dateLabel": "Apr 2026",
       "publicationLinks": [
         {
@@ -28006,7 +28006,7 @@
       "chronologySources": [
         "https://ai.meta.com/blog/introducing-muse-spark-msl/"
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "parameters": {
         "totalB": 816,
         "activeB": 42,
@@ -28185,7 +28185,7 @@
         ],
         "note": "Pinned reference text config: global/NoPE at layers 2, 6, ..., 62; SWA2,048 + RoPE elsewhere. All 62 FFNs are sparse MoEs."
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "moduleDimensions": [
         {
           "text": "Hidden state: [B, T, 8,192]; B = batch, T = tokens",
@@ -28311,44 +28311,44 @@
       ],
       "trainingFigures": [
         {
-          "src": "/assets/images/open_weight_models_on_261016/muse_spark_checkpoint_weight_rms_all_elements.png",
+          "src": "/assets/images/muse_spark_checkpoint_weight_rms_all_elements.png",
           "alt": "Muse Spark Open whole-matrix weight RMS",
           "caption": "Every dot uses all stored elements of one matrix or expert part, not a row sample. Six selected layers; three experts per layer; embedding and LM head measured in full. Brown squares include the fixed output multiplier. No activation measurements.",
           "source": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/tree/a604fa753b672b5dca3304d8648cf756120e29db",
           "sourceLabel": "Pinned checkpoint · complete matrix measurements",
           "width": 1800,
           "height": 1260,
-          "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Muse-Spark-Open-statistics.json"
+          "statisticsPath": "/assets/data/checkpoint_stats/Muse-Spark-Open-statistics.json"
         },
         {
-          "src": "/assets/images/open_weight_models_on_261016/muse_spark_checkpoint_matrix_verification_all_elements.png",
+          "src": "/assets/images/muse_spark_checkpoint_matrix_verification_all_elements.png",
           "alt": "Muse Spark Open complete hidden matrices and full row distributions",
           "caption": "96 complete hidden matrices / expert parts: RMS 0.0055242514–0.0055242718; reference 1 / (2 * sqrt(8192)). Matrix RMS can be nearly fixed while individual row norms vary. This is not an audit of every layer in the model.",
           "source": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/tree/a604fa753b672b5dca3304d8648cf756120e29db",
           "sourceLabel": "Pinned checkpoint · complete matrix measurements",
           "width": 2070,
           "height": 990,
-          "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Muse-Spark-Open-statistics.json"
+          "statisticsPath": "/assets/data/checkpoint_stats/Muse-Spark-Open-statistics.json"
         },
         {
-          "src": "/assets/images/open_weight_models_on_261016/muse_spark_glimmer_row_l2_comparison_all_elements.png",
+          "src": "/assets/images/muse_spark_glimmer_row_l2_comparison_all_elements.png",
           "alt": "Muse Spark and Glimmer row L2, with both LM heads and the Spark router before and after output scaling",
           "caption": "All rows of the selected matrices: gray spans show minima–maxima; colored bars show mean ± population SD; diamonds show the quadratic mean. Spark router and both LM heads show raw and multiplier-adjusted weights, connected by arrows; green rows mark the adjusted values. The lower panel uses one linear scale: Spark applies 1 / sqrt(32), Glimmer 1 / sqrt(26). Glimmer LM-head row L2 averages 0.997255, with range 0.984265–1.003824: near one, but more dispersed than Spark. Hidden-matrix rows remain variable. Checkpoint weights only; no activation measurements or training trajectories.",
           "source": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/tree/a604fa753b672b5dca3304d8648cf756120e29db",
           "sourceLabel": "Pinned checkpoint · complete row measurements",
           "width": 2520,
           "height": 2178,
-          "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Muse-row-l2-comparison.json"
+          "statisticsPath": "/assets/data/checkpoint_stats/Muse-row-l2-comparison.json"
         },
         {
-          "src": "/assets/images/open_weight_models_on_261016/muse_spark_checkpoint_residual_gates_all_elements.png",
+          "src": "/assets/images/muse_spark_checkpoint_residual_gates_all_elements.png",
           "alt": "Muse Spark alpha and beta derived from learned gate vectors",
           "caption": "All 124 learned gate vectors u, 8,192 channels each. Lines: channel means; green: 5–95%; gray: full range. Alpha/beta are derived from u, not independently learned or token-dependent. Temperature 0.3 and floor 1e-3 are fixed. The alpha floor slightly relaxes alpha^2 + beta^2 = 1. Coefficients, not measured activation contributions.",
           "source": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/tree/a604fa753b672b5dca3304d8648cf756120e29db",
           "sourceLabel": "Pinned checkpoint · complete matrix measurements",
           "width": 1980,
           "height": 1278,
-          "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Muse-Spark-Open-statistics.json"
+          "statisticsPath": "/assets/data/checkpoint_stats/Muse-Spark-Open-statistics.json"
         }
       ],
       "checkpointWeightReview": {
@@ -28357,7 +28357,7 @@
         "source": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/tree/a604fa753b672b5dca3304d8648cf756120e29db",
         "method": "CPU HTTP Range streaming. Every stored element of each listed matrix / expert part; BF16 decoded to FP32 and reductions accumulated in FP64. No raw weight chunks persisted. Earlier row-subset estimates replaced.",
         "scope": "Selected layers and expert identities retained; all rows and columns measured within each listed matrix. Complete norm/gate vectors where stated. No activation measurements or training trajectory. Quantized Inkling expert weights excluded.",
-        "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Muse-Spark-Open-statistics.json",
+        "statisticsPath": "/assets/data/checkpoint_stats/Muse-Spark-Open-statistics.json",
         "completeMatrixCount": 104
       },
       "modelCode": {
@@ -28675,7 +28675,7 @@
       "infraNotes": [],
       "training": {},
       "infra": {},
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [
         "residual",
         "attention",
@@ -28821,7 +28821,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "trainingHighlightNotes": [
         "`sqrt(max(m,n)) scaling rule is used and update RMS rescaled to 0.18 to reuse optimal lr of adamw`",
         "`hybrid Newton–Schulz: 8 steps with (3.4445, -4.7750, 2.0315), then 2 with (2, -1.5, 0.5)`",
@@ -29240,11 +29240,11 @@
       },
       "dateLabel": "May 20th 2026",
       "trainingHighlightNotes": [],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "publicationLinks": [
         {
           "label": "Announcement",
@@ -29562,11 +29562,11 @@
         "note": "Model announced Jun 1st 2026; MSA paper first published Jun 11th 2026. The paper’s 109B / 3T experiments are not the 428B production model."
       },
       "dateLabel": "Jun 1st 2026",
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "trainingHighlightNotes": [
         "`two stop-gradient operations for indexer KL` ([MSA §3.2, Eqs. 10–11](https://arxiv.org/pdf/2606.13392#page=5))"
       ],
@@ -29669,7 +29669,7 @@
           "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
           "description": "Released model weights",
           "date": "2026-06-01",
-          "dateBasis": "Distinct event recorded in the post heading",
+          "dateBasis": "Separate release date in the model chronology",
           "dateSource": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
           "dateLabel": "Jun 1st 2026"
         },
@@ -30004,11 +30004,11 @@
         "note": "The released 108-sublayer order excludes MTP. Two training depths reuse a single attention + MoE module. Table 1 specifies the widths. The LatentMoE path follows the Super design referenced by the report."
       },
       "trainingHighlightNotes": [],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "trainingSchedule": {
         "totalTokens": 20000000000000,
         "lr": [
@@ -30068,11 +30068,11 @@
       "infraNotes": [],
       "highlights": [],
       "highlightNotes": [],
-      "scope": "Timeline date follows the original announcement recorded in the post.",
+      "scope": "Timeline date follows the original announcement recorded in the chronology.",
       "chronologySources": [
         "https://www.anthropic.com/news/claude-fable-5-mythos-5"
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "openness": {
         "items": {
           "architecture": {
@@ -30115,7 +30115,7 @@
       },
       "selectable": false,
       "timelineOnlyReason": "undisclosed-without-notes",
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": false
       },
@@ -30579,7 +30579,7 @@
               ]
             },
             {
-              "text": "[MoE FFN measurements (Dec 11th 2026)](/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-1-expert-statistics.json)",
+              "text": "[MoE FFN measurements (Dec 11th 2026)](/assets/data/checkpoint_stats/Inkling-1-expert-statistics.json)",
               "children": [
                 "gate, up and down measured separately: routed experts 0, 127, 255 and both shared experts in stored layer 5",
                 "all elements of 15 BF16 matrices; mean row L2 per matrix: 7.17–9.47"
@@ -30626,11 +30626,11 @@
         "[look up one vector per band and level](https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/inkling/modeling_inkling.py#L870-L902), sum the 80 vectors and apply rmsnorm → `one decoder position per frame (20 per second)`",
         "`pre-trained on 45T tokens of text, images, audio and video`"
       ],
-      "scope": "Timeline date follows the original announcement recorded in the post.",
+      "scope": "Timeline date follows the original announcement recorded in the chronology.",
       "chronologySources": [
         "https://thinkingmachines.ai/news/introducing-inkling/"
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "parameters": {
         "totalB": 975,
         "activeB": 41
@@ -30766,7 +30766,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "trainingHighlightNotes": [
         "`dynamic weight decay schedule`",
         "`Inkling 1 reports dynamic weight decay. Inkling 2 checkpoints show nearly unit row norms in the sampled projections.`",
@@ -30883,31 +30883,31 @@
       ],
       "trainingFigures": [
         {
-          "src": "/assets/images/open_weight_models_on_261016/inkling1_checkpoint_weight_norms_all_elements.png",
+          "src": "/assets/images/inkling1_checkpoint_weight_norms_all_elements.png",
           "alt": "Inkling 1 complete-matrix RMS and row L2",
           "caption": "All elements of 23 BF16 projection/router matrices across stored layers 0, 5, 32, 65. Matrix RMS 0.0152-0.1073; row L2 means 1.126-9.337, full row range 0.00646-46.620. Four expert matrices are additionally measured in the linked JSON. Released post-trained weights; no activation measurement.",
           "source": "https://huggingface.co/thinkingmachines/Inkling/tree/828496eeae4c243ff1a22f7f28ff83694f2f7bc9",
           "sourceLabel": "Pinned checkpoints · all elements of selected matrices",
           "width": 1980,
           "height": 864,
-          "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-1-statistics.json"
+          "statisticsPath": "/assets/data/checkpoint_stats/Inkling-1-statistics.json"
         },
         {
-          "src": "/assets/images/open_weight_models_on_261016/inkling_generations_checkpoint_row_l2_all_elements.png",
+          "src": "/assets/images/inkling_generations_checkpoint_row_l2_all_elements.png",
           "alt": "Inkling attention, router and routed/shared FFN gate/up/down row L2 comparison",
-          "caption": "Q/K/V/O, router and routed/shared FFN gate/up/down weights. Dot: mean row L2 norm per matrix. Whiskers: min–max row L2 norm. For $$W\\in\\mathbb{R}^{m\\times n}$$, each row has $$r_i=\\sqrt{\\sum_{j=1}^{n}W_{ij}^{2}}$$; the dot is $$\\bar r=\\frac{1}{m}\\sum_{i=1}^{m}r_i$$, and whiskers span $$[\\min_i r_i,\\max_i r_i]$$. BF16, NVFP4 and MXFP8 are distinguished; quantized weights include their stored scales. Selected checkpoint matrices only, not activations. Inkling 1 reports $$\\lambda_t \\propto \\eta_t^2$$; For Inkling 2, zero WD is a hypothesis. Unit row norms alone leave the decay coefficient undetermined. $$\\lambda_t$$: weight decay; $$\\eta_t$$: lr. [Expert statistics: Inkling 1](/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-1-expert-statistics.json), [Small](/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-2-Small-expert-statistics.json), [Mini](/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-2-Mini-expert-statistics.json).",
+          "caption": "Q/K/V/O, router and routed/shared FFN gate/up/down weights. Dot: mean row L2 norm per matrix. Whiskers: min–max row L2 norm. For $$W\\in\\mathbb{R}^{m\\times n}$$, each row has $$r_i=\\sqrt{\\sum_{j=1}^{n}W_{ij}^{2}}$$; the dot is $$\\bar r=\\frac{1}{m}\\sum_{i=1}^{m}r_i$$, and whiskers span $$[\\min_i r_i,\\max_i r_i]$$. BF16, NVFP4 and MXFP8 are distinguished; quantized weights include their stored scales. Selected checkpoint matrices only, not activations. Inkling 1 reports $$\\lambda_t \\propto \\eta_t^2$$; For Inkling 2, zero WD is a hypothesis. Unit row norms alone leave the decay coefficient undetermined. $$\\lambda_t$$: weight decay; $$\\eta_t$$: lr. [Expert statistics: Inkling 1](/assets/data/checkpoint_stats/Inkling-1-expert-statistics.json), [Small](/assets/data/checkpoint_stats/Inkling-2-Small-expert-statistics.json), [Mini](/assets/data/checkpoint_stats/Inkling-2-Mini-expert-statistics.json).",
           "source": "https://huggingface.co/thinkingmachines/Inkling/tree/828496eeae4c243ff1a22f7f28ff83694f2f7bc9",
           "sourceLabel": "Pinned checkpoints · all elements of selected matrices",
           "width": 2520,
           "height": 1710,
-          "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-1-statistics.json"
+          "statisticsPath": "/assets/data/checkpoint_stats/Inkling-1-statistics.json"
         }
       ],
       "checkpointWeightReview": {
         "measuredAt": "2026-12-10",
         "revision": "828496eeae4c243ff1a22f7f28ff83694f2f7bc9",
         "source": "https://huggingface.co/thinkingmachines/Inkling/tree/828496eeae4c243ff1a22f7f28ff83694f2f7bc9",
-        "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-1-statistics.json",
+        "statisticsPath": "/assets/data/checkpoint_stats/Inkling-1-statistics.json",
         "completeMatrixCount": 27,
         "method": "CPU HTTP Range; BF16 decoded to FP32, all-element reductions in FP64; exact byte offsets and SHA256 recorded; no raw weights persisted.",
         "scope": "23 projection/router matrices in stored layers 0, 5, 32, 65 and four complete expert matrices (one routed, one shared expert in layer 5). No row subsampling; no embeddings/lmhead, activation or training-trajectory measurements. Released post-trained checkpoint."
@@ -31174,7 +31174,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [
         "moe",
         "attention",
@@ -31359,7 +31359,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "trainingHighlightNotes": [],
       "moduleDimensions": [
         {
@@ -31500,7 +31500,7 @@
           "url": "https://huggingface.co/moonshotai/Kimi-K3",
           "description": "Released model weights",
           "date": "2026-07-27",
-          "dateBasis": "Distinct event recorded in the post heading",
+          "dateBasis": "Separate release date in the model chronology",
           "dateSource": "https://huggingface.co/moonshotai/Kimi-K3",
           "dateLabel": "Jul 27th 2026"
         }
@@ -31904,11 +31904,11 @@
         "`adaptive expert bias`",
         "`switch full attention to DSA during 512K replay`, keeping SWA unchanged"
       ],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "publicationLinks": [
         {
           "label": "Announcement",
@@ -32529,14 +32529,14 @@
         },
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "trainingFigures": [
         {
-          "src": "/assets/images/open_weight_models_on_261016/muse_glimmer_weight_rms.png",
+          "src": "/assets/images/muse_glimmer_weight_rms.png",
           "alt": "Muse Glimmer checkpoint weight RMS across 52 language-model layers and eight matrix types, close to 1 / (2 * sqrt(6656)).",
           "caption": "Checkpoint observation: matrix RMS approximately 0.00613 across the plotted layers and matrix types. The training-time normalization procedure is not established by this measurement.",
           "source": "https://x.com/wen_kaiyue/status/2086869377442369620",
@@ -32546,44 +32546,44 @@
           "afterNotePrefix": "like Muse Spark Open,"
         },
         {
-          "src": "/assets/images/open_weight_models_on_261016/muse_glimmer_checkpoint_weight_rms_all_elements.png",
+          "src": "/assets/images/muse_glimmer_checkpoint_weight_rms_all_elements.png",
           "alt": "Muse Glimmer whole-matrix weight RMS",
           "caption": "Every dot uses all stored elements of one matrix or expert part, not a row sample. Six selected layers; embedding and LM head measured in full. Brown squares include the fixed output multiplier. No activation measurements.",
           "source": "https://huggingface.co/meta-models/Muse-Glimmer-30B/tree/1297fd7dfeac4598948a5d15886968435c81c2b7",
           "sourceLabel": "Pinned checkpoint · complete matrix measurements",
           "width": 1800,
           "height": 1260,
-          "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Muse-Glimmer-statistics.json"
+          "statisticsPath": "/assets/data/checkpoint_stats/Muse-Glimmer-statistics.json"
         },
         {
-          "src": "/assets/images/open_weight_models_on_261016/muse_glimmer_checkpoint_matrix_verification_all_elements.png",
+          "src": "/assets/images/muse_glimmer_checkpoint_matrix_verification_all_elements.png",
           "alt": "Muse Glimmer complete hidden matrices and full row distributions",
           "caption": "48 complete hidden matrices / expert parts: RMS 0.0061279023–0.0061294546; reference 1 / (2 * sqrt(6656)). Matrix RMS can be nearly fixed while individual row norms vary. This is not an audit of every layer in the model.",
           "source": "https://huggingface.co/meta-models/Muse-Glimmer-30B/tree/1297fd7dfeac4598948a5d15886968435c81c2b7",
           "sourceLabel": "Pinned checkpoint · complete matrix measurements",
           "width": 2070,
           "height": 990,
-          "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Muse-Glimmer-statistics.json"
+          "statisticsPath": "/assets/data/checkpoint_stats/Muse-Glimmer-statistics.json"
         },
         {
-          "src": "/assets/images/open_weight_models_on_261016/muse_spark_glimmer_row_l2_comparison_all_elements.png",
+          "src": "/assets/images/muse_spark_glimmer_row_l2_comparison_all_elements.png",
           "alt": "Muse Spark and Glimmer row L2, with both LM heads and the Spark router before and after output scaling",
           "caption": "All rows of the selected matrices: gray spans show minima–maxima; colored bars show mean ± population SD; diamonds show the quadratic mean. Spark router and both LM heads show raw and multiplier-adjusted weights, connected by arrows; green rows mark the adjusted values. The lower panel uses one linear scale: Spark applies 1 / sqrt(32), Glimmer 1 / sqrt(26). Glimmer LM-head row L2 averages 0.997255, with range 0.984265–1.003824: near one, but more dispersed than Spark. Hidden-matrix rows remain variable. Checkpoint weights only; no activation measurements or training trajectories.",
           "source": "https://huggingface.co/meta-models/Muse-Glimmer-30B/tree/1297fd7dfeac4598948a5d15886968435c81c2b7",
           "sourceLabel": "Pinned checkpoint · complete row measurements",
           "width": 2520,
           "height": 2178,
-          "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Muse-row-l2-comparison.json"
+          "statisticsPath": "/assets/data/checkpoint_stats/Muse-row-l2-comparison.json"
         },
         {
-          "src": "/assets/images/open_weight_models_on_261016/muse_glimmer_checkpoint_norm_gains_all_elements.png",
+          "src": "/assets/images/muse_glimmer_checkpoint_norm_gains_all_elements.png",
           "alt": "Muse Glimmer four RMSNorm gain profiles",
           "caption": "All four block RMSNorm gain vectors across all 52 layers. Effective gain is 1 + W_g. Glimmer uses additive residuals; these gains are not Spark-style alpha/beta gates and are not activation RMS.",
           "source": "https://huggingface.co/meta-models/Muse-Glimmer-30B/tree/1297fd7dfeac4598948a5d15886968435c81c2b7",
           "sourceLabel": "Pinned checkpoint · complete matrix measurements",
           "width": 1980,
           "height": 1260,
-          "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Muse-Glimmer-statistics.json"
+          "statisticsPath": "/assets/data/checkpoint_stats/Muse-Glimmer-statistics.json"
         }
       ],
       "publicationLinks": [
@@ -32630,7 +32630,7 @@
         "source": "https://huggingface.co/meta-models/Muse-Glimmer-30B/tree/1297fd7dfeac4598948a5d15886968435c81c2b7",
         "method": "CPU HTTP Range streaming. Every stored element of each listed matrix / expert part; BF16 decoded to FP32 and reductions accumulated in FP64. No raw weight chunks persisted. Earlier row-subset estimates replaced.",
         "scope": "Selected layers and expert identities retained; all rows and columns measured within each listed matrix. Complete norm/gate vectors where stated. No activation measurements or training trajectory. Quantized Inkling expert weights excluded.",
-        "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Muse-Glimmer-statistics.json",
+        "statisticsPath": "/assets/data/checkpoint_stats/Muse-Glimmer-statistics.json",
         "completeMatrixCount": 50
       },
       "modelCode": {
@@ -32858,7 +32858,7 @@
       ],
       "training": {},
       "infra": {},
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [
         "position",
         "latentMoe",
@@ -32980,7 +32980,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "trainingHighlightNotes": [
         "`initialized the attention-output postnorm rmsnorm gain to zero to reduce initial expert-routing imbalance`",
         "`attn weights: 0.01`",
@@ -33406,11 +33406,11 @@
         "note": "11 cycles plus one KDA layer. The first three FFNs are dense."
       },
       "trainingHighlightNotes": [],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "modelCode": {
         "source": "Transformers",
         "url": "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/glm5_next/modeling_glm5_next.py",
@@ -33559,7 +33559,7 @@
       "architectureNotes": [],
       "training": {},
       "trainingNotes": [],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlights": [],
       "infra": {},
       "infraNotes": [],
@@ -33610,7 +33610,7 @@
       },
       "selectable": false,
       "timelineOnlyReason": "undisclosed-without-notes",
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": false
       },
@@ -34167,11 +34167,11 @@
       "trainingHighlightNotes": [
         "`Sinkhorn-balanced momentum updates for Engram, token embeddings and lmhead`"
       ],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "stack": {
         "layers": 40,
         "attentionTypes": [
@@ -34557,11 +34557,11 @@
         "https://reflection.ai/documents/beam-model-tech-report"
       ],
       "scope": "Timeline uses the Oct 5th 2026 announcement. The technical report followed on Nov 7th 2026.",
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "parameters": {
         "activeB": 23.4,
         "totalB": 501.3
@@ -35217,8 +35217,8 @@
           "Data phases: first 65% broad coverage, final 35% higher-quality STEM/code; context increases from 4K to 40K."
         ]
       },
-      "notesFromPost": true,
-      "postOpenness": {
+      "notesFromChronology": true,
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
@@ -35545,7 +35545,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "highlightNotes": [
         "`2.8T total parameters, 80B active per token, trained on 50T tokens`",
         "`interleaved SWA/GA with a 5:1 ratio`",
@@ -35620,7 +35620,7 @@
         "weightsAsOf": "2026-11-18",
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": null,
+      "sourceOpenness": null,
       "trainingHighlightNotes": [
         "`Muon optimizer`",
         "`weight decay scaling for longer runs`",
@@ -35754,11 +35754,11 @@
       "infraNotes": [],
       "highlights": [],
       "highlightNotes": [],
-      "scope": "Timeline date follows the original announcement recorded in the post.",
+      "scope": "Timeline date follows the original announcement recorded in the chronology.",
       "chronologySources": [
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/"
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "openness": {
         "items": {
           "architecture": {
@@ -35801,7 +35801,7 @@
       },
       "selectable": false,
       "timelineOnlyReason": "undisclosed-without-notes",
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": false
       },
@@ -36008,7 +36008,7 @@
         "`gated sparse MLA with IndexCache`"
       ],
       "trainingHighlightNotes": [],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
@@ -36101,7 +36101,7 @@
         }
       ],
       "infraNotes": [],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "publicationLinks": [
         {
           "label": "Announcement",
@@ -36417,7 +36417,7 @@
                 {
                   "text": "`8K is a common reference length. The H1 + H2 endpoint is sensitive to the actual H2 sequence lengths.`",
                   "children": [
-                    "holding H1 at 8K and varying only H2 from 8K to 32K, 128K and 512K gives 1.314, 1.342, 1.452 and 1.893 × 10²⁴ FLOPs in the same [decoder estimate](/assets/data/open_weight_models_on_261016/compute_inputs/inkling2.json)",
+                    "holding H1 at 8K and varying only H2 from 8K to 32K, 128K and 512K gives 1.314, 1.342, 1.452 and 1.893 × 10²⁴ FLOPs in the same [decoder estimate](/assets/data/compute_inputs/inkling2.json)",
                     "the full 512K scenario costs 44% more than the 8K reference. The actual length distribution and document boundaries are unknown."
                   ]
                 },
@@ -36561,7 +36561,7 @@
               ]
             },
             {
-              "text": "[MoE FFN measurements (Dec 11th 2026)](/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-2-Small-expert-statistics.json)",
+              "text": "[MoE FFN measurements (Dec 11th 2026)](/assets/data/checkpoint_stats/Inkling-2-Small-expert-statistics.json)",
               "children": [
                 "gate, up and down measured separately: routed experts 0, 191, 383 in stored layers 5 and 47; no shared experts",
                 {
@@ -36708,11 +36708,11 @@
         "https://huggingface.co/thinkingmachines/Inkling-2-Small"
       ],
       "scope": "Timeline uses the Nov 5th 2026 announcement. The technical report followed on Nov 13th 2026.",
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "trainingSchedule": {
         "totalTokens": 12200000000000,
         "lr": [],
@@ -36909,24 +36909,24 @@
       ],
       "trainingFigures": [
         {
-          "src": "/assets/images/open_weight_models_on_261016/inkling2_small_checkpoint_row_norms_all_elements.png",
+          "src": "/assets/images/inkling2_small_checkpoint_row_norms_all_elements.png",
           "alt": "Inkling 2 Small complete matrix row norms",
           "caption": "All 77,312 rows of 24 selected BF16 projection matrices: mean row L2 0.999987; full range 0.998208–1.000917. Dots: means; bars: full minima/maxima. Quantized expert matrices excluded. No activation or training-trajectory measurements.",
           "source": "https://huggingface.co/thinkingmachines/Inkling-2-Small/tree/885d78bfca61a7e9a498e33cfa7ad35850533b8c",
           "sourceLabel": "Pinned checkpoint · complete matrix measurements",
           "width": 1296,
           "height": 846,
-          "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-2-Small-statistics.json"
+          "statisticsPath": "/assets/data/checkpoint_stats/Inkling-2-Small-statistics.json"
         },
         {
-          "src": "/assets/images/open_weight_models_on_261016/inkling_generations_checkpoint_row_l2_all_elements.png",
+          "src": "/assets/images/inkling_generations_checkpoint_row_l2_all_elements.png",
           "alt": "Inkling attention, router and routed/shared FFN gate/up/down row L2 comparison",
-          "caption": "Q/K/V/O, router and routed/shared FFN gate/up/down weights. Dot: mean row L2 norm per matrix. Whiskers: min–max row L2 norm. For $$W\\in\\mathbb{R}^{m\\times n}$$, each row has $$r_i=\\sqrt{\\sum_{j=1}^{n}W_{ij}^{2}}$$; the dot is $$\\bar r=\\frac{1}{m}\\sum_{i=1}^{m}r_i$$, and whiskers span $$[\\min_i r_i,\\max_i r_i]$$. BF16, NVFP4 and MXFP8 are distinguished; quantized weights include their stored scales. Selected checkpoint matrices only, not activations. Inkling 1 reports $$\\lambda_t \\propto \\eta_t^2$$; For Inkling 2, zero WD is a hypothesis. Unit row norms alone leave the decay coefficient undetermined. $$\\lambda_t$$: weight decay; $$\\eta_t$$: lr. [Expert statistics: Inkling 1](/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-1-expert-statistics.json), [Small](/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-2-Small-expert-statistics.json), [Mini](/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-2-Mini-expert-statistics.json).",
+          "caption": "Q/K/V/O, router and routed/shared FFN gate/up/down weights. Dot: mean row L2 norm per matrix. Whiskers: min–max row L2 norm. For $$W\\in\\mathbb{R}^{m\\times n}$$, each row has $$r_i=\\sqrt{\\sum_{j=1}^{n}W_{ij}^{2}}$$; the dot is $$\\bar r=\\frac{1}{m}\\sum_{i=1}^{m}r_i$$, and whiskers span $$[\\min_i r_i,\\max_i r_i]$$. BF16, NVFP4 and MXFP8 are distinguished; quantized weights include their stored scales. Selected checkpoint matrices only, not activations. Inkling 1 reports $$\\lambda_t \\propto \\eta_t^2$$; For Inkling 2, zero WD is a hypothesis. Unit row norms alone leave the decay coefficient undetermined. $$\\lambda_t$$: weight decay; $$\\eta_t$$: lr. [Expert statistics: Inkling 1](/assets/data/checkpoint_stats/Inkling-1-expert-statistics.json), [Small](/assets/data/checkpoint_stats/Inkling-2-Small-expert-statistics.json), [Mini](/assets/data/checkpoint_stats/Inkling-2-Mini-expert-statistics.json).",
           "source": "https://huggingface.co/thinkingmachines/Inkling-2-Small/tree/885d78bfca61a7e9a498e33cfa7ad35850533b8c",
           "sourceLabel": "Pinned checkpoints · all elements of selected matrices",
           "width": 2520,
           "height": 1710,
-          "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-2-Small-statistics.json"
+          "statisticsPath": "/assets/data/checkpoint_stats/Inkling-2-Small-statistics.json"
         }
       ],
       "checkpointWeightReview": {
@@ -36935,7 +36935,7 @@
         "source": "https://huggingface.co/thinkingmachines/Inkling-2-Small/tree/885d78bfca61a7e9a498e33cfa7ad35850533b8c",
         "method": "CPU HTTP Range streaming. Every stored element of each listed matrix / expert part; BF16 decoded to FP32 and reductions accumulated in FP64. No raw weight chunks persisted. Earlier row-subset estimates replaced.",
         "scope": "Selected layers and expert identities retained; all rows and columns measured within each listed matrix. Complete norm/gate vectors where stated. No activation measurements or training trajectory. Quantized Inkling expert weights excluded.",
-        "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-2-Small-statistics.json",
+        "statisticsPath": "/assets/data/checkpoint_stats/Inkling-2-Small-statistics.json",
         "completeMatrixCount": 28
       },
       "modelCode": {
@@ -36972,7 +36972,7 @@
       "kind": "model",
       "profile": "marin535b",
       "scope": "Marin 535B-A23B. Blog Figure 2 visually inspected; all operation order and stored/logical KV differences cross-checked against the pinned training implementation.",
-      "postOpennessNotes": [
+      "sourceOpennessNotes": [
         {
           "text": "codebases: [https://github.com/marin-community/marin](https://github.com/marin-community/marin)",
           "children": [
@@ -36999,7 +36999,7 @@
         "`MuonH for selected matrices and AdamH for the lmhead`",
         "`final-logit z-loss: coefficient 1e-4`"
       ],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
@@ -37290,7 +37290,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "dateLabel": "Nov 9th 2026 · architecture report",
       "publicationLinks": [
         {
@@ -37596,7 +37596,7 @@
         "`LatentMoE compresses only the routed path. The router and shared expert still read the full input`"
       ],
       "trainingHighlightNotes": [],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
@@ -37699,7 +37699,7 @@
         }
       ],
       "infraNotes": [],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "publicationLinks": [
         {
           "label": "Announcement",
@@ -37919,11 +37919,11 @@
         "note": "2.4T backbone + 328B N-gram tables; 71B is the reported backbone activation count, not a measured count including memory lookups."
       },
       "trainingHighlightNotes": [],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": true
       },
-      "notesFromPost": true
+      "notesFromChronology": true
     },
     {
       "id": "inkling2mini",
@@ -38071,7 +38071,7 @@
       },
       "scope": "Official announcement and model card both date the release Nov 20th 2026. 1T healing and 2.2T RL tokens are not total pre-training amounts.",
       "dateLabel": "Nov 20th 2026",
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": true,
         "technicalDetail": true
       },
@@ -38471,7 +38471,7 @@
               ]
             },
             {
-              "text": "[MoE FFN measurements (Dec 11th 2026)](/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-2-Mini-expert-statistics.json)",
+              "text": "[MoE FFN measurements (Dec 11th 2026)](/assets/data/checkpoint_stats/Inkling-2-Mini-expert-statistics.json)",
               "children": [
                 "gate, up and down measured separately: routed experts 0, 63, 127 in stored layers 5 and 23; no shared experts",
                 {
@@ -38497,7 +38497,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "moduleDimensions": [
         "Hidden state: [B, T, 2,304]",
         "Q: 2,304 -> 3,072 -> [B, 24, T, 128]; K/V, each: 2,304 -> 1,024 -> [B, 8, T, 128]",
@@ -38594,34 +38594,34 @@
       ],
       "trainingFigures": [
         {
-          "src": "/assets/images/open_weight_models_on_261016/inkling2_mini_checkpoint_row_norms_all_elements.png",
+          "src": "/assets/images/inkling2_mini_checkpoint_row_norms_all_elements.png",
           "alt": "Inkling 2 Mini complete matrix row norms",
           "caption": "All 74,368 rows of 42 selected BF16 projection matrices: mean row L2 0.999997; full range 0.998852–1.001186. Dots: means; bars: full minima/maxima. Quantized expert matrices excluded. No activation or training-trajectory measurements.",
           "source": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
           "sourceLabel": "Pinned checkpoint · complete matrix measurements",
           "width": 1296,
           "height": 846,
-          "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-2-Mini-statistics.json"
+          "statisticsPath": "/assets/data/checkpoint_stats/Inkling-2-Mini-statistics.json"
         },
         {
-          "src": "/assets/images/open_weight_models_on_261016/inkling2_checkpoint_row_norm_comparison_all_elements.png",
+          "src": "/assets/images/inkling2_checkpoint_row_norm_comparison_all_elements.png",
           "alt": "Inkling Small and Mini complete matrix row norm comparison",
           "caption": "Same axes, all rows of the selected matrices: Small 77,312 rows; Mini 74,368 rows. BF16 Q/K/V/O, attention gate and MoE router. Shared Mini weights counted once per stored matrix; no activation measurements. Small measurement data are linked in its model card.",
           "source": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
           "sourceLabel": "Pinned checkpoint · complete matrix measurements",
           "width": 2160,
           "height": 827,
-          "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-2-Mini-statistics.json"
+          "statisticsPath": "/assets/data/checkpoint_stats/Inkling-2-Mini-statistics.json"
         },
         {
-          "src": "/assets/images/open_weight_models_on_261016/inkling_generations_checkpoint_row_l2_all_elements.png",
+          "src": "/assets/images/inkling_generations_checkpoint_row_l2_all_elements.png",
           "alt": "Inkling attention, router and routed/shared FFN gate/up/down row L2 comparison",
-          "caption": "Q/K/V/O, router and routed/shared FFN gate/up/down weights. Dot: mean row L2 norm per matrix. Whiskers: min–max row L2 norm. For $$W\\in\\mathbb{R}^{m\\times n}$$, each row has $$r_i=\\sqrt{\\sum_{j=1}^{n}W_{ij}^{2}}$$; the dot is $$\\bar r=\\frac{1}{m}\\sum_{i=1}^{m}r_i$$, and whiskers span $$[\\min_i r_i,\\max_i r_i]$$. BF16, NVFP4 and MXFP8 are distinguished; quantized weights include their stored scales. Selected checkpoint matrices only, not activations. Inkling 1 reports $$\\lambda_t \\propto \\eta_t^2$$; For Inkling 2, zero WD is a hypothesis. Unit row norms alone leave the decay coefficient undetermined. $$\\lambda_t$$: weight decay; $$\\eta_t$$: lr. [Expert statistics: Inkling 1](/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-1-expert-statistics.json), [Small](/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-2-Small-expert-statistics.json), [Mini](/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-2-Mini-expert-statistics.json).",
+          "caption": "Q/K/V/O, router and routed/shared FFN gate/up/down weights. Dot: mean row L2 norm per matrix. Whiskers: min–max row L2 norm. For $$W\\in\\mathbb{R}^{m\\times n}$$, each row has $$r_i=\\sqrt{\\sum_{j=1}^{n}W_{ij}^{2}}$$; the dot is $$\\bar r=\\frac{1}{m}\\sum_{i=1}^{m}r_i$$, and whiskers span $$[\\min_i r_i,\\max_i r_i]$$. BF16, NVFP4 and MXFP8 are distinguished; quantized weights include their stored scales. Selected checkpoint matrices only, not activations. Inkling 1 reports $$\\lambda_t \\propto \\eta_t^2$$; For Inkling 2, zero WD is a hypothesis. Unit row norms alone leave the decay coefficient undetermined. $$\\lambda_t$$: weight decay; $$\\eta_t$$: lr. [Expert statistics: Inkling 1](/assets/data/checkpoint_stats/Inkling-1-expert-statistics.json), [Small](/assets/data/checkpoint_stats/Inkling-2-Small-expert-statistics.json), [Mini](/assets/data/checkpoint_stats/Inkling-2-Mini-expert-statistics.json).",
           "source": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
           "sourceLabel": "Pinned checkpoints · all elements of selected matrices",
           "width": 2520,
           "height": 1710,
-          "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-2-Mini-statistics.json"
+          "statisticsPath": "/assets/data/checkpoint_stats/Inkling-2-Mini-statistics.json"
         }
       ],
       "checkpointWeightReview": {
@@ -38630,7 +38630,7 @@
         "source": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
         "method": "CPU HTTP Range streaming. Every stored element of each listed matrix / expert part; BF16 decoded to FP32 and reductions accumulated in FP64. No raw weight chunks persisted. Earlier row-subset estimates replaced.",
         "scope": "Selected layers and expert identities retained; all rows and columns measured within each listed matrix. Complete norm/gate vectors where stated. No activation measurements or training trajectory. Quantized Inkling expert weights excluded.",
-        "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-2-Mini-statistics.json",
+        "statisticsPath": "/assets/data/checkpoint_stats/Inkling-2-Mini-statistics.json",
         "completeMatrixCount": 49
       },
       "modelCode": {
@@ -38889,11 +38889,11 @@
         },
         "dataAsOf": "2026-12-02"
       },
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": true
       },
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "publicationLinks": [
         {
           "label": "Announcement",
@@ -39155,7 +39155,7 @@
         "`lookahead can hurt retrieval even when average perplexity barely moves` ([MSA2 Table 5 and Figure 6](https://arxiv.org/pdf/2612.07395#page=17), large-scale experiments)",
         "`QAT starts at the 1M-token mid-training stage; not FP4 pre-training from scratch`"
       ],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": true
       },
@@ -39397,7 +39397,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "publicationLinks": [
         {
           "label": "Report",
@@ -39535,7 +39535,7 @@
         "`activation-gradient clipping with scaling-law-tuned thresholds`",
         "`exact-quantile expert balancing`"
       ],
-      "postOpenness": {
+      "sourceOpenness": {
         "modelWeight": false,
         "technicalDetail": true
       },
@@ -39717,7 +39717,7 @@
           ]
         }
       ],
-      "notesFromPost": true,
+      "notesFromChronology": true,
       "publicationLinks": [
         {
           "label": "Announcement",
@@ -39766,7 +39766,7 @@
       "trainingFigures": [
         {
           "afterNotePrefix": "MuonH Optimizer replaces AdamC",
-          "src": "/assets/images/open_weight_models_on_261016/beam2_muonh_weight_space.svg",
+          "src": "/assets/images/beam2_muonh_weight_space.svg",
           "width": 880,
           "height": 350,
           "alt": "MuonH update and Hyperball projection in weight space",
@@ -39776,7 +39776,7 @@
         },
         {
           "afterNotePrefix": "nGPT-inspired mHC",
-          "src": "/assets/images/open_weight_models_on_261016/beam2_residual_l2_figure6.png",
+          "src": "/assets/images/beam2_residual_l2_figure6.png",
           "width": 1000,
           "height": 912,
           "alt": "Beam 2 Figure 6: residual-stream L2 after attention and MoE",
@@ -39786,7 +39786,7 @@
         },
         {
           "afterNotePrefix": "nGPT-inspired mHC",
-          "src": "/assets/images/open_weight_models_on_261016/beam2_activation_sphere.svg",
+          "src": "/assets/images/beam2_activation_sphere.svg",
           "width": 380,
           "height": 395,
           "alt": "One token and one stream: h0 to h3 through Attention, MoE, Attention on a sphere",
@@ -44919,7 +44919,7 @@
         "source": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/tree/a604fa753b672b5dca3304d8648cf756120e29db",
         "method": "CPU HTTP Range streaming. Every stored element of each listed matrix / expert part; BF16 decoded to FP32 and reductions accumulated in FP64. No raw weight chunks persisted. Earlier row-subset estimates replaced.",
         "scope": "Selected layers and expert identities retained; all rows and columns measured within each listed matrix. Complete norm/gate vectors where stated. No activation measurements or training trajectory. Quantized Inkling expert weights excluded.",
-        "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Muse-Spark-Open-statistics.json",
+        "statisticsPath": "/assets/data/checkpoint_stats/Muse-Spark-Open-statistics.json",
         "completeMatrixCount": 104
       },
       "expertBiasReview": {
@@ -45366,7 +45366,7 @@
         "source": "https://huggingface.co/thinkingmachines/Inkling-2-Small/tree/885d78bfca61a7e9a498e33cfa7ad35850533b8c",
         "method": "CPU HTTP Range streaming. Every stored element of each listed matrix / expert part; BF16 decoded to FP32 and reductions accumulated in FP64. No raw weight chunks persisted. Earlier row-subset estimates replaced.",
         "scope": "Selected layers and expert identities retained; all rows and columns measured within each listed matrix. Complete norm/gate vectors where stated. No activation measurements or training trajectory. Quantized Inkling expert weights excluded.",
-        "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-2-Small-statistics.json",
+        "statisticsPath": "/assets/data/checkpoint_stats/Inkling-2-Small-statistics.json",
         "completeMatrixCount": 28
       },
       "scaleAndMessageReview": {
@@ -45585,7 +45585,7 @@
         "source": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
         "method": "CPU HTTP Range streaming. Every stored element of each listed matrix / expert part; BF16 decoded to FP32 and reductions accumulated in FP64. No raw weight chunks persisted. Earlier row-subset estimates replaced.",
         "scope": "Selected layers and expert identities retained; all rows and columns measured within each listed matrix. Complete norm/gate vectors where stated. No activation measurements or training trajectory. Quantized Inkling expert weights excluded.",
-        "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Inkling-2-Mini-statistics.json",
+        "statisticsPath": "/assets/data/checkpoint_stats/Inkling-2-Mini-statistics.json",
         "completeMatrixCount": 49
       },
       "scaleAndMessageReview": {
@@ -45767,7 +45767,7 @@
         "source": "https://huggingface.co/meta-models/Muse-Glimmer-30B/tree/1297fd7dfeac4598948a5d15886968435c81c2b7",
         "method": "CPU HTTP Range streaming. Every stored element of each listed matrix / expert part; BF16 decoded to FP32 and reductions accumulated in FP64. No raw weight chunks persisted. Earlier row-subset estimates replaced.",
         "scope": "Selected layers and expert identities retained; all rows and columns measured within each listed matrix. Complete norm/gate vectors where stated. No activation measurements or training trajectory. Quantized Inkling expert weights excluded.",
-        "statisticsPath": "/assets/data/open_weight_models_on_261016/checkpoint_stats/Muse-Glimmer-statistics.json",
+        "statisticsPath": "/assets/data/checkpoint_stats/Muse-Glimmer-statistics.json",
         "completeMatrixCount": 50
       }
     },
@@ -47647,7 +47647,7 @@
       "marin535b"
     ],
     "scope": "Corpus category only. A missing point means qualifying public access is not verified, not proof of non-disclosure. Timeline-only and milestone entries remain simplified; their other categories are not reassessed.",
-    "audit": "/assets/data/open_weight_models_on_261016/CORPUS_DISCLOSURE_AUDIT.md"
+    "audit": "/docs/CORPUS_DISCLOSURE_AUDIT.md"
   },
   "historyTraces": [
     [

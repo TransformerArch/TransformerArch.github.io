@@ -4,7 +4,7 @@ One multiply-add = two FLOPs. Embeddings, LM heads, normalization, bias,
 activations, softmax, routing selection, optimizer updates and recomputation
 are excluded. Linear/convolution contractions and learned gates ARE counted.
 No parameter-count shortcut or automatic inference from a model name is used.
-See assets/data/open_weight_models_on_261016/FLOPS_ESTIMATE.md for sources,
+See docs/FLOPS_ESTIMATE.md for sources,
 formula scopes, examples and differences from published compute conventions.
 """
 

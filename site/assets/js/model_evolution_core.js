@@ -6260,7 +6260,7 @@
     annotateAttentionHeads(g,profile||{},p,view);
     annotateAttentionPositions(g,profile||{},p,view);
     if((p.shortConv&&p.position==='relative-input')||['inkling2','inkling2mini','glm54','trinity','hy4','hy4flash'].includes(p.decoderVariant)){
-      // Display terminology follows the post; internal type keys keep their API spelling.
+      // Display terminology follows the chronology; internal type keys keep their API spelling.
       const wording=s=>typeof s==='string'?s.replace(/\bRMSNorm\b/g,'rmsnorm').replace(/\bLM[ -]?head\b/gi,'lmhead'):s;
       for(const key of ['title','description','note'])g[key]=wording(g[key]);
       for(const n of g.nodes)for(const key of ['label','sub'])n[key]=wording(n[key]);
