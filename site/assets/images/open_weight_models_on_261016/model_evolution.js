@@ -152,6 +152,7 @@
   function restoreRoute(route){
     if(route.missing){
       missingRoute=route;
+      architectureDiff?.update(null);
       forward.setGraph(null);
       el('selected-model-section').hidden=true;
       el('model-list').value='';
@@ -187,11 +188,12 @@
     if(action.type==='select')computeChart.select(state.selected);
     render();
   }
-  function selectModel(id, locate = false) {
+  function selectModel(id, locate = false, fromTree = false) {
     if (!canSelect(id)) return;
     el('model-search').value='';renderSearch();
     dispatch({type:'select',id});
     if (locate) locateModel();
+    if (!fromTree) historyMap.spotlight(id);
     el('selection-announcement').textContent = byId.get(id).label + (byId.get(id).selectable!==false?' selected. Notes are updated below.':' selected. Sources are updated below.');
   }
   function locateModel(instant = false) {
@@ -213,9 +215,9 @@
     const other=e=>e.toId===model.id?e.fromId:e.toId;
     const jump=(id,label=name(id),hint='')=>`<button type="button" data-trace-model="${esc(id)}" title="${esc([name(id),byId.get(id).dateLabel,hint].filter(Boolean).join(' · '))}">${esc(label)}</button>`;
     const row=e=>{
-      const divider=e.kind==='sibling'?' ↔ ':['people','parallel','context','chronology'].includes(e.kind)?' · ':' → ';
+      const divider=['sibling','parallel'].includes(e.kind)?' ↔ ':['people','context','chronology'].includes(e.kind)?' · ':' → ';
       const refs=[e.source,...(e.also||[])].map((url,i)=>safeLink(url,'Source '+(i+1))).join(' ');
-      const method=e.originOf?e.originOf+' origin':e.moeTopic;
+      const method=e.originOf?e.originOf+' origin':e.moeTopic||e.method;
       const badge=relationLabels[e.kind]+(method?' · '+method:'');
       return `<li><div><span class="relation-kind ${e.kind}">${esc(badge)}</span> ${jump(e.fromId)}${divider}${jump(e.toId)}</div>${esc(e.note)} <span class="trace-refs">${refs}</span></li>`;
     };
@@ -262,8 +264,8 @@
     el('history-canvas').style.width = layout.width + 'px';
     el('history-canvas').style.height = layout.height + 'px';
     el('lab-headings').style.setProperty('--lane-dot',layout.dotOffset+'px');
-    el('lab-headings').innerHTML = '<span class="year-heading">YEAR</span>' + layout.regions.map((region,index) => `<div class="region-group" data-region="${esc(region.id)}" style="width:${region.width}px;margin-right:${index<layout.regions.length-1?layout.regionGap:0}px;--region-tint:${region.tint}"><div class="region-heading"><span>${esc(region.label)} · ${counts[region.id]}</span></div><div class="region-labs">${region.labs.map(lab => `<div class="lab-heading" style="width:${lab.width}px;--lab-color:${lab.color}"${lab.regionNote?` title="${esc(lab.regionNote)}"`:''}><i></i>${esc(lab.label)}</div>`).join('')}</div></div>`).join('');
-    el('history-regions').innerHTML = layout.regions.map(region => `<div class="history-region" style="left:${region.x}px;top:${layout.header}px;width:${region.width}px;--region-tint:${region.tint}"></div>`).join('');
+    el('lab-headings').innerHTML = '<span class="year-heading">YEAR</span>' + layout.regions.map((region,index) => `<div class="region-group" data-region="${esc(region.id)}" style="width:${region.width}px;margin-right:${index<layout.regions.length-1?layout.regionGap:0}px;--region-tint:var(--region-${region.id},${region.tint})"><div class="region-heading"><span>${esc(region.label)} · ${counts[region.id]}</span></div><div class="region-labs">${region.labs.map(lab => `<div class="lab-heading" style="width:${lab.width}px;--lab-color:${lab.color}"${lab.regionNote?` title="${esc(lab.regionNote)}"`:''}><i></i>${esc(lab.label)}</div>`).join('')}</div></div>`).join('');
+    el('history-regions').innerHTML = layout.regions.map(region => `<div class="history-region" style="left:${region.x}px;top:${layout.header}px;width:${region.width}px;--region-tint:var(--region-${region.id},${region.tint})"></div>`).join('');
     el('history-lanes').innerHTML = layout.columns.map(lab => `<span class="lab-lane" style="left:${lab.x+layout.dotOffset}px;top:${layout.header}px" data-lane="${esc(lab.id)}"></span>`).join('');
     el('history-years').innerHTML = layout.years.map(year => `<div class="year-row" style="top:${year.y}px;height:${year.height}px"><span>${year.year}</span></div>`).join('');
     el('history-year').innerHTML = layout.years.map(year => `<option value="${year.year}">${year.year}</option>`).join('');
@@ -277,12 +279,7 @@
     })).join('');
     const dots=Object.values(layout.positions);
     edgeSvg.innerHTML = jointLinks + data.edges.map((edge,i) => {
-      const a=layout.positions[edge.fromId],b=layout.positions[edge.toId];
-      const ax=a.dotX,ay=a.dotY+10,bx=b.dotX,by=b.dotY-10;
-      const bend=Math.max(20,(by-ay)*.4);
-      const skip=ax===bx&&dots.some(p=>p.dotX===ax&&p.dotY>ay&&p.dotY<by);
-      const offset=skip?(edge.kind==='transfer'?25:18):0;
-      return `<path class="history-edge ${esc(edge.kind)}${edge.onFocus?' on-focus':''}" data-edge="${i}" d="M ${ax} ${ay} C ${ax-offset} ${ay+bend}, ${bx-offset} ${by-bend}, ${bx} ${by}"><title>${esc(relationLabels[edge.kind]+': '+edge.note)}</title></path>`;
+      return `<path class="history-edge ${esc(edge.kind)}${edge.onFocus?' on-focus':''}" data-edge="${i}" d="${window.ModelHistoryMap.detailPath(layout,edge,dots)}"><title>${esc(relationLabels[edge.kind]+': '+edge.note)}</title></path>`;
     }).join('');
     el('history-nodes').innerHTML = data.models.map(model => {
       const p = layout.positions[model.id];
@@ -292,6 +289,7 @@
     }).join('');
   }
   function renderSelection(model) {
+    architectureDiff?.update(model);
     historyMap.onSelection(model.id);
     el('model-list').value=model.id;
     el('model-list').classList.toggle('is-timeline-only',model.selectable===false);
@@ -522,6 +520,7 @@
     const autoplay=!Number.isFinite(resumeAt)||forward.isPlaying();
     forward.setGraph(graph,{outline,resumeAt,autoplay,overview:state.view==='overview',disabled,inventory,sequence,hideLayerBars:!!outline||profile?.macroOverview,depthTopology,startVariant:playbackStartVariant,startLayer:graph.playbackScope==='layer-module'||(outline&&depthTopology?.attnres)?(playbackStartLayer??playbackLayer):playbackStartLayer,renderGraph:g=>core.svg(g),onVariant:(key,layer)=>{state={...state,layer:key};playbackLayer=layer;if(!outline)markLayer?.(key,layer);}});
     playbackStartVariant=null;playbackStartLayer=null;
+    if(architectureDiff?.open())forward.visibility(true);
     el('diagram-plane').classList.toggle('wide-diagram',!outline&&Math.max(graph.width,...Object.values(sequence?.views||{}).map(v=>v.graph.width))>600);
     hasFlow=graph.streams.length>0;
     renderFlow();
@@ -657,13 +656,22 @@
   for(const id of ['sources-panel','diagram-references','dimension-panel'])el(id).addEventListener('toggle',scheduleHeight);
   window.addEventListener('resize',scheduleHeight);
   window.addEventListener('atlas-math-rendered',scheduleHeight);
-  document.addEventListener('visibilitychange',()=>forward.visibility(document.hidden));
+  const architectureDiff=window.ModelArchitectureDiff?.mount({
+    el,core,data,hasCoverage:window.ModelHistoryMap.hasCoverage,
+    records:()=>window.ModelArchitectureStatistics?.records,
+    select:id=>selectModel(id),resize:scheduleHeight,
+    visibility:()=>forward.visibility(architectureDiff.open()||document.hidden)
+  });
+  document.addEventListener('visibilitychange',()=>{
+    if(!architectureDiff?.open())forward.visibility(document.hidden);
+  });
   if(window.ResizeObserver)new ResizeObserver(scheduleHeight).observe(el('atlas'));
   computeChart=window.ModelComputeChart.mount(el('compute-section'),window.ModelFlopsData,{
     onSelect:id=>selectModel(id),onResize:scheduleHeight,hasArchitecture:hasDetails,getModel:id=>byId.get(id)
   });
   renderHistory();
-  historyMap=window.ModelHistoryMap.mount({win:window,el,data,layout,motion:motionQuery,select:selectModel,resize:scheduleHeight});
+  historyMap=window.ModelHistoryMap.mount({win:window,el,data,layout,motion:motionQuery,lineageIndex:lineage,
+    select:id=>selectModel(id,false,true),resize:scheduleHeight});
   restoreRoute(readRoute(location.hash)||routeState(core.initialState(defaultModel)));
   navigation=window.ModelEvolutionNavigation.mount({window,read:readRoute,onNavigate:restoreRoute});
   document.fonts?.ready.then(scheduleHeight);

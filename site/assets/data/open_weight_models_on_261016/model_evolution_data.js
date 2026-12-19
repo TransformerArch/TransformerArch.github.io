@@ -40687,6 +40687,7 @@
       "fromId": "muse",
       "toId": "museglimmer",
       "kind": "transfer",
+      "transferType": "distillation",
       "note": "Muse Glimmer trains on logits recorded from Muse Spark. This is teacher-to-student distillation.",
       "source": "https://arxiv.org/abs/2610.24628",
       "lineage": "series"
@@ -41741,6 +41742,7 @@
       "fromId": "pangualpha",
       "toId": "pangusigma",
       "kind": "transfer",
+      "transferType": "initialization",
       "note": "Section 5.2 starts from PanGu-α 13B, extends the vocabulary and expands the upper FFNs into routed experts.",
       "source": "https://arxiv.org/pdf/2303.10845#page=11",
       "also": [
@@ -43003,7 +43005,7 @@
       "fromId": "nemotron3super",
       "toId": "muse",
       "kind": "parallel",
-      "note": "Both compress hidden states before routing computation through narrower experts. Spark additionally normalizes the latent input and individual expert outputs.",
+      "note": "Both routers read the full-width hidden state. The selected experts work in a smaller latent space. Spark also normalizes the latent input and each expert output.",
       "source": "https://research.meta.ai/blog/muse-spark-open",
       "also": [
         "https://arxiv.org/abs/2604.12374",
@@ -43312,6 +43314,167 @@
       ],
       "onFocus": true,
       "moeTopic": "Balancing loss"
+    },
+    {
+      "fromId": "glm5",
+      "toId": "kimik3",
+      "kind": "design",
+      "method": "Per-head Muon",
+      "note": "Kimi K3 §2.5 cites GLM-5’s Muon Split for orthogonalizing the Q, K and V projection updates separately for each head.",
+      "source": "https://arxiv.org/pdf/2607.24653#page=10",
+      "also": [
+        "https://arxiv.org/pdf/2607.24653#page=40",
+        "https://arxiv.org/pdf/2602.15763#page=5"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "palm",
+      "toId": "gemini15",
+      "kind": "design",
+      "method": "Parallel attention and FFN",
+      "note": "The Gemini 1.5 report cites PaLM for running attention and the FFN in parallel in Flash. The report leaves the layout of Pro unspecified.",
+      "source": "https://arxiv.org/pdf/2403.05530#page=6",
+      "also": [
+        "https://arxiv.org/pdf/2204.02311#page=10"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "chinchilla",
+      "toId": "dsv1",
+      "kind": "research",
+      "method": "IsoFLOP experiments",
+      "note": "DeepSeek LLM adopts Chinchilla’s IsoFLOP method. At each fixed compute budget, the team varies model size and training tokens to find the best allocation.",
+      "source": "https://arxiv.org/pdf/2401.02954#page=10",
+      "also": [
+        "https://arxiv.org/abs/2203.15556"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "scaling",
+      "toId": "dsv1",
+      "kind": "research",
+      "method": "Scaling laws",
+      "note": "DeepSeek LLM revisits Kaplan et al.’s scaling laws, including how the optimal batch size changes with training compute.",
+      "source": "https://arxiv.org/pdf/2401.02954#page=9",
+      "also": [
+        "https://arxiv.org/abs/2001.08361"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "dsv3",
+      "toId": "beam2",
+      "kind": "research",
+      "method": "MTP comparison",
+      "note": "Reflection compares Beam 2’s GLAD-MTP with the sequential multi-token prediction modules in DeepSeek-V3.",
+      "source": "https://reflection.ai/blog/pretraining-beam2",
+      "also": [
+        "https://arxiv.org/abs/2412.19437"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "palm",
+      "toId": "inkling1",
+      "kind": "parallel",
+      "method": "Weight decay schedule",
+      "note": "PaLM and Inkling 1 both tie decay strength to the square of the learning rate. PaLM uses Adafactor, while Inkling 1 uses Muon and Adam.",
+      "source": "https://arxiv.org/pdf/2204.02311#page=10",
+      "also": [
+        "https://thinkingmachines.ai/news/introducing-inkling/"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "inkling1",
+      "toId": "beam",
+      "kind": "parallel",
+      "method": "Weight decay schedule",
+      "note": "Inkling 1 ties decay strength to the squared learning rate. Beam uses AdamC and varies its per-step shrinkage with the square of the warmup and cosine schedule.",
+      "source": "https://thinkingmachines.ai/news/introducing-inkling/",
+      "also": [
+        "https://reflection.ai/documents/beam-model-tech-report#page=8"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "gptoss",
+      "toId": "inkling2",
+      "kind": "parallel",
+      "method": "Attention sink",
+      "note": "Both add a sink logit to the softmax denominator without adding a value vector. GPT-OSS learns a constant per head. Inkling 2 Small computes the logit from the current token’s hidden state.",
+      "source": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L219-L225",
+      "also": [
+        "https://github.com/huggingface/transformers/blob/main/src/transformers/models/inkling2/modeling_inkling2.py#L614-L671"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "gptoss",
+      "toId": "inkling2mini",
+      "kind": "parallel",
+      "method": "Attention sink",
+      "note": "Both add a sink logit to the softmax denominator without adding a value vector. GPT-OSS learns a constant per head. Inkling 2 Mini computes the logit from the current token’s hidden state.",
+      "source": "https://github.com/huggingface/transformers/blob/main/src/transformers/models/gpt_oss/modeling_gpt_oss.py#L219-L225",
+      "also": [
+        "https://github.com/huggingface/transformers/blob/main/src/transformers/models/inkling2_loop/modeling_inkling2_loop.py#L610-L667"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "pangu2pro",
+      "toId": "glm53flash",
+      "kind": "parallel",
+      "method": "mHC and sparse MLA",
+      "note": "Both combine mHC with content-based sparse MLA. openPangu 2.0 Pro interleaves sparse and sliding-window attention. GLM-5.3-Flash interleaves KPool DSA and KDA.",
+      "source": "https://huggingface.co/openpangu/openPangu-2.0-Pro/resolve/main/openPangu-2.0%20Tech%20Report.pdf",
+      "also": [
+        "https://z.ai/blog/glm-5.3-flash",
+        "https://huggingface.co/zai-org/GLM-5.3-Flash"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "glm53flash",
+      "toId": "hy4",
+      "kind": "parallel",
+      "method": "Sparse MLA and multiple residual streams",
+      "note": "Both use content-based sparse MLA. GLM-5.3-Flash combines it with KDA and mixes residual streams through mHC. Hy4 uses iHC with an identity skip.",
+      "source": "https://z.ai/blog/glm-5.3-flash",
+      "also": [
+        "https://hy.tencent.ai/research/hy4",
+        "https://huggingface.co/tencent/Hy4-base/blob/main/config.json"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "muse",
+      "toId": "mai1",
+      "kind": "parallel",
+      "method": "Latent experts and sandwichnorm",
+      "note": "Both combine latent experts, sandwichnorm and interleaved local and global attention. Muse Spark Open uses channel-wise residual gates, while MAI-Base-1 adds the branch output to the stream.",
+      "source": "https://research.meta.ai/blog/muse-spark-open",
+      "also": [
+        "https://github.com/huggingface/transformers/blob/683b721971417b3b2c64fba9001f525607547e5a/src/transformers/models/muse_spark/configuration_muse_spark.py#L69-L164",
+        "https://microsoft.ai/pdf/mai-thinking-1.pdf"
+      ],
+      "onFocus": true
+    },
+    {
+      "fromId": "hy4flash",
+      "toId": "qwen4max",
+      "kind": "parallel",
+      "method": "N-gram memory",
+      "note": "Both models were announced on November 16, 2026. Hy4 Flash uses Engram to retrieve local token patterns. Qwen4-Max adds an N-gram embedding at layer 2.",
+      "source": "https://hy.tencent.ai/research/hy4-flash",
+      "also": [
+        "https://github.com/huggingface/transformers/blob/1690a1d3ae778f7e0dc81ee87ba13a9513c8dde9/src/transformers/models/hy_v4_flash/modeling_hy_v4_flash.py",
+        "https://qwen.ai/blog?id=qwen4-max"
+      ],
+      "onFocus": true
     }
   ],
   "diagramReviews": {

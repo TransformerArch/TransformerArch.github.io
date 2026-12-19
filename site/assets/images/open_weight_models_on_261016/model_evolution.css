@@ -700,3 +700,53 @@ div.flow-store{cursor:default}
   .forward-loop-note,.forward-loop-note.is-reset{height:9em}
   :is(#flow-depth,#depth-propagation) .df-caption{height:12em}
 }
+
+/* Let the model arrive at the end of its branch, then bring its label into focus. */
+@media screen and (prefers-reduced-motion:no-preference){
+  .chart-drawing [data-reveal-at]{transition:none}
+  .chart-drawing [data-reveal-at]:not(.chart-arrived):not(:focus),
+  .chart-drawing :is([data-connection],[data-series]):not(.chart-arrived,.chart-tracing){opacity:0!important;pointer-events:none}
+  .chart-drawing .chart-tracing{stroke-linecap:round}
+  .chart-drawing .compute-lab-line.chart-tracing:not(.is-dimmed,.is-active){
+    stroke:var(--lab-ink,#627f9e);stroke-width:2.6;opacity:.92
+  }
+  .chart-drawing [data-reveal-at].chart-arrived{animation:atlas-appear .16s ease-out backwards}
+  .chart-drawing .chart-arrived :is(.tree-name,.tree-model-box,.compute-label,.compute-label-bg,.compute-leader){
+    animation:atlas-appear .19s .065s ease-out backwards
+  }
+  .chart-drawing .chart-arrived :is(circle.tree-dot,.compute-dot,.compute-reported){
+    transform-box:fill-box;transform-origin:center;animation:atlas-mark .3s ease-out backwards
+  }
+  .stats-chart.chart-drawing:not(.chart-arrived) .stats-year-track{clip-path:inset(0 100% 0 0)}
+  .stats-chart.chart-drawing.chart-arrived .stats-year-track{
+    animation:atlas-bar .51s cubic-bezier(.25,.65,.35,1) var(--row-delay) backwards
+  }
+  @keyframes atlas-appear{from{opacity:0}}
+  @keyframes atlas-mark{from{transform:scale(.48)}60%{transform:scale(1.24)}to{transform:scale(1)}}
+  @keyframes atlas-bar{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+}
+
+/* Explicit selection only. A moving light and a thin trail use the original
+   timeline coordinates. They do not add a hit target or move the page. */
+.lineage-running{
+  --trail:#167baf;--halo:#0f94cd;--spark:#e1fbff;--arrival:#086593;
+}
+html[data-theme="dark"] .lineage-running{
+  --trail:#61c9f0;--halo:#51c5f2;--spark:#d7f5ff;--arrival:#90d9f8;
+}
+.lineage-spotlight{pointer-events:none;fill:none;stroke-linecap:round}
+.lineage-trail{stroke:var(--trail);stroke-width:2.7;stroke-opacity:.9}
+.lineage-halo{fill:var(--halo);fill-opacity:.28}
+.lineage-core{fill:var(--spark);stroke:var(--trail);stroke-width:1.55}
+.lineage-spark,.lineage-stop,.lineage-end{opacity:0}
+.lineage-rim{stroke:var(--trail);stroke-width:1.5}
+.lineage-end .lineage-rim{stroke:var(--arrival);stroke-width:2.5}
+.lineage-pulse{stroke:var(--halo);stroke-width:2}
+.lineage-running .tree-links,.lineage-running .history-edge{opacity:.22}
+.lineage-running :is(.history-node,.tree-point):not(.lineage-member,:hover,:focus-visible){opacity:.45}
+#history-section .lineage-running #history-edges,
+#history-section .lineage-running :is(.history-node,.tree-point).lineage-member{opacity:1}
+.lineage-running .lineage-member .history-node-label{box-shadow:0 0 0 1px var(--trail)}
+@media (prefers-reduced-motion:reduce),print{
+  .lineage-spotlight{display:none}
+}

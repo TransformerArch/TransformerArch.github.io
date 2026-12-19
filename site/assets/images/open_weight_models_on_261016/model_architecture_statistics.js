@@ -11,6 +11,7 @@
       const controller=api.mount(section,root.ModelEvolutionData,root.ModelComputeInspectorData?.inputs||{},
         id=>root.ModelEvolutionSelection?.select(id),document.getElementById('model-keywords'),
         document.getElementById('history-keywords'),(...args)=>root.ModelEvolutionSelection?.highlight(...args));
+      api.records=controller.stats.records;
       controller.select(root.ModelEvolutionSelection?.current());
       root.ModelEvolutionSelection?.subscribe(id=>controller.select(id));
     }
@@ -414,10 +415,12 @@
       const variant=names[types.find(t=>linear.has(t))];
       const tag=add('attention','linear','Linear + Softmax Attn','Linear attention layers share the stack with softmax attention layers. Use Attention sparsity to distinguish dense and sparse softmax.');
       tag.variant=variant;
-      const softmax=types.includes('QSA')?'Qwen Sparse Attention':m.id==='kimik3'?'gated MLA':hasHeads?heads:'softmax attention';
+      const softmax=types.includes('QSA')?'Qwen Sparse Attention':m.id==='kimik3'?'gated MLA':
+        m.id==='glm53flash'?'MLA with KPool DSA':hasHeads?heads:'softmax attention';
       tag.pair=(variant||'Linear attention')+' + '+softmax;
       tag.detail=tag.pair+'.';
       if(m.id==='kimik3')tag.detail+=' Each of 23 groups has three KDA layers and one gated MLA layer. A final gated MLA layer brings the totals to 69 KDA and 24 MLA layers.';
+      if(m.id==='glm53flash')tag.detail+=' The stack has 34 KDA layers and 11 sparse softmax layers. MLA compresses KV channels. KPool DSA selects which token positions to read.';
       if(variant==='KDA'){
         tag.detail+=' Kimi Delta Attention uses a channel-wise decay gate where Gated DeltaNet uses a scalar per head.';
         tag.reference='https://arxiv.org/pdf/2510.26692#page=4';

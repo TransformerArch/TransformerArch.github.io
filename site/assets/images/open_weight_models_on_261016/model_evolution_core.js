@@ -6443,9 +6443,10 @@
       return text(item.text,0,item.kind==='title'?'circuit-title':item.kind==='axis'?'circuit-dimension':'circuit-sub');
     }).join('');
   }
-  function compactVertical(g) {
-    // Remove excess empty rows without shrinking any node or changing branch order.
-    if(g.preserveGeometry)return g;
+  function compactVertical(g,extra=0) {
+    // Diff may put space back between occupied rows to align two drawings.
+    // Remap edges, junctions and frames together. Never stretch the blocks.
+    if(g.preserveGeometry&&!extra)return g;
     const occupied=g.nodes.map(n=>[n.y,n.y+n.h]);
     for(const t of g.texts)occupied.push([Math.max(0,t.y-12),t.y+12]);
     for(const shape of g.shapes)if(shape.includes('class="sum"')){
@@ -6453,11 +6454,17 @@
     }
     occupied.sort((a,b)=>a[0]-b[0]);
     const cuts=[];let end=0;
+    const first=extra?Math.min(...g.nodes.map(n=>n.y)):0;
+    const last=extra?Math.max(...g.nodes.map(n=>n.y+n.h)):0;
     for(const [start,stop] of occupied){
-      if(start-end>22)cuts.push({start:end,end:start,removed:start-end-22});
+      if(extra){
+        if(end>first&&start<last&&start-end>=5)cuts.push({start:end,end:start});
+      }else if(start-end>22)cuts.push({start:end,end:start,removed:start-end-22});
       end=Math.max(end,stop);
     }
-    if(g.height-end>22)cuts.push({start:end,end:g.height,removed:g.height-end-22});
+    if(extra){
+      for(const cut of cuts)cut.removed=-extra/cuts.length;
+    }else if(g.height-end>22)cuts.push({start:end,end:g.height,removed:g.height-end-22});
     const yMap=y=>y-cuts.reduce((sum,c)=>sum+(y>=c.end?c.removed:y>c.start?c.removed*(y-c.start)/(c.end-c.start):0),0);
     const path=d=>d.replace(/([MLCQ])([^MLCQ]+)/g,(_,command,coordinates)=>{
       const values=coordinates.match(/-?\d*\.?\d+/g).map(Number);
@@ -6473,7 +6480,7 @@
         return s.replace(/\by="[\d.]+"/,`y="${yMap(y)}"`).replace(/height="[\d.]+"/,`height="${yMap(y+h)-yMap(y)}"`);
       })};
   }
-  function svg(g) {
+  function svgLayout(g) {
     g=compactVertical(g);
     const layouts=g.nodes.map(n=>{
       if(n.circuit)return {n,requiredHeight:n.h*1.2};
@@ -6490,6 +6497,34 @@
     });
     const stretch=Math.max(g.compact?1:1.2,...layouts.map(item=>item.requiredHeight/item.n.h));
     const height=Math.ceil(g.height*stretch);
+    return {g,layouts,stretch,height};
+  }
+  // Compare the actual extent of the blocks, excluding external annotations.
+  // Raw graph.height predates label wrapping, connector layout and compaction.
+  function blockExtent({g,stretch,height}){
+    const top=Math.min(...g.nodes.map(n=>n.y))*stretch;
+    const end=Math.max(...g.nodes.map(n=>n.y+n.h))*stretch;
+    return {width:g.width,top,span:end-top,bottom:height-end};
+  }
+  function comparisonFrame(graphs){
+    const extents=graphs.map(graph=>blockExtent(svgLayout(graph)));
+    const max=key=>Math.max(...extents.map(e=>e[key]));
+    return {width:max('width'),top:max('top'),span:max('span'),bottom:max('bottom')};
+  }
+  function svg(source) {
+    const layout=svgLayout(source);
+    const {layouts,stretch}=layout;
+    let {g,height}=layout;
+    let origin=0;
+    if(g.pairComparison&&g.pairFrame){
+      const frame=g.pairFrame,bounds=blockExtent(layout);
+      origin=bounds.top-frame.top;
+      height=Math.ceil(frame.top+frame.span+frame.bottom);
+      if(frame.span>bounds.span){
+        g=compactVertical(g,(frame.span-bounds.span)/stretch);
+        layouts.forEach((item,i)=>{item.n=g.nodes[i];});
+      }
+    }
     const junctions=g.shapes.filter(shape=>shape.includes('class="sum"')).map(shape=>({x:Number(shape.match(/cx="([\d.]+)"/)[1]),y:Number(shape.match(/cy="([\d.]+)"/)[1])}));
     const scaledShapes=g.shapes.map(shape=>shape.includes('class="sum"')
       ? shape.replace(/\bcy="([\d.]+)"/g,(_,value)=>`cy="${Number(value)*stretch}"`).replace(/\by="([\d.]+)"/g,(_,value)=>`y="${(Number(value)-5)*stretch+5}"`)
@@ -6508,7 +6543,8 @@
       return `<g class="residual-stream" data-stream-index="${index}"><defs><clipPath id="stream-clip-${index}">${shape}</clipPath></defs><rect class="stream-bed" x="${left}" y="${top}" width="${width}" height="${bottom-top}" fill="#edbc98"/><g clip-path="url(#stream-clip-${index})" aria-hidden="true"><g class="stream-ripples">${ripples.join('')}</g>${currents}</g>${stream.label===false?'':`<text class="stream-label" text-anchor="middle" transform="translate(${stream.labelX??left-17} ${(top+bottom)/2}) rotate(-90)">Residual stream</text>`}</g>`;
     }).join('');
     const nodes=layouts.map(({n,size,subSize,lines,subs,formulaSize,formulas,formulaHeight,heads,headHeight,textHeight})=>{
-      const tone=nodeTone(n);
+      // In Diff, a changed operation takes precedence over its category color.
+      const tone=g.pairComparison&&n.changed?'blue':nodeTone(n);
       if(n.moduleStrip){
         const {from,types,range,title}=n.moduleStrip;
         const y=(n.y+n.h/2)*stretch,x=n.x+106,step=(n.w-109)/types.length;
@@ -6620,7 +6656,7 @@
       return lines.map((line,i)=>`<text class="${t.size>=13?'caption-label':'annotation'}${t.changed?' changed':''}"${block>=0?` data-forward-block="${block}" data-forward-line="${i}"`:''} x="${t.x}" y="${t.y*stretch+(i-(lines.length-1)/2)*size*1.25}" text-anchor="${t.anchor || 'middle'}" style="font-size:${size}px">${escape(line)}</text>`).join('');
     }).join('');
     const streamMarkers=Object.entries({orange:'#bd7249',blue:'#608db6',green:'#639477'}).map(([tone,color])=>`<marker id="stream-arrow-${tone}" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0 0 L10 6 L0 12 Z" fill="${color}"/></marker>`).join('');
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${g.width}" height="${height}" viewBox="0 0 ${g.width} ${height}" role="group" aria-labelledby="diagram-title diagram-desc"><title id="diagram-title">${escape(g.title)}</title><desc id="diagram-desc">${escape(g.description || g.note)}</desc><defs><marker id="flow-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="#83949c"/></marker>${streamMarkers}</defs>${frames}${streams}${edges}${sums}${nodes}${annotations}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${g.width}" height="${height}" viewBox="0 ${origin} ${g.width} ${height}" role="group" aria-labelledby="diagram-title diagram-desc"><title id="diagram-title">${escape(g.title)}</title><desc id="diagram-desc">${escape(g.description || g.note)}</desc><defs><marker id="flow-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="#83949c"/></marker>${streamMarkers}</defs>${frames}${streams}${edges}${sums}${nodes}${annotations}</svg>`;
   }
-  return {mogeRoute,ultraRoute,escape,labels,differences,comparisonRows,initialState,reduce,timeline,stageProfile,resolvedProfile,layerDescription,attentionMaskCells,attentionHeadSpec,attentionHeadLines,beam2ActivationSphere,beam2WeightOptimizationGraph,buildGraph,withAttentionCircuit,withFFNCircuit,nodeTone,projectionDirection,projectionWidths,svg};
+  return {mogeRoute,ultraRoute,escape,labels,differences,comparisonRows,initialState,reduce,timeline,stageProfile,resolvedProfile,layerDescription,attentionMaskCells,attentionHeadSpec,attentionHeadLines,beam2ActivationSphere,beam2WeightOptimizationGraph,buildGraph,withAttentionCircuit,withFFNCircuit,nodeTone,projectionDirection,projectionWidths,comparisonFrame,svg};
 });

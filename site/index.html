@@ -1,43 +1,63 @@
 <!doctype html>
 <html lang="en">
-<head><link rel="stylesheet" href="assets/images/open_weight_models_on_261016/atlas_math.css?v=c77fd1ea1386"><script defer src="assets/images/open_weight_models_on_261016/atlas_math.js?v=5fc96f5cc88c"></script><script defer src="assets/vendor/mathjax/tex-svg.js?v=d4295dc33744"></script>
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fffdfa">
+  <script src="assets/images/open_weight_models_on_261016/atlas_theme.js?v=30079024dfe4"></script>
+  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/atlas_math.css?v=c77fd1ea1386"><script defer src="assets/images/open_weight_models_on_261016/atlas_math.js?v=5fc96f5cc88c"></script><script defer src="assets/vendor/mathjax/tex-svg.js?v=d4295dc33744"></script>
   <title>Progress of Autoregressive Language Models · Architecture and Training Dynamics in Detail · TransformerArch</title>
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
   <meta name="description" content="Explore the history, architecture, pre-training compute and residual-stream dynamics of language models.">
   <link rel="canonical" href="https://transformerarch.github.io/">
   <meta property="og:title" content="Progress of Autoregressive Language Models · Architecture and Training Dynamics in Detail · TransformerArch">
   <meta property="og:description" content="Interactive model history, architecture diagrams, pre-training compute and residual-stream dynamics.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://transformerarch.github.io/">
-  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/model_evolution.css?v=4bbd333017d0">
+  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/model_evolution.css?v=8b5d72a71811">
   <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/residual_stream_map.css?v=23ddd3960d4d"><link rel="stylesheet" href="assets/images/open_weight_models_on_261016/edm2_explorer.css?v=e6b2a97c4e2a"><link rel="stylesheet" href="assets/images/open_weight_models_on_261016/residual_depth_flow.css?v=1242a698bd2a">
-  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/interactive_mobile.css?v=7164fbeeab02">
+  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/interactive_mobile.css?v=42de1de5245e">
   <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/model_note_hierarchy.css?v=addef9d4e56d">
   <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/model_compute_code.css?v=7f3b374058e1">
   <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/model_architecture_statistics.css?v=361de5b4a3bf">
+  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/atlas_theme.css?v=db7d025602c0">
+  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/model_architecture_diff.css?v=7a5300cd17f7">
   <script defer src="assets/images/open_weight_models_on_261016/model_flow_overview.js?v=5711f5894449"></script>
   <script defer src="assets/images/open_weight_models_on_261016/residual_depth_flow.js?v=a8c59843d9c4"></script><script defer src="assets/images/open_weight_models_on_261016/edm2_explorer.js?v=3a9f5345f153"></script><script defer src="assets/images/open_weight_models_on_261016/residual_stream_map.js?v=2b36230adb08"></script>
-  <script defer src="assets/data/open_weight_models_on_261016/model_evolution_data.js?v=e08247aecf37"></script>
+  <script defer src="assets/data/open_weight_models_on_261016/model_evolution_data.js?v=7a9a85123646"></script>
   <script defer src="assets/data/open_weight_models_on_261016/model_flops_data.js?v=a7237228bebf"></script>
   <script defer src="assets/data/open_weight_models_on_261016/model_compute_inspector_data.js?v=9e6b924027b9"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/model_evolution_core.js?v=9af81076ac53"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/model_history_map.js?v=13d13ce0eccc"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/model_evolution_core.js?v=8490cfd8a118"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/lineage_spotlight.js?v=4495dd544181"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/model_history_map.js?v=2a4974dad5fb"></script>
   <script defer src="assets/images/open_weight_models_on_261016/model_evolution_forward.js?v=261b464b3228"></script>
   <script defer src="assets/images/open_weight_models_on_261016/model_evolution_depth.js?v=da49e69514a8"></script>
   <script defer src="assets/images/open_weight_models_on_261016/model_evolution_overview.js?v=74f79289ef74"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/model_evolution_compute.js?v=8f8e73db8190"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/model_evolution_compute.js?v=0454b468c97a"></script>
   <script defer src="assets/images/open_weight_models_on_261016/model_evolution_navigation.js?v=4da9085c8412"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/model_evolution.js?v=63d0647ef487"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/model_architecture_statistics.js?v=0ed0943d968b"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/model_architecture_diff.js?v=a666598975c9"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/model_evolution.js?v=8b6799731ec4"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/model_architecture_statistics.js?v=444513c9dc95"></script>
   <script defer src="assets/images/open_weight_models_on_261016/model_compute_code.js?v=3bd99e60bc44"></script>
   <script defer src="assets/images/open_weight_models_on_261016/interactive_viewports.js?v=6a7fbd675c17"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/chart_reveal.js?v=1d682816ead8"></script>
 <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/standalone_scope.css?v=8c2f073aec66">
 </head>
 <body class="architecture-atlas" data-timeline-density="compact">
 <main id="atlas">
   <header class="atlas-header">
-    <div>
+    <fieldset class="atlas-theme" aria-label="Color theme">
+      <label><input type="radio" name="atlas-theme" value="system" checked><span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="2"/><path d="M10 14v3M7 17h6"/></svg>System</span></label>
+      <label><input type="radio" name="atlas-theme" value="light"><span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M3.6 3.6 5 5m10 10 1.4 1.4m0-12.8L15 5M5 15l-1.4 1.4"/></svg>Light</span></label>
+      <label><input type="radio" name="atlas-theme" value="dark"><span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17.8 11.6A8 8 0 0 1 8.4 2.2a8 8 0 1 0 9.4 9.4Z"/></svg>Dark</span></label>
+    </fieldset>
+    <div class="atlas-heading">
       <h1>Progress of Autoregressive Language Models <span>Architecture and Training Dynamics in Detail</span></h1>
       <p class="knowledge-cutoff">Knowledge cutoff: <time datetime="2026-12-08">December 8th, 2026</time> (KST) · Last updated: <time datetime="2026-12-18">December 18th, 2026</time></p>
       <p class="atlas-byline">Author: <a href="https://x.com/SeunghyunSEO7" target="_blank" rel="noopener noreferrer">Seunghyun Seo</a></p>
@@ -121,9 +141,51 @@
     <header class="model-header">
       <div><p class="eyebrow" id="model-lab"></p><h2 id="model-name">GPT-2</h2><p class="model-meta" id="model-meta"></p><nav id="model-lineage" aria-label="Model lineage and lab release order" hidden></nav><nav id="model-publication-links" class="model-publication-links" aria-label="Model publications and release links"></nav>
       </div>
-      <nav class="model-navigation" aria-label="Model navigation"><button type="button" id="previous-model" aria-label="Previous model">&lt;-</button><button type="button" id="next-model" aria-label="Next model">-></button></nav>
+      <nav class="model-navigation" aria-label="Model navigation">
+        <button type="button" id="architecture-diff-toggle" aria-expanded="false" aria-controls="architecture-diff" title="Compare model architectures" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M10 3v14M4.5 10h3m5 0h3M14 8.5v3"/></svg>
+          Diff
+        </button>
+        <button type="button" id="previous-model" aria-label="Previous model">&lt;-</button><button type="button" id="next-model" aria-label="Next model">-></button>
+      </nav>
       <div id="model-keywords" class="model-keywords" hidden></div>
     </header>
+    <section class="arch-diff" id="architecture-diff" aria-labelledby="diff-title" hidden>
+      <div class="diff-titlebar">
+        <h3 id="diff-title">Architecture diff</h3>
+        <button type="button" id="diff-close">Close <span aria-hidden="true">×</span></button>
+      </div>
+      <div class="diff-models">
+        <label><span><b>A</b> Compare with</span><select id="diff-a" aria-label="Model A, compare with"></select><small id="diff-meta-a"></small></label>
+        <label><span><b>B</b> Selected model</span><select id="diff-b" aria-label="Model B, selected model"></select><small id="diff-meta-b"></small></label>
+      </div>
+      <div class="diff-toolbar">
+        <div class="diff-switch" role="group" id="diff-views" aria-label="Compare modules">
+          <button type="button" data-diff-view="overview" aria-pressed="true">Overview</button>
+          <button type="button" data-diff-view="attention" aria-pressed="false">Attention</button>
+          <button type="button" data-diff-view="ffn" aria-pressed="false">MLP / MoE</button>
+        </div>
+        <div class="diff-filter">
+          <span id="diff-count" role="status"></span>
+          <label><input id="diff-all" type="checkbox"> All fields</label>
+        </div>
+      </div>
+      <div id="diff-rows"></div>
+      <button type="button" id="diff-more" aria-expanded="false" aria-controls="diff-rows" hidden>Show more</button>
+      <div class="diff-graphbar">
+        <div id="diff-sides" class="diff-switch" role="group" aria-label="Visible diagram">
+          <button type="button" data-diff-side="a" aria-pressed="false">A</button>
+          <button type="button" data-diff-side="b" aria-pressed="true">B</button>
+        </div>
+        <span class="diff-graph-label">Blue marks known differences between A and B. Undisclosed settings stay neutral.</span>
+        <div id="diff-sizes" class="diff-switch" role="group" aria-label="Diagram size">
+          <button type="button" data-diff-size="fit" aria-pressed="true">Fit</button>
+          <button type="button" data-diff-size="actual" aria-pressed="false">100%</button>
+        </div>
+      </div>
+      <p id="diff-hint">Select attention or MLP / MoE in either diagram to compare both.</p>
+      <div id="diff-graphs" data-side="b" data-size="fit"></div>
+    </section>
     <section id="detail-unimplemented" class="detail-unimplemented" role="status" hidden>
       <h3><code>NotImplementedError</code></h3>
       <p id="detail-unimplemented-message"></p>

@@ -107,9 +107,9 @@
       const a=index.get(e.fromId),b=index.get(e.toId);
       if(!a||!b)continue;
       const kind=e.lineage||(e.kind==='family'?'series':null);
-      const distill=e.kind==='transfer'&&kind==='series';
-      const prev={model:byId.get(e.fromId),kind,note:e.note,badge:distill?'Teacher':''};
-      const next={model:byId.get(e.toId),kind,note:e.note,badge:distill?'Student':''};
+      const distill=e.transferType==='distillation',init=e.transferType==='initialization';
+      const prev={model:byId.get(e.fromId),kind,note:e.note,badge:distill?'Teacher':init?'Initial weights':''};
+      const next={model:byId.get(e.toId),kind,note:e.note,badge:distill?'Student':init?'Initialized from this model':''};
       // A sibling edge is stored once in date order and displayed symmetrically.
       if(e.kind==='sibling'){
         a.siblings.push(next);
@@ -363,10 +363,26 @@
   // Route a skipped release around the intervening dots. A straight line
   // would make a branch look like a chain, e.g. V3 → R1 → V4.
   const path=(a,b,offset=0)=>{
-    // A curved edge still needs some height for releases sharing a date.
+    // Same-day peers meet on a symmetric arc, with neither end leading.
+    if(a.y===b.y)return `M${a.x} ${a.y} C${a.x} ${a.y+12} ${b.x} ${b.y+12} ${b.x} ${b.y}`;
     const bend=a.x===b.x?(b.y-a.y)*.44:Math.max(9,(b.y-a.y)*.44);
     return `M${a.x} ${a.y} C${a.x-offset} ${a.y+bend} ${b.x-offset} ${b.y-bend} ${b.x} ${b.y}`;
   };
+  // The light follows the same curves as the original edges, including
+  // detours around intermediate releases and normally hidden base links.
+  function branchOffset(g,a,b,kind){
+    const skip=a.x===b.x&&g.points.some(p=>p.x===a.x&&p.y>a.y&&p.y<b.y);
+    return skip?Math.min(a.lab.width*.60,kind==='transfer'?22:15):0;
+  }
+  function detailPath(layout,edge,dots=Object.values(layout.positions)){
+    const a=layout.positions[edge.fromId],b=layout.positions[edge.toId];
+    if(a.dotY===b.dotY)return path({x:a.dotX,y:a.dotY+10},{x:b.dotX,y:b.dotY+10});
+    const ax=a.dotX,ay=a.dotY+10,bx=b.dotX,by=b.dotY-10;
+    const bend=Math.max(20,(by-ay)*.4);
+    const skip=ax===bx&&dots.some(p=>p.dotX===ax&&p.dotY>ay&&p.dotY<by);
+    const offset=skip?(edge.kind==='transfer'?25:18):0;
+    return `M ${ax} ${ay} C ${ax-offset} ${ay+bend}, ${bx-offset} ${by-bend}, ${bx} ${by}`;
+  }
   function zoomHeading(region,width){
     const {id,label,count}=region;
     const options=[label+' · Effective model count '+count,label+' · '+count,(shortRegion[id]||label)+' · '+count];
@@ -383,8 +399,7 @@
     const priority=e=>direct.includes(e)?2:highlight.has(e)?1:0;
     const edges=visibleEdges.sort((a,b)=>priority(a)-priority(b)).map(e=>{
       const a=g.positions.get(e.fromId),b=g.positions.get(e.toId);
-      const skip=a.x===b.x&&g.points.some(p=>p.x===a.x&&p.y>a.y&&p.y<b.y);
-      const offset=skip?Math.min(a.lab.width*.60,e.kind==='transfer'?22:15):0;
+      const offset=branchOffset(g,a,b,e.kind);
       const d=path(a,b,offset);
       const x=old(a.id),y=old(b.id),cls=direct.includes(e)?' is-related':highlight.has(e)?' is-traced':'';
       return `<path class="tree-link ${esc(e.kind)}${cls}" data-connection="${esc(e.fromId)} ${esc(e.toId)}" d="${d}"><title>${esc(relationText(e,g.positions))}</title>${x&&y?`<animate attributeName="d" from="${path(x,y,offset)}" to="${d}" ${timing}/>`:''}</path>`;
@@ -397,11 +412,11 @@
       const size=Math.min(13,Math.max(9,Math.floor(room/textWidth(captionText,1))));
       const stacked=textWidth(captionText,size)>room;
       const caption=overview?`<g data-tree-region="${esc(r.id)}" role="button" tabindex="0" aria-label="Zoom near ${esc(r.label)}, effective model count ${r.count}" class="tree-region">
-        <rect x="${r.x+1}" width="${r.width-2}" height="${height}" fill="${r.tint}"/>
-        <rect class="tree-region-bar" x="${r.x+1}" width="${r.width-2}" height="38" fill="${r.tint}"/>
+        <rect x="${r.x+1}" width="${r.width-2}" height="${height}" fill="var(--region-${r.id},${r.tint})"/>
+        <rect class="tree-region-bar" x="${r.x+1}" width="${r.width-2}" height="38" fill="var(--region-${r.id},${r.tint})"/>
         <text x="${r.x+r.width/2-(r.width>=80?7:0)}" y="${stacked?15:24}" text-anchor="middle" font-size="${size}" font-weight="700">${stacked?esc(title)+'<tspan x="'+(r.x+r.width/2)+'" dy="14">'+r.count+'</tspan>':esc(captionText)}</text>
         ${r.width>=80?`<path d="M${r.x+r.width-21} 19h10m-5 -5v10" stroke="currentColor" stroke-width="1.6"/>`:''}</g>`:
-        `<rect x="${r.x}" width="${r.width}" height="${height}" fill="${r.tint}"/>
+        `<rect x="${r.x}" width="${r.width}" height="${height}" fill="var(--region-${r.id},${r.tint})"/>
         <text class="tree-region-title" text-anchor="middle" x="${r.x+r.width/2}" y="16" font-size="11" font-weight="650" fill="#586975">${esc(zoomHeading(r,r.width))}</text>`;
       return caption;
     }).join('');
@@ -419,7 +434,7 @@
       return `<path d="M${l.dotX} ${overview&&g.narrow?header:y} V${height}" stroke="${l.color}" class="tree-lane"/>${label}`;
     }).join('');
     const years=g.years.map(y=>`<path d="M${left} ${y.y} H${width}"/>`).join('');
-    const axis=g.years.map(y=>`<path d="M0 ${y.y} H${left}"/><text x="${left-8}" y="${y.y+Math.min(20,y.height/2+4)}" text-anchor="end" font-size="${g.small?10:12}">${y.year}</text>`).join('');
+    const axis=g.years.map(y=>`<path d="M0 ${y.y} H${left}"/><text data-through="${(y.y+y.height+2).toFixed(2)}" x="${left-8}" y="${y.y+Math.min(20,y.height/2+4)}" text-anchor="end" font-size="${g.small?10:12}">${y.year}</text>`).join('');
     const points=g.points.map((p,i)=>{
       const m=p.model,hit=overview?(g.small?5:7):12,chosen=m.id===selected;
       const previousPoint=old(m.id);
@@ -442,7 +457,7 @@
       const radius=overview?(g.small?2.9:4):5;
       const marker=m.kind==='event'?`<rect class="tree-dot" x="-${radius}" y="-${radius}" width="${2*radius}" height="${2*radius}" rx="1" transform="rotate(45)" fill="${p.lab.color}"/>`:`<circle class="tree-dot" r="${radius}" fill="${p.lab.color}"/>`;
       const tab=chosen||(!active&&i===0)?0:-1;
-      return `<g class="tree-point ${esc(m.kind)}${m.selectable===false?' timeline-only':''}${ids.includes(p.id)?' is-neighbor':''}${g.matches?.has(p.id)?' is-keyword-match':''}" role="button" tabindex="${tab}" aria-pressed="${chosen}" data-tree-model="${esc(m.id)}" aria-label="${esc(m.label+', '+p.lab.label+', '+m.dateLabel+(m.selectable===false?', timeline only':''))}" transform="translate(${p.x} ${p.y})">
+      return `<g class="tree-point ${esc(m.kind)}${m.selectable===false?' timeline-only':''}${ids.includes(p.id)?' is-neighbor':''}${g.matches?.has(p.id)?' is-keyword-match':''}" role="button" tabindex="${tab}" aria-pressed="${chosen}" data-tree-model="${esc(m.id)}" aria-label="${esc(m.label+', '+p.lab.label+', '+m.dateLabel+(m.selectable===false?', timeline only':''))}" data-reveal-at="${p.y.toFixed(2)}" transform="translate(${p.x} ${p.y})">
         ${previousPoint?`<animateTransform attributeName="transform" type="translate" from="${previousPoint.x} ${previousPoint.y}" to="${p.x} ${p.y}" ${timing}/>`:''}
         ${joint}<rect class="tree-hit" x="-${hit}" y="-${hit}" width="${hitWidth}" height="${2*hit}" fill="transparent"/>
         ${box}<circle class="tree-ring" r="${radius+2.7}"/>${marker}${text}
@@ -452,13 +467,35 @@
       ${bands}<g class="tree-year">${years}</g>${lanes}<g class="tree-links">${edges}</g>${points}
       <g class="tree-axis"><rect width="${left}" height="${height}" fill="#fffdfa"/><g class="tree-year">${axis}</g></g></svg>`;
   }
-  function mount({win,el,data,layout,motion,select,resize}){
+  function mount({win,el,data,layout,motion,select,resize,lineageIndex=lineage(data)}){
     const viewport=el('tree-window'),map=el('tree-map'),tip=el('tree-tip'),detail=el('history-scroll');
     const home=el('tree-home'),regionButton=el('tree-region'),detailButton=el('tree-detail');
     const prev=el('tree-prev-lab'),next=el('tree-next-lab');
     let selected='',zoomed=false,fullSize=false,graph,measured,matches=null,regionHeadings=[];
     const hideTip=()=>{tip.hidden=true;};
     const reduce=()=>motion.matches;
+    let stopLight=null;
+    const cancelLight=()=>{stopLight?.();stopLight=null;};
+    if(win.LineageSpotlight)motion.addEventListener?.('change',cancelLight);
+    function spotlight(id,after){
+      cancelLight();
+      const svg=fullSize?el('history-edges'):map.querySelector('.tree-svg');
+      if(id!==selected||reduce()||!win.LineageSpotlight||!svg?.isConnected||!win.requestAnimationFrame||!win.cancelAnimationFrame)return false;
+      const point=key=>{
+        if(!fullSize)return graph.positions.get(key);
+        const p=layout.positions[key];
+        return {x:p.dotX,y:p.dotY};
+      };
+      const curve=pair=>{
+        const edge=data.edges.find(e=>e.fromId===pair.fromId&&e.toId===pair.toId);
+        if(fullSize)return detailPath(layout,edge);
+        const a=point(edge.fromId),b=point(edge.toId);
+        return path(a,b,branchOffset(graph,a,b,edge.kind));
+      };
+      stopLight=win.LineageSpotlight.play({svg,index:lineageIndex,selected:id,point,curve,win,
+        complete(){stopLight=null;if(selected===id)after?.();}});
+      return !!stopLight;
+    }
     function toolbar(){
       home.setAttribute('aria-pressed',String(!zoomed&&!fullSize));
       map.classList.toggle('is-zoomed',zoomed&&!fullSize);
@@ -501,6 +538,7 @@
     prev.addEventListener('click',()=>pan(-1));
     next.addEventListener('click',()=>pan(1));
     function draw(expand,animate=false,anchor=''){
+      cancelLight();
       hideTip();
       const previous=animate&&!reduce()&&!fullSize&&zoomed!==expand?graph:null;
       const oldLeft=viewport.scrollLeft||0,oldLane=graph?.labs[0].width;
@@ -534,6 +572,7 @@
       toolbar();resize();
     }
     function openDetail(){
+      cancelLight();
       if(fullSize)return;
       hideTip();fullSize=true;toolbar();resize();
     }
@@ -544,6 +583,7 @@
     }
     function onSelection(id){
       if(id===selected)return;
+      cancelLight();
       selected=id;
       if(fullSize)return;
       draw(zoomed,false,id);
@@ -554,7 +594,19 @@
         if(!graph.positions.has(treeModel))return;
         selected=treeModel;
         select(treeModel);
-        draw(true,true,treeModel);
+        // Play on the all-lab map before zooming. Otherwise even the first
+        // fork can already be off the left edge of a two-column phone view.
+        const overview=!zoomed&&!reduce()&&win.LineageSpotlight;
+        if(overview)draw(false);
+        const zoom=()=>{
+          const refocus=keyboard&&map.contains(map.ownerDocument?.activeElement);
+          draw(true,true,treeModel);
+          if(refocus)map.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+        };
+        if(!overview||!spotlight(treeModel,zoom)){
+          draw(true,true,treeModel);
+          spotlight(treeModel);
+        }
       }else if(treeRegion){
         const labs=graph.labs.filter(l=>l.region===treeRegion);
         const x=keyboard?NaN:clientX-viewport.getBoundingClientRect().left;
@@ -575,6 +627,7 @@
       const node=action(event);
       if(node)choose(node,event.detail===0,event.clientX);
       else if(zoomed&&!fullSize)draw(false,true);
+      else cancelLight();
     });
     map.addEventListener('keydown',event=>{
       const node=action(event);if(!node)return;
@@ -616,6 +669,7 @@
       if(p)focusDetail(p.id);
     });
     el('history-section').addEventListener('keydown',event=>{
+      if(event.key==='Escape')cancelLight();
       if(event.key!=='Escape'||event.target.id==='model-search'||(!zoomed&&!fullSize))return;
       event.preventDefault();
       draw(fullSize&&zoomed,true);
@@ -625,7 +679,7 @@
       if(!fullSize&&viewport.clientWidth&&measured!==viewport.clientWidth)draw(zoomed);
     }).observe(viewport);
     function follow(id){
-      if(fullSize){select(id);focusDetail(id);}
+      if(fullSize){select(id);focusDetail(id);spotlight(id);}
       else choose({dataset:{treeModel:id}},false);
     }
     function highlight(ids){
@@ -636,7 +690,7 @@
       }
       if(!fullSize)draw(zoomed);
     }
-    return {onSelection,openDetail,follow,highlight};
+    return {onSelection,openDetail,follow,highlight,spotlight};
   }
-  return {project,svg,mount,trace,lineage,lineageLinks,kinds,compactName,catalog,coverage,hasCoverage};
+  return {project,svg,mount,trace,lineage,lineageLinks,kinds,compactName,catalog,coverage,hasCoverage,detailPath};
 });

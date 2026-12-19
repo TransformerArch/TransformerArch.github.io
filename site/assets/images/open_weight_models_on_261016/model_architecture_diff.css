@@ -1,0 +1,139 @@
+/* A comparison temporarily occupies the whole model section, including the
+   notes column. The live viewer stays mounted at the reader's current step. */
+#architecture-diff[hidden],#architecture-diff-toggle[hidden],.arch-diff [hidden],
+#selected-model-section.comparing :is(#model-keywords,#model-overview,#model-explorer){display:none}
+.model-navigation{align-items:center}
+#architecture-diff-toggle{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;width:auto;min-width:82px;
+  padding:0 14px;border-radius:24px;font:650 15px/1 system-ui,sans-serif;color:var(--blue-ink)
+}
+#architecture-diff-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+#architecture-diff-toggle:enabled:is(:hover,[aria-expanded=true]){background:var(--blue);border-color:var(--blue-line)}
+#architecture-diff-toggle:disabled{color:var(--muted);opacity:.58;cursor:not-allowed}
+.arch-diff{
+  border:1px solid var(--line);border-radius:14px;padding:clamp(12px,1.6vw,24px);
+  color:var(--ink);background:var(--block);font:14px/1.4 system-ui,sans-serif;
+  min-width:0;box-shadow:0 3px 16px var(--shadow);container:diff / inline-size;
+}
+.arch-diff :is(button,select){font:inherit;color:inherit;cursor:pointer}
+.arch-diff button{background:transparent;border:0;padding:6px 10px;border-radius:7px}
+.arch-diff button:hover{background:var(--soft)}
+.arch-diff :is(.diff-titlebar,.diff-toolbar,.diff-graphbar){
+  display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap
+}
+.arch-diff .diff-titlebar{margin-bottom:12px}
+#diff-title{font-size:clamp(19px,1.6vw,24px);line-height:1.2;letter-spacing:-.025em}
+#diff-close{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-weight:550}
+#diff-close span{font-size:21px;line-height:1}
+.diff-models,#diff-graphs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.diff-models label{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:6px;min-width:0}
+.diff-models label>span,.arch-diff figcaption{display:flex;align-items:center;gap:8px;font-weight:650}
+.diff-models b,.arch-diff figcaption b{
+  display:inline-grid;place-items:center;flex:none;width:23px;height:23px;border-radius:6px;
+  font:700 13px/1 system-ui,sans-serif;color:var(--accent);background:var(--orange)
+}
+.diff-models label+label b,.arch-diff [data-diff-pane=b] b{color:var(--blue-ink);background:var(--blue)}
+.diff-models select{
+  color:var(--ink);background:var(--paper);font-size:16px;font-weight:600;
+  width:100%;min-width:0;min-height:42px;border:1px solid var(--line);border-radius:8px;
+  text-overflow:ellipsis;padding:7px 10px
+}
+.diff-models small{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.diff-toolbar{margin:18px 0 8px;border-top:1px solid var(--line);padding-top:12px}
+.diff-switch{display:inline-flex;gap:3px;min-width:0;border-radius:10px;padding:3px;background:var(--soft)}
+.diff-switch button{
+  flex:1 1 auto;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;
+  border:1px solid transparent;min-height:32px
+}
+.diff-switch button:hover{color:var(--ink)}
+.diff-switch button[aria-pressed=true]{background:var(--block);border-color:var(--line);color:var(--blue-ink);box-shadow:0 1px 3px var(--shadow)}
+.diff-filter,.diff-filter label{display:flex;align-items:center;gap:8px;min-height:34px}
+.diff-filter{gap:16px;font-size:13px}
+#diff-count{color:var(--blue-ink);font-weight:650;font-variant-numeric:tabular-nums}
+.diff-filter label{cursor:pointer}
+.architecture-atlas #diff-all{width:16px;height:16px;min-height:0;margin:0;accent-color:var(--blue-ink);cursor:pointer}
+#diff-rows table,#diff-rows tbody{display:block;width:100%;border-collapse:collapse}
+#diff-rows tr{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,24%) minmax(0,1fr);
+  border-top:1px solid var(--line);align-items:stretch
+}
+#diff-rows :is(td,th){display:grid;align-items:center;grid-row:1;margin:0;padding:8px 12px;overflow-wrap:anywhere}
+#diff-rows th{grid-column:2;text-align:center;color:var(--muted);font-size:12px;font-weight:550}
+#diff-rows td:first-of-type{grid-column:1}
+#diff-rows td:last-child{grid-column:3}
+#diff-rows td{text-align:center;font-weight:550;font-variant-numeric:tabular-nums}
+#diff-rows tr.diff-changed td:first-of-type{color:var(--accent);background:color-mix(in srgb,var(--orange) 58%,var(--block))}
+#diff-rows tr.diff-changed td:last-child{color:var(--blue-ink);background:color-mix(in srgb,var(--blue) 58%,var(--block))}
+#diff-rows .diff-unknown,#diff-rows p,.arch-diff figure p{font-weight:400;color:var(--muted);font-size:13px}
+#diff-rows td small{display:inline-block;font-size:11px;font-weight:500;font-style:italic}
+#diff-rows p,.arch-diff figure p{padding:10px;text-align:center}
+#diff-more{display:block;margin:6px auto 0;color:var(--blue-ink);font-size:13px;font-weight:600}
+.diff-graphbar{margin:12px 0;border-top:1px solid var(--line);padding-top:12px}
+.diff-graph-label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--blue-ink)}
+.diff-graph-label::before{content:"";width:14px;height:14px;flex-shrink:0;border-radius:4px;background:var(--blue);border:1.5px solid var(--blue-line)}
+#diff-hint{font-size:13px;color:var(--muted);margin:-3px 0 12px}
+#diff-sides{display:none}
+.arch-diff figure{margin:0;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.arch-diff figcaption{flex-wrap:wrap;font-size:15px;overflow-wrap:anywhere;padding:10px 12px;border-bottom:1px solid var(--line)}
+.arch-diff figcaption select{
+  margin-inline-start:auto;min-width:0;max-width:100%;color:var(--ink);appearance:none;
+  background:linear-gradient(45deg,transparent 50%,currentColor 50%) right 15px center/5px 5px no-repeat,
+    linear-gradient(135deg,currentColor 50%,transparent 50%) right 10px center/5px 5px no-repeat var(--block);
+  font-size:13px;font-weight:500;padding:6px 30px 6px 8px;text-overflow:ellipsis;border:1px solid var(--line);border-radius:7px
+}
+#diff-graphs [data-diff-open]{cursor:pointer;touch-action:manipulation}
+#diff-graphs [data-diff-open]:is(:focus-visible,:hover) :is(rect,polygon):not(.extrusion){stroke:var(--ink);stroke-width:2.5}
+/* Composite diagrams have their own marks. Retain the meaning of cells and
+   masks, and mark a difference on the group boundary. */
+#diff-graphs [data-pair-change].expert-bias-table>rect,
+#diff-graphs [data-pair-change].folded-pair rect,
+#diff-graphs [data-pair-change].hybrid-run>rect{fill:var(--blue);stroke:var(--blue-line);stroke-width:2}
+#diff-graphs [data-pair-change].expert-bias-table text,
+#diff-graphs [data-pair-change].folded-pair text{fill:var(--blue-ink)}
+#diff-graphs :is(.moge-grid,.mask-thumbnail)[data-pair-change]{outline:2px solid var(--blue-line);outline-offset:3px}
+#diff-graphs .hybrid-run [data-hybrid-cell] rect[fill="#deedf9"]{fill:var(--orange)}
+#diff-graphs .hybrid-run [data-hybrid-cell] text[fill="#1e5986"]{fill:var(--accent)}
+/* Keep both drawing origins aligned even when only one model has a note
+   or a layer picker. Use a common scale in side-by-side Fit mode. */
+#diff-graphs{row-gap:0}
+#diff-graphs>figure{display:flex;flex-direction:column}
+.diff-canvas{margin-top:auto;min-width:0;overflow:auto;padding:10px;overscroll-behavior-x:contain}
+@supports (grid-template-rows:subgrid){
+  #diff-graphs>figure{display:grid;grid-row:span 3;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)}
+  #diff-graphs figcaption{grid-row:1}
+  #diff-graphs figure>p{grid-row:2}
+  #diff-graphs .diff-canvas{grid-row:3;margin-top:0}
+}
+.diff-canvas .diagram-plane{width:min(var(--diff-fit),var(--diff-native));margin-inline:auto}
+#diff-graphs[data-size=actual] .diagram-plane{width:var(--diff-native)}
+@media(max-width:620px){
+  .architecture-atlas .model-navigation{display:grid;grid-template-columns:repeat(2,44px)}
+  #architecture-diff-toggle{grid-column:1/-1;min-height:44px;padding:0 8px}
+}
+@media(pointer:coarse),(max-width:760px){
+  .arch-diff button,.diff-filter label{min-height:44px}
+}
+@container diff (max-width:740px){
+  .diff-models{gap:10px}
+  .diff-models label>span{gap:5px;font-size:12px}
+  .diff-models select{padding-inline:6px}
+  .diff-toolbar{margin-top:12px}
+  #diff-views,.diff-filter{width:100%;justify-content:space-between}
+  .diff-switch button{font-size:12px;padding-inline:6px}
+  #diff-rows tr{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;padding-bottom:6px}
+  #diff-rows th{grid-column:1/-1;grid-row:1;padding:5px}
+  #diff-rows td:first-of-type,#diff-rows td:last-child{grid-column:auto;grid-row:2;font-size:13px;padding:6px;border-radius:5px}
+  .diff-graph-label{flex-basis:100%;order:-1}
+  .arch-diff figcaption select{width:100%;font-size:16px;min-height:44px}
+  #diff-sides{display:inline-flex}
+  #diff-sides button{min-width:44px}
+  #diff-graphs{grid-template-columns:minmax(0,1fr)}
+  #diff-graphs[data-side=a] [data-diff-pane=b],#diff-graphs[data-side=b] [data-diff-pane=a]{display:none}
+  .diff-canvas{padding:6px}
+  .diff-canvas .diagram-plane{width:min(100%,var(--diff-native))}
+}
+@container diff (max-width:305px){
+  #diff-views{flex-wrap:wrap}
+  .diff-models{grid-template-columns:minmax(0,1fr)}
+  .diff-models small{display:none}
+}
