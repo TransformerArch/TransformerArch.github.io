@@ -786,3 +786,134 @@ html[data-theme="dark"] .lineage-running{
 @container(max-width:306px){
   .mini-trace .mt-formula{min-height:3em}
 }
+/* Kept outside the changing readout so an open speed menu retains focus. */
+#flow-read{container-type:inline-size}
+.attnres-controls{display:flex;align-items:center;gap:6px;margin:0 0 10px}
+.attnres-controls label{display:flex;align-items:center;margin-left:auto;gap:6px;color:var(--muted);font:12px system-ui,sans-serif}
+.attnres-controls :is(button,select){box-sizing:border-box;min-width:0;min-height:34px;padding:4px 11px;border-radius:6px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:600 12px/1.3 system-ui,sans-serif;cursor:pointer}
+#forward-speed,#attnres-speed{min-width:5.8em;font-variant-numeric:tabular-nums}
+#attnres-speed{appearance:none;-webkit-appearance:none;padding-inline:9px 22px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:right 13px center,right 8px center;background-size:5px 5px;background-repeat:no-repeat}
+#attnres-play{min-width:70px;color:var(--blue-ink);border-color:var(--blue-line);background:var(--blue)}
+.attnres-controls :is(button,select):is(:hover,:focus-visible){border-color:var(--blue-ink)}
+.attnres-controls :is(button,select):focus-visible{outline:2px solid var(--blue-ink);outline-offset:2px}
+@media(pointer:coarse),(max-width:650px){.attnres-controls :is(button,select){min-height:44px}.attnres-controls button{font-size:14px}.attnres-controls select{font-size:16px}}
+@container(max-width:380px){
+  .attnres-controls label span{display:none}
+  .attnres-controls button{flex:1;padding-inline:4px}
+  #attnres-play{min-width:58px}
+}
+@container(max-width:275px){
+  .attnres-controls{gap:3px}
+  .attnres-controls button{font-size:11px;padding-inline:2px}
+  #attnres-play{min-width:49px}
+}
+
+/* A constant row height keeps the controls still across reads and block boundaries. */
+.k3-trace{box-sizing:border-box;container-type:inline-size;max-width:720px;padding:12px;margin:0 auto 10px;border:1px solid var(--line);border-radius:9px;background:var(--block);color:var(--ink);font:12px/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.k3-trace header,.k3-partial,.k3-jumps{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.k3-trace header{color:var(--muted)}
+.k3-trace header strong{font:650 14px/1.4 system-ui,sans-serif;color:var(--ink)}
+.k3-trace .k3-partial{margin:5px 0 7px;padding-bottom:5px;border-bottom:1px solid var(--line);color:var(--accent)}
+.k3-trace .k3-partial small{color:var(--muted);font-size:11px}
+.k3-trace .k3-partial.is-current{background:var(--orange);border-color:var(--orange-line)}
+.k3-line{display:grid;grid-template-columns:68px minmax(0,1fr);padding:0 6px;align-items:center;min-height:31px;border-radius:4px;border-left:3px solid transparent}
+.k3-line>b{color:var(--muted);font-size:11px;font-weight:600}
+.k3-trace .k3-line>span,.k3-trace .k3-partial>span{font:16px/1.2 'STIX Two Math','Cambria Math',Georgia,serif}
+.k3-trace sub{font-size:.74em;line-height:0;vertical-align:-.24em}
+.k3-trace .k3-line.is-current{background:var(--blue);color:var(--blue-ink);border-left-color:var(--blue-line)}
+.k3-trace .k3-line.is-current>b{color:inherit}
+.k3-trace .k3-line:is([data-k3-row=write],[data-k3-row=next]).is-current{background:var(--orange);border-color:var(--orange-line);color:var(--accent)}
+.k3-line :is(.k3-p,.k3-updated){color:var(--accent)}
+.k3-line .k3-updated{font-weight:700}
+.k3-line[data-k3-row=next]>span{display:flex;align-items:center;white-space:nowrap;gap:0}
+.k3-line .k3-target{margin-left:auto;font:600 11px/1.3 system-ui,sans-serif;color:var(--muted)}
+.k3-line[data-k3-row=weights]{min-height:55px}
+.k3-ratio{display:inline-grid;text-align:center;vertical-align:middle;line-height:1.28}
+.k3-ratio>span:first-child{border-bottom:1px solid currentColor;padding-bottom:2px}
+.k3-ratio>span:last-child{padding-top:2px}
+.k3-sigma{display:inline-grid;grid-template-columns:auto auto;align-items:center;vertical-align:middle;line-height:1}
+.k3-sigma>span{grid-row:1/3;font-size:1.25em}
+.k3-sigma>sub,.k3-sigma>sup{font:10px/1 system-ui,sans-serif;text-align:left}
+.k3-jumps{padding-top:8px;margin-top:6px;border-top:1px solid var(--line)}
+.k3-jumps button{flex:1;min-width:0;min-height:32px;margin:0;padding:3px 0;background:var(--soft);border:1px solid var(--line);border-radius:5px;font:600 11px/1.2 system-ui,sans-serif;color:var(--muted);cursor:pointer}
+.k3-jumps button:is([aria-pressed=true],:hover,:focus-visible){background:var(--blue);color:var(--blue-ink);border-color:var(--blue-line)}
+.k3-jumps button:focus-visible{outline:2px solid var(--blue-ink);outline-offset:1px}
+@container(max-width:350px){
+  .k3-trace header strong{font-size:12px}
+  .k3-trace header,.k3-trace .k3-partial small,.k3-jumps button{font-size:10px}
+  .k3-trace .k3-line>span,.k3-trace .k3-partial>span{font-size:14px}
+  .k3-line{grid-template-columns:53px minmax(0,1fr);padding:0 3px}
+  .k3-line>b{font-size:10px}
+}
+@container(max-width:274px){
+  .k3-trace .k3-partial{flex-direction:column;align-items:start;gap:4px}
+  .k3-trace .k3-line>span,.k3-trace .k3-partial>span{font-size:13px}
+  .k3-line{min-height:36px;grid-template-columns:46px minmax(0,1fr)}
+  .k3-ratio{font-size:12px}
+  .k3-jumps{gap:2px}
+  .k3-jumps button{font-size:9px}
+}
+
+/* The query is a parameter. Blue and amber still track the current read and write. */
+:root{--dq-bg:#ffebeb;--dq-line:#c34a59;--dq-ink:#962336}
+html[data-theme="dark"]{--dq-bg:#482431;--dq-line:#ea8291;--dq-ink:#ffb2bb}
+.dq-symbol{color:var(--dq-ink)}
+.dq-badge{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:34px;padding:3px 8px;box-sizing:border-box;border:1px solid var(--dq-line);border-radius:6px;color:var(--dq-ink);background:var(--dq-bg);font:600 11px/1.25 system-ui,sans-serif}
+.dq-badge strong{font:700 16px/1.25 'STIX Two Math','Cambria Math',Georgia,serif;white-space:nowrap}
+.dq-badge small{font:500 11px/1.25 system-ui,sans-serif;white-space:nowrap}
+.dq-badge.is-current{box-shadow:inset 0 0 0 1px var(--dq-line)}
+.dq-direct{background:var(--soft);border-color:var(--line);color:var(--muted)}
+.dq-hint{color:var(--muted);font:11px/1.3 system-ui,sans-serif;min-height:1.5em}
+.ink-read{margin:5px 0}
+.ink-read .k3-line,.ink-trace .k3-line{min-height:27px}
+.ink-read sub,.dq-message sub{font-size:.72em;vertical-align:-.23em;line-height:0}
+.ink-trace .k3-line[data-k3-row=next]>span{white-space:normal;display:block}
+.mini-trace .k3-line>span,.dq-message>div:not(.dq-badge){font:16px/1.3 'STIX Two Math','Cambria Math',Georgia,serif}
+.mini-trace .mt-formula{min-height:1.5em}
+.mini-trace .mt-out{min-height:2.8em}
+.mini-trace .mt-message .mt-prev{min-height:34px;box-sizing:border-box}
+.mini-trace :is(.dq-route,.dq-message){min-height:119px;box-sizing:border-box}
+.mini-trace .dq-route{display:grid;align-content:center;gap:6px;padding:8px 12px;border-radius:6px;background:var(--soft)}
+.mini-trace .dq-route b{color:var(--green-ink)}
+.mini-trace .dq-route div{font:16px/1.3 'STIX Two Math','Cambria Math',Georgia,serif}
+.mini-trace .dq-route span{color:var(--muted)}
+.mini-trace .mt-formula{font-family:'STIX Two Math','Cambria Math',Georgia,serif}
+.mini-trace .mt-read{min-height:34px;box-sizing:border-box}
+.mini-trace .mt-read b{flex-basis:66px}
+.ink-trace .k3-line[data-k3-row=apply]{min-height:36px}
+.ink-trace .k3-line[data-k3-row=norm]{min-height:36px}
+.ink-trace .k3-line[data-k3-row=next]{min-height:36px}
+.ink-trace .k3-line[data-k3-row=write]{min-height:36px}
+:is(#flow-depth,#depth-propagation) .k3-trace+.depth-merge-flow .df-caption{height:auto;min-height:4.5em}
+#flow-read:not([hidden])+#flow-links button{background:var(--soft);border-color:var(--line);color:var(--blue-ink)}
+#flow-read:not([hidden])+#flow-links button:is(:hover,:focus-visible){background:var(--blue);border-color:var(--blue-line)}
+.dq-message{color:var(--green-ink);border-radius:5px}
+.dq-message>div:not(.dq-badge){padding:3px 5px}
+.dq-message.is-current{background:var(--green-fill)}
+html .diagram-plane .node.depth-query rect:not(.extrusion),
+html .depth-flow-svg g.dq-node rect.df-box,
+html .diagram-plane .node .dq-node rect{fill:var(--dq-bg)!important;stroke:var(--dq-line)!important;stroke-width:1.7px}
+html .diagram-plane .node.depth-query .extrusion{fill:var(--dq-line)!important}
+html .diagram-plane .node.depth-query text,html .depth-flow-svg g.dq-node text,
+html .diagram-plane .node .dq-node text.sub{fill:var(--dq-ink)!important;font-weight:650}
+html .diagram-plane .node.depth-query.forward-active rect:not(.extrusion){stroke-width:3px}
+@container(max-width:380px){
+  :is(#flow-depth,#depth-propagation) .k3-trace+.depth-merge-flow .df-caption{min-height:6em}
+  .mini-trace .mt-read,.mini-trace .mt-message .mt-prev{min-height:42px}
+  .mini-trace :is(.dq-route,.dq-message){min-height:120px}
+  .ink-trace .k3-line[data-k3-row=apply]>span{font-size:13px;overflow-wrap:anywhere}
+}
+@container(max-width:350px){
+  .mini-trace .k3-line>span,.dq-message>div:not(.dq-badge){font-size:14px}
+  .dq-badge{gap:3px;padding:3px 5px}
+  .dq-badge,.dq-badge small,.dq-hint{font-size:10px}
+  .dq-badge strong{font-size:14px}
+  .dq-hint{min-height:2.6em}
+}
+@container(max-width:290px){
+  :is(#flow-depth,#depth-propagation) .k3-trace+.depth-merge-flow .df-caption{min-height:7.5em}
+  .dq-badge b{max-width:74px}
+  .dq-badge strong{font-size:13px}
+  .mini-trace .k3-line>span,.dq-message>div:not(.dq-badge){font-size:13px}
+  .ink-trace .k3-line[data-k3-row=next],.ink-trace .k3-line[data-k3-row=sources]{min-height:40px}
+}

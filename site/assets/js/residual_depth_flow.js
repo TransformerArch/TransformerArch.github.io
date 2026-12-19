@@ -19,7 +19,56 @@
     const sum=(x,y,label='+',cls='')=>{parts.push(`<circle cx="${x}" cy="${y}" r="12" class="df-sum ${cls}"/>`);text(label,x,y+4);};
     return {parts,text,wire,box,sum,finish:()=>`<svg class="depth-flow-svg"${width>760?` style="min-width:${width}px"`:''} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="${parts.some(p=>p.includes('role="button"'))?'group':'img'}" aria-label="${esc(label)}"><title>${esc(label)}</title><defs><marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="context-stroke"/></marker></defs>${parts.join('')}</svg>`};
   }
+  // The read and the write use different paths. The query generates coefficients,
+  // while the source vectors feed the weighted sum directly.
+  function queryFlow(spec){
+    const {sources,final,normalizedValues:ink,operation,queries:q,direct}=spec;
+    const triple=q===3,partial=sources.findIndex(v=>v.partial),n=sources.length;
+    const d=drawing(720,spec.canvasHeight===408?408:300,'Depth attention at one token. Read source values with learned query weights, then add the sublayer output to the block sum.',spec.id||'df-model-arrow');
+    const {parts,wire,text,box,sum}=d;
+    text(direct?'READ · embedding only':triple?'READ · Q, K and V choose independently':'READ · one token across depth',12,17,'df-section','start');
+    const width=Math.min(124,636/n-6),x=i=>33+(i+.5)*640/n;
+    sources.forEach((v,i)=>{
+      parts.push(`<g data-depth-source="${esc(v.id)}"><title>${esc(v.label)}</title>`);
+      box(v.short||v.label,x(i)-width/2,31,width,30,v.partial?'df-orange':'df-blue');
+      if(direct)wire(`M${x(i)} 61 V202`,'df-read-wire');
+      else wire(`M${x(i)} 61 V79 H350 V93`,'df-read-wire');
+      parts.push('</g>');
+    });
+    if(!direct){
+      box(ink?'K = V = rms(S)':'K = rmsnorm(V)',237,93,226,34,'df-green');
+      parts.push('<g class="dq-node">');
+      box(triple?'3 learned queries':'Learned query',12,139,180,44,'',triple?'wQ · wK · wV':spec.queryName);
+      parts.push('</g>');
+      wire('M192 161 H237','df-read-wire');
+      wire('M350 127 V139','df-read-wire');
+      box('Scores → depth softmax',237,139,226,44,'df-purple',ink?'α = softmax(w · K / √d)':'α = softmax(w · K)');
+      wire(ink?'M463 110 H582 V139':'M422 79 H582 V139','df-read-wire');
+      box(ink?'Normalized V':'Original V',504,139,156,44,'df-green');
+      wire('M504 161 H485 V191 H424 V202','df-read-wire');
+      wire('M350 183 V202','df-read-wire');
+      box(triple?'3 weighted sums':'Weighted sum',249,202,214,38,'df-green',triple?'hQ · hK · hV':ink?'h = Σᵢ αᵢ Vᵢ':'r = Σᵢ αᵢ Vᵢ');
+      wire('M463 221 H504','df-read-wire');
+    }else{
+      box('Direct read · '+(ink?'h':'r')+' = e',249,202,214,38,'df-blue');
+      wire('M463 221 H504','df-read-wire');
+    }
+    box(final?'Final norm → lmhead':operation,504,202,165,38,'df-blue',final?'No write':'Sublayer output');
+    if(!final){
+      wire('M562 240 V259','df-write-wire');
+      sum(562,271,'+');
+      wire('M550 271 H463','df-write-wire');
+      box('WRITE · P′ = P + output',249,254,214,34,'df-orange');
+      if(partial>=0)wire(`M${x(partial)} 61 V68 H695 V271 H574`,'df-carry-wire');
+      else{box('P = 0',608,257,85,28,'df-orange');wire('M608 271 H574','df-carry-wire');}
+    }
+    const caption=direct?'First attention reads the embedding directly.':
+      'The query is shared across tokens. Each token gets its own depth weights. '+(ink?'Keys and values both use gain-free rmsnorm.':'Only keys use rmsnorm.');
+    return `<div class="depth-merge-flow${spec.reading?' is-reading':''}${spec.writing?' is-writing':''}" data-depth-read="${esc(spec.readName)}" data-source-count="${n}" data-depth-query-count="${direct?0:q}"><div class="depth-flow-scroll">${d.finish()}</div><p class="df-caption">${caption} ${final?'The final read uses all retained sums.':partial>=0?'Carry P unchanged and add only the sublayer output.':'The first output starts P in a new block.'}</p></div>`;
+  }
+
   function blockReadWrite(spec){
+    if(spec.queryName)return queryFlow(spec);
     const input=spec.feedback?'fused input u_t':'embedding';
     const sources=spec.sources,final=!!spec.final,inkling=!!spec.normalizedValues,queries=spec.queries||1;
     const d=drawing(720,spec.canvasHeight??(final?172:244),'Read available depth sources, compute a sublayer, and add its output to the current block sum',spec.id||'df-model-arrow'),{text,wire,box,sum,parts}=d;
@@ -68,7 +117,11 @@
       box('rmsnorm of each source',left+38,86,width-76,29,'df-green');
       wire(`M${center} 115 V126`,'df-read-wire');
       const query=message?(spec.afterAttention?'MoE message query':'Separate Q / K / V message queries'):spec.queries===3?'Separate Q / K / V depth queries':'Learned depth query';
-      box(query,left+20,128,width-40,40,'df-purple','Score -> softmax over sources');
+      if(spec.queryName)parts.push('<g class="dq-node">');
+      box(spec.queryName?(message?(spec.afterAttention?'Learned MoE message query':'3 learned message queries · Q / K / V'):
+        spec.queries===3?'3 learned depth queries · Q / K / V':'Learned depth query · '+spec.queryName):query,
+        left+20,128,width-40,40,'df-purple','Score → softmax over sources');
+      if(spec.queryName)parts.push('</g>');
       wire(`M${center} 168 V185`,'df-read-wire');
       box(message?'m = weighted sum of past states':'h = weighted sum of current states',left+20,185,width-40,34,'df-green');
       // The values bypass scores and softmax; they are the same normalized bank.

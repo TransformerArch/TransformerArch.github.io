@@ -418,9 +418,9 @@
   el('flow-simple').addEventListener('click',()=>flowMode(false));
   el('flow-full').addEventListener('click',()=>flowMode(true));
   const flowLinks={
-    inkling2mini:[['attnres','AttnRes'],['attention','Attention'],['moe','MoE'],['loop-message','Messages']],
-    inkling2:[['static-shortconv','ShortConv'],['attnres-final','Final read']],
-    kimik3:[['attnres-final','Final read']],
+    inkling2mini:[['attnres','Attention read'],['attnres-mlp','MoE read'],['attnres-final','Final read'],['attention','Attention'],['moe','MoE'],['loop-message','Messages']],
+    inkling2:[['attnres','Attention read'],['attnres-mlp','MoE read'],['static-shortconv','ShortConv'],['attnres-final','Final read']],
+    kimik3:[['attnres','Attention read'],['attnres-mlp','FFN / MoE read'],['attnres-final','Final read']],
     glm54:[['loop-schedule','Loop schedule'],['glm-pass1','Pass 1 MLA'],['attention','Pass 2 MLA'],['residual-gate','Gate equation']],
     qwen4max:[['qwen-gr','Gated residual']]
   };
@@ -489,7 +489,18 @@
     }
     el('model-overview').innerHTML=window.ModelEvolutionOverview.architecture(profile,model,{showLayers:false});
     el('training-timeline').innerHTML=window.ModelEvolutionOverview.training(model);
-    const graph=core.buildGraph(window.ModelEvolutionForward.profileAtLayer(profile,playbackStartLayer??playbackLayer),model,state.view,state.layer);
+    const inventory={...window.ModelEvolutionOverview.layers(profile,model),modules:model.stack?.moduleTypes};
+    const depthTopology=window.ModelEvolutionDepth.topology(profile,inventory);
+    const indexForGraph=playbackStartLayer??playbackLayer;
+    const layerProfile=window.ModelEvolutionForward.profileAtLayer(profile,indexForGraph);
+    const readers=window.ModelEvolutionDepth;
+    const kind=state.view==='attnres-final'?'final':state.view==='attnres-mlp'?'mlp':'attention';
+    const read=state.view.startsWith('attnres');
+    const k3Read=read&&model.id==='kimik3'?readers.k3Context(depthTopology,indexForGraph,kind):null;
+    const inklingRead=read&&['inkling2','inkling2mini'].includes(model.id)?readers.inklingContext(depthTopology,indexForGraph,kind):null;
+    const readFormula=k3Read?items=>readers.k3Trace(k3Read,items,true):
+      inklingRead?items=>readers.inklingTrace(depthTopology,inklingRead,items):null;
+    const graph=core.buildGraph(read?{...layerProfile,k3Read,inklingRead}:layerProfile,model,state.view,state.layer);
     const topology=el('diagram-topology');
     const trinity=profile?.decoderVariant==='trinity';
     const normDetail=(trinity&&state.view==='trinity-norm')||(profile?.outputGainInit&&state.view==='norm');
@@ -500,7 +511,6 @@
     renderBreadcrumbs();
     const markLayer=renderLayers(profile,model);
     if(!outlineActive)el('diagram-plane').innerHTML=core.svg(graph);
-    const inventory={...window.ModelEvolutionOverview.layers(profile,model),modules:model.stack?.moduleTypes};
     const disabled=!window.ModelEvolutionForward.canPlay(profile,graph);
     let sequence=null;
     if(state.view==='overview'&&graph.glmLoopOverview&&!disabled){
@@ -512,13 +522,12 @@
       const {assignments,views}=window.ModelEvolutionForward.layerViews(profile,inventory,(key,route,ffn,index)=>core.buildGraph(window.ModelEvolutionForward.profileAtLayer(profile,index),model,state.view,key),{perLayer:true});
       sequence=window.ModelEvolutionForward.modelSequence(views,inventory,assignments,'layer-module');
     }
-    const depthTopology=window.ModelEvolutionDepth.topology(profile,inventory);
     const outline=outlineActive?window.ModelFlowOverview.create(model.id,inventory,depthTopology,sequence,{
       el,depth:window.ModelEvolutionDepth,block:view=>core.svg(core.buildGraph(profile,model,view))
     }):null;
     // A fresh model or route plays by default. Swapping layouts keeps the transport state.
     const autoplay=!Number.isFinite(resumeAt)||forward.isPlaying();
-    forward.setGraph(graph,{outline,resumeAt,autoplay,overview:state.view==='overview',disabled,inventory,sequence,hideLayerBars:!!outline||profile?.macroOverview,depthTopology,startVariant:playbackStartVariant,startLayer:graph.playbackScope==='layer-module'||(outline&&depthTopology?.attnres)?(playbackStartLayer??playbackLayer):playbackStartLayer,renderGraph:g=>core.svg(g),onVariant:(key,layer)=>{state={...state,layer:key};playbackLayer=layer;if(!outline)markLayer?.(key,layer);}});
+    forward.setGraph(graph,{readFormula,outline,resumeAt,autoplay,overview:state.view==='overview',disabled,inventory,sequence,hideLayerBars:!!outline||profile?.macroOverview,depthTopology,startVariant:playbackStartVariant,startLayer:graph.playbackScope==='layer-module'||(outline&&depthTopology?.attnres)?(playbackStartLayer??playbackLayer):playbackStartLayer,renderGraph:g=>core.svg(g),onVariant:(key,layer)=>{state={...state,layer:key};playbackLayer=layer;if(!outline)markLayer?.(key,layer);}});
     playbackStartVariant=null;playbackStartLayer=null;
     if(architectureDiff?.open())forward.visibility(true);
     el('diagram-plane').classList.toggle('wide-diagram',!outline&&Math.max(graph.width,...Object.values(sequence?.views||{}).map(v=>v.graph.width))>600);

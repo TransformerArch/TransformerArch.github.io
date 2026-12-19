@@ -17,7 +17,7 @@
   <meta property="og:description" content="Interactive model history, architecture diagrams, pre-training compute and residual-stream dynamics.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://transformerarch.github.io/">
-  <link rel="stylesheet" href="assets/css/model_evolution.css?v=4d39177124d0">
+  <link rel="stylesheet" href="assets/css/model_evolution.css?v=9a91105957ec">
   <link rel="stylesheet" href="assets/css/residual_stream_map.css?v=23ddd3960d4d"><link rel="stylesheet" href="assets/css/edm2_explorer.css?v=e6b2a97c4e2a"><link rel="stylesheet" href="assets/css/residual_depth_flow.css?v=1242a698bd2a">
   <link rel="stylesheet" href="assets/css/interactive_mobile.css?v=4c474306277f">
   <link rel="stylesheet" href="assets/css/model_note_hierarchy.css?v=c7b5bee94630">
@@ -25,21 +25,21 @@
   <link rel="stylesheet" href="assets/css/model_architecture_statistics.css?v=7306d019d5b9">
   <link rel="stylesheet" href="assets/css/atlas_theme.css?v=db7d025602c0">
   <link rel="stylesheet" href="assets/css/model_architecture_diff.css?v=7a5300cd17f7">
-  <script defer src="assets/js/model_flow_overview.js?v=383e51b40e43"></script>
-  <script defer src="assets/js/residual_depth_flow.js?v=a8c59843d9c4"></script><script defer src="assets/js/edm2_explorer.js?v=3a9f5345f153"></script><script defer src="assets/js/residual_stream_map.js?v=adc9588110be"></script>
+  <script defer src="assets/js/model_flow_overview.js?v=d962bb7ba7b2"></script>
+  <script defer src="assets/js/residual_depth_flow.js?v=3b74d3666651"></script><script defer src="assets/js/edm2_explorer.js?v=3a9f5345f153"></script><script defer src="assets/js/residual_stream_map.js?v=adc9588110be"></script>
   <script defer src="assets/js/model_evolution_data.js?v=5181307e2387"></script>
   <script defer src="assets/js/model_flops_data.js?v=b8b5e1eb9200"></script>
   <script defer src="assets/js/model_compute_inspector_data.js?v=a3208c14b083"></script>
-  <script defer src="assets/js/model_evolution_core.js?v=439da5b9821b"></script>
+  <script defer src="assets/js/model_evolution_core.js?v=e0d592cbd2a8"></script>
   <script defer src="assets/js/lineage_spotlight.js?v=4495dd544181"></script>
   <script defer src="assets/js/model_history_map.js?v=2a4974dad5fb"></script>
-  <script defer src="assets/js/model_evolution_forward.js?v=4356e9a0b516"></script>
-  <script defer src="assets/js/model_evolution_depth.js?v=23ae63df1bb7"></script>
+  <script defer src="assets/js/model_evolution_forward.js?v=21dc07fff7e2"></script>
+  <script defer src="assets/js/model_evolution_depth.js?v=2483c1faaf93"></script>
   <script defer src="assets/js/model_evolution_overview.js?v=ac3596c99862"></script>
   <script defer src="assets/js/model_evolution_compute.js?v=8aba1279a645"></script>
   <script defer src="assets/js/model_evolution_navigation.js?v=4da9085c8412"></script>
   <script defer src="assets/js/model_architecture_diff.js?v=a666598975c9"></script>
-  <script defer src="assets/js/model_evolution.js?v=d3416265c0dd"></script>
+  <script defer src="assets/js/model_evolution.js?v=349cc5c3f699"></script>
   <script defer src="assets/js/model_architecture_statistics.js?v=444513c9dc95"></script>
   <script defer src="assets/js/model_compute_code.js?v=cd392df9bb09"></script>
   <script defer src="assets/js/interactive_viewports.js?v=6a7fbd675c17"></script>
@@ -202,7 +202,7 @@
         <div class="layer-options" id="layer-options" aria-label="Layer type"></div>
         <p class="diagram-topology" id="diagram-topology" hidden></p>
         <section class="forward-controls" id="forward-controls" aria-label="Forward pass playback">
-          <div class="forward-heading"><strong id="forward-counter">Forward pass</strong><div class="forward-actions"><button type="button" id="forward-previous" aria-label="Previous operation">Back</button><button type="button" id="forward-play" aria-pressed="true">Pause</button><button type="button" id="forward-next" aria-label="Next operation">Step</button><button type="button" id="forward-reset" aria-label="Restart from input embedding">Restart</button><label>Speed <select id="forward-speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option><option value="4">4x</option></select></label></div></div>
+          <div class="forward-heading"><strong id="forward-counter">Forward pass</strong><div class="forward-actions"><button type="button" id="forward-previous" aria-label="Previous operation">Back</button><button type="button" id="forward-play" aria-pressed="true">Pause</button><button type="button" id="forward-next" aria-label="Next operation">Step</button><button type="button" id="forward-reset" aria-label="Restart from input embedding">Restart</button><label>Speed <select id="forward-speed"><option value="0.1">0.1x</option><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option><option value="4">4x</option></select></label></div></div>
           <div id="forward-layer-bars" class="forward-layer-bars" aria-label="Layer-by-layer forward progress"></div>
           <div id="depth-propagation" class="depth-propagation" aria-label="Depth propagation and source layers" hidden></div>
           <div id="forward-guide" class="forward-guide" aria-label="Current operation and information sources" hidden></div>
@@ -217,6 +217,12 @@
             <div id="flow-map"></div>
             <div id="flow-read" hidden>
               <h4 id="flow-read-title">Attention residuals</h4>
+              <div class="attnres-controls" role="group" aria-label="Block diagram playback">
+                <button type="button" id="attnres-previous" aria-label="Previous depth read">Back</button>
+                <button type="button" id="attnres-play" aria-pressed="false">Play</button>
+                <button type="button" id="attnres-next" aria-label="Next depth read">Step</button>
+                <label><span>Speed</span><select id="attnres-speed" aria-label="Playback speed"></select></label>
+              </div>
               <div id="flow-depth"></div>
             </div>
             <nav id="flow-links" class="flow-links" aria-label="Explore modules" hidden></nav>

@@ -430,7 +430,7 @@
         status.textContent=display.info;
         slider.setAttribute('aria-valuetext',display.counter+' · '+display.info);
         slider.value=String(Math.round(progress*1000));slider.style.setProperty('--forward-progress',progress*100+'%');
-        play.textContent=running?'Pause':'Play';play.setAttribute('aria-pressed',String(running));
+        syncPlayback();
         return;
       }
       slider.value=String(Math.round(progress*1000));slider.style.setProperty('--forward-progress',progress*100+'%');
@@ -443,8 +443,8 @@
       const layerLabel=sequence?.kind==='glm-loop'?(event.phase==='input'?'Initial 26 layers (prelude)':event.phase==='body'?`Core pass ${event.pass}/2 · layer ${event.layer+1}/28 · stored L${event.layer+27}`:event.phase==='gate'?`Core pass ${event.pass}/2 · 28/28 complete · damp gate ${event.pass}`:'Final 24 layers (coda) -> lmhead'):event?`${stackLabel} · ${event.layer+1}/${sequence.total}${loopLabel}`:'';
       status.textContent=event?(f.complete?'Output ready · restarting':`${layerLabel} · ${label}`):!started?'Ready · '+current.steps.length+' stages':f.complete?'Output ready':`Stage ${f.index+1} / ${current.steps.length} · ${label}`;
       if(counter){counter.hidden=false;counter.textContent=layerLabel||'Forward pass';}
-      if(guide){const html=guideHTML(sequence,event,{...f,nextItems:current.steps[f.index+1]?.items});if(lastGuide!==html){lastGuide=html;guide.innerHTML=html;guide.hidden=!html;}}
-      if(depth){const html=event&&renderDepth?renderDepth(options.depthTopology,event,sequence):'';if(lastDepth!==html){lastDepth=html;depth.innerHTML=html;depth.hidden=!html;}}
+      if(guide){const html=options.readFormula?'':guideHTML(sequence,event,{...f,nextItems:current.steps[f.index+1]?.items});if(lastGuide!==html){lastGuide=html;guide.innerHTML=html;guide.hidden=!html;}}
+      if(depth){const html=options.readFormula?options.readFormula(f.items):event&&renderDepth?renderDepth(options.depthTopology,event,sequence):'';if(lastDepth!==html){lastDepth=html;depth.innerHTML=html;depth.hidden=!html;}}
       if(event){
         const jointStage=current.nodes['attention-ffn'];
         const attnStage=jointStage??current.nodes.attention??current.nodes.mamba??-1,ffnStage=jointStage??current.nodes.ffn??current.nodes.moe??Infinity;
@@ -462,7 +462,7 @@
         for(const tag of typeLabels){const values=barRows(sequence.inventory).find(([key])=>key===tag.dataset.barType)?.[2];tag.textContent=barTypeLabel(values?.[event.layer],!!sequence.inventory.modules||sequence.inventory.attention.includes('DeltaNet'))||'';}
       }
       slider.setAttribute('aria-valuetext',status.textContent);
-      play.textContent=running?'Pause':'Play';play.setAttribute('aria-pressed',String(running));
+      syncPlayback();
     }
     function updateBlockLabels(event){
       const encoderDecoder=sequence.kind==='encoder-decoder';
@@ -507,21 +507,48 @@
       if(!button||!options.outline)return;
       jump(Number(button.dataset.flowStart));
     });
+    // Both toolbars drive the same playback clock and step through the same stops.
+    const local=id=>panel.ownerDocument?.getElementById('attnres-'+id);
+    const localPlay=local('play'),localSpeed=local('speed');
+    const localBack=local('previous'),localStep=local('next');
+    localBack?.addEventListener('click',()=>previous.click());
+    localPlay?.addEventListener('click',()=>play.click());
+    localStep?.addEventListener('click',()=>next.click());
+    if(localSpeed){
+      localSpeed.replaceChildren(...Array.from(speed.options,opt=>opt.cloneNode(true)));
+      localSpeed.value=speed.value;
+      localSpeed.addEventListener('change',()=>{speed.value=localSpeed.value;});
+      speed.addEventListener('change',()=>{localSpeed.value=speed.value;});
+    }
+    function syncPlayback(){
+      const label=running?'Pause':'Play',pressed=String(running);
+      if(play.textContent!==label)play.textContent=label;
+      play.setAttribute('aria-pressed',pressed);
+      if(!localPlay)return;
+      if(localPlay.textContent!==label)localPlay.textContent=label;
+      if(localPlay.getAttribute('aria-pressed')!==pressed)localPlay.setAttribute('aria-pressed',pressed);
+      if(localPlay.disabled!==play.disabled){
+        localPlay.disabled=play.disabled;localBack.disabled=previous.disabled;
+        localStep.disabled=next.disabled;localSpeed.disabled=speed.disabled;
+      }
+    }
     // Reuse the timeline so both playback modes stop at the same read.
-    function seekMini(event){
-      const button=event.target.closest('[data-mini-seek]');
-      if(!button||button.dataset.miniSeek==null||!sequence)return;
-      const origin=button.closest('.mt-jumps')?'.mt-jumps':'.mt-steps';
-      const step=Number(button.dataset.miniSeek);
+    function seekAttnRes(event){
+      const button=event.target.closest('[data-mini-seek],[data-k3-seek],[data-ink-seek]');
+      if(!button||!sequence)return;
+      const step=Number(button.dataset.miniSeek??button.dataset.k3Seek??button.dataset.inkSeek);
+      if(!Number.isInteger(step)||step<0||step>sequence.total*2)return;
+      const focus=button.dataset.inkSeek!=null?'[data-ink-seek="'+step+'"]':button.dataset.k3Seek!=null?'[data-k3-seek="'+step+'"]':
+        (button.closest('.mt-jumps')?'.mt-jumps':'.mt-steps')+' [data-mini-seek="'+step+'"]';
       const target=sequence.events.find(e=>step===sequence.total*2?
         e.phase==='output'&&e.items.some(i=>i.node==='final-attnres'):
         e.phase==='body'&&e.layer===Math.floor(step/2)&&e.items.some(i=>i.node===(step%2?'attnres1':'attnres0')));
       if(!target)return;
       stop();progress=(target.start+.001)/sequence.duration;paint();
-      if(event.detail===0)event.currentTarget.querySelector(origin+' [data-mini-seek="'+step+'"]')?.focus({preventScroll:true});
+      if(event.detail===0)event.currentTarget.querySelector(focus)?.focus({preventScroll:true});
     }
-    panel.ownerDocument?.getElementById('flow-depth')?.addEventListener('click',seekMini);
-    depth?.addEventListener('click',seekMini);
+    panel.ownerDocument?.getElementById('flow-depth')?.addEventListener('click',seekAttnRes);
+    depth?.addEventListener('click',seekAttnRes);
     function seekDepth(event){
       const target=event.target.closest('[data-depth-layer]');
       if(!target||!sequence||(event.type==='keydown'&&!['Enter',' '].includes(event.key)))return;

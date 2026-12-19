@@ -1829,7 +1829,63 @@
     g.note='93 layers: (KDA, KDA, KDA, gated MLA) * 23, then one gated MLA. AttnRes groups span 12 decoder layers, independently of the 4-layer attention pattern. First FFN dense; layers 2-93 use LatentMoE. The source bank is retained across groups; the orange sum resets at group boundaries.';
     return g;
   }
+  // Fig. 2 and Eqs. 8–10 of the K3 report. Only draw sources present at this read.
+  function k3Detail(c){
+    const {layer,first,block,completed,final,partial,mlp,direct,count,size,op,n}=c;
+    const g=graph('Kimi K3 · '+(final?'final depth read':'L'+layer+' · '+op+' read'),direct?530:final?850:970);
+    g.width=800;
+    const branch=(mlp?'M':'A')+layer;
+    const inputs=[['source0','Token embedding','e']];
+    if(completed)inputs.push(['source1',completed===1?'Completed block':'Completed blocks',completed===1?'B1':'B1 through B'+completed]);
+    if(partial)inputs.push(['source2','Partial sum P',count+(count===1?' output':' outputs')+' since L'+first]);
+    for(const [i,[id,name,sub]] of inputs.entries()){
+      const x=400+(i-(inputs.length-1)/2)*258;
+      g.node(id,name,x-118,16,236,66,{sub,changed:id!=='source2'});
+      if(!direct)g.path(`M ${x} 82 L ${x} 106 L 400 106 L 400 137`);
+    }
+    if(!direct){
+      g.node('sources','Stack values V',245,137,310,60,{sub:n+' sources × 7,168 channels'});
+      for(const x of [200,600])g.path(`M 400 197 L 400 223 L ${x} 223 L ${x} 248`);
+      g.node('keys','rmsnorm per source',38,248,324,60,{sub:'Keys only · learned gain'});
+      g.node('values','Original values V',438,248,324,60,{sub:'Preserve each source’s magnitude'});
+      g.line(200,308,200,342);
+      const parameter='w'+(final?'out':branch);
+      g.node('depth-query','Learned query',396,342,179,60,{depthQuery:true,sub:parameter+' · [7,168]'});
+      g.line(396,372,362,372);
+      g.node('query','Depth score',38,342,324,60,{sub:'sᵢ = '+parameter+' · Kᵢ',changed:true});
+      g.line(200,402,200,436);
+      g.node('weights','Softmax across depth',38,436,324,60,{sub:'α = softmax(s) · '+n+' weights',activation:true});
+      g.path('M 200 496 L 200 525 L 400 525 L 400 555');
+      g.path('M 600 308 L 600 525 L 400 525');
+      g.node('mixture','Weighted sum of V',245,555,310,60,{sub:'r = Σᵢ αᵢ Vᵢ',changed:true});
+    }
+    const y=direct?126:652;
+    g.line(400,direct?82:615,400,y);
+    g.node('pre-norm',final?'Final rmsnorm':'Sublayer rmsnorm',245,y,310,60,{sub:direct?'Read e directly':'Normalize r after mixing'});
+    g.line(400,y+60,400,y+94);
+    g.node('sublayer',op,245,y+94,310,64,{detail:final?null:mlp?(layer===1?'mlp':'moe'):'attention',
+      sub:final?'Output logits':mlp?'Output '+branch:'One input for Q, K and V'});
+    if(!final){
+      g.line(400,y+158,400,y+200);
+      const save=count+1===size;
+      const nextRead=mlp?'L'+(layer+1)+' A':'L'+layer+' M';
+      g.node('write',save?'Save B'+block:partial?'Update partial sum':'Start B'+block,245,y+200,310,66,
+        {sub:(save?'B'+block+' = ':'')+'P′ = '+(partial?'P + ':'')+branch+(save?'':' → '+nextRead)});
+      if(partial){
+        const x=400+(inputs.length-1)*129;
+        g.path(`M ${x+118} 49 L 788 49 L 788 ${y+233} L 555 ${y+233}`,{tone:'orange'});
+        g.text('Carry P',708,y+213,{size:12,width:112});
+      }
+    }
+    g.description=direct?'The first attention layer reads the embedding directly. Its output starts the first block sum.':
+      'At a single token position, a learned query scores normalized keys. The resulting depth weights mix the original source vectors.';
+    g.note=final?'The last block contains nine layers. All eight blocks and the embedding enter the final read.':
+      'A is the token mixer output and M is the FFN or MoE output. Only those outputs accumulate in P.';
+    return g;
+  }
+
   function kimiAttnRes(p,read='attention') {
+    if(p.k3Read)return k3Detail(p.k3Read);
     const g=graph('Kimi K3 · selective reads across depth',1070);g.width=880;
     for(const [i,x,label,sub] of [[0,15,'Embedding e','Always available'],[1,310,'Completed block sums','b1, ..., b(n-1)'],[2,605,'Current partial sum','b_n · omit when empty']]){
       g.node('source'+i,label,x,25,250,75,{sub,changed:i!==2});
@@ -2484,31 +2540,73 @@
     g.note='SWA: learned static K/V kernels. Global: static K/V kernels plus input-dependent learned taps. Attention-output and MoE-output convolutions stay static in all 48 layers. At each 6-layer boundary the old sum is stored, not added into the new sum.';return g;
   }
   function inkling2AttnRes(p,read='attention') {
-    const triple=read==='attention'&&!p.window,final=read==='final',message=!!p.messageInput&&!final;
-    const g=graph('Inkling 2 · '+(final?'final':read==='mlp'?'MoE':triple?'Q / K / V':'SWA')+' depth read',message?1130:1025);g.width=960;
-    for(const [i,x,label] of [[0,20,'Normalized embedding'],[1,340,'Completed block sums'],[2,660,final?'Final block sum':'Current partial sum']]){
-      g.node('source'+i,label,x,20,280,60);g.path(`M ${x+140} 80 L ${x+140} 110 L 480 110 L 480 145`);
+    const state=p.inklingRead;
+    const triple=state?state.queries===3:read==='attention'&&!p.window,final=read==='final';
+    const message=state?state.messages.length>0:!!p.messageInput&&!final;
+    const g=graph('Inkling 2 · '+(final?'final':read==='mlp'?'MoE':triple?'Q / K / V':'SWA')+' depth read',message?1030:925);
+    g.width=960;
+    if(state?.direct){
+      g.height=365;
+      g.node('embedding','Normalized embedding',285,18,390,68,{sub:'Layer 1 · direct read'});
+      g.line(480,86,480,138);
+      g.node('read','Input rmsnorm',285,138,390,66,{sub:'No depth query at the first attention'});
+      g.line(480,204,480,256);
+      g.node('destination','Q / K / V projections',285,256,390,68,{detail:'attention',sub:'One input to SWA'});
+      g.description='Layer 1 reads the embedding directly. The first learned depth query belongs to the MoE.';
+      return g;
     }
-    g.node('sources','Stack available depth sources',280,145,400,55,{sub:'[B, T, sources, D]'});g.line(480,200,480,230);
-    g.node('source-norm','RMSNorm',280,230,400,75,{normGain:'none',sub:'Same normalized states supply depth K and V'});
+    const sources=state?.sources,partial=!final&&(!state||sources.some(v=>v.group===state.group.index));
+    const completed=sources?sources.length-1-Number(partial):null;
+    const labels=[[0,'Normalized embedding']];
+    if(completed!==0)labels.push([1,completed==null?'Completed block sums':completed+' completed block sum'+(completed===1?'':'s')]);
+    if(partial)labels.push([2,'Current partial sum']);
+    labels.forEach(([id,label],i)=>{
+      const c=480+(i-(labels.length-1)/2)*320;
+      g.node('source'+id,label,c-140,20,280,60);
+      g.path(`M ${c} 80 L ${c} 110 L 480 110 L 480 140`);
+    });
+    g.node('sources','Stack depth sources S',280,140,400,55,{sub:'[B, T, '+(sources?.length||'sources')+', D]'});
+    g.line(480,195,480,225);
+    g.node('source-norm','RMSNorm',280,225,400,75,{normGain:'none',sub:'Same normalized states supply depth K and V'});
     const lanes=triple?['Q','K','V']:[''];
+    const layer=state?(state.unit.application?.stored??state.unit.index)+1:'ℓ';
     lanes.forEach((key,i)=>{
       const x=triple?20+i*320:320,c=x+140,suffix=key?'-'+key.toLowerCase():'';
-      g.path(`M 480 305 L 480 330 L ${c} 330 L ${c} 365`);
-      g.node('scores'+suffix,'Learned depth query'+(key?' '+key:''),x,365,280,65,{learnedScale:true,sub:'Dot product with normalized keys'});
-      g.line(c,430,c,460);g.node('scale'+suffix,'/ sqrt('+p.hiddenSize.toLocaleString('en-US')+')',x,460,280,45,{fixedScale:true});
-      g.line(c,505,c,535);g.node('weights'+suffix,'Softmax across depth',x,535,280,55,{activation:true,sub:key?'Independent '+key+' source weights':'One set of source weights'});
-      g.line(c,590,c,635);g.node('mixture'+suffix,'Weighted sum of values',x,635,280,65,{gate:true,sub:'[B, T, '+p.hiddenSize.toLocaleString('en-US')+']'+(key?' · h_'+key:'')});
-      // Values bypass the score/softmax path; each lane reads the same normalized bank.
-      if(triple){const vx=x+294;g.path(`M ${c} 330 L ${vx} 330 L ${vx} 667 L ${x+280} 667`,{tone:'blue'});}
-      let y=735;
-      if(message){g.line(c,700,c,y);g.node('message'+suffix,key?key+' message gate':read==='mlp'?'MLP message gate':'Q / K / V message gates',x,y,280,70,{gate:true,detail:'loop-message',sub:'Previous-pass messages + current read'});y+=105;}
-      g.line(c,message?805:700,c,y);g.node('read'+suffix,final?'Final RMSNorm':'Input RMSNorm',x,y,280,65,{sub:triple?'Independent '+key+' gain':message&&read==='attention'?'Applied to each gated input':'Learned gain after depth mixing'});
-      g.line(c,y+65,c,y+95);g.node('destination'+suffix,final?'LM head':read==='mlp'?'MoE':key?key+' projection':'Q / K / V projections',x,y+95,280,55,{detail:final?'lm-head':read==='mlp'?'moe':'attention',sub:!triple&&read==='attention'?(message?'Shared read; three message gates':'Shared input to all three projections'):''});
+      const q='w'+(final?'out':(key||(read==='mlp'?'M':'A'))+layer);
+      // The learned vector enters from the left. The normalized values bypass softmax.
+      g.node('depth-query'+suffix,'Learned query'+(key?' · '+key:''),x,348,184,64,
+        {depthQuery:true,sub:q+' · ['+p.hiddenSize.toLocaleString('en-US')+']'});
+      g.path(`M ${x+92} 412 L ${x+92} 445`);
+      g.path(`M 480 300 L 480 323 L ${x+218} 323 L ${x+218} 445`);
+      g.node('scores'+suffix,'Depth score',x,445,258,54,{changed:true,sub:q+' · Kᵢ'});
+      g.line(c,499,c,526);
+      g.node('scale'+suffix,'/ sqrt('+p.hiddenSize.toLocaleString('en-US')+')',x,526,258,41,{fixedScale:true});
+      g.line(c,567,c,592);
+      g.node('weights'+suffix,'Softmax across depth',x,592,258,55,{activation:true,sub:key?'Independent '+key+' weights':'One set of source weights'});
+      g.line(c,647,c,673);
+      g.node('mixture'+suffix,'Weighted sum of V',x,673,258,59,{gate:true,sub:(key?'h'+key:'h')+' = Σᵢ αᵢ Vᵢ'});
+      g.text('K',x+200,388,{width:22,size:14});
+      if(triple){
+        g.path(`M ${x+218} 323 L ${x+288} 323 L ${x+288} 702 L ${x+258} 702`,{tone:'blue'});
+        g.text('V',x+274,555,{width:18,size:14});
+      }else{
+        g.node('values','Normalized values V',633,442,267,66,{sub:'Same vectors as depth keys'});
+        g.path('M 538 323 L 766 323 L 766 442',{tone:'blue'});
+        g.path('M 766 508 L 766 702 L 578 702',{tone:'blue'});
+      }
+      const y=message?865:765;
+      if(message){
+        g.line(c,732,c,765);
+        g.node('message'+suffix,key?key+' message gate':read==='mlp'?'MoE message gate':'Q / K / V message gates',x,765,280,70,
+          {gate:true,detail:'loop-message',sub:'Mix h with the previous pass message'});
+      }
+      g.line(c,message?835:732,c,y);
+      g.node('read'+suffix,final?'Final RMSNorm':'Input RMSNorm',x,y,280,63,
+        {sub:triple?'Independent '+key+' gain':message&&read==='attention'?'Each gated input uses the same gain':'Learned gain after depth mixing'});
+      g.line(c,y+63,c,y+93);
+      g.node('destination'+suffix,final?'lmhead':read==='mlp'?'MoE':key?key+' projection':'Q / K / V projections',x,y+93,280,55,
+        {detail:final?'lm-head':read==='mlp'?'moe':'attention',sub:!triple&&read==='attention'?(message?'Shared read · three message gates':'Shared input to all three projections'):''});
     });
-    if(triple)g.text('Normalized source values',480,320,{size:10,width:380});
-    // Keep a labeled value node for the single-read view.
-    if(!triple){g.node('values','Normalized source values',20,405,250,75,{sub:'Same vectors as depth keys'});g.path('M 480 330 L 145 330 L 145 405',{tone:'blue'});g.path('M 145 480 L 145 667 L 320 667',{tone:'blue'});}
     g.description=triple?'Three learned pseudo-queries read the same available sources, producing three independent depth softmax distributions and inputs for Q, K and V. These are depth reads, not token-attention heads.':'One learned pseudo-query mixes available depth sources at the same token position. '+(final?'The final mixture feeds final RMSNorm and the LM head.':read==='mlp'?'The MoE has its own selector, separate from the attention selector.':'SWA shares its depth mixture across Q/K/V.');
     g.note='Queries are static learned parameters; source weights depend on each token. Both depth keys and values use gain-free RMSNorm. No future layer is needed: read existing sums, compute one sublayer, then add its output. Layer 1 attention reads the embedding directly. '+(message?'On core passes 2/3, message gates act after the depth read and before input normalization.':'');
     return g;
@@ -2847,7 +2945,9 @@
     g.node('previous-a','Previous Core A sum',500,20,190,65,{changed:true,sub:'Layers 7-12'});
     g.node('previous-b','Previous Core B sum',710,20,190,65,{changed:true,sub:'Layers 13-18'});
     g.path('M 595 85 L 595 105 L 700 105 L 700 120');g.path('M 805 85 L 805 105 L 700 105');
-    g.node('message-read','Cross-loop depth attention',500,120,400,90,{gate:true,sub:'Gain-free norm of K/V -> learned query scores -> softmax over these two sums'});
+    g.node('message-query','Learned message queries',240,130,235,70,{depthQuery:true,sub:'Q · K · V · MoE'});
+    g.line(475,165,500,165);
+    g.node('message-read','Cross-loop depth attention',500,120,400,90,{gate:true,sub:'K = V = rms(S) · softmax over Core A and B'});
     g.node('message','One message: Q, K, V or MLP',500,250,400,65);g.line(700,210,700,250);
     g.line(210,85,210,350);g.node('hnorm','RMSNorm',20,350,380,65,{normGain:'none'});g.line(700,315,700,350);g.node('mnorm','RMSNorm',500,350,400,65,{normGain:'none'});
     g.path('M 210 415 L 210 450 L 460 450');g.path('M 700 415 L 700 450 L 460 450');
@@ -6155,6 +6255,14 @@
   }
   function buildGraph(profile,model,view='overview',layer='primary',changes=model?.highlights || []) {
     const g=rawGraph(profile,model,view,layer,changes),p={...resolvedProfile(profile||{},layer),...(view==='cross-attention'?{crossAttention:true}:{})};
+    if(view==='overview'&&['kimik3','inkling2','inkling2mini'].includes(p.decoderVariant)){
+      for(const n of g.nodes){
+        if(n.id==='attnres0'&&n.label==='Block AttnRes')n.queryBadge=p.decoderVariant!=='kimik3'&&!p.window?'3 learned queries · Q / K / V':'Learned query · attention';
+        if(n.id==='attnres1')n.queryBadge='Learned query · '+(p.id==='dense'?'FFN':'MoE');
+        if(n.id==='final-attnres')n.queryBadge='Learned query · final read';
+        if(n.id==='previous-messages')n.queryBadge='Learned queries · Q / K / V / M';
+      }
+    }
     if(view==='moe'&&p.expertBias&&!p.hashRouting&&!g.nodes.some(n=>n.id==='weights')){
       const select=g.nodes.find(n=>n.id==='select');
       if(select){
@@ -6587,13 +6695,13 @@
         const shared=`<path class="circuit-wire circuit-common" d="M ${cx} ${top} L ${cx} ${top+12} M ${cx} ${bottom-16} L ${cx} ${bottom}"/>`;
         return `<g class="module-circuit ${n.circuit.kind==='ffn'?'ffn':'attention'}-circuit" data-node="${escape(n.id)}" data-tone="${tone}" data-selected-route="${n.circuit.route}"><title>${escape(n.circuit.label)} · ${escape(n.circuit.sub)}</title>${lanes}${shared}</g>`;
       }
-      const classes=['node',tone==='red'?'fused-projection':'',n.changed?'changed':'',tone==='blue'?'change-blue':'',n.unknown?'unknown':'',n.inactive?'inactive':'',n.activation&&tone==='purple'?'activation':'',n.fixedScale&&tone==='purple'?'fixed-scale':'',n.learnedScale&&tone==='green'?'learned-scale':'',n.normalization&&tone==='green'?'normalization':'',n.gate&&tone==='green'?'gate':''].filter(Boolean).join(' ');
+      const classes=['node',n.depthQuery?'depth-query':'',tone==='red'?'fused-projection':'',n.changed?'changed':'',tone==='blue'?'change-blue':'',n.unknown?'unknown':'',n.inactive?'inactive':'',n.activation&&tone==='purple'?'activation':'',n.fixedScale&&tone==='purple'?'fixed-scale':'',n.learnedScale&&tone==='green'?'learned-scale':'',n.normalization&&tone==='green'?'normalization':'',n.gate&&tone==='green'?'gate':''].filter(Boolean).join(' ');
       const interactive=n.detail?` role="button" tabindex="0" data-detail="${escape(n.detail)}"${n.attentionRoute?` data-attention-route="${escape(n.attentionRoute)}"`:''} aria-label="Explore ${escape(n.label)}"`:'';
       const y=n.y*stretch,h=n.h*stretch,top=y+(h-textHeight)/2;
       if(n.maskThumbnail)return `<g class="mask-thumbnail" data-node="${escape(n.id)}" data-mask-preview="${escape(n.label)}">${maskThumbnail(n,y,h)}</g>`;
       const label=lines.map((line,i)=>`<text x="${n.x+n.w/2}" y="${top+size*.95+i*size*1.15}" text-anchor="middle" data-math-width="${n.w-18}" style="font-size:${size}px">${escape(line)}</text>`).join('');
       const formula=formulas.map((line,i)=>`<text class="norm-formula" x="${n.x+n.w/2}" y="${top+lines.length*size*1.15+4+formulaSize*.95+i*formulaSize*1.15}" text-anchor="middle" data-math-width="${n.w-18}" style="font-size:${formulaSize}px">${escape(line)}</text>`).join('');
-      const sub=subs.map((line,i)=>`<text class="sub" x="${n.x+n.w/2}" y="${top+lines.length*size*1.15+formulaHeight+4+subSize*.95+i*subSize*1.15}" text-anchor="middle" data-math-width="${n.w-18}" style="font-size:${subSize}px">${escape(line)}</text>`).join('');
+      const sub=n.queryBadge?`<g class="dq-node"><title>${escape(n.sub)}</title><rect x="${n.x+10}" y="${y+h/2+3}" width="${n.w-20}" height="${h/2-10}" rx="4"/><text x="${n.x+n.w/2}" y="${y+h*.75+3}" class="sub" text-anchor="middle" style="font-size:13px">${escape(n.queryBadge)}</text></g>`:subs.map((line,i)=>`<text class="sub" x="${n.x+n.w/2}" y="${top+lines.length*size*1.15+formulaHeight+4+subSize*.95+i*subSize*1.15}" text-anchor="middle" data-math-width="${n.w-18}" style="font-size:${subSize}px">${escape(line)}</text>`).join('');
       const headText=heads.map((line,i)=>`<text class="sub attention-head-setting" x="${n.x+n.w/2}" y="${top+textHeight-headHeight+20+i*14}" text-anchor="middle" style="font-size:11px">${escape(line)}</text>`).join('');
       const direction=projectionDirection(n.projection);
       const shape=(dx,dy,extrusion=false)=>{
