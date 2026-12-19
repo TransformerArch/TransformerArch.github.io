@@ -100,3 +100,72 @@
   max-width: 100%;
   overflow-x: auto;
 }
+
+/* The article and Appendix C share the same region and lab list. */
+.selection-labs {
+  margin: 1.5rem 0;
+  max-width: 100%;
+  overflow: auto;
+}
+.selection-labs table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+.selection-labs th,
+.selection-labs td {
+  padding: .85rem 1rem;
+  border: 1px solid #dce2e1;
+  text-align: left;
+  vertical-align: top;
+}
+.selection-labs th {
+  background: #f2f6fa;
+  color: #304b62;
+}
+.selection-labs td:first-child {
+  width: 130px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.selection-labs table tbody td:last-child {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+@media (max-width: 600px) {
+  .selection-labs table,
+  .selection-labs tbody,
+  .selection-labs tr,
+  .selection-labs td {
+    display: block;
+  }
+  .selection-labs table {
+    border: 0;
+    font-size: .9rem;
+    line-height: 1.65;
+  }
+  /* Keep the column labels available to screen readers. */
+  .selection-labs thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .selection-labs tbody tr + tr {
+    margin-top: .75rem;
+  }
+  .selection-labs table tbody td:first-child {
+    width: auto;
+    padding: .35rem .75rem;
+    background: var(--blue, #edf4fa);
+    color: var(--blue-ink, #304b62);
+    font-weight: 700;
+    border-bottom: 0;
+  }
+  .selection-labs table tbody td:last-child {
+    padding: .55rem .75rem;
+  }
+}

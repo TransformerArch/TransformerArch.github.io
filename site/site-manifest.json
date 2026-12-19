@@ -100,7 +100,7 @@
     "assets/images/open_weight_models_on_261016/lineage_spotlight.js": "4495dd544181385a83600174142728b0b788618855a8a498c6c28026758ba64a",
     "assets/images/open_weight_models_on_261016/model_architecture_diff.css": "7a5300cd17f74fc43bb84ebb96291a7565a9eeec2dab05c54f19ee8740d026c5",
     "assets/images/open_weight_models_on_261016/model_architecture_diff.js": "a666598975c9fb180a193c20ff907a38e47921a9275bb50f6ad1e85f059f097e",
-    "assets/images/open_weight_models_on_261016/model_architecture_statistics.css": "361de5b4a3bf42f4fb736c61823c9858dafcc4afd9ffb58b39a550168d343d64",
+    "assets/images/open_weight_models_on_261016/model_architecture_statistics.css": "7306d019d5b9a44d2f87832ec21459b27b1b728bcbc76e903009e7ff126fb7e1",
     "assets/images/open_weight_models_on_261016/model_architecture_statistics.js": "444513c9dc95d59d634c549cf2a58c4768e65b45bc3de14e8620e8119558cb49",
     "assets/images/open_weight_models_on_261016/model_compute_code.css": "7f3b374058e16ce42dd36e1a022924fd37236c2223036cc19723dbf174d176a0",
     "assets/images/open_weight_models_on_261016/model_compute_code.js": "3bd99e60bc44b38258d73d7e3a6fdd489b1f32cc347e2bda23a0d6a1dbbb5769",
@@ -114,7 +114,7 @@
     "assets/images/open_weight_models_on_261016/model_evolution_overview.js": "74f79289ef7471c6a5a7488d39affbee258c0900890b0c739bab4f4ec90fc8d0",
     "assets/images/open_weight_models_on_261016/model_flow_overview.js": "5711f58944497a0506a449b6fd4535a7ef8e89f261e1bc2ede8e44bc7b1a3201",
     "assets/images/open_weight_models_on_261016/model_history_map.js": "2a4974dad5fb5d0a698814c7d681ce74f29c470469bb6b8697824c31bda7f5e8",
-    "assets/images/open_weight_models_on_261016/model_note_hierarchy.css": "addef9d4e56d53bf66a1ae4b9718e2334499010a266180cdc2ab40d10a1deaf2",
+    "assets/images/open_weight_models_on_261016/model_note_hierarchy.css": "c7b5bee9463063d09e0ee60b7887afc24a1c64ef4bf7fcddf024c17e3fde17db",
     "assets/images/open_weight_models_on_261016/muse_glimmer_checkpoint_matrix_verification_all_elements.png": "6eeb1a5329bba52d95e5e8a49661042a3e110ab72fad0e6042e88e7e060a304d",
     "assets/images/open_weight_models_on_261016/muse_glimmer_checkpoint_norm_gains_all_elements.png": "13bf1f3f0c2bd672d70f6c8f4997ed3a4455eaf98584f8f1e97bc23946393862",
     "assets/images/open_weight_models_on_261016/muse_glimmer_checkpoint_weight_rms_all_elements.png": "0faeaaddacfba25e65a8169168137b3c83d99f75d96b487fc4934197ad6e6059",
@@ -135,6 +135,6 @@
     "favicon.ico": "6eec1cd690165792daf1a5b649e4004fe6615436d87d9401345dbe910475df1d",
     "favicon.svg": "b6c328ae63fd387d5eed0fab59da61c7d5bcd93e059068a8eac7db58f9e32515",
     "flops_estimate.py": "b477feb8807a801eae45fab7afbfe5e47f878b12434563ad159a1af2c7588763",
-    "index.html": "72cbbb78b2898b92a49a74a377fae9b633087ff2b2cd3dcdbad85c97861b986a"
+    "index.html": "02c4cdaf7f70b9293ebd853d19f15802e8f0bce039a49571e1f8542c5bd7a11b"
   }
 }
