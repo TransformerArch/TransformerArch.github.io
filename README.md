@@ -1,3 +1,77 @@
 **Site:** [https://transformerarch.github.io/](https://transformerarch.github.io/)
 
-X: [SeunghyunSeo](https://x.com/SeunghyunSEO7) (DMs are open; corrections and discussion are welcome.)
+**X:** [SeunghyunSeo](https://x.com/SeunghyunSEO7) (DMs are open; corrections and discussion are welcome.)
+
+## Teaser/Promotion
+
+[Watch the 20-second teaser](previews/TransformerArch.mp4)
+
+**Model history**
+
+[![Watch the model tree grow from the Transformer, then select Llama 3 to trace its lineage](previews/model-history.gif)](https://transformerarch.github.io/#history-section)
+
+**Pre-training compute**
+
+[![Switch between pre-training FLOPs, parameter counts and training tokens by release date](previews/pretraining-compute.gif)](https://transformerarch.github.io/#compute-section)
+
+**Inkling 1 · Residual stream and self-attention**
+
+[![Follow the residual stream through Inkling 1, then open attention and trace all 12 stages through the output projection](previews/inkling-1.gif)](https://transformerarch.github.io/#/models/inkling1/)
+
+<details>
+<summary><strong>DeepSeek-V3 · Model details and MLA forward pass</strong></summary>
+
+[![Filter DeepSeek-V3 peers by MLA, MoE and AdamW, then open DeepSeek-V2](previews/model-details.gif)](https://transformerarch.github.io/#/models/dsv3/)
+
+[![Step through multi-head latent attention from the normalized input to the output projection](previews/mla-forward-pass.gif)](https://transformerarch.github.io/#/models/dsv3/attention/)
+
+</details>
+
+<details>
+<summary><strong>Appendix A · Architecture statistics</strong></summary>
+
+[![Watch attention patterns by release year and switch from model counts to percentages](previews/architecture-statistics.gif)](https://transformerarch.github.io/#statistics-section)
+
+</details>
+
+<details>
+<summary><strong>Appendix B · One stream. Many ways to mix.</strong></summary>
+
+### What does a Transformer actually do?
+
+[![A prenorm Transformer from token embedding to unembedding, with vector diagrams for the attention and MLP updates](previews/transformer-basics.png)](https://transformerarch.github.io/#rsm-primer-title)
+
+### Why does the residual stream matter?
+
+[![The same update turns a longer residual vector less. A larger update restores the original angle.](previews/why-residual-stream.png)](https://transformerarch.github.io/#rsm-stream-title)
+
+### Residual stream dynamics
+
+[![Adjust the embedding RMS, inspect attention and MLP updates with Block Attention Residuals, vary the mHC mixing ratio and switch to nGPT](previews/residual-dynamics.gif)](https://transformerarch.github.io/#rsm-explorer-title)
+
+<details>
+<summary>Close-ups of depth propagation, attention temperature and activations</summary>
+
+[![Trace attention and MLP updates through additive, gated, attention residual, mHC and looped blocks](previews/residual-stream.gif)](https://transformerarch.github.io/#modules-section)
+
+[![Adjust the QK scale on a causal attention map and compare Q/K normalization with L2 clipping](previews/attention-temperature.gif)](https://transformerarch.github.io/#modules-section)
+
+[![Compare six activations at different zoom levels on linear and symmetric log scales](previews/activation-plots.gif)](https://transformerarch.github.io/#modules-section)
+
+</details>
+
+</details>
+
+<details>
+<summary><strong>Appendix C · Selection criteria and scope</strong></summary>
+
+[![Selection criteria, research labs, projects and release date conventions](previews/selection-criteria.png)](https://transformerarch.github.io/#selection-criteria)
+
+</details>
+
+<details>
+<summary><strong>Appendix D · Pre-training FLOPs estimation</strong></summary>
+
+[![Compare the Python FLOPs estimator with the JSON settings for Llama 3, DeepSeek-V3 and Inkling 2 Small](previews/flops-estimator.gif)](https://transformerarch.github.io/#compute-code-section)
+
+</details>
