@@ -507,6 +507,21 @@
       if(!button||!options.outline)return;
       jump(Number(button.dataset.flowStart));
     });
+    // Reuse the timeline so both playback modes stop at the same read.
+    function seekMini(event){
+      const button=event.target.closest('[data-mini-seek]');
+      if(!button||button.dataset.miniSeek==null||!sequence)return;
+      const origin=button.closest('.mt-jumps')?'.mt-jumps':'.mt-steps';
+      const step=Number(button.dataset.miniSeek);
+      const target=sequence.events.find(e=>step===sequence.total*2?
+        e.phase==='output'&&e.items.some(i=>i.node==='final-attnres'):
+        e.phase==='body'&&e.layer===Math.floor(step/2)&&e.items.some(i=>i.node===(step%2?'attnres1':'attnres0')));
+      if(!target)return;
+      stop();progress=(target.start+.001)/sequence.duration;paint();
+      if(event.detail===0)event.currentTarget.querySelector(origin+' [data-mini-seek="'+step+'"]')?.focus({preventScroll:true});
+    }
+    panel.ownerDocument?.getElementById('flow-depth')?.addEventListener('click',seekMini);
+    depth?.addEventListener('click',seekMini);
     function seekDepth(event){
       const target=event.target.closest('[data-depth-layer]');
       if(!target||!sequence||(event.type==='keydown'&&!['Enter',' '].includes(event.key)))return;

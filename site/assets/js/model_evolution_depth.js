@@ -74,6 +74,63 @@
     return `<div class="depth-flow-scroll"><svg class="depth-map mini-depth-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 322" role="group" aria-label="Three passes reuse the same core weights; select a stored layer in its pass">${parts.join('')}</svg></div><div class="mini-depth-legend"><span>Blue · current-pass sources</span><span>Dashed green · previous-pass messages</span><span>Orange · executing block</span></div><p class="depth-caption">The same Core A / B weights run in all three rows. Each pass restores the prelude state; only the previous pass supplies messages. Select a layer to inspect its reads and write below.</p>`;
   }
   // Both the paired model view and operation playback read the same eligible sources.
+  // Inkling 2 Mini. Official looping design and Goodfire Figs. 2–3 (HTML).
+  // Block states hold branch outputs. A read or a gated message is never a write.
+  function miniTrace(top,s,spec){
+    const {group,unit,output}=s, first=top.units[group.start].application.stored+1;
+    const size=group.end-group.start, total=size*2;
+    const before=output?total:2*(unit.index-group.start)+Number(s.afterAttention);
+    const written=before+Number(!output&&s.writing);
+    const sub=n=>String(n).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
+    const label=i=>i===0?'Prelude':i===7?'Coda':'Core '+(i%2?'A':'B')+sub(Math.ceil(i/2));
+    const term=n=>(n%2?'M':'A')+sub(first+Math.floor(n/2));
+    function partial(count){
+      if(!count)return '0';
+      const pairs=Math.floor(count/2),pair=i=>'('+term(i*2)+'+'+term(i*2+1)+')';
+      const pieces=pairs<=3?Array.from({length:pairs},(_,i)=>pair(i)):[pair(0),'…',pair(pairs-1)];
+      if(count%2)pieces.push(term(count-1));
+      return pieces.join(' + ');
+    }
+    const jumps=[1,2,3].map(pass=>{
+      const i=top.units.findIndex(u=>u.application.pass===pass&&u.application.stored===15);
+      return [i*2,'Pass '+pass,'Layer 16 in pass '+pass];
+    });
+    jumps.push([top.groups[7].start*2,'Coda','First coda layer'],[top.units.length*2,'Final','Final depth read']);
+    const shortcuts=jumps.map(([step,name,hint])=>`<button type="button" data-mini-seek="${step}" title="${hint}" aria-label="${hint}" aria-pressed="${step===group.start*2+before}">${name}</button>`).join('');
+    const columns=Array.from({length:size},(_,k)=>{
+      const buttons=[0,1].map(j=>{
+        const pos=k*2+j,active=pos===before,step=group.start*2+pos;
+        return `<button type="button" data-mini-seek="${step}" class="${pos<written?'in-sum':''}" aria-pressed="${active}" aria-label="Layer ${first+k} · ${j?'MoE':'attention'}${pos<written?' · included in P':''}">${j?'M':'A'}</button>`;
+      }).join('');
+      return `<div><span>L${first+k}</span><div>${buttons}</div></div>`;
+    }).join('');
+    const depth=s.sources.map(v=>v.id==='embedding'?'Emb':v.group===group.index&&!output?'P':label(v.group));
+    const past=s.messages.map(g=>label(g.index)), pass=unit.application.pass;
+    const destination=group.index===0?'Each pass starts from the embedding and prelude.':
+      group.index===7?'Only the last pass supplies core sums to the coda.':
+      pass===3?'Both pass 3 sums enter the coda’s depth read.':
+      `Both pass ${pass} sums supply messages to Core A and B in pass ${pass+1}.`;
+    const message=past.length?`${past.join(' · ')} → ${s.afterAttention?'MoE gate':'Q / K / V gates'}`:
+      output?'No message gate at readout.':group.index===7?'No cross-loop gate in the coda.':
+      pass===1?'Pass 1 has no earlier core sums.':'The prelude runs once.';
+    const rule=output?'Final read · no further write':
+      s.writing?`P′ = P + ${term(before)}${written===total?' · save '+label(group.index):''}`:
+      `Next write · P′ = P + ${term(before)}`;
+    return `<section class="mini-trace" data-mini-count="${written}" aria-label="Inkling 2 Mini · partial sum and cross-loop messages">
+      <div class="mt-top"><strong>${written===total?'Block sum':'Partial sum'} P</strong><span>${written} / ${total} outputs</span></div>
+      <div class="mt-steps" role="group" aria-label="Inspect a sublayer">${columns}</div>
+      <div class="mt-key">A = attention · M = MoE · amber = in P</div>
+      <div class="mt-formula">P${s.writing&&!output?'′':''} = ${partial(written)}</div>
+      <div class="mt-rule">${rule}</div>
+      <div class="mt-read"><b>Depth</b><span>${depth.join(' · ')} → ${output?'lmhead':s.direct?'direct':spec.queries===3?'hQ, hK, hV':'h'}</span></div>
+      <div class="mt-read mt-prev"><b>${past.length?'Pass '+(pass-1):'Message'}</b><span>${message}</span></div>
+      <div class="mt-out">${destination}</div>
+      <div class="mt-jumps" role="group" aria-label="Compare layer 16 across passes or jump to the coda">
+        <span>Try L16</span>${shortcuts}
+      </div>
+    </section>`;
+  }
+
   function readoutHTML(top,event,sequence,s=snapshot(top,event,sequence)){
     if(!s||!top.attnres)return '';
     const mini=top.variant==='inkling2mini';
@@ -81,7 +138,7 @@
     const spec={sources:s.sources.map(v=>({...v,short:v.id==='embedding'?'Embedding':v.group===s.group.index&&!s.output?'Current P':mini?short(v.group):`B${v.group+1} sum`,partial:v.group===s.group.index&&!s.output})),final:s.output,direct:s.direct,queries:s.queries,normalizedValues:['inkling2','inkling2mini'].includes(top.variant),operation:mini?(s.afterAttention?'MoE':sequence.inventory.attention[event.layer]):s.afterAttention?'FFN / MoE':'Attention / token mixer',readName:s.readName,reading:s.reading,writing:s.writing,mixing:s.mixing,afterAttention:s.afterAttention,pass:s.unit.application?.pass,messages:s.messages.map(g=>({id:'group-'+g.index,label:g.label,short:short(g.index)+' · pass '+(s.unit.application.pass-1)}))};
     // The final read omits the write path. Retain its space through the restart.
     spec.canvasHeight=mini?408:244;
-    return mini?depthFlow.loopBlockReadWrite(spec):depthFlow.blockReadWrite(spec);
+    return mini?miniTrace(top,s,spec)+depthFlow.loopBlockReadWrite(spec):depthFlow.blockReadWrite(spec);
   }
   function render(top,event,sequence){
     const s=snapshot(top,event,sequence);if(!s)return '';

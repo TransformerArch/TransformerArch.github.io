@@ -194,7 +194,7 @@
     const setText=(element,text)=>{if(element.textContent!==text)element.textContent=text;};
     const steps=events.filter((e,i)=>{
       const prev=events[i-1];
-      return !prev||prev.phase!==e.phase||prev.layer!==e.layer||prev.pass!==e.pass;
+      return (miniModel&&e.items.some(i=>i.node==='attnres1'))||!prev||prev.phase!==e.phase||prev.layer!==e.layer||prev.pass!==e.pass;
     });
     const progress=e=>(e.start+.001)/sequence.duration;
     const stops=steps.map(progress);

@@ -750,3 +750,39 @@ html[data-theme="dark"] .lineage-running{
 @media (prefers-reduced-motion:reduce),print{
   .lineage-spotlight{display:none}
 }
+
+/* Same dimensions across sublayers to keep the page still during playback. */
+.mini-trace{box-sizing:border-box;container-type:inline-size;max-width:720px;margin:0 auto 10px;padding:12px;background:var(--block);border:1px solid var(--line);border-radius:9px;color:var(--ink);font:12px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.mini-trace .mt-top,.mini-trace .mt-jumps,.mini-trace .mt-read{display:flex;align-items:center;gap:6px}
+.mini-trace .mt-top{justify-content:space-between;color:var(--accent);margin-bottom:7px}
+.mini-trace .mt-top strong{font:650 14px/1.35 system-ui,sans-serif}
+.mini-trace .mt-steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.mini-trace .mt-steps>div{text-align:center;font-size:11px;font-weight:650}
+.mini-trace .mt-steps>div>div{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:4px}
+.mini-trace button[data-mini-seek]{min-width:0;min-height:30px;margin:0;padding:2px;background:var(--soft);border:1px solid var(--line);color:var(--muted);font:600 12px/1.2 system-ui,sans-serif;border-radius:4px;cursor:pointer}
+.mini-trace button.in-sum{background:var(--orange);border-color:var(--orange-line);color:var(--accent)}
+.mini-trace button[data-mini-seek][aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--blue-ink);border-color:var(--blue-ink);color:var(--blue-ink)}
+.mini-trace button[data-mini-seek]:is(:hover,:focus-visible){color:var(--blue-ink);background:var(--blue);border-color:var(--blue-line)}
+.mini-trace .mt-key,.mini-trace .mt-out{color:var(--muted);font-size:11px;margin-top:5px}
+.mini-trace .mt-formula{color:var(--accent);font:650 13px/1.5 ui-monospace,monospace;margin-top:6px}
+.mini-trace .mt-rule{margin-bottom:8px}
+.mini-trace .mt-read{padding:5px 8px;border-radius:4px;color:var(--blue-ink);background:var(--blue);margin:4px 0}
+.mini-trace .mt-read b{flex:0 0 64px}
+.mini-trace .mt-prev{color:var(--green-ink);background:var(--green-fill)}
+.mini-trace .mt-jumps{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;gap:4px}
+.mini-trace .mt-jumps button{flex:1;color:var(--blue-ink);font-size:11px}
+.mini-trace .mt-jumps button[aria-pressed=true]{background:var(--blue)}
+.mini-trace button[data-mini-seek]:focus-visible{outline:2px solid var(--blue-ink);outline-offset:1px}
+@container(max-width:380px){
+  .mini-trace .mt-steps>div>div{grid-template-columns:1fr}
+  .mini-trace .mt-read{font-size:11px;min-height:32px;box-sizing:content-box}
+  .mini-trace .mt-read b{flex-basis:53px}
+  .mini-trace .mt-formula{font-size:11px}
+  .mini-trace .mt-out{min-height:2.8em}
+  .mini-trace .mt-jumps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+  .mini-trace .mt-jumps span{grid-column:1/-1}
+  .mini-trace .mt-jumps button{font-size:10px}
+}
+@container(max-width:306px){
+  .mini-trace .mt-formula{min-height:3em}
+}
