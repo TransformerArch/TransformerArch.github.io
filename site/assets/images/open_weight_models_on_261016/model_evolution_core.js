@@ -390,7 +390,7 @@
     const common='Concatenation denotes an equivalent linear operation, not a required memory copy. Fused output = O(attention) + down(FFN); affine biases, when present, add together.';
     g.note=glu?'Fusion reference: ViT-22B Fig. 2 / section 2 (PDF p.3), visually inspected; it credits PaLM. PaLM report section 2 supplies MQA, SwiGLU, RoPE, dimensions and omitted biases. The reference figure’s GELU and QK normalization are not imported. '+common:
       (dual?'GPT-NeoX section 2.1.2 and official code: separate LayerNorms, packed QKV, GELU MLP, then a combined residual write. The input operator shown here is block-diagonal over [LN1(x), LN2(x)]; it is not one common normalized input. ':'GPT-J official TransformerLayerShard: shared prenorm, separate Q/K/V and GELU MLP projections, then attn_out + dense_out. ')+
-      'The fused view is algebraically equivalent; the released code does not establish a single fused input/output GEMM. '+common;
+      'The drawing regroups the same linear projections algebraically. '+common;
     return g;
   }
   function geluParallel(p){return parallelProjectionBlock(p);}
@@ -750,7 +750,7 @@
     g.line(320,895,320,973);g.path('M 615 915 L 615 985 L 332 985');g.sum(320,985);
     g.line(320,997,320,1020);g.text('Combined MoE output',320,1040,{size:13});
     g.description=`Softmax scores all ${m.experts} experts. Rank each group by its largest expert score, keep ${r.selectedGroups} of ${r.groups} groups, then choose ${m.active} experts inside those groups. For each chosen ID i, multiply its expert output E_i(x) by the original softmax probability p_i. Sum these products, multiply the routed sum by ${r.scale}, then add the two shared-expert outputs. Selected probabilities are not renormalized.`;
-    g.note='The code scales selected weights before combining expert outputs; the drawing factors the same fixed scalar outside the routed sum. Shared experts bypass it. Figure 2 supplies the branch topology; the released config/code supply group selection and scaling. Training may drop tokens under the paper’s device-capacity rule; this view shows an accepted token.';
+    g.note='The code scales selected weights before combining expert outputs; the drawing factors the same fixed scalar outside the routed sum. Shared experts bypass it. Figure 2 supplies the branch topology; the released config/code supply group selection and scaling. Training may drop tokens when capacity runs out. This example shows an accepted token.';
     return g;
   }
   function deepseekV3Moe(p,changes){
@@ -947,7 +947,7 @@
     if(p.crossAttention){g.title='Decoder cross-attention';g.description='Queries come from the decoder residual state. Keys and values come from the final encoder output. Each target position can attend to all non-padding source positions.';}
     else if(p.bidirectional){g.title='Encoder self-attention';g.description='Q, K and V come from the encoder state. Each source position can attend bidirectionally to all non-padding source positions.';}
     if(p.logitSoftcap)g.description+=' Attention logits are softcapped after scaling and before the causal mask and softmax.';
-    if(p.attentionTemperatureLen)g.description+=' After softcapping, multiply each score row by tau(i): 1 through query index 1,024, then log(i)/log(1,024). The final logits can therefore exceed the original softcap at long positions. This order follows the released serving kernel.';
+    if(p.attentionTemperatureLen)g.description+=' After softcapping, multiply each score row by tau(i): 1 through query index 1,024, then log(i)/log(1,024). The final logits can therefore exceed the original softcap at long positions. This order follows the released inference code.';
     if(p.residualMoe)g.note='Global causal attention in all 64 layers. Q/K RoPE uses theta 208,533,496 and the original frequency branch; the position cache extends from 8,192 to 131,072 positions. No QK norm is applied in the referenced implementation.';
     if(relative)g.note=p.position==='relative-xl'?'Includes Transformer-XL-style relative-position terms. The position stage simplifies the full attention-score decomposition.':'Relative-position terms contribute to attention scores. See the model source for the exact formulation.';
     if(p.routingPolicy==='gshard-top2'){
@@ -986,7 +986,7 @@
     g.path('M 540 292 L 560 292 L 560 488 Q 574 500 560 512 L 560 840 L 420 840');
     g.line(280,865,280,910);g.node('out','Output projection',140,910,280,50);
     g.description='Expanded forward computation for training: form per-head content K and V, concatenate content and positional Q/K, then compute causal attention. Q and KV compression each include their own latent RMSNorm.';
-    g.note='Training shows explicit K/V tensors. Inference switches to the equivalent compressed-cache path: move W^UK to the query side and W^UV to the output side. The expanded form can also be used for prefill; these tabs compare computations, not mandatory kernel choices.';
+    g.note='Training shows explicit K/V tensors. Inference switches to the equivalent compressed-cache path: move W^UK to the query side and W^UV to the output side. Prefill can also use the expanded form.';
     return g;
   }
   function mlaInference(p) {
@@ -1879,7 +1879,7 @@
     g.line(315,902,315,950);g.node('output-proj','Output projection',150,950,330,65,{projection:{widths:[12288,7168]},sub:'12,288 -> 7,168'});
     g.line(315,1015,315,1060);g.node('output','Add to current block sum',150,1060,330,60);
     g.description='Separate Q/K/V projections each feed a causal depthwise ShortConv and SiLU. Q and K are then L2-normalized. Channel-wise alpha and per-head beta control the recurrent update. A third, full-rank sigmoid gate acts after head-wise output RMSNorm and before the output projection.';
-    g.note='KDA uses NoPE. In the released implementation, ShortConv fuses SiLU; the KDA kernel fuses Q/K L2 normalization, bounded decay and the beta sigmoid. They are expanded here to show the operation order. Click ShortConv or the recurrent state for details.';
+    g.note='KDA uses NoPE. The diagram shows SiLU after ShortConv, L2 normalization of Q and K, bounded decay and the sigmoid for beta. Click ShortConv or the recurrent state for details.';
     return g;
   }
   function kimiShortConv() {
@@ -1912,7 +1912,7 @@
     g.path('M 660 587 L 835 587 L 835 800 L 660 800');g.node('next','Carry S to the next token',220,775,440,55);
     g.text(modelName==='GLM-5.3-Flash'?'q = L2Norm(Q) / √128 · k = L2Norm(K) · one sigmoid β per head':'Q and K are L2-normalized; beta is a sigmoid scalar per head.',440,900,{size:11,width:800});
     g.description='The state predicts a value for the current key after channelwise decay. Only the remaining error enters the beta-scaled update. A perfect prediction gives a zero write.';
-    g.note=modelName==='GLM-5.3-Flash'?'The GLM5-Next recurrent kernel applies channel decay before predicting the value. It reads the corrected state with the scaled query.':'Single-head recurrence follows the report equation convention. Training / prefill use an equivalent chunkwise-parallel form; single-token decoding uses the recurrent form. State tensor transposes in the implementation do not change this computation.';
+    g.note=modelName==='GLM-5.3-Flash'?'The GLM5-Next recurrence applies channel decay before predicting the value. It reads the corrected state with the scaled query.':'Single-head recurrence follows the report equation convention. Training and prefill process chunks of tokens. Single-token decoding uses the equivalent recurrence. State tensor transposes in the implementation do not change this computation.';
     return g;
   }
   function kimiMla() {
@@ -2705,7 +2705,7 @@
     g.line(275,997,275,1030);g.node('merge','Merge heads',40,1030,470,55,{sub:'[B, 16, T, 256] -> [B, T, 4,096]',tensorOperation:true});
     g.line(275,1085,275,1120);g.node('o-projection','Output projection',40,1120,470,65,{projection:{widths:[4096,2048]}});
     g.description='Q/K normalization precedes partial RoPE in both the original figure and released code. Each KV head is shared by eight query heads. A separate input-dependent sigmoid gate multiplies each attention output channel before O projection.';
-    g.note='Q and gate are mathematical slices of one packed 2,048 -> 8,192 projection, split within each Q head. Separate paths clarify their roles; they do not imply separate matmul kernels.';return g;
+    g.note='Q and gate are mathematical slices of one packed 2,048 -> 8,192 projection, split within each Q head. Separate paths show how the two slices enter the attention computation.';return g;
   }
   function qwenNextMoe(p){
     const g=moe(p,['moe']);g.title='Qwen3-Next · sparse and shared experts';shiftGraphBelow(g,800,200);g.height=1160;
@@ -2969,7 +2969,7 @@
       g.node('output','O projection',110,1012,460,52,{projection:out});
       g.height=1080;
       g.description=(own?'L'+layer+' chooses positions for L'+layer+'–'+(layer+3)+'.':'L'+layer+' reuses L'+source+'’s token IDs with its own keys and values.')+' Pass 2 reads this layer’s saved KV and the same IDs. It computes fresh attention weights.';
-      g.note=scope+' The token strip illustrates a short sequence. The gather shows logical selection, independent of kernel layout.';
+      g.note=scope+' The token strip illustrates a short sequence. The gather highlights the selected positions.';
       return g;
     }
     g.node('ids','Pass 1 · L'+source+' IDs',12,10,212,60,{detail:'glm-pass1',changed:true,sub:'Selected once per group of four'});
@@ -3220,7 +3220,7 @@
     g.line(340,955,340,990);g.node('merge-heads','Merge heads',130,990,420,60,{sub:'[B, 64, 1, 256] -> [B, 1, 16,384]'});
     g.line(340,1050,340,1085);g.node('latent-out','Output projection',130,1085,420,65,{projection:{widths:[16384,6144]},sub:'W^UV and W^O may be composed'});
     g.description='Move content-K expansion to Q and postpone V expansion until after the weighted latent sum. All heads read the same compact token entries. DSA selects addresses in this cache; it does not permanently discard unselected history.';
-    g.note='Equivalent MLA computation from DeepSeek-V3.2 Figures 2 / 7, using GLM-5 dimensions and the released compression/norm paths. The pinned Transformers implementation caches compressed KV but expands K/V in its eager forward; this drawing describes the equivalent latent computation, not a claim that every backend fuses weights. The DSA indexer retains an additional 128-channel key per token/layer; quantization metadata is omitted.';
+    g.note='Equivalent MLA computation from DeepSeek-V3.2 Figures 2 / 7, using GLM-5 dimensions and the released compression/norm paths. The pinned Transformers implementation caches compressed KV and expands K/V in its eager forward pass. This drawing shows the equivalent computation in latent space. The DSA indexer retains an additional 128-channel key per token/layer; quantization metadata is omitted.';
     return g;
   }
   function glm5Graph(p,view,layer,changes) {
@@ -3377,7 +3377,7 @@
       g.line(255,y+310,255,y+335);g.node('output-proj','Output projection',55,y+335,400,55,{projection:{widths:[5120,5120]},sub:'5,120 -> 5,120'});
     }
     g.description=marin?'K is convolved before head splitting and Q/K normalization. XSA uses the current unmixed value vector, then a headwise 2 * sigmoid gate filters the context before O projection.':'Q/K projection -> split heads -> RoPE -> gain-free RMSNorm. A learned scalar per Q head sets its attention temperature; the branch gain is applied after O projection in Overview.';
-    g.note=marin?'The pinned training code projects 12 stored K/V heads in both paths. GA selects 6 distinct heads and broadcasts for the kernel; the diagram separates stored projection width from logical GQA. V has no ShortConv.':'Official inference code; RMSNorm and all linear projections here have no bias. Scalar gain constructor defaults do not establish the full pre-training initialization recipe.';
+    g.note=marin?'The pinned training code projects 12 stored K/V heads in both paths. GA selects 6 distinct heads and broadcasts them across query heads. The diagram separates stored projection width from logical GQA. V has no ShortConv.':'Official inference code; RMSNorm and all linear projections here have no bias. Scalar gain constructor defaults do not establish the full pre-training initialization recipe.';
     return g;
   }
   function marinXsa(){
@@ -3430,7 +3430,7 @@
     g.path('M 810 205 L 810 230 L 950 230 L 950 865 L 502 865');g.line(490,820,490,853);g.sum(490,865);
     g.line(490,877,490,905);g.node('output','Combined MoE output',350,905,280,60,{sub:'[B, T, 6,144]'});
     g.description='The router and both shared experts read the full-width token. Only the routed path compresses to 3,072 channels. Eight SwiGLU experts run in latent space; their weighted sum expands back before adding shared outputs.';
-    g.note='Compression halves expert all-to-all traffic. Latent RMSNorm repaired the scale mismatch from the projection initialization; two shared experts provide a dense fallback against routing failures. Raw-logit quantile balancing reduced token dropping faster than post-sigmoid bias in the reported tests.';return g;
+    g.note='Latent RMSNorm corrected the scale mismatch from the projection initialization. Two shared experts provide a dense fallback against routing failures. Raw-logit quantile balancing reduced token dropping faster than post-sigmoid bias in the reported tests.';return g;
   }
   function talkieOverview(p){
     const g=graph('Talkie · residual stream with embedding reuse',1005),rail=330,cx=635;g.width=830;g.compact='overview';
@@ -3573,7 +3573,7 @@
     g.node('next','Save A for the next read',20,647,310,58,{gate:true,sub:'Keep separate from the updated state'});
     g.path('M 357 177 L 357 432 Q 371 444 357 456 L 357 676 L 330 676',{dashed:true});
     g.description='The previous A reads the four current streams. In parallel, these streams predict a new A for the next read, B for the current carry and C for the current write.';
-    g.note='Equation 6 and official Block.forward. A is shifted by one sublayer. B and C are current. Single-Pass describes the dependency change that enables inference fusion. Pre-training still uses multiple kernels.';return g;
+    g.note='In Equation 6 and the official Block.forward, Single-Pass shifts A by one sublayer. B and C use the current sublayer.';return g;
   }
   function dsv41Sharing(){
     const g=graph('CSA2 · which layer provides the shared state?',720);g.width=850;g.compact=true;
@@ -4412,7 +4412,7 @@
     g.line(294,726,294,774);
     g.path('M 696 168 L 696 750 L 510 750 L 510 774');
     g.description='Each column is a group of eight experts. With these example scores, global top-8 spends all eight slots in G1. MoGE keeps E3 at 12% and skips E2 at 10%, so E14 in G2 still runs at 4%.';
-    g.note='With DeepSeek-V2’s routing rule on this example, G1–G3 qualify and all six winners come from G1. MoGE gives each group one slot. Groups need not map one-to-one to devices. The mirrored implementation adds router_scale after selection.';
+    g.note='With DeepSeek-V2’s routing rule on this example, G1–G3 qualify and all six winners come from G1. MoGE gives each group one slot. The mirrored implementation adds router_scale after selection.';
     return g;
   }
 
@@ -4573,8 +4573,8 @@
       g.text('Score '+on.scores[i].toFixed(1)+' → weight '+on.weights[0].toFixed(1)+' with normalization, '+off.weights[0].toFixed(1)+' without',346,820,{size:11,width:665});
       g.height=847;
     }
-    g.description=ultra?'The Ascend implementation sets both group counts to one. All 256 experts compete for eight slots. During training, each EP process group all-reduces assignment counts for the auxiliary loss. Moving experts between devices changes placement while preserving the selected IDs.':
-      v2?'The general stage uses an RMS-scaled expert bias update, EP-group loss and router z-loss. Huawei disables those balancing constraints after that stage.':
+    g.description=ultra?'The Ascend implementation sets both group counts to one. All 256 experts compete for eight slots. During training, an auxiliary loss uses the number of tokens assigned to each expert to encourage balanced loads.':
+      v2?'The general stage uses an RMS-scaled expert bias update, an auxiliary load-balancing loss and router z-loss. Huawei disables those balancing constraints after that stage.':
       'Bias changes which eight experts run. Their weights use the original sigmoid scores, normalized over the eight winners and multiplied by 2.5. The two shared experts run as a single width-2,560 SwiGLU.';
     g.note=ultra?'With norm_topk_prob, wᵢ = 2.5 sᵢ / (Σ selected s + 10⁻²⁰). Otherwise wᵢ = 2.5 sᵢ. V1.0 defaults to normalization. The V1.1 JSON omits the flag.':
       r72?'Sigmoid follows the vLLM inference implementation. Huawei confirms adaptive expert bias, but does not publish the training update rule.':
@@ -5832,7 +5832,7 @@
       if(p.heads&&!causalLinear){
         const q=p.crossAttention?'T_q':'T',k=p.crossAttention?'T_k':'S';
         for(const id of ['scores','softmax'])append(byId(id),`[B, ${p.heads}, ${q}, ${k}]`);
-        g.note=(g.note?g.note+' ':'')+(p.crossAttention?'B = batch; T_q = target/query tokens; T_k = source/key tokens.':'B = batch; T = query tokens; S = visible key tokens (including cache).')+' Reshape boxes include the head-axis permutation. Score shapes are logical; fused attention need not materialize the full matrix.';
+        g.note=(g.note?g.note+' ':'')+(p.crossAttention?'B = batch; T_q = target/query tokens; T_k = source/key tokens.':'B = batch; T = query tokens; S = visible key tokens (including cache).')+' Reshape boxes include the head-axis permutation. The score shape lists the logical query and key axes for each head.';
       }
     }
     if(view==='vision'&&p.decoderVariant==='mistral4'){

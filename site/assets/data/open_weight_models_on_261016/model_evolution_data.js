@@ -215,7 +215,7 @@
       "heads": 24,
       "topology": "sequential",
       "tied": true,
-      "scope": "Megatron-LM 2019, 8.3B. Its decoder follows GPT-2; tensor parallelism partitions computation without defining a different residual topology.",
+      "scope": "The 2019 Megatron-LM 8.3B decoder retains GPT-2’s pre-LayerNorm residual layout across 72 layers.",
       "hiddenSize": 3072,
       "headDim": 128,
       "ffnSize": 12288,
@@ -4169,7 +4169,7 @@
       "norm": "RMSNorm",
       "position": "rope",
       "activation": "SwiGLU",
-      "scope": "The 718B training report describes EP-group balancing. The V1.1 forward pass selects the eight largest scores in a single pool of 256. The 2025 training and release dates are separate.",
+      "scope": "The V1.1 forward pass selects the eight largest scores from a single pool of 256 experts.",
       "diagramReviewed": true,
       "dimensionEvidence": {
         "paper": [
@@ -5472,7 +5472,7 @@
       "dateLabel": "Aug 13th 2019",
       "profile": "megatron",
       "kind": "model",
-      "summary": "Scaling a GPT-2-style decoder with model parallelism.",
+      "summary": "Megatron-LM scales the GPT-2 decoder to 8.3B parameters.",
       "sources": [
         {
           "label": "NVIDIA Megatron-LM (MGLM) (Aug 13th 2019)",
@@ -5497,13 +5497,8 @@
           "category": true,
           "children": [
             "introduced the `Megatron-LM framework`",
-            {
-              "text": "made multi-billion-parameter Transformer training practical with `Tensor Parallelism (TP)`",
-              "children": [
-                "[column-parallel up projection and row-parallel down projection](https://arxiv.org/pdf/1909.08053#page=4) let each rank apply GELU locally. Only the partial outputs of the second GEMM need to be summed",
-                "the normalization-placement experiment in the same paper concerns large BERT models"
-              ]
-            }
+            "scaled a GPT-style decoder to 8.3B parameters",
+            "the paper’s normalization experiment covers large BERT models"
           ]
         },
         {
@@ -5515,15 +5510,13 @@
             {
               "text": "attn",
               "children": [
-                "MHA with 24 heads",
-                "column-parallel QKV, row-parallel output projection"
+                "MHA with 24 heads"
               ]
             },
             {
               "text": "mlp",
               "children": [
-                "GELU",
-                "one all-reduce after the down projection"
+                "GELU"
               ]
             }
           ]
@@ -5585,8 +5578,7 @@
         }
       ],
       "highlightNotes": [
-        "introduced the `Megatron-LM framework`",
-        "made multi-billion-parameter Transformer training practical with `Tensor Parallelism (TP)`"
+        "introduced the `Megatron-LM framework`"
       ],
       "scope": "Official announcement August 13th, 2019; arXiv v1 September 17th, 2019.",
       "chronologySources": [
@@ -5900,7 +5892,7 @@
       "dateLabel": "Feb 13th 2020",
       "profile": "turing",
       "kind": "model",
-      "summary": "A 17B dense decoder trained with DeepSpeed / ZeRO.",
+      "summary": "Turing-NLG is a 17B dense language model with a GPT-2-style decoder.",
       "sources": [
         {
           "label": "ZeRO paper · Turing-NLG experiment",
@@ -5929,13 +5921,7 @@
           "text": "notes",
           "category": true,
           "children": [
-            {
-              "text": "trained with [DeepSpeed ZeRO](https://www.microsoft.com/en-us/research/blog/turing-nlg-a-17-billion-parameter-language-model-by-microsoft/). Microsoft reports reducing tensor parallelism from 16 to 4 and fitting 4x as many samples per node",
-              "children": [
-                "[ZeRO stages](https://www.deepspeed.ai/tutorials/zero/) successively shard optimizer states, gradients and parameters. Only stage 3 matches the sharding scope of FSDP FULL_SHARD. The launch post alone does not identify the stage"
-              ]
-            },
-            "Turing-NLG experiment in the ZeRO paper, not a standalone Turing-NLG report",
+            "the linked paper reports the Turing-NLG experiment as part of a broader study",
             "public training codebase: [DeepSpeed + Megatron-LM](https://www.deepspeed.ai/tutorials/megatron/)",
             "weights not released"
           ]
@@ -6101,7 +6087,7 @@
           "codebase": {
             "disclosed": true,
             "source": "https://www.deepspeed.ai/tutorials/megatron/",
-            "note": "Public DeepSpeed + Megatron-LM pre-training implementation. The ZeRO SC20 artifact appendix confirms release of the integrated experimental code; exact replication of the original training run is not required for this category."
+            "note": "The ZeRO SC20 artifact appendix confirms that the team released its experimental pre-training code. The disclosure score assesses code availability, independent of exact reproducibility."
           },
           "weights": {
             "disclosed": false,
@@ -7025,7 +7011,7 @@
           "text": "notes",
           "category": true,
           "children": [
-            "simplified [GShard’s top-2 routing](https://arxiv.org/abs/2006.16668) to `one expert per token`, reducing communication in trillion-parameter MoE models",
+            "simplified [GShard’s top-2 routing](https://arxiv.org/abs/2006.16668) to `one expert per token`",
             "public Mesh TensorFlow / T5X implementations and converted Switch-C checkpoints",
             "diagram follows the released Switch-C configuration; paper differences are stated separately, and smaller Switch variants have different expert frequencies and activations"
           ]
@@ -7148,7 +7134,7 @@
         }
       ],
       "highlightNotes": [
-        "simplified [GShard’s top-2 routing](https://arxiv.org/abs/2006.16668) to `one expert per token`, reducing communication in trillion-parameter MoE models",
+        "simplified [GShard’s top-2 routing](https://arxiv.org/abs/2006.16668) to `one expert per token`",
         "`prenorm`",
         "`rmsnorm (T5 layernorm)`"
       ],
@@ -7755,8 +7741,8 @@
       "date": "2021-04-26",
       "profile": null,
       "kind": "model",
-      "summary": "Autoregressive Chinese language modeling with a query layer and automatic parallelism.",
-      "scope": "Autoregressive Chinese language modeling with a query layer and automatic parallelism.",
+      "summary": "An autoregressive Chinese language model with a query layer.",
+      "scope": "An autoregressive Chinese language model with a query layer.",
       "sources": [
         {
           "label": "Technical report",
@@ -8161,12 +8147,7 @@
             {
               "text": "`parallel attention and MLP branches`, later also used by PaLM. [GPT-3 §2.1](https://arxiv.org/pdf/2005.14165#page=8) alternates dense and locally banded attention across layers",
               "children": [
-                {
-                  "text": "shared layernorm input",
-                  "children": [
-                    "both branches read the same normalized state, so their partial outputs can be summed before a single all-reduce"
-                  ]
-                }
+                "shared layernorm input"
               ]
             },
             {
@@ -9942,7 +9923,7 @@
               "children": [
                 "independent layernorms for attention and MLP; GPT-J shares one layernorm",
                 "x + Attention(LN1(x)) + MLP(LN2(x))",
-                "[§2.1.2](https://arxiv.org/pdf/2204.06745#page=3) says the two LayerNorms were untied by accident. Small-scale tests found little difference. The communication saving comes from parallel branches"
+                "[§2.1.2](https://arxiv.org/pdf/2204.06745#page=3) says the two LayerNorms were untied by accident. Small-scale tests found little difference"
               ]
             },
             "attention and hidden dropout: 0",
@@ -10092,7 +10073,7 @@
           "codebase": {
             "disclosed": true,
             "source": "https://github.com/EleutherAI/gpt-neox",
-            "note": "Public pre-training codebase based on Megatron and DeepSpeed."
+            "note": "EleutherAI released the GPT-NeoX pre-training code."
           },
           "weights": {
             "disclosed": true,
@@ -12535,15 +12516,8 @@
           "text": "infra",
           "category": true,
           "children": [
-            "[512 Ascend 910 NPUs](https://arxiv.org/pdf/2303.10845#page=9) for about 100 days, MindSpore 1.6 and HCCL",
-            {
-              "text": "`expert offloading` via [ECSS](https://arxiv.org/pdf/2303.10845#page=7)",
-              "children": [
-                "the host stores expert weights and runs Adam, while NPUs exchange active weights and gradients in FP16",
-                "[69,905 tokens/s](https://arxiv.org/pdf/2303.10845#page=2) across the cluster"
-              ],
-              "highlight": "green"
-            }
+            "[512 Ascend 910 NPUs](https://arxiv.org/pdf/2303.10845#page=9) for about 100 days",
+            "[69,905 tokens/s](https://arxiv.org/pdf/2303.10845#page=2) across the cluster"
           ]
         }
       ],
@@ -12670,9 +12644,7 @@
         }
       },
       "dateLabel": "Mar 20th 2023",
-      "trainingHighlightNotes": [
-        "`expert offloading` via [ECSS](https://arxiv.org/pdf/2303.10845#page=7)"
-      ],
+      "trainingHighlightNotes": [],
       "postOpenness": {
         "modelWeight": false,
         "technicalDetail": true
@@ -13095,8 +13067,7 @@
           "category": true,
           "children": [
             "almost the same architecture as Meta LLaMa 1, but added `grouped-query attention (GQA)` to ease KV-cache memory pressure during decoding",
-            "[30B comparison, Figure 24](https://arxiv.org/pdf/2307.09288#page=48). With 8-way tensor parallelism the single MQA KV head was replicated across ranks. Its aggregate cache footprint then matched GQA with eight KV heads",
-            "[ChatGLM2](https://arxiv.org/abs/2406.12793) ([code](https://github.com/THUDM/ChatGLM2-6B)) illustrates two separate savings. FlashAttention reduces attention I/O and MQA reduces KV storage. Its 32K base context and 8K dialogue training length also refer to different stages"
+            "[30B attention comparison in Figure 24](https://arxiv.org/pdf/2307.09288#page=48)"
           ]
         },
         {
@@ -17118,7 +17089,7 @@
             {
               "text": "scaled up [DeepSeekMoE](https://arxiv.org/abs/2401.06066) with `fine-grained routed experts and always-active shared experts`",
               "children": [
-                "[V2’s expert-level balancing loss](https://arxiv.org/pdf/2405.04434#page=10) follows GShard and Switch. V2 also balances load across devices and limits communication"
+                "[V2’s expert-level balancing loss](https://arxiv.org/pdf/2405.04434#page=10) follows GShard and Switch"
               ]
             },
             "`introduced and popularized a new attention method, Multi-head Latent Attention (MLA)`",
@@ -17255,19 +17226,11 @@
             {
               "text": "`load-balancing losses`",
               "children": [
-                {
-                  "text": "`reduce token dispatch/combine overhead through device-limited routing, with auxiliary losses balancing expert loads, device workloads, and communication`",
-                  "children": [
-                    "expert-level coefficient: 0.003",
-                    "device-level coefficient: 0.05",
-                    "communication-level coefficient: 0.02"
-                  ],
-                  "highlight": "green"
-                },
+                "expert-level coefficient: 0.003",
                 {
                   "text": "uses token dropping during training, but none during evaluation",
                   "children": [
-                    "[device-level token dropping](https://arxiv.org/pdf/2405.04434#page=11) discards the lowest-affinity assignments on each overloaded device first. Tokens in about 10% of training sequences are exempt"
+                    "[token dropping](https://arxiv.org/pdf/2405.04434#page=11) discards the lowest-affinity assignments first when capacity runs out. Tokens in about 10% of training sequences are exempt"
                   ]
                 }
               ],
@@ -17415,8 +17378,7 @@
       "trainingHighlightNotes": [
         "`scaling laws for hyperparameters`",
         "`batch size warmup`",
-        "`load-balancing losses`",
-        "`reduce token dispatch/combine overhead through device-limited routing, with auxiliary losses balancing expert loads, device workloads, and communication`"
+        "`load-balancing losses`"
       ],
       "moduleDimensions": [
         {
@@ -18147,7 +18109,7 @@
               "children": [
                 "[official config](https://huggingface.co/xai-org/grok-2/blob/main/config.json): architectures = Grok1ForCausalLM; model_type = git",
                 "[SGLang implementation linked by the model card](https://github.com/sgl-project/sglang/blob/97a38ee85ba62e268bde6388f1bf8edfe2ca9d76/python/sglang/srt/models/grok.py)",
-                "[attention temperature kernel](https://github.com/sgl-project/sglang/blob/97a38ee85ba62e268bde6388f1bf8edfe2ca9d76/python/sglang/srt/layers/attention/triton_ops/extend_attention.py)",
+                "[attention temperature calculation](https://github.com/sgl-project/sglang/blob/97a38ee85ba62e268bde6388f1bf8edfe2ca9d76/python/sglang/srt/layers/attention/triton_ops/extend_attention.py)",
                 "torch_dtype: bfloat16 in the checkpoint config; pre-training precision not disclosed",
                 "released post-trained checkpoint; these settings do not establish the full pre-training recipe"
               ]
@@ -19767,8 +19729,7 @@
             {
               "text": "`Exponential Moving Average (EMA) is used for checkpoint averaging`",
               "children": [
-                "to get an early estimate of performance after LR decay while still training at a constant LR after warmup",
-                "EMA runs on the CPU"
+                "to get an early estimate of performance after LR decay while still training at a constant LR after warmup"
               ],
               "highlight": "green"
             },
@@ -19827,9 +19788,6 @@
             },
             {
               "text": "pre-trained on `2048 NVIDIA H800 GPUs`",
-              "children": [
-                "the DeepSeek series faces communication bottlenecks from the H800's low bandwidth"
-              ],
               "highlight": "green"
             },
             {
@@ -20347,7 +20305,7 @@
           "codebase": {
             "disclosed": false,
             "source": "https://arxiv.org/abs/2501.08313",
-            "note": "Model inference code and operator kernels are public; the complete original pre-training codebase is not verified."
+            "note": "The authors released inference code. The complete original pre-training codebase remains unverified."
           },
           "weights": {
             "disclosed": true,
@@ -21014,7 +20972,7 @@
           "text": "infra",
           "category": true,
           "children": [
-            "JAX on NVIDIA H100 GPUs. The parallel layer lets FFN computation overlap with communication for attention",
+            "NVIDIA H100 GPUs",
             {
               "text": "`FP8 training with an initial BF16 phase`",
               "children": [
@@ -21062,7 +21020,7 @@
           },
           "infra": {
             "disclosed": true,
-            "note": "H100 cluster, JAX, parallelism and mixed-precision training in §2.4.",
+            "note": "Section 2.4 describes the H100 cluster and mixed-precision training.",
             "source": "https://arxiv.org/abs/2504.00698"
           },
           "codebase": {
@@ -21260,7 +21218,7 @@
                 "[Fig. 6](https://arxiv.org/pdf/2504.03624#page=10) compares a separate 15T pair of 8B Transformers. FP8 often wins on code and math despite the loss gap. The jump at 9T coincides with a change in the data blend. These are precision experiments on Transformers, so they do not measure a benefit from Mamba-2"
               ]
             },
-            "[Megatron-LM + Transformer Engine](https://arxiv.org/pdf/2504.03624#page=11) for H-56B on 6,144 H100s. NVRx saves checkpoints asynchronously so training can continue during the write",
+            "[Megatron-LM + Transformer Engine](https://arxiv.org/pdf/2504.03624#page=11) for H-56B on 6,144 H100s",
             {
               "text": "[Fig. 7](https://arxiv.org/pdf/2504.03624#page=14) measures output tokens/s/GPU on H100 with a 65,536-token prompt, 1,024 generated tokens and the largest batch that fits. H-8B reaches 1.8× Qwen2.5-7B and 3× Llama 3.1-8B",
               "children": [
@@ -21693,7 +21651,7 @@
           },
           "infra": {
             "disclosed": true,
-            "note": "§4 specifies the Ascend system and parallelism.",
+            "note": "Section 4 identifies the Ascend training hardware.",
             "source": "https://arxiv.org/pdf/2504.07866#page=7"
           },
           "codebase": {
@@ -21936,9 +21894,8 @@
           "text": "infra",
           "category": true,
           "children": [
-            "[8,192 Ascend NPUs](https://arxiv.org/pdf/2504.07866#page=7), eight per node with HCCS within nodes and 200 Gbps RoCE across nodes",
-            "six virtual stages per pipeline rank reduced pipeline bubbles from 30.45% to 6.8%",
-            "MFU rose from about 43% to over 52% with overlap, kernel fusion and other optimizations"
+            "[8,192 Ascend NPUs](https://arxiv.org/pdf/2504.07866#page=7)",
+            "MFU rose from about 43% to over 52%"
           ]
         }
       ],
@@ -22160,7 +22117,7 @@
       "profile": "pangu718",
       "kind": "model",
       "summary": "MLA with depth-scaled sandwich norms and a global top-8 router. Compare the hard allocation in Pangu Pro MoGE.",
-      "scope": "The 718B training report describes EP-group balancing. The V1.1 forward pass selects the eight largest scores in a single pool of 256. The 2025 training and release dates are separate.",
+      "scope": "The 2025 training report and V1.1 release have separate dates. The report describes a load-balancing loss during training.",
       "sources": [
         {
           "label": "Technical report",
@@ -22201,7 +22158,7 @@
           "category": true,
           "children": [
             "`scaled Pangu Ultra to 718B with dropless MoE routing`",
-            "balanced expert loads across an expert-parallel group while keeping global top-8 selection"
+            "balanced expert loads while keeping global top-8 routing"
           ]
         },
         {
@@ -22232,7 +22189,7 @@
                     {
                       "text": "[MoEGate.forward](https://huggingface.co/openpangu/openPangu-Ultra-MoE-718B-V1.1/blob/main/modeling_openpangu_moe.py#L188) computes sigmoid scores in FP32, then selects the global top 8",
                       "children": [
-                        "the [Ascend kernel](https://huggingface.co/openpangu/openPangu-Ultra-MoE-718B-V1.1/blob/main/inference/vllm_ascend/models/open_pangu.py#L334) uses one group, so all experts compete for the same slots",
+                        "the [routing implementation](https://huggingface.co/openpangu/openPangu-Ultra-MoE-718B-V1.1/blob/main/inference/vllm_ascend/models/open_pangu.py#L334) uses one group, so all experts compete for the same slots",
                         "routed scale 2.5 applies only to the selected scores",
                         "[V1.0](https://huggingface.co/openpangu/openPangu-Ultra-MoE-718B-model/blob/main/configuration_openpangu_moe.py) defaults to top-k renormalization, the V1.1 config omits this flag"
                       ]
@@ -22268,9 +22225,9 @@
           "children": [
             "TinyInit and [DSSN](https://arxiv.org/pdf/2504.07866#page=3), exact initialization constants for 718B undisclosed",
             {
-              "text": "`EP-group load balancing loss`",
+              "text": "`expert load-balancing loss`",
               "children": [
-                "[pool assignment counts](https://arxiv.org/pdf/2505.04519#page=9) across the EP group for the [auxiliary loss](https://arxiv.org/pdf/2505.04519#page=8)",
+                "[pool assignment counts](https://arxiv.org/pdf/2505.04519#page=9) across sequences for the [auxiliary loss](https://arxiv.org/pdf/2505.04519#page=8)",
                 "individual sequences can still favor different experts"
               ],
               "highlight": "green"
@@ -22288,14 +22245,7 @@
           "text": "infra",
           "category": true,
           "children": [
-            {
-              "text": "[MindSpeed + Megatron on 6K Ascend NPUs](https://arxiv.org/pdf/2505.04519#page=10)",
-              "children": [
-                "TP8, PP16, VPP2, EP4",
-                "[MTP runs on the penultimate virtual chunk](https://arxiv.org/pdf/2505.04519#page=11), followed by the output projection and loss",
-                "[dynamic placement](https://arxiv.org/pdf/2505.04519#page=15) moves experts and optimizer state between devices without changing the selected IDs"
-              ]
-            },
+            "[6K Ascend NPUs](https://arxiv.org/pdf/2505.04519#page=10)",
             "[1.46M tokens/s at 30.0% MFU](https://arxiv.org/pdf/2505.04519#page=2) on 6K NPUs"
           ]
         }
@@ -22313,7 +22263,7 @@
         "items": {
           "architecture": {
             "disclosed": true,
-            "note": "V1.1 decoder and released router. The EP-group auxiliary loss is a training objective. The reference forward pass scores all 256 experts together.",
+            "note": "The released V1.1 decoder scores all 256 routed experts together and selects eight per token.",
             "source": "https://arxiv.org/pdf/2505.04519#page=5"
           },
           "pretraining": {
@@ -22322,12 +22272,12 @@
           },
           "optimization": {
             "disclosed": true,
-            "note": "EP-group auxiliary loss and dropless routing. The V1.1 card describes TinyInit and DSSN.",
+            "note": "The training report describes an auxiliary load-balancing loss and dropless routing. The V1.1 card describes TinyInit and DSSN.",
             "source": "https://arxiv.org/pdf/2505.04519#page=9"
           },
           "infra": {
             "disclosed": true,
-            "note": "6K Ascend NPUs. MindSpeed and Megatron with TP8, EP4, PP16 and VPP2.",
+            "note": "The training report lists 6K Ascend NPUs.",
             "source": "https://arxiv.org/pdf/2505.04519#page=10"
           },
           "codebase": {
@@ -22473,7 +22423,7 @@
         }
       ],
       "trainingHighlightNotes": [
-        "`EP-group load balancing loss`",
+        "`expert load-balancing loss`",
         "`dropless routing` keeps the assignments lost to capacity limits in the [drop-and-pad baseline](https://arxiv.org/pdf/2505.04519#page=10) (about 8% at capacity factor 1.5)"
       ],
       "postOpenness": {
@@ -22580,7 +22530,7 @@
       "date": "2025-05-27",
       "profile": "pangupro",
       "kind": "model",
-      "summary": "Group-local winners fix routed work per device while experts within a group compete.",
+      "summary": "Each of eight expert groups supplies one winner for every token.",
       "scope": "The 48-layer decoder uses 8 groups × 1 winner per group and four shared experts. Open MoGE to compare the same scores under two routing rules.",
       "sources": [
         {
@@ -22635,7 +22585,7 @@
                         "the model uses [8 groups with one winner each](https://arxiv.org/pdf/2505.21411#page=4), while [Fig. 2](https://arxiv.org/pdf/2505.21411#page=3) illustrates 4 groups with two winners each",
                         "multiply each selected output by its original probability without renormalizing",
                         "the mirrored code also applies a learned per-expert scale after selection",
-                        "[DeepSeek-V2](https://arxiv.org/pdf/2405.04434#page=10) limits each token to three device groups, then takes the best six experts across them. MoGE guarantees one winner in every group."
+                        "[DeepSeek-V2](https://arxiv.org/pdf/2405.04434#page=10) limits each token to three expert groups, then takes the best six experts across them. MoGE guarantees one winner in every group."
                       ]
                     },
                     "the [mirrored config](https://huggingface.co/IntervitensInc/pangu-pro-moe-model/blob/main/config.json) combines the four shared experts into one wide SwiGLU"
@@ -22703,13 +22653,7 @@
                 "per accelerator, 256 TFLOP/s FP16 and 512 TOPS INT8, maximum 310 W with a 350 W design rating"
               ]
             },
-            {
-              "text": "[training layout](https://arxiv.org/pdf/2505.21411#page=9) uses TP8, EP2, CP1, PP5 and VPP5",
-              "children": [
-                "two no-op slots distribute 48 layers over 25 pipeline chunks",
-                "combined with overlap and fused operators, MFU improved by 35% relative to baseline"
-              ]
-            }
+            "[35% relative gain in MFU](https://arxiv.org/pdf/2505.21411#page=9) over the baseline"
           ]
         }
       ],
@@ -23838,8 +23782,6 @@
                 "GPU count, elapsed days, H100 variant and MFU not disclosed"
               ]
             },
-            "PyTorch with expert-optimized Triton kernels",
-            "Flash Attention used during training",
             {
               "text": "pre-training precision not disclosed",
               "children": [
@@ -23898,7 +23840,7 @@
           },
           "infra": {
             "disclosed": true,
-            "note": "Model card section 2.4: H100, 2.1M GPU-hours for 120B, PyTorch, expert-optimized Triton kernels and Flash Attention. GPU count, elapsed days, H100 variant, MFU and pre-training precision are not disclosed.",
+            "note": "Section 2.4 of the model card reports 2.1M H100 GPU-hours for the 120B model. GPU count, elapsed days, H100 variant, MFU and pre-training precision are not disclosed.",
             "source": "https://arxiv.org/html/2508.10925v1#S2.SS4"
           },
           "codebase": {
@@ -24534,7 +24476,7 @@
                 "12 gated global attention layers: 4.76e22 at 4K; 1.74e23 at 32K",
                 "48 MoE layers: 1.54e23; top-10 routed + 1 shared, including router and shared gate",
                 "forward + backward; embedding / lmhead and auxiliary MTP excluded",
-                "production DeltaNet kernel and actual sequence-length schedule remain unverified"
+                "the actual sequence-length schedule remains unverified"
               ]
             }
           ]
@@ -24906,7 +24848,7 @@
           "codebase": {
             "disclosed": false,
             "source": "https://arxiv.org/abs/2605.26494",
-            "note": "Model inference code and operator kernels are public; the complete original pre-training codebase is not verified."
+            "note": "The authors released inference code. The complete original pre-training codebase remains unverified."
           },
           "weights": {
             "disclosed": true,
@@ -25930,12 +25872,12 @@
           },
           "infra": {
             "disclosed": true,
-            "note": "2,048 B300 GPUs, 33-day main run and HSDP/EP setup disclosed.",
+            "note": "The main run used 2,048 B300 GPUs for 33 days.",
             "source": "https://www.arcee.ai/blog/trinity-large"
           },
           "codebase": {
             "disclosed": false,
-            "note": "Modified TorchTitan training stack is described; the full model-specific pre-training implementation is not verified as public.",
+            "note": "The authors describe their training software. Public access to the full model-specific pre-training implementation remains unverified.",
             "source": "https://arxiv.org/abs/2602.17004"
           },
           "weights": {
@@ -26188,9 +26130,9 @@
           "category": true,
           "children": [
             "2,048 NVIDIA B300 GPUs; 33 days for main pre-training, excluding context extension and post-training",
-            "modified TorchTitan and distributed Muon from Dion, on Prime Intellect infrastructure",
+            "modified TorchTitan with the Muon optimizer from Dion",
             "DatologyAI data curation; complete public corpus / preprocessing / mixture recipe not verified",
-            "linear layers and grouped GEMMs switched from MXFP8 to BF16 during stabilization. The released checkpoint is BF16. MFU is undisclosed."
+            "linear layers and expert matrix multiplications switched from MXFP8 to BF16 during stabilization. The released checkpoint is BF16. MFU is undisclosed."
           ]
         }
       ],
@@ -29466,8 +29408,7 @@
           "text": "infra",
           "category": true,
           "children": [
-            "production M3 training GPU type/count, duration, MFU and precision recipe not disclosed",
-            "H800 speed measurements in the MSA paper are kernel / inference benchmarks, not M3 training-cluster disclosure"
+            "production M3 training GPU type/count, duration, MFU and precision recipe not disclosed"
           ]
         }
       ],
@@ -29536,7 +29477,7 @@
           "codebase": {
             "disclosed": false,
             "source": "https://arxiv.org/abs/2606.13392",
-            "note": "Model inference code and operator kernels are public; the complete original pre-training codebase is not verified."
+            "note": "The authors released inference code. The complete original pre-training codebase remains unverified."
           },
           "weights": {
             "disclosed": true,
@@ -31047,7 +30988,7 @@
             {
               "text": "`Block Attention Residuals are adopted`",
               "children": [
-                "`Attention Residuals apply attention over depth, not tokens`",
+                "`Attention Residuals use depth-wise softmax attention to mix earlier representations at the same token position`",
                 "Block AttnRes with 12-layer blocks; 8 blocks including the partial final block",
                 "token embedding retained as an additional source",
                 "learned pseudo-query; RMS-normalized keys; softmax weighting across depth",
@@ -31254,7 +31195,7 @@
       "highlightNotes": [
         "`first 3T-class open-weight model (authors' claim)`",
         "`Block Attention Residuals are adopted`",
-        "`Attention Residuals apply attention over depth, not tokens`",
+        "`Attention Residuals use depth-wise softmax attention to mix earlier representations at the same token position`",
         "`mixed KDA and MLA composition. 3 KDA : 1 gated MLA, repeated 23 times; one extra MLA at the end`",
         "`Kimi Delta Attention (KDA) is adopted`",
         "`No Position Encoding (NoPE) in the text backbone`",
@@ -31663,7 +31604,7 @@
                   "children": [
                     "the indexer selects only real tokens. The 128 slots sit outside the top-k or window budget",
                     "[one softmax distribution per query and head](https://huggingface.co/openpangu/openPangu-2.0-Pro/resolve/main/openPangu-2.0%20Tech%20Report.pdf#page=11) covers up to 2,048 + 128 = 2,176 scores in DSA or 512 + 128 = 640 in SWA",
-                    "each group weights its own values with its share of the probability mass. The kernel can compute the groups separately and rescale their outputs to match this joint softmax"
+                    "each group weights its own values with its share of the probability mass"
                   ]
                 }
               ]
@@ -31737,7 +31678,7 @@
               "text": "`adaptive expert bias`",
               "children": [
                 "[scale the load error by its rms](https://huggingface.co/openpangu/openPangu-2.0-Pro/resolve/main/openPangu-2.0%20Tech%20Report.pdf#page=5), $$\\Delta b_i=-\\gamma(F_i-Q_i)/\\mathrm{RMS}(F-Q)$$",
-                "general training only, bias update rate 1e-3, EP-group loss weight 2e-4 and router z-loss weight 1e-6"
+                "general training only, bias update rate 1e-3, load-balancing loss weight 2e-4 and router z-loss weight 1e-6"
               ],
               "highlight": "green"
             },
@@ -31759,9 +31700,7 @@
           "text": "infra",
           "category": true,
           "children": [
-            "[CloudMatrix 384 and AscendC](https://huggingface.co/openpangu/openPangu-2.0-Pro/resolve/main/openPangu-2.0%20Tech%20Report.pdf#page=9)",
-            "[full attention uses hybrid CP](https://huggingface.co/openpangu/openPangu-2.0-Pro/resolve/main/openPangu-2.0%20Tech%20Report.pdf#page=10) with Ulysses + KV CP",
-            "sparse training switches to KV CP"
+            "[CloudMatrix 384](https://huggingface.co/openpangu/openPangu-2.0-Pro/resolve/main/openPangu-2.0%20Tech%20Report.pdf#page=9)"
           ]
         }
       ],
@@ -35149,7 +35088,7 @@
               "highlight": "green"
             },
             "peak LR, warmup length, epsilon and weight decay: not disclosed for backbone pre-training",
-            "load-balancing loss computed over each expert-parallel group"
+            "an auxiliary loss balances expert loads"
           ]
         }
       ],
@@ -36287,7 +36226,7 @@
               "text": "`Block Attention Residuals are adopted`",
               "children": [
                 "8 blocks of 6 layers",
-                "learned depth queries mix earlier block states and the current partial sum",
+                "learned queries use depth-wise softmax attention to mix earlier block states and the current partial sum",
                 "gain-free rmsnorm on the states used as both depth-attention keys and values",
                 {
                   "text": "unlike [Kimi's original Block Attention Residuals](https://arxiv.org/abs/2603.15031), `global attention uses separate depth queries and input norms for Q, K and V`",
@@ -36665,8 +36604,7 @@
                 },
                 "final 8 of 48 layers kept in MXFP8",
                 "per-expert outer weight scales; per-token activation scales",
-                "Four Over Six activation quantization; not used for weights",
-                "32-dimensional random Hadamard transform + S2F6 quantization for MoE combine communication"
+                "Four Over Six activation quantization; not used for weights"
               ],
               "highlight": "green"
             },
@@ -37206,7 +37144,7 @@
                         "the author found latent normalization crucial: compression also changed activation scale, making normalization and initialization part of the design"
                       ]
                     },
-                    "compression halves expert all-to-all traffic; 8 / 384 also keeps the routed expert matrices square in this configuration",
+                    "the compression ratio and expert width give each routed expert square projection matrices",
                     {
                       "text": "router and shared experts read the full-width input; shared outputs join the expanded routed output",
                       "children": [
@@ -37296,7 +37234,7 @@
                     {
                       "text": "[d1024 pilot, Figure 4](https://openathena.ai/blog/marin-535b-architecture/). At step 24,682 the lmhead norm fell from 150.7 to 21.4 and loss rose from 2.07 to 9.14 in one update. The preceding gradient looked normal and the global parameter norm changed by only 0.24%",
                       "children": [
-                        "a sharded norm calculation caused the failure. Per-matrix norm checks caught what a global check missed. This example comes from a smaller run"
+                        "per-matrix norm checks caught what a global check missed. This example comes from a smaller run"
                       ]
                     }
                   ]
@@ -37346,7 +37284,7 @@
           "category": true,
           "children": [
             "NVIDIA GB200; 768-GPU allocation, with 704 active GPUs in the documented launch configuration",
-            "BF16 parameters and computation; FP32 master weights; master weights and optimizer state offloaded to host memory",
+            "BF16 parameters and computation; FP32 master weights",
             "reported MFU improved from approximately 20% to 30% during training",
             "JAX-based Marin / Levanter training stack"
           ]
@@ -38235,7 +38173,7 @@
               "text": "Block Attention Residuals",
               "children": [
                 "`stored layer groups of 6`",
-                "gain-free rmsnorm on depth keys and values; learned depth queries",
+                "depth-wise softmax attention with learned queries and gain-free rmsnorm on depth keys and values",
                 {
                   "text": "SWA: one depth read; global attention: separate Q/K/V depth reads",
                   "children": [
@@ -38745,7 +38683,7 @@
             "Z.ai tested looping at 1B, 4B, 30B and 750B to check that the gains held as the models grew.",
             "In the [30B comparison](https://z-ai-bj.oss-cn-beijing.aliyuncs.com/prompts-rich-media-resources/5.4-blog/img_v3_0217n_2d1a655c-5bce-4b3f-9115-2ad7c397ce5g.png), looping used `about 10% more training compute at the same parameter count`, with the largest gains in math, science and long-context reasoning.",
             "The 30B model generated `10–14% fewer tokens on average` on most benchmarks, including GPQA-Diamond and MMLU-Pro, mainly through shorter reasoning traces.",
-            "With KV and index reuse plus fused kernels, Z.ai reports up to 200 tokens/s off-peak and 70–80 tokens/s at peak load for GLM-5.4."
+            "Z.ai reports up to 200 tokens/s off-peak and 70–80 tokens/s at peak load for GLM-5.4."
           ]
         },
         {
@@ -39258,7 +39196,6 @@
                   "text": "`shared-KV MQA: 128 Q heads / 1 KV head`",
                   "children": [
                     "one cached vector supplies the full key and its non-rotary subspace supplies the value",
-                    "more query heads reuse each fetched KV block; larger heads amortize softmax overhead, enabling finer block selection",
                     "`rotary-free values avoid the inverse output rotation and its low-precision rounding error`"
                   ]
                 },
@@ -39303,8 +39240,7 @@
                         "detach the earlier state, then apply layer n's own attention prenorm and indexer; parameters are not shared across layers"
                       ]
                     },
-                    "main branch reads the current layer input; first two layers index their own input",
-                    "overlap selection and KV prefetch with intervening computation"
+                    "main branch reads the current layer input; first two layers index their own input"
                   ]
                 },
                 "YaRN for context extension; no YaRN attention-temperature scaling because the selected-token budget stays fixed"
@@ -39995,7 +39931,7 @@
       "fromId": "gpt2",
       "toId": "megatron",
       "kind": "design",
-      "note": "Megatron-LM applies model parallelism to a GPT-2-based architecture.",
+      "note": "Megatron-LM retains GPT-2’s pre-LayerNorm decoder and scales it to 72 layers in the 8.3B model.",
       "source": "https://arxiv.org/abs/1909.08053",
       "lineage": "design"
     },
@@ -40106,7 +40042,7 @@
       "fromId": "gshard",
       "toId": "switch",
       "kind": "design",
-      "note": "Switch simplified GShard’s top-2 routing to one expert per token to reduce communication. Noam Shazeer co-authored both papers and the 2017 Google study of sparsely gated MoE layers in LSTMs.",
+      "note": "Switch simplified GShard’s top-2 routing to one expert per token. Noam Shazeer co-authored both papers and the 2017 Google study of sparsely gated MoE layers in LSTMs.",
       "source": "https://arxiv.org/abs/2101.03961",
       "also": [
         "https://arxiv.org/abs/2006.16668",
@@ -40408,7 +40344,7 @@
       "fromId": "megatron",
       "toId": "turing",
       "kind": "design",
-      "note": "Turing-NLG uses Megatron with DeepSpeed / ZeRO; this does not imply checkpoint reuse.",
+      "note": "Turing-NLG builds on the Megatron implementation. The source does not establish checkpoint reuse.",
       "source": "https://www.microsoft.com/en-us/research/blog/turing-nlg-a-17-billion-parameter-language-model-by-microsoft/",
       "lineage": "design"
     },
@@ -40416,7 +40352,7 @@
       "fromId": "megatron",
       "toId": "mtnlg",
       "kind": "design",
-      "note": "MT-NLG combines NVIDIA Megatron and Microsoft DeepSpeed training advances.",
+      "note": "NVIDIA and Microsoft built on Megatron-LM to train the 105-layer, 530B MT-NLG decoder.",
       "source": "https://developer.nvidia.com/blog/using-deepspeed-and-megatron-to-train-megatron-turing-nlg-530b-the-worlds-largest-and-most-powerful-generative-language-model/"
     },
     {
@@ -40791,7 +40727,7 @@
       "fromId": "megatron",
       "toId": "glm1",
       "kind": "design",
-      "note": "GLM uses Megatron-style prenorm (§2.2); its implementation builds on Megatron-LM and DeepSpeed (Appendix A.3).",
+      "note": "GLM adopts Megatron-style prenorm (§2.2) and builds on the Megatron-LM codebase (Appendix A.3).",
       "source": "https://arxiv.org/html/2103.10360v2#A1.SS3",
       "lineage": "design"
     },
@@ -40996,7 +40932,7 @@
       "fromId": "transformer",
       "toId": "phi1",
       "kind": "foundation",
-      "note": "Phi-1 uses a decoder-only Transformer with FlashAttention. Its synthetic exercises came from GPT-3.5, a separate data contribution.",
+      "note": "Phi-1 uses a decoder-only Transformer. GPT-3.5 supplied synthetic exercises for its training data.",
       "source": "https://arxiv.org/abs/2306.11644",
       "onFocus": true
     },
@@ -41063,7 +40999,7 @@
       "fromId": "gshard",
       "toId": "gemini15",
       "kind": "design",
-      "note": "The Gemini 1.5 report cites GShard and its sharded expert layers in the MoE work behind Pro. It leaves the exact routing rule open. See §2.",
+      "note": "Section 2 of the Gemini 1.5 report cites GShard among the MoE designs behind Pro. The report leaves the exact routing rule open.",
       "source": "https://arxiv.org/abs/2403.05530",
       "also": [
         "https://arxiv.org/abs/2006.16668",
@@ -41071,7 +41007,7 @@
         "https://arxiv.org/abs/1701.06538"
       ],
       "onFocus": true,
-      "moeTopic": "Sharded experts"
+      "moeTopic": "Sparse experts"
     },
     {
       "fromId": "glam",
@@ -41474,7 +41410,7 @@
       "fromId": "nemotron3super",
       "toId": "mai1",
       "kind": "design",
-      "note": "MAI cites NVIDIA’s LatentMoE. Super selects experts at full width. Both models compress token representations before all-to-all dispatch.",
+      "note": "MAI cites NVIDIA’s LatentMoE. Super selects experts at full width. Both models compress token representations before the routed experts process them.",
       "source": "https://microsoft.ai/pdf/mai-thinking-1.pdf",
       "also": [
         "https://arxiv.org/abs/2604.12374",
@@ -41873,7 +41809,7 @@
       "fromId": "pangu718",
       "toId": "pangupro",
       "kind": "design",
-      "note": "Pro adapts Ultra’s hierarchical EP communication and pipeline overlap. Its eight group quotas change the routing rule.",
+      "note": "Pangu Pro builds on the Ultra training work and changes the routing rule. Ultra selects eight experts from one pool. Pro picks one winner from each of eight groups.",
       "source": "https://arxiv.org/pdf/2505.21411#page=9",
       "also": [
         "https://arxiv.org/pdf/2505.04519#page=11",
@@ -42209,7 +42145,7 @@
       "fromId": "megatron",
       "toId": "gptneox",
       "kind": "design",
-      "note": "EleutherAI built GPT-NeoX on Megatron-LM and DeepSpeed. Its 20B model computes attention and the MLP in parallel to cut the number of all-reduces.",
+      "note": "EleutherAI built GPT-NeoX on Megatron-LM. Its 20B model computes attention and the MLP in parallel with separate LayerNorms.",
       "source": "https://github.com/EleutherAI/gpt-neox",
       "also": [
         "https://arxiv.org/pdf/2204.06745#page=3"
@@ -42220,7 +42156,7 @@
       "fromId": "megatron",
       "toId": "opt",
       "kind": "design",
-      "note": "OPT follows the Megatron-LM codebase for weight initialization and combines Megatron tensor parallelism with fully sharded data parallelism.",
+      "note": "OPT follows the Megatron-LM codebase for weight initialization.",
       "source": "https://arxiv.org/pdf/2205.01068#page=2",
       "also": [
         "https://arxiv.org/pdf/2205.01068#page=3"
@@ -42231,7 +42167,7 @@
       "fromId": "megatron",
       "toId": "glm130b",
       "kind": "design",
-      "note": "GLM-130B cites Megatron-LM for tensor parallelism and combines it with data and pipeline parallelism to train on 40 GB A100s.",
+      "note": "The GLM-130B report cites Megatron-LM in its account of training on 40 GB A100 GPUs.",
       "source": "https://arxiv.org/pdf/2210.02414#page=4",
       "also": [
         "https://arxiv.org/abs/1909.08053"
@@ -42595,7 +42531,7 @@
       "fromId": "dsv2",
       "toId": "pangupro",
       "kind": "research",
-      "note": "Pangu Pro MoE compares expert loads with DeepSeek-V2 in Figure 10. V2 limits the number of devices reached per token. MoGE gives each expert group an equal quota.",
+      "note": "Pangu Pro MoE compares expert loads with DeepSeek-V2 in Figure 10. V2 selects a subset of groups before choosing experts. MoGE gives each group an equal quota.",
       "source": "https://arxiv.org/pdf/2505.21411#page=21",
       "also": [
         "https://arxiv.org/pdf/2405.04434#page=9"
@@ -42919,7 +42855,7 @@
       "fromId": "dsv3",
       "toId": "pangu718",
       "kind": "parallel",
-      "note": "Both pair MLA with eight routed experts out of 256. Pangu uses depth-scaled sandwich normalization and balances loads across its expert-parallel group.",
+      "note": "Both pair MLA with eight routed experts out of 256. Pangu uses depth-scaled sandwich normalization and an auxiliary load-balancing loss.",
       "source": "https://arxiv.org/abs/2505.04519",
       "also": [
         "https://arxiv.org/abs/2412.19437"
@@ -43112,7 +43048,7 @@
       "fromId": "megatron",
       "toId": "gpt3",
       "kind": "parallel",
-      "note": "Both scale a GPT-2-style decoder across GPUs. Megatron splits the attention and FFN projections, while the GPT-3 paper describes partitioning within and across layers.",
+      "note": "Both scale a GPT-2-style decoder. GPT-3 alternates global and locally banded sparse attention across layers.",
       "source": "https://arxiv.org/abs/2005.14165",
       "also": [
         "https://arxiv.org/abs/1909.08053"
@@ -43395,7 +43331,7 @@
       ]
     },
     "megatron": {
-      "note": "Checked pre-norm residuals in Fig. 2 and MLP/attention in Fig. 3. Tensor-parallel communication and dropout are omitted.",
+      "note": "Checked the pre-norm residual paths in Fig. 2 and the MLP and attention branches in Fig. 3. The diagram omits dropout.",
       "refs": [
         {
           "basis": "figure",
@@ -43670,7 +43606,7 @@
         },
         {
           "basis": "text",
-          "label": "DeepSeek-V2 §2.2.2–2.2.4 / §3.1.2 · device-limited routing and training losses",
+          "label": "DeepSeek-V2 §2.2.2–2.2.4 / §3.1.2 · group selection and training losses",
           "url": "https://arxiv.org/html/2405.04434v5#S2.SS2.SSS2"
         },
         {
@@ -43714,7 +43650,7 @@
         "figureUrl": "https://arxiv.org/pdf/2405.04434v5#page=5",
         "config": "https://huggingface.co/deepseek-ai/DeepSeek-V2/blob/44f7caf9e95112ea265b13f837bd43d520253548/config.json",
         "code": "https://huggingface.co/deepseek-ai/DeepSeek-V2/blob/94cf30b275b8d3211807dcbf549a1a6cc1acd0f6/modeling_deepseek.py",
-        "scope": "Full 236B DeepSeek-V2, not V2-Lite or V3. The released config auxiliary coefficient (0.001) and initializer_range (0.02) are not substituted for paper-reported pre-training values. Device/communication losses and token dropping are described in the report but not fully implemented by the released reference forward."
+        "scope": "Full 236B DeepSeek-V2, not V2-Lite or V3. The released config auxiliary coefficient (0.001) and initializer_range (0.02) are not substituted for paper-reported pre-training values. The released reference forward omits some of the reported balancing losses and token-dropping rules."
       },
       "weightCombinationReview": {
         "date": "2026-12-05",
@@ -44424,7 +44360,7 @@
       }
     },
     "gptj": {
-      "note": "Reconstructed from the author technical post and the public implementation rather than an invented paper figure. TransformerLayerShard uses a single LayerNorm before parallel attention and GELU branches. RoPE rotates 64 of 256 dimensions per Q/K head. November 23: grouped into one expandable Parallel layer. The official implementation uses separate Q/K/V, up and down projections; attention output and GELU MLP output are summed. November 27: the expanded diagram uses an algebraically equivalent fused input/output view; this does not claim that the released code runs a single fused GEMM.",
+      "note": "Reconstructed from the author technical post and the public implementation rather than an invented paper figure. TransformerLayerShard uses a single LayerNorm before parallel attention and GELU branches. RoPE rotates 64 of 256 dimensions per Q/K head. November 23: grouped into one expandable Parallel layer. The official implementation uses separate Q/K/V, up and down projections; attention output and GELU MLP output are summed. November 27: the expanded diagram groups the projections into algebraically equivalent input and output matrices.",
       "refs": [
         {
           "basis": "text",
@@ -44445,7 +44381,7 @@
       "fusedProjectionReview": {
         "date": "2026-11-27",
         "view": "One pale-red packed QKV + FFN up/gate operator, and one pale-red packed O + FFN down operator. The FFN gate slice exists only for PaLM SwiGLU; GPT-J and NeoX use GELU.",
-        "basis": "Algebraically equivalent packed view of official forward code, not a claim that the released implementation uses a single fused GEMM."
+        "basis": "The packed projections show an algebraically equivalent form of the official forward pass."
       }
     },
     "gpt1": {
@@ -45558,7 +45494,7 @@
       "fusedProjectionReview": {
         "date": "2026-11-27",
         "view": "One pale-red packed QKV + FFN up/gate operator, and one pale-red packed O + FFN down operator. The FFN gate slice exists only for PaLM SwiGLU; GPT-J and NeoX use GELU.",
-        "basis": "Algebraically equivalent packed view of official forward code, not a claim that the released implementation uses a single fused GEMM.",
+        "basis": "The packed projections show an algebraically equivalent form of the official forward pass.",
         "input": "Independent LayerNorm inputs are concatenated for a block-diagonal logical operator; the two normalized tensors are not equated."
       }
     },
@@ -45698,7 +45634,7 @@
         },
         {
           "basis": "code",
-          "label": "Fused kernel: branch RMSNorm, residual addition, then next prenorm",
+          "label": "Branch RMSNorm, residual addition and next prenorm",
           "url": "https://github.com/sgl-project/sglang/blob/97a38ee85ba62e268bde6388f1bf8edfe2ca9d76/python/sglang/srt/layers/elementwise.py#L138-L180"
         }
       ],
@@ -45710,7 +45646,7 @@
       "ffnResidualReview": {
         "checkedAt": "2026-12-06",
         "basis": "code; no architecture figure released",
-        "note": "Expanded final FFN operations into separate add, fixed 1/sqrt(2), output RMSNorm and residual-add blocks. The unnormalized residual r bypasses input RMSNorm and both expert paths. The linked grok.py and fused_dual_residual_rmsnorm_kernel establish this order; the physical kernel may defer/fuse operations across block boundaries."
+        "note": "Expanded final FFN operations into separate add, fixed 1/sqrt(2), output RMSNorm and residual-add blocks. The unnormalized residual r bypasses input RMSNorm and both expert paths. The linked grok.py and fused_dual_residual_rmsnorm_kernel establish this order."
       }
     },
     "glm5": {
@@ -46480,7 +46416,7 @@
           "basis": "figure",
           "figure": "4",
           "page": 10,
-          "label": "Fig. 4 · PDF p.10 · Inference parallelism",
+          "label": "Fig. 4 · PDF p.10 · Inference",
           "url": "https://arxiv.org/pdf/2505.21411#page=10"
         },
         {
@@ -46759,7 +46695,7 @@
       "reviewedAt": "2026-12-14"
     },
     "pangu718": {
-      "note": "2025 training report figures checked against the released V1.1 forward pass. Figures 8, 9 and 11 cover the pipeline, execution and expert placement. The card has no full block diagram and its JSON omits norm_topk_prob.",
+      "note": "Figures 8, 9 and 11 in the 2025 training report show execution details. The routing rule follows the released V1.1 forward pass. The card has no full block diagram and its JSON omits norm_topk_prob.",
       "refs": [
         {
           "basis": "text",
@@ -46768,7 +46704,7 @@
         },
         {
           "basis": "text",
-          "label": "EP-group auxiliary loss · PDF p.9",
+          "label": "Auxiliary load-balancing loss · PDF p.9",
           "url": "https://arxiv.org/pdf/2505.04519#page=9"
         },
         {
@@ -46782,21 +46718,21 @@
           "basis": "figure",
           "figure": "8",
           "page": 11,
-          "label": "Fig. 8 · PDF p.11 · MTP and pipeline partition",
+          "label": "Fig. 8 · PDF p.11 · MTP",
           "url": "https://arxiv.org/pdf/2505.04519#page=11"
         },
         {
           "basis": "figure",
           "figure": "9",
           "page": 13,
-          "label": "Fig. 9 · PDF p.13 · Expert streams",
+          "label": "Fig. 9 · PDF p.13 · MoE computation",
           "url": "https://arxiv.org/pdf/2505.04519#page=13"
         },
         {
           "basis": "figure",
           "figure": "11",
           "page": 15,
-          "label": "Fig. 11 · PDF p.15 · Dynamic expert placement",
+          "label": "Fig. 11 · PDF p.15",
           "url": "https://arxiv.org/pdf/2505.04519#page=15"
         },
         {
@@ -48246,7 +48182,7 @@
       ]
     },
     {
-      "label": "Megatron-LM · tensor parallelism",
+      "label": "Megatron-LM · 8.3B decoder",
       "url": "https://arxiv.org/abs/1909.08053",
       "models": [
         "megatron",

@@ -51,17 +51,27 @@
     if (controls && mobile.matches) controls.open = false;
     mobile.addEventListener('change', event => { if (controls && !event.matches) controls.open = true; });
 
-    const sections = {modules: 'modules-section', history: 'history-section', keywords: 'history-keywords', compute: 'compute-section', selected: 'selected-model-section', statistics: 'statistics-section', code: 'compute-code-section'};
+    const sections = {history: 'history-section', keywords: 'history-keywords', compute: 'compute-section', selected: 'selected-model-section', statistics: 'statistics-section', modules: 'modules-section', criteria: 'selection-criteria', code: 'compute-code-section'};
     document.addEventListener('click', event => {
       if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button>0)return;
       const button = event.target.closest('[data-atlas-jump]');
-      const target = button && document.getElementById(sections[button.dataset.atlasJump]);
+      if (!button) return;
+      // A contents jump may target a section or a heading within Appendix B.
+      // Leave the current model and module in the URL in either case.
+      const section = button.dataset.atlasJump;
+      const controlled = button.getAttribute('aria-controls');
+      let target = document.getElementById(controlled || sections[section]);
+      if (section === 'selected' && target?.hidden) target = document.getElementById('unknown-model');
       if (!target) return;
-      if (button.dataset.atlasJump === 'keywords') {
+      if (section === 'criteria') target.querySelector('#scope-details').open = true;
+      if (section === 'keywords') {
         target.querySelector('.keyword-toggle[aria-expanded="false"]')?.click();
+      } else if (controlled) {
+        target.tabIndex = -1;
+        target.focus({preventScroll: true});
       }
       const offset = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 12);
-      if (window.parent !== window) window.parent.postMessage({type: 'model-evolution-jump', section: button.dataset.atlasJump, offset}, '*');
+      if (window.parent !== window) window.parent.postMessage({type: 'model-evolution-jump', section, offset}, '*');
       else window.scrollTo({top: offset, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
     });
   }

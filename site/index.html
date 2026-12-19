@@ -10,18 +10,18 @@
   <meta property="og:description" content="Interactive model history, architecture diagrams, pre-training compute and residual-stream dynamics.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://transformerarch.github.io/">
-  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/model_evolution.css?v=8f899de80969">
-  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/residual_stream_map.css?v=a9dd58dbf465"><link rel="stylesheet" href="assets/images/open_weight_models_on_261016/edm2_explorer.css?v=e6b2a97c4e2a"><link rel="stylesheet" href="assets/images/open_weight_models_on_261016/residual_depth_flow.css?v=1242a698bd2a">
-  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/interactive_mobile.css?v=9eee80b81e2f">
+  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/model_evolution.css?v=4bbd333017d0">
+  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/residual_stream_map.css?v=23ddd3960d4d"><link rel="stylesheet" href="assets/images/open_weight_models_on_261016/edm2_explorer.css?v=e6b2a97c4e2a"><link rel="stylesheet" href="assets/images/open_weight_models_on_261016/residual_depth_flow.css?v=1242a698bd2a">
+  <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/interactive_mobile.css?v=7164fbeeab02">
   <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/model_note_hierarchy.css?v=addef9d4e56d">
   <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/model_compute_code.css?v=7f3b374058e1">
   <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/model_architecture_statistics.css?v=361de5b4a3bf">
   <script defer src="assets/images/open_weight_models_on_261016/model_flow_overview.js?v=5711f5894449"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/residual_depth_flow.js?v=a8c59843d9c4"></script><script defer src="assets/images/open_weight_models_on_261016/edm2_explorer.js?v=3a9f5345f153"></script><script defer src="assets/images/open_weight_models_on_261016/residual_stream_map.js?v=2ea580717978"></script>
-  <script defer src="assets/data/open_weight_models_on_261016/model_evolution_data.js?v=dbb8f169f9fe"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/residual_depth_flow.js?v=a8c59843d9c4"></script><script defer src="assets/images/open_weight_models_on_261016/edm2_explorer.js?v=3a9f5345f153"></script><script defer src="assets/images/open_weight_models_on_261016/residual_stream_map.js?v=2b36230adb08"></script>
+  <script defer src="assets/data/open_weight_models_on_261016/model_evolution_data.js?v=e08247aecf37"></script>
   <script defer src="assets/data/open_weight_models_on_261016/model_flops_data.js?v=a7237228bebf"></script>
   <script defer src="assets/data/open_weight_models_on_261016/model_compute_inspector_data.js?v=9e6b924027b9"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/model_evolution_core.js?v=69bf0b55b9e3"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/model_evolution_core.js?v=9af81076ac53"></script>
   <script defer src="assets/images/open_weight_models_on_261016/model_history_map.js?v=13d13ce0eccc"></script>
   <script defer src="assets/images/open_weight_models_on_261016/model_evolution_forward.js?v=261b464b3228"></script>
   <script defer src="assets/images/open_weight_models_on_261016/model_evolution_depth.js?v=da49e69514a8"></script>
@@ -31,7 +31,7 @@
   <script defer src="assets/images/open_weight_models_on_261016/model_evolution.js?v=63d0647ef487"></script>
   <script defer src="assets/images/open_weight_models_on_261016/model_architecture_statistics.js?v=0ed0943d968b"></script>
   <script defer src="assets/images/open_weight_models_on_261016/model_compute_code.js?v=3bd99e60bc44"></script>
-  <script defer src="assets/images/open_weight_models_on_261016/interactive_viewports.js?v=a53e4b0683c5"></script>
+  <script defer src="assets/images/open_weight_models_on_261016/interactive_viewports.js?v=6a7fbd675c17"></script>
 <link rel="stylesheet" href="assets/images/open_weight_models_on_261016/standalone_scope.css?v=8c2f073aec66">
 </head>
 <body class="architecture-atlas" data-timeline-density="compact">
@@ -44,15 +44,24 @@
     </div>
     <span class="date-range">2017 -> 2026.12</span>
   </header>
-  <p class="intro">Explore the full tree, zoom into a region, or select a model to see its compute and architecture.</p>
-
-  <nav class="atlas-jump-nav" aria-label="Jump to a section">
-    <button type="button" data-atlas-jump="history">History</button>
-    <button type="button" data-atlas-jump="compute">Compute</button>
-    <button type="button" data-atlas-jump="selected">Selected model</button>
-    <button type="button" data-atlas-jump="statistics">Statistics</button>
-    <button type="button" data-atlas-jump="modules">Modules</button>
-    <button type="button" data-atlas-jump="code">Code &amp; config</button>
+  <nav class="atlas-contents" aria-labelledby="contents-title">
+    <div>
+      <h2 id="contents-title">Table of contents</h2>
+      <ol>
+        <li><button type="button" data-atlas-jump="history" aria-controls="history-section"><span>01</span><span>Model history<small>Follow model families across labs and releases.</small></span></button></li>
+        <li><button type="button" data-atlas-jump="compute" aria-controls="compute-section"><span>02</span><span>Pre-training compute<small>Compare FLOPs, parameter counts and training tokens.</small></span></button></li>
+        <li><button type="button" data-atlas-jump="selected" aria-controls="selected-model-section"><span>03</span><span>Model details<small>Inspect the selected model’s architecture and training dynamics.</small></span></button></li>
+      </ol>
+    </div>
+    <div>
+      <h3 id="contents-appendices">Appendices</h3>
+      <ol type="A" aria-labelledby="contents-appendices">
+        <li><button type="button" data-atlas-jump="statistics" aria-controls="statistics-section"><span>A</span>Architecture statistics</button></li>
+        <li><button type="button" data-atlas-jump="modules" aria-controls="modules-section"><span>B</span>One stream. Many ways to mix.</button></li>
+        <li><button type="button" data-atlas-jump="criteria" aria-controls="selection-criteria"><span>C</span>Selection criteria &amp; scope</button></li>
+        <li><button type="button" data-atlas-jump="code" aria-controls="compute-code-section"><span>D</span>Pre-training FLOPs estimation</button></li>
+      </ol>
+    </div>
   </nav>
 
   <section id="history-section" class="history-section" aria-label="Model history by region and research lab">
@@ -177,7 +186,7 @@
           <span class="legend-fused"><i class="swatch fused" aria-hidden="true"></i>Pale red: fused input / output projections</span>
           <span class="legend-gray"><i class="swatch gray" aria-hidden="true"></i>Gray: unselected / removed experts (labeled)</span>
         </div>
-        <p class="projection-legend">Projection shapes: wider output = expansion; narrower output = compression; equal widths = unchanged. B = batch, T = tokens. Reshape splits channels into heads; merge joins them. Shapes are logical: kernels may fuse operations or use another axis order.</p>
+        <p class="projection-legend">Wider projections expand the channel dimension, narrower ones compress it, and equal widths preserve it. B = batch, T = tokens. Reshape splits channels into heads and merge joins them.</p>
         <p class="diagram-notation">* = multiplication · rms(x) = x / sqrt(mean(x^2) + eps). W_g is a learned channel gain; (1 + W_g) denotes zero-centered gain.</p>
         <details class="diagram-references" id="diagram-references" hidden></details>
       </section>
@@ -225,7 +234,7 @@
 <li>For recent flagship models, I generally look for at least 100B total parameters and 10T training tokens. Earlier models and influential smaller releases are also included.</li>
 <li>Primarily works from labs that continue to train flagship models.</li>
 <li>Works outside major model releases, such as DeepSeekMoE, are excluded because their features are incorporated into subsequent generations.</li>
-<li>The focus is pre-training, including model architecture and optimization dynamics. RL post-training is outside the scope.<ul>
+<li>I focus on model architecture and optimization dynamics during pre-training. Distributed training strategies, kernel optimizations and RL post-training are outside the scope.<ul>
 <li>Given the blurred boundary, I treat exceptionally long mid-training phases as pre-training and include them in pre-training compute.</li>
 </ul>
 </li>

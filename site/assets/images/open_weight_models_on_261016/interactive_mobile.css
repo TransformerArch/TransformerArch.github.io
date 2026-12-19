@@ -1,6 +1,6 @@
 /* Scoped to the interactive figures. Desktop diagram scale stays unchanged. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.diagram-viewport-tools,.atlas-jump-nav,.mobile-selection-links,.compute-model-picker{display:none}
+.diagram-viewport-tools,.mobile-selection-links,.compute-model-picker{display:none}
 .rsm-controls>summary{cursor:pointer;font-size:16px;font-weight:650;padding:10px 0}
 .rsm-diagram-viewport{min-width:0}
 /* Live labels and graph replacements must not become page scroll anchors. */
@@ -11,7 +11,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .architecture-atlas main,.embedded .architecture-atlas main{padding:20px 10px 12px;min-width:0}
   .architecture-atlas h1{font-size:36px;line-height:1.12;overflow-wrap:anywhere}
   .architecture-atlas .eyebrow{font-size:12px}
-  .architecture-atlas .intro{font-size:16px;margin:14px 0 18px}
   .architecture-atlas .date-range{font-size:15px}
   .architecture-atlas .model-header{gap:12px;align-items:flex-start}
   .architecture-atlas .model-header>div{min-width:0}
@@ -49,9 +48,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .architecture-atlas .model-finder label{min-width:0}
   .architecture-atlas .model-finder select,.architecture-atlas .model-finder input{font-size:16px;min-width:0;max-width:100%}
   .architecture-atlas .edge-note{font-size:13px}
-  .atlas-jump-nav,.mobile-selection-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
-  .atlas-jump-nav button,.mobile-selection-links button{min-height:44px;padding:9px 12px;border:1px solid #abc4db;border-radius:7px;background:#f1f7fd;color:#285c87;font:600 14px/1.3 system-ui,sans-serif}
-  .atlas-jump-nav button{flex:1 1 calc(50% - 8px)}
+  .mobile-selection-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+  .mobile-selection-links button{min-height:44px;padding:9px 12px;border:1px solid #abc4db;border-radius:7px;background:#f1f7fd;color:#285c87;font:600 14px/1.3 system-ui,sans-serif}
   .architecture-atlas .stack-overview,.architecture-atlas .openness,.architecture-atlas .training-timeline{padding:14px 10px}
   .architecture-atlas .stack-heading,.architecture-atlas .parameter-label,.architecture-atlas .training-timeline>summary{font-size:17px}
   .architecture-atlas .stack-heading>span,.architecture-atlas .parameter-label>span,.architecture-atlas .stack-legend,
