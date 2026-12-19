@@ -198,6 +198,14 @@
     modelSelect.addEventListener('change',()=>chooseModel(modelSelect.value));
     pythonCopy.addEventListener('click',()=>copy('Python'));
     jsonCopy.addEventListener('click',()=>copy('JSON'));
+    for(const button of section.querySelectorAll?.('.compute-code-toggle')||[]){
+      const kind=button.getAttribute('aria-controls')===python.id?'Python':'JSON';
+      button.addEventListener('click',()=>{
+        const expand=button.getAttribute('aria-expanded')!=='true';
+        button.setAttribute('aria-expanded',String(expand));
+        button.textContent=(expand?'Collapse ':'Expand ')+kind;
+      });
+    }
     function options(query=''){
       const selected=modelSelect.value,visible=rows.filter(r=>matches(r,query));
       modelSelect.innerHTML=visible.map(r=>'<option class="is-'+r.availability+'" value="'+escape(r.id)+'">'+escape(r.date+' · '+r.label+({total:'',partial:' · per-token only',details:' · details only',unavailable:' · unavailable'}[r.availability]))+'</option>').join('');

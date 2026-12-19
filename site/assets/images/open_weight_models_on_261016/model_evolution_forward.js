@@ -358,8 +358,20 @@
     let renderedViews={};
     let current={steps:[]},progress=0,running=false,request=0,last=null,bindings=[],traces=[],sequence=null,options={},viewKey=null,viewLayer=null,cells=[],typeLabels=[],blockLabels=[],resumeVisible=false;
     const raf=requestFrame||requestAnimationFrame,caf=cancelFrame||cancelAnimationFrame;
-    function stop(){running=false;last=null;if(request)caf(request);request=0;}
-    function start(){if(!current.steps.length)return;running=true;last=null;if(!request)request=raf(tick);}
+    let inView=true;
+    function cancelTick(){last=null;if(request)caf(request);request=0;}
+    function scheduleTick(){if(running&&inView&&!request)request=raf(tick);}
+    function stop(){running=false;cancelTick();}
+    function start(){if(!current.steps.length)return;running=true;last=null;scheduleTick();}
+    // Replacing offscreen guide/depth contents can briefly shrink the document
+    // in WebKit, pulling a reader back up from the footer. Keep play intent intact.
+    const pane=panel.closest?.('.architecture-pane');
+    if(pane&&typeof IntersectionObserver!=='undefined'){
+      new IntersectionObserver(([entry])=>{
+        inView=entry.isIntersecting;
+        if(inView)scheduleTick();else cancelTick();
+      },{rootMargin:'160px 0px'}).observe(pane);
+    }
     function bind(prepared){
       bindings=[];traces=[];
       for(const element of plane.querySelectorAll('[data-node], [data-junction], [data-edge]')){
@@ -470,7 +482,7 @@
     function tick(now){
       request=0;if(!running)return;
       if(last!==null){progress+=Math.min(100,Math.max(0,now-last))*Number(speed.value||1)/(options.outline&&sequence?(sequence.kind==='glm-loop'?2:1)*sequence.total*1100:sequence?.duration||current.steps.length*650);if(progress>=1)progress%=1;}
-      last=now;paint();if(running)request=raf(tick);
+      last=now;paint();scheduleTick();
     }
     play.addEventListener('click',()=>{if(!current.steps.length)return;if(running)stop();else{if(progress===1)progress=0;start();}paint();});
     reset.addEventListener('click',()=>{progress=0;last=null;paint();});

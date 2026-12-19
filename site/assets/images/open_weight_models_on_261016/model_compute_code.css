@@ -30,7 +30,30 @@
 .compute-code-scroll .code-keyword{color:#8250a8}.compute-code-scroll .code-string{color:#0a625c}.compute-code-scroll .code-comment{color:#697784;font-style:italic}.compute-code-scroll .code-number{color:#a14d10}.compute-code-scroll .code-key{color:#205fa4}.compute-code-scroll .code-function{color:#8250a8}
 .compute-code-toolbar :focus-visible,.compute-code-scroll:focus-visible{outline:2px solid #2b5f8a;outline-offset:-2px}
 .architecture-atlas .compute-code-status{min-height:22px;margin:10px 0 0;font:13px/1.6 system-ui,sans-serif;color:#2b5f8a}
-@media(max-width:900px){.compute-code-grid{grid-template-columns:minmax(0,1fr)}.architecture-atlas .compute-code-scroll{height:420px;max-height:60vh}}
+.compute-code-toggle{display:none}
+@media(max-width:900px),(max-width:950px) and (pointer:coarse){
+  .compute-code-grid{grid-template-columns:minmax(0,1fr)}
+  .architecture-atlas .compute-code-scroll{
+    height:320px;max-height:42vh;max-height:42svh;overscroll-behavior:contain auto;
+  }
+  /* Clip the preview itself so a vertical swipe goes straight to the page. */
+  .architecture-atlas .compute-code-scroll:has(+.compute-code-toggle[aria-expanded=false]){
+    height:auto;max-height:none;overflow-y:hidden;
+  }
+  .architecture-atlas .compute-code-scroll:has(+.compute-code-toggle[aria-expanded=false]) code{
+    max-height:9.9em;overflow:clip;
+  }
+  .compute-code-toggle{
+    display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;
+    border:0;border-top:1px solid var(--line);background:var(--block);color:var(--blue-ink);
+    font:600 13px/1.5 system-ui,sans-serif;
+  }
+  .compute-code-toggle::after{
+    content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+    transform:translateY(-2px) rotate(45deg);
+  }
+  .compute-code-toggle[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+}
 @media(max-width:480px){.compute-code-toolbar{padding:12px;gap:8px}.compute-code-toolbar button{padding:8px}.compute-code-toolbar select{font-size:16px;min-height:44px}.compute-code-toolbar button{min-height:44px}.architecture-atlas .compute-code-context{padding:8px 12px}.architecture-atlas .compute-code-scroll{padding:14px 12px}.architecture-atlas .compute-code-section h2{font-size:23px}}
 .compute-formulas{margin:0 0 20px;padding:12px 16px;border:1px solid #d5dfe6;border-radius:8px;color:#324959;font:14px/1.65 system-ui,sans-serif}
 .compute-formulas summary{cursor:pointer;font-weight:600}
