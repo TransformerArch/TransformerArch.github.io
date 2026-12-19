@@ -4,7 +4,7 @@
 
 ## Teaser/Promotion
 
-[Watch the 20-second teaser](previews/TransformerArch.mp4)
+[Watch the 28-second teaser](previews/TransformerArch.mp4)
 
 **Model history**
 
@@ -54,7 +54,7 @@
 
 [![Trace attention and MLP updates through additive, gated, attention residual, mHC and looped blocks](previews/residual-stream.gif)](https://transformerarch.github.io/#modules-section)
 
-[![Adjust the QK scale on a causal attention map and compare Q/K normalization with L2 clipping](previews/attention-temperature.gif)](https://transformerarch.github.io/#modules-section)
+[![Adjust the QK scale on a causal attention map, then compare Q/K rmsnorm and L2 clipping against the Inkling 2 Small cap](previews/attention-temperature.gif)](https://transformerarch.github.io/#modules-section)
 
 [![Compare six activations at different zoom levels on linear and symmetric log scales](previews/activation-plots.gif)](https://transformerarch.github.io/#modules-section)
 
