@@ -81,3 +81,23 @@
 .df-carry-demo a{color:#235a8c}
 @container (max-width:590px){.df-carry-body{grid-template-columns:minmax(0,1fr);gap:12px}}
 #stream-carry-example>details>summary{margin:10px 0;color:#27567f;cursor:pointer;font:600 13px/1.6 system-ui,sans-serif}
+
+/* Keep the two softmax domains visible together, even in the narrow inspector. */
+.fundamental-depth .cr-detail{color:var(--ink);background:var(--block);border-color:var(--line);font:12px/1.4 system-ui,sans-serif;container-type:inline-size}
+.cr-detail .cr-header,.cr-detail .cr-choose{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px}
+.cr-detail .cr-choose button{font:600 11px/1.3 system-ui,sans-serif;padding:5px 8px;color:var(--muted);border:1px solid var(--line);border-radius:5px;background:var(--soft);cursor:pointer}
+.cr-detail .cr-choose button[aria-pressed=true]{color:var(--blue-ink);border-color:var(--blue-line);background:var(--blue)}
+.cr-detail .cr-pools{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 18px}
+.cr-pools>div{display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:4px;position:relative;text-align:center;background:var(--blue);border:1px solid var(--blue-line);border-radius:6px;color:var(--blue-ink);padding:6px;min-width:0}
+.cr-pools>div[data-message-sources]{color:var(--green-ink);background:var(--green-fill);border-color:var(--green-line)}
+.cr-pools>div:not(.cr-empty)::after{position:absolute;content:'↓';top:100%;left:50%;transform:translateX(-50%);font-size:15px;line-height:17px}
+.cr-pools>div.cr-empty{background:var(--soft);color:var(--muted);border:1px dashed var(--line)}
+.cr-pools>.cr-empty span{grid-row:span 3;align-self:center}
+.cr-pools strong{display:flex;align-items:center;justify-content:center;padding:3px 4px;border:1px solid var(--dq-line);border-radius:4px;background:var(--dq-bg);color:var(--dq-ink);font-size:11px}
+.cr-merge,.cr-write{padding:5px;border:1px solid var(--green-line);color:var(--green-ink);background:var(--green-fill);text-align:center;border-radius:5px}
+.cr-write{margin-top:5px;background:var(--orange);color:var(--accent);border-color:var(--orange-line)}
+.cr-math{margin:8px 2px 2px;color:var(--muted)}
+.cr-detail .cr-expr{margin:3px 0;color:var(--ink);font:16px/1.25 'Cambria Math',Georgia,serif}
+.cr-math .cr-expr{display:flex;flex-wrap:wrap;gap:3px 12px}
+.cr-math .cr-expr span{white-space:nowrap}
+@container (max-width:370px){.cr-detail .cr-pools{font-size:11px}.cr-detail .cr-choose{flex:1 0 100%}.cr-detail .cr-choose button{flex-grow:1;min-height:34px}.cr-detail .cr-expr{font-size:15px}}

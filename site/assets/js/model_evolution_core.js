@@ -1621,13 +1621,13 @@
   function glimmerHead(p){
     const g=graph('Muse Glimmer · LM output',650);g.width=520;
     [['norm','Final RMSNorm','[B, T, 6,656]'],['head','LM head','Untied · 6,656 -> 202,048'],['scale','* 0.1961161351','1 / sqrt(6,656 / 256) = 1 / sqrt(26)'],['softcap','20 * tanh(z / 20)','z = scaled logits'],['output','Output logits','[B, T, 202,048]']].forEach(([id,label,sub],i)=>{const y=20+i*125;g.node(id,label,60,y,400,75,{sub,normGain:id==='norm'?'learned':undefined,fixedScale:id==='scale',activation:id==='softcap'});if(i<4)g.line(260,y+75,260,y+125);});
-    g.description='Final learned-gain RMSNorm -> untied LM head -> fixed multiplier -> tanh softcap.';g.note='The scalar is applied to logits, not the input embedding. This inference implementation does not establish the pre-training optimizer or initialization recipe.';return g;
+    g.description='Final learned-gain RMSNorm -> untied LM head -> fixed multiplier -> tanh softcap.';g.note='The scalar is applied to logits, not the input embedding.';return g;
   }
   function glimmerNorm(p){
     const g=graph('Muse Glimmer · normalization',590);g.width=760;
     [['embed','Embedding / Q / K','none','eps = 1e-5'],['branch','Sublayer read / write','zero-centered','read eps 1e-5; write eps 1e-8'],['final','Final decoder norm','learned','eps = 1e-5']].forEach(([id,label,gain,sub],i)=>{const x=130+i*250;g.text(label,x,40,{size:12,width:240});g.node(id+'-input','Input x',x-110,105,220,50);g.line(x,155,x,210);g.node(id+'-norm','RMSNorm',x-110,210,220,90,{normGain:gain,sub});g.line(x,300,x,355);g.node(id+'-output','Output',x-110,355,220,50);});
     g.description='Zero-centered gain means rms(x) * (1 + W_g). Both read and write norms use this order. Embedding and Q/K norms have no gain; the final norm uses rms(x) * W_g.';
-    g.note='The released classes initialize branch offsets W_g to zero (effective gain 1), and the final gain to one. These defaults do not disclose the full pre-training initialization recipe.';return g;
+    return g;
   }
   function museOverview(p) {
     const g=graph('Muse Spark Open · gated residual stream',1450),rail=148,cx=418;
@@ -1760,7 +1760,7 @@
   function museNorm(p) {
     const g=graph('Muse Spark · normalization order',650);g.width=810;
     const columns=[
-      {x:140,title:'Zero-centered prenorm',ops:[['Gain-free RMSNorm','Attention / MoE / latent input'],['* (1 + W_g)','Zero-centered · W_g starts at 0']]},
+      {x:140,title:'Zero-centered prenorm',ops:[['Gain-free RMSNorm','Attention / MoE / latent input'],['* (1 + W_g)','Learned channel offset W_g']]},
       {x:405,title:'Gain-free attention postnorm',ops:[['Gain-free RMSNorm','Full-width attention output'],['No learned gain','Output goes to residual gate']]},
       {x:670,title:'Input-scaled postnorm',ops:[['* (1 + W_g)','MoE / each expert output'],['Gain-free RMSNorm','Normalize after input scaling']]}
     ];
@@ -1772,7 +1772,7 @@
     }
     g.text('Embedding, Q/K and per-head attention output: gain-free RMSNorm, eps = 1e-5',405,555,{size:11,width:760});
     g.text('Final decoder norm: RMSNorm -> learned gain, eps = 1e-5',405,610,{size:11,width:760});
-    g.description='Attention, MoE and latent prenorm each compute rms(x) * (1 + W_g), with separate learned channel gains. W_g is initialized to zero, so the effective gain starts at one; zero-centered refers to the gain parameter, not the activation mean. MoE and per-expert postnorm instead compute rms(x * (1 + W_g)): scale channels first, then normalize. Attention postnorm computes rms(x) without a learned gain.';
+    g.description='Attention, MoE and latent prenorm each compute rms(x) * (1 + W_g), with separate learned channel gains. Zero-centered refers to the offset W_g in the gain. MoE and per-expert postnorm instead compute rms(x * (1 + W_g)): scale channels first, then normalize. Attention postnorm computes rms(x) without a learned gain.';
     g.note='RMSNorm computes x / sqrt(mean(x^2) + eps). The input-scaled implementation rounds the scaled tensor to the input dtype before the FP32 norm. Per-head attention output normalization is separate from the full-width attention post-norm.';
     return g;
   }
@@ -1780,7 +1780,7 @@
     const g=graph('Muse Spark · LM output scaling',700);g.width=520;
     const rows=[
       ['input','Final decoder state','Width 8,192',false],
-      ['norm','Learned-gain RMSNorm','Ordinary gain W_g · initialized to 1',false],
+      ['norm','Learned-gain RMSNorm','Learned channel gain W_g',false],
       ['head','LM head','Untied · 8,192 -> 202,048',false],
       ['scale','* 0.1767766953','1 / sqrt(8,192 / 256) = 1 / sqrt(32)',false],
       ['softcap','20 * tanh(z / 20)','z = LM logits * output multiplier',true],
@@ -2507,19 +2507,19 @@
   }
   // Inkling 2: independent code-derived paths; unlike Kimi K3, depth values are normalized too.
   function inkling2Overview(p) {
-    const first=p.id==='first',global=!p.window,g=graph('Inkling 2 · Block Attention Residuals',1615);g.width=960;g.compact='overview';
+    const first=p.id==='first',empty=first||p.emptyBlock,global=!p.window,g=graph('Inkling 2 · Block Attention Residuals',1615);g.width=960;g.compact='overview';
     g.mixerDetails={SWA:'Static K/V ShortConv',GA:'Dynamic K/V ShortConv'};
     const rail=160,branch=475;
     g.node('embedding','Token embedding',20,20,280,55,{sub:'Text backbone · width 4,608'});g.line(rail,75,rail,105);
     g.node('embedding-norm','RMSNorm',20,105,280,55,{detail:'norm',sub:'Learned embedding gain'});
     g.path('M 160 160 L 160 185 L 800 185 L 800 225',{flow:'store-embedding',tone:'blue'});
     g.node('depth-bank','Stored depth sources',670,225,265,95,{detail:'attnres',changed:true,sub:'Embedding + completed 6-layer sums'});
-    g.node('block-input',first?'New block · empty sum':'Current partial sum',20,225,280,70,{sub:first?'Layer 1 reads the embedding directly':'Outputs computed so far in this 6-layer group'});
+    g.node('block-input',empty?'New block · empty sum':'Current partial sum',20,225,280,70,{sub:empty&&!first?'No P until attention writes':first?'Layer 1 reads the embedding directly':'Outputs computed so far in this 6-layer group'});
     g.frame(10,335,635,840);g.text('48 layers = 8 blocks of (5 SWA + 1 global)',325,355,{size:11,width:600});
-    g.stream(rail,first?735:295,1140,{label:false});
+    g.stream(rail,empty?735:295,1140,{label:false});
     for(const [i,read,y,write] of [[0,415,480,735],[1,820,885,1140]]){
       g.node('attnres'+i,first&&!i?'Read embedding':'Block AttnRes',325,read-35,300,70,{detail:i?'attnres-mlp':'attnres',changed:!first||!!i,sub:i?'One learned depth query':global?'Three depth queries: Q / K / V':first?'No depth mixing at layer 1':'One learned depth query'});
-      if(!first||i)g.line(rail,read,325,read,{flow:'read-current-'+i});
+      if(!empty||i)g.line(rail,read,325,read,{flow:'read-current-'+i});
       g.path(`M 800 320 L 945 340 L 945 ${read} L 625 ${read}`,{flow:'read-depth-'+i,tone:'blue'});
       g.line(branch,read+35,branch,y);
       g.node('norm'+i,!i&&global?'Q / K / V RMSNorm':'RMSNorm',325,y,300,60,{detail:'norm',sub:!i&&global?'Three separate inputs and gains':'Prenorm for this sublayer'});
@@ -2543,7 +2543,7 @@
     const state=p.inklingRead;
     const triple=state?state.queries===3:read==='attention'&&!p.window,final=read==='final';
     const message=state?state.messages.length>0:!!p.messageInput&&!final;
-    const g=graph('Inkling 2 · '+(final?'final':read==='mlp'?'MoE':triple?'Q / K / V':'SWA')+' depth read',message?1030:925);
+    const g=graph('Inkling 2 · '+(final?'final':read==='mlp'?'MoE':triple?'Q / K / V':'SWA')+' depth read',message?1130:925);
     g.width=960;
     if(state?.direct){
       g.height=365;
@@ -2594,13 +2594,17 @@
         g.path('M 538 323 L 766 323 L 766 442',{tone:'blue'});
         g.path('M 766 508 L 766 702 L 578 702',{tone:'blue'});
       }
-      const y=message?865:765;
+      const y=message?965:765;
       if(message){
-        g.line(c,732,c,765);
-        g.node('message'+suffix,key?key+' message gate':read==='mlp'?'MoE message gate':'Q / K / V message gates',x,765,280,70,
-          {gate:true,detail:'loop-message',sub:'Mix h with the previous pass message'});
+        const u=key||(read==='mlp'?'M':'Q/K/V');
+        g.path(`M ${c} 732 L ${c} 746 L ${x+35} 746 L ${x+35} 865`);
+        g.node('past'+suffix,u+' message read',x+65,765,215,70,
+          {depthQuery:true,detail:'loop-message',sub:'Prior A, B · '+(u==='Q/K/V'?'3 queries':'query v'+u)});
+        g.line(x+172,835,x+172,865);
+        g.node('message'+suffix,key?key+' message gate':read==='mlp'?'MoE message gate':'Q / K / V message gates',x,865,280,70,
+          {gate:true,detail:'loop-message',sub:'(1 − f) ⊙ h'+key+' + g ⊙ m'+u});
       }
-      g.line(c,message?835:732,c,y);
+      g.line(c,message?935:732,c,y);
       g.node('read'+suffix,final?'Final RMSNorm':'Input RMSNorm',x,y,280,63,
         {sub:triple?'Independent '+key+' gain':message&&read==='attention'?'Each gated input uses the same gain':'Learned gain after depth mixing'});
       g.line(c,y+63,c,y+93);
@@ -2630,7 +2634,7 @@
   function inkling2Attention(p) {
     const global=!p.window,g=graph('Inkling 2 · '+(global?'global':'sliding-window')+' attention',1530);g.width=1020;
     if(!global){
-      g.node('input','Shared depth read',270,20,280,55,{detail:'attnres'});g.line(410,75,410,105);
+      g.node('input',p.id==='first'?'Direct embedding':'Shared depth read',270,20,280,55,{detail:'attnres'});g.line(410,75,410,105);
       g.node('input-norm','RMSNorm',270,105,280,55,{sub:'One normalized input for Q/K/V'});
     }
     for(const [i,x] of [145,410,675].entries()){
@@ -2835,13 +2839,16 @@
     }else{
       g.edges=g.edges.filter(e=>!lanes.some(x=>e.d===`M ${x} 75 L ${x} 105`));
     }
-    shiftGraphBelow(g,105,140);
+    shiftGraphBelow(g,105,245);
     lanes.forEach((x,i)=>{
       const key=keys[i];
-      g.node('message-'+key.toLowerCase(),key+' message gate',x-115,120,230,75,{gate:true,detail:'loop-message',sub:'Inputs: '+(p.window?'shared h':'h_'+key)+', message_'+key+' · passes 2/3'});
-      if(p.window)g.path(`M 410 75 L 410 95 L ${x} 95 L ${x} 120`);
-      else g.line(x,75,x,120);
-      g.line(x,195,x,245);
+      g.node('past-'+key.toLowerCase(),key+' message read',x-43,123,158,70,
+        {depthQuery:true,detail:'loop-message',sub:'Prior A, B · query v'+key});
+      g.node('message-'+key.toLowerCase(),key+' message gate',x-115,225,230,75,
+        {gate:true,detail:'loop-message',sub:'(1 − f'+key+') ⊙ h'+(p.window?'':key)+' + g'+key+' ⊙ m'+key});
+      g.path(`M ${p.window?410:x} 75 L ${p.window?410:x} 96 L ${x-80} 96 L ${x-80} 225`);
+      g.line(x+36,193,x+36,225);
+      g.line(x,300,x,350);
     });
     g.description=(p.window?'One SWA depth read fans out to three independent Q/K/V message gates. The same rmsnorm gain is applied separately to the resulting inputs.':'Global attention has separate Q/K/V depth reads, message gates and input rmsnorm gains.')+' These gates are used only in core passes 2 and 3; pass 2 reads pass 1 messages and pass 3 reads pass 2. Gate and message-query parameters are reused across passes.';
   }
@@ -2870,7 +2877,8 @@
       g.nodes.find(n=>n.id==='ffn').changed=true;
       g.blockLabel='Layer application';g.texts.find(t=>t.text.startsWith('48 layers')).text='24 stored layers; middle 12 shared across 3 passes';
       g.texts.find(t=>t.text==='After all 48 layers').text='After the final 6 layers (coda)';
-      g.nodes.find(n=>n.id==='block-input').sub='Only current block outputs accumulate here';
+      if(!p.emptyBlock)g.nodes.find(n=>n.id==='block-input').sub='Only current block outputs accumulate here';
+      g.nodes.find(n=>n.id==='depth-bank').sub='Embedding + sums retained in this pass';
       g.nodes.find(n=>n.id==='head').sub='Untied · directly produces 200,058 logits';
       g.nodes.find(n=>n.id==='softcap').sub='No fixed 1/24 readout multiplier';
       g.node('loop-guide','Core: same weights, 3 passes',670,1195,265,80,{detail:'loop-schedule',changed:true,sub:'Prelude 6 + core 12 * 3 + coda 6 layers'});
@@ -2880,7 +2888,9 @@
         // insertAfterBand carries labels/subtitles; annotate the inserted operation explicitly.
         for(const n of g.nodes)if(n.id.startsWith('attnres')&&n.id.includes('-shape-')){n.gate=true;n.detail='loop-message';}
         const gates=g.nodes.filter(n=>n.id.startsWith('attnres')&&n.id.includes('-shape-'));
-        const y=gates[0].y;g.node('previous-messages','Cross-loop depth read',680,y,240,88,{gate:true,detail:'loop-message',sub:'Previous pass: Core A + Core B sums; same token'});
+        const y=gates[0].y;
+        (g.forwardDependencies??=[]).push(['depth-bank','previous-messages']);
+        g.node('previous-messages','Prior pass · Core A, B',680,y,240,88,{forwardGroup:1,gate:true,detail:'loop-message',sub:'Previous pass: Core A + Core B sums; same token'});
         for(const gate of gates)g.path(`M 800 ${y+88} L 800 ${gate.y+gate.h/2+110} L 650 ${gate.y+gate.h/2+110} L 650 ${gate.y+gate.h/2} L ${gate.x+gate.w} ${gate.y+gate.h/2}`,{tone:'green'});
         g.note='Core passes 2 and 3: current depth read -> message gate -> input RMSNorm. Q/K/V have separate gates even in SWA. At each core-pass boundary restore the prelude state and depth bank; receive messages from the previous pass. The orange rail is the current six-layer block sum.';
       }else g.note='Prelude and first core pass have no previous-pass messages. Core weights are reused, while KV and ShortConv caches are pass-specific. After pass 3 the coda executes once. Select the loop schedule to see the reset/message paths.';
@@ -2918,9 +2928,9 @@
       const y=200+i*230;
       g.node('pass'+i,'Shared core · pass '+(i+1)+'/3',300,y,410,95,{changed:true,sub:'Layers 7-18 · same weights reused in all 3 passes'});
       g.path(`M 100 150 L 100 ${y+45} L 300 ${y+45}`,{flow:'prelude-'+i});
-      if(i){g.node('message'+i,'Read previous-pass messages',520,y-85,350,60,{detail:'loop-message',gate:true,sub:'Four learned queries per core layer'});g.path(`M 710 ${y-230+45} L 880 ${y-230+45} L 880 ${y-55} L 870 ${y-55}`);g.line(695,y-25,695,y);}
+      if(i){g.node('message'+i,'Read previous-pass messages',520,y-85,350,60,{detail:'loop-message',gate:true,sub:'Prior A, B → Q / K / V / MoE messages'});g.path(`M 710 ${y-230+45} L 880 ${y-230+45} L 880 ${y-55} L 870 ${y-55}`);g.line(695,y-25,695,y);}
     }
-    g.line(505,755,505,805);g.node('coda','Final 6 layers (coda)',300,805,410,75,{sub:'Layers 19-24 · run once, after pass 3'});
+    g.line(505,755,505,805);g.node('coda','Final 6 layers (coda)',300,805,410,75,{sub:'Read e, prelude, A₃, B₃ and own P once nonempty'});
     g.line(505,880,505,925);g.node('output','Final depth read and LM output',230,925,550,65,{sub:'Depth mixture -> RMSNorm -> untied LM head'});
     g.description='6 + 12 * 3 + 6 = 48 layer applications, with 24 stored layers. Every core pass starts from the saved prelude state. Only messages cross from the previous pass; weights are shared, KV/convolution caches are separate.';
     g.note='Each 12-layer core contains two six-layer sums: Core A and Core B. Both supply the next pass\'s messages, read separately for Q/K/V/MoE at the same token. This extra depth-attention channel is an Inkling design choice, not a requirement of shared-weight looping.';return g;
@@ -2955,7 +2965,7 @@
     g.line(460,545,460,580);g.node('rank','Low-rank projection',240,580,440,65,{projection:{widths:[4608,64]},gate:true});
     g.path('M 460 645 L 460 680 L 210 680 L 210 710');g.path('M 460 680 L 710 680 L 710 710');
     g.node('forget','Forget projection -> tanh',20,710,380,80,{projection:{widths:[64,2304]},gate:true,sub:'f may be negative'});
-    g.node('message-gain','Message projection -> tanh',500,710,400,80,{projection:{widths:[64,2304]},gate:true,sub:'g = 0 at initialization'});
+    g.node('message-gain','Message projection -> tanh',500,710,400,80,{projection:{widths:[64,2304]},gate:true,sub:'Initially blocks the message'});
     g.path('M 210 790 L 210 845 L 460 845');g.path('M 700 790 L 700 845 L 460 845');
     g.node('mix',"h' = (1 - f) * h + g * message",180,880,560,90,{gate:true,sub:'Width 2,304; original unnormalized h and message'});g.path('M 460 845 L 460 880');
     g.path('M 20 52 L 8 52 L 8 925 L 180 925');g.path('M 900 282 L 912 282 L 912 925 L 740 925');

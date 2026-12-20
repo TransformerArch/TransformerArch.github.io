@@ -26092,7 +26092,7 @@
             {
               "text": "`width-scaled initialization` ([Eqs. 37–38](https://arxiv.org/pdf/2602.17004#page=8)). Sample from a zero-mean normal distribution with $$\\sigma=0.5/\\sqrt{d}$$, truncated at $$\\pm3\\sigma$$",
               "children": [
-                "for $$d=3{,}072$$ this gives $$\\sigma\\approx0.009$$, matching [Table 2](https://arxiv.org/pdf/2602.17004#page=12). The [released config](https://huggingface.co/arcee-ai/Trinity-Large-Base/blob/d2854aa9797bf317f40b367874c69c6d2cc3042f/config.json#L15-L16) lists initializer_range = 0.02"
+                "for $$d=3{,}072$$ this gives $$\\sigma\\approx0.009$$, matching [Table 2](https://arxiv.org/pdf/2602.17004#page=12)."
               ],
               "highlight": "green"
             },
@@ -26373,12 +26373,7 @@
               ],
               "highlight": "green"
             },
-            {
-              "text": "full pre-training initialization recipe not disclosed",
-              "children": [
-                "initializer_range: 0.02 in the released inference config; not evidence of the complete training recipe"
-              ]
-            }
+            "full pre-training initialization recipe not disclosed"
           ]
         }
       ],
@@ -27668,8 +27663,7 @@
                         {
                           "text": "`zero-centered rmsnorm`",
                           "children": [
-                            "rms(x) * (1 + W_g)",
-                            "W_g initialized to 0; effective gain starts at 1"
+                            "rms(x) * (1 + W_g)"
                           ]
                         }
                       ]
@@ -27861,7 +27855,7 @@
                         {
                           "text": "final rms before lmhead: `vanilla rmsnorm`",
                           "children": [
-                            "rms(x) * W_g; ordinary learnable gain initialized to 1, not zero-centered"
+                            "rms(x) * W_g with a learned per-channel gain"
                           ]
                         },
                         "`fixed logit multiplier after the lmhead, followed by tanh softcapping`",
@@ -38419,7 +38413,6 @@
             },
             "loop message gates initially suppress messages; learned message contribution grows during training",
             "optimizer, betas, peak lr, weight decay, warmup and global batch schedule not disclosed",
-            "released initialization routines are inference-library defaults, not a complete pre-training recipe",
             {
               "text": "`unlike Inkling 1's variable row norms, the measured Inkling 2 Mini projection weights have nearly unit row-wise L2 norms, as in Small`",
               "children": [
@@ -43813,7 +43806,7 @@
         "figureUrl": "https://arxiv.org/pdf/2405.04434v5#page=5",
         "config": "https://huggingface.co/deepseek-ai/DeepSeek-V2/blob/44f7caf9e95112ea265b13f837bd43d520253548/config.json",
         "code": "https://huggingface.co/deepseek-ai/DeepSeek-V2/blob/94cf30b275b8d3211807dcbf549a1a6cc1acd0f6/modeling_deepseek.py",
-        "scope": "Full 236B DeepSeek-V2, not V2-Lite or V3. The released config auxiliary coefficient (0.001) and initializer_range (0.02) are not substituted for paper-reported pre-training values. The released reference forward omits some of the reported balancing losses and token-dropping rules."
+        "scope": "Full 236B DeepSeek-V2, not V2-Lite or V3. The training report supplies the loss coefficients and weight initialization. The released reference forward omits some of the reported balancing losses and token-dropping rules."
       },
       "weightCombinationReview": {
         "date": "2026-12-05",
@@ -45055,7 +45048,7 @@
       }
     },
     "minicpm1": {
-      "note": "Tables 2 and 7, Fig. 12 and its caption visually checked in the PDF. The paper has no full decoder-block figure; residual and module wiring are reconstructed from pinned official code. The 5,000-step value is the exponential half-life, not the total decay duration. Warmup and endpoint are not fabricated. Paper initialization rules are separate from the inference loader defaults.",
+      "note": "Tables 2 and 7, Fig. 12 and its caption visually checked in the PDF. The paper has no full decoder-block figure; residual and module wiring are reconstructed from pinned official code. The 5,000-step value is the exponential half-life, not the total decay duration. Warmup and endpoint are not fabricated. Initialization follows Appendix A.1 and Table 7 of the paper.",
       "refs": [
         {
           "basis": "text",
@@ -45371,7 +45364,7 @@
       },
       "scaleAndMessageReview": {
         "checkedAt": "2026-12-08",
-        "basis": "Pinned released implementation and config; not a disclosed training initialization recipe.",
+        "basis": "Forward pass in the pinned implementation and checkpoint config.",
         "qScale": "Learned [Q heads, 128] channel vector before L2 clipping; can change direction and magnitude. Separate clipping prevents generally moving the gain between Q and K.",
         "sdpaScale": "1/sqrt(head_dim), versus 1/head_dim in Inkling 1.",
         "relativeBias": "Learned scale and L2 cap 8 on 16 coefficients per head; global length scale follows clipping.",
@@ -45590,7 +45583,7 @@
       },
       "scaleAndMessageReview": {
         "checkedAt": "2026-12-08",
-        "basis": "Pinned released implementation and config; not a disclosed training initialization recipe.",
+        "basis": "Forward pass in the pinned implementation and checkpoint config.",
         "qScale": "Learned [Q heads, 128] channel vector before L2 clipping; can change direction and magnitude. Separate clipping prevents generally moving the gain between Q and K.",
         "sdpaScale": "1/sqrt(head_dim), versus 1/head_dim in Inkling 1.",
         "relativeBias": "Learned scale and L2 cap 8 on 16 coefficients per head; global length scale follows clipping.",

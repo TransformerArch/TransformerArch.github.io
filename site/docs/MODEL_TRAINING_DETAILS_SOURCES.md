@@ -251,7 +251,7 @@ The atlas includes the checkpoint statistics and figures.
 
 ## Training-dynamics source priority · December 6th 2026
 
-Use the model's public training implementation for initialization and training dynamics, with TorchTitan taking priority for Muse Spark. Transformers constructor defaults are not pre-training evidence. Forward-path implementation and checkpoint/config evidence remain separately useful for architecture and released inference behavior.
+Use the model's public training implementation for initialization and training dynamics, with TorchTitan taking priority for Muse Spark. Forward-path implementation and checkpoint/config evidence remain separately useful for architecture and released inference behavior.
 
 The pinned [TorchTitan residual-gate factory](https://github.com/pytorch/torchtitan/blob/b258f207b5e1b564ae622e39e96f96d6f1c0dfc2/torchtitan/models/muse_spark/flavors.py#L382-L400) sets `target_beta = 1 / (2 * (layer_id + 1))`, clamps it to `[0.001, 0.999]`, then initializes every gate channel with `0.3 * log(target_beta / (1 - target_beta))`. The clamp is inactive for all 62 decoder layers. Both [attention and MoE call the factory with the same layer_id](https://github.com/pytorch/torchtitan/blob/b258f207b5e1b564ae622e39e96f96d6f1c0dfc2/torchtitan/models/muse_spark/flavors.py#L885-L900), creating separate parameters. Thus only the first decoder layer starts at u = 0; later layers start with smaller branch coefficients. This is the public training implementation's recipe, not independent confirmation of the original pre-training run.
 

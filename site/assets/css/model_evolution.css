@@ -786,6 +786,13 @@ html[data-theme="dark"] .lineage-running{
 @container(max-width:306px){
   .mini-trace .mt-formula{min-height:3em}
 }
+.mini-trace .mt-reads{display:grid;grid-template-columns:auto 1fr 1fr}
+.mini-trace .mt-reads span{grid-column:auto}
+.mini-trace .mt-reads button{min-height:32px}
+@container(max-width:310px){
+  .mini-trace .mt-reads{grid-template-columns:1fr 1fr}
+  .mini-trace .mt-reads span{grid-column:1/-1}
+}
 /* Kept outside the changing readout so an open speed menu retains focus. */
 #flow-read{container-type:inline-size}
 .attnres-controls{display:flex;align-items:center;gap:6px;margin:0 0 10px}

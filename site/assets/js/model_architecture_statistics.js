@@ -364,7 +364,6 @@
   recipe('gpt1 megatron turing gptneo','sp','The reported base initialization uses a standard deviation of 0.02.',true);
   recipe('opt dsv1 dsv2 dsv3','sp','The reported base initialization uses a standard deviation of 0.006.',true);
   recipe('mtnlg','sp','The hidden weights use a fixed initialization standard deviation of 0.004.',true);
-  recipe('glm5','sp','The config sets initializer_range to 0.02. The pre-training recipe is unconfirmed.',true);
   recipe('minicpm1 commanda','mup','The report describes μP transfer.');
   recipe('palm','mup','Unit-scale embeddings, fan-in initialization, width-scaled logits and tensor-relative updates suggest a similar scaling philosophy.',true);
   recipe('grok1 grok2','mup','The embedding and readout multipliers together suggest μP-style scaling. The training rule is undisclosed.',true);

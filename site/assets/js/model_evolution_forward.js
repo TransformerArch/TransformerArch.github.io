@@ -136,7 +136,7 @@
       const source=profile.kvSharing?.sourceLayerNumbers?.[i],sharing=source&&source!==i+1?'|KV'+source:'';
       const indexSharing=profile.decoderVariant==='hy4'&&variant==='shared-index'?'|L'+(i+1):profile.decoderVariant==='mistral4'&&variant==='shared-index'?'|I'+(i-i%4+1):'';
       const norm=profile.blockNormLayers?.includes(i+1)?'|stream-norm':'';
-      const key=variant+norm+(mixed?'|'+route:'')+(ffn?'|'+ffn:'')+sharing+indexSharing+(perLayer?'|L'+(i+1):'');
+      const key=variant+norm+(i>0&&opensInklingBlock(profile,i)?'|empty-P':'')+(mixed?'|'+route:'')+(ffn?'|'+ffn:'')+sharing+indexSharing+(perLayer?'|L'+(i+1):'');
       if(!views[key])views[key]=build(variant,mixed?route:null,ffn,i);
       return key;
     });
@@ -150,7 +150,11 @@
     // whenever that combination exists in the actual layer schedule.
     return matches.find(i=>attention?ffnAt(i)===ffnAt(current):inventory.attention[i]===inventory.attention[current])??matches[0]??-1;
   }
+  function opensInklingBlock(profile,i){
+    return ['inkling2','inkling2mini'].includes(profile.decoderVariant)&&i%profile.depthAggregation?.layersPerBlock===0;
+  }
   function profileAtLayer(profile,index){
+    if(opensInklingBlock(profile,index))return {...profile,emptyBlock:true};
     if(profile.decoderVariant==='hy4')return {...profile,currentLayer:index+1,indexSource:profile.indexerLayers.filter(n=>n<=index+1).at(-1)};
     if(profile.decoderVariant==='glm54')return {...profile,currentLayer:index>=26&&index<54?index+1:27};
     if(profile.blockNormLayers)return {...profile,blockNormActive:profile.blockNormLayers.includes(index+1)};
@@ -539,7 +543,7 @@
       const step=Number(button.dataset.miniSeek??button.dataset.k3Seek??button.dataset.inkSeek);
       if(!Number.isInteger(step)||step<0||step>sequence.total*2)return;
       const focus=button.dataset.inkSeek!=null?'[data-ink-seek="'+step+'"]':button.dataset.k3Seek!=null?'[data-k3-seek="'+step+'"]':
-        (button.closest('.mt-jumps')?'.mt-jumps':'.mt-steps')+' [data-mini-seek="'+step+'"]';
+        (button.closest('.mt-reads')?'.mt-reads':button.closest('.mt-jumps')?'.mt-jumps':'.mt-steps')+' [data-mini-seek="'+step+'"]';
       const target=sequence.events.find(e=>step===sequence.total*2?
         e.phase==='output'&&e.items.some(i=>i.node==='final-attnres'):
         e.phase==='body'&&e.layer===Math.floor(step/2)&&e.items.some(i=>i.node===(step%2?'attnres1':'attnres0')));

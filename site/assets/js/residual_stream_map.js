@@ -76,9 +76,9 @@
       ['latent','LatentMoE','Run routed experts in a narrower latent space to reduce cost.','Full-width routed expert inputs and outputs.','A separate full-width shared path when specified.',paper('2601.18089')]
     ]},
     {id:'read',title:'Read across depth',axis:'Which existing representation enters the sublayer?',description:'Depth reads decide which stage of processing supplies a sublayer’s input. A standard residual connection reads the current accumulated state. Attention Residuals instead form a learned mixture of existing depth sources at the same token position.',items:[
-      ['attnres','Full / Block AttnRes','Use depth-wise softmax attention to mix earlier sublayer outputs or block summaries at the same token position.','Reading only the accumulated residual state.','Sublayer input norms; token attention or recurrent mixers.',paper('2603.15031')],
+      ['attnres','Full / Block AttnRes','Use depth-wise softmax attention over earlier states at the same token position. The learned query is input-independent, but the attention weights are input-dependent.','Reading only the accumulated residual state.','Sublayer input norms; token attention or recurrent mixers.',paper('2603.15031')],
       ['dca','DeepCrossAttention (DCA)','Build separate Q/K/V inputs from earlier layer outputs.','One accumulated state shared by Q, K and V.','Causal token attention and a revised decoder-block skip layout.',paper('2502.06785')],
-      ['split','QKV-split AttnRes','Apply depth-wise softmax attention separately for Q, K and V so each can draw on different blocks at the same token position.','One shared depth mixture for the attention input.','Inkling global attention; SWA and MoE keep single reads.',inkling]
+      ['split','QKV-split AttnRes','Q, K and V use separate learned queries for depth-wise softmax attention at the same token position. Each query is shared across tokens, but its weights depend on the token’s block states.','One shared depth mixture for the attention input.','Inkling global attention; SWA and MoE keep single reads.',inkling]
     ]},
     {id:'norm',title:'Normalize the read / write',axis:'Placement is separate from LayerNorm vs RMSNorm',description:'Normalization controls representation scale to help stabilize training. Prenorm normalizes what a sublayer reads; postnorm normalizes the updated stream; sandwichnorm normalizes both the input and the branch output before addition.',items:[
       ['prenorm','Prenorm','Condition the sublayer input while keeping a direct skip path.','Postnorm placement.','Ordinary addition, AttnRes or other depth wiring.',paper('2002.04745')],
@@ -231,13 +231,13 @@
   // A damp gate blends two single states. Mini-style messages read block sums.
   const incompatibleWithDamping=rule=>['hc','mhc','ihc','attnres','split','dca','ngpt'].includes(rule);
   function loopSettings(s){
-    if(s.execution==='cross-loop')return {...s,residual:'attnres',norm:s.norm==='sandwich'?'sandwich':'prenorm'};
+    if(s.execution==='cross-loop')return {...s,residual:softmax(s)&&s.heads!=='mla'&&s.sparsity==='dense'?'split':'attnres',norm:s.norm==='sandwich'?'sandwich':'prenorm'};
     if(s.execution==='glm-loop'&&incompatibleWithDamping(s.residual))return {...s,residual:'add'};
     return s;
   }
   function settingReason(s,key){
     s=loopSettings(s);
-    if(s.execution==='cross-loop'&&key==='residual')return 'This example uses Block AttnRes for the current pass and a second read for previous-pass messages.';
+    if(s.execution==='cross-loop'&&key==='residual')return (s.residual==='split'?'Three current reads for Q, K and V. ':'One current read. ')+'Pass 2 reads messages separately.';
     if(s.residual==='dca'&&!['residual','ffn','activation'].includes(key))return 'DCA uses the paper’s causal MHA and decoder skips here. FFN choices remain configurable; your other choices return when you leave DCA.';
     if(s.residual==='ngpt'&&!['residual','ffn','activation'].includes(key))return 'This sketch uses the nGPT recipe here. FFN architecture and activation remain configurable; other saved choices return when you switch residual connection.';
     if(key==='embeddingSkip'&&(s.residual!=='add'||s.norm!=='prenorm'||s.feedback!=='off'||s.execution!=='untied'))return 'This sketch maps Talkie’s embedding skip with distinct additive-prenorm layers and no cross-token feedback. Your choice is preserved.';
@@ -261,7 +261,7 @@
     if(key==='norm'&&value==='ngpt')return s.residual==='ngpt'?'':'Select nGPT under Residual connection to load its coupled recipe.';
     if(key==='residual'&&['ngpt','dca'].includes(value))return '';
     if(key==='residual'&&value==='split'&&(!softmax(s)||s.sparsity!=='dense'||s.heads==='mla'))return 'QKV-split depth reads are mapped for global MHA / MQA / GQA here.';
-    if(s.residual==='split'&&((key==='token'&&value!=='attention')||(key==='sparsity'&&value!=='dense')||(key==='heads'&&value==='mla')))return 'Change QKV-split AttnRes first; its separate reads are mapped for global MHA / MQA / GQA.';
+    if(s.execution!=='cross-loop'&&s.residual==='split'&&((key==='token'&&value!=='attention')||(key==='sparsity'&&value!=='dense')||(key==='heads'&&value==='mla')))return 'Change QKV-split AttnRes first; its separate reads are mapped for global MHA / MQA / GQA.';
     if(key==='residual'&&value!=='add'&&s.norm==='deepnorm')return 'DeepNorm couples a scaled additive skip, postnorm and initialization. Choose another norm placement first.';
     if(key==='norm'&&value==='deepnorm'&&s.residual!=='add')return 'The original DeepNorm recipe is mapped with the additive residual topology.';
     if(key==='norm'&&['postnorm','deepnorm'].includes(value)&&['attnres','split','hc','mhc','ihc'].includes(s.residual))return 'This sketch maps depth-source / multi-stream connections with prenorm or sandwichnorm.';
@@ -660,9 +660,13 @@
     if(attn){
       let p=y+42;
       const mla=s.heads==='mla';
-      path(`M 600 ${y} V ${y+31} H 460 V ${p}`);
-      path(`M 600 ${y+31} H 592 V ${p}`);
-      path(`M 600 ${y+31} H 737 V ${p}`);
+      if(!mla&&(s.residual==='split'||s.execution==='cross-loop')){
+        for(const x of [460,592,737])path(`M ${x} ${y+28} V ${p}`,'blue');
+      }else{
+        path(`M 600 ${y} V ${y+31} H 460 V ${p}`);
+        path(`M 600 ${y+31} H 592 V ${p}`);
+        path(`M 600 ${y+31} H 737 V ${p}`);
+      }
       if(mla){
         drawMlaProjections(c,p);p+=mlaUpOffset;
       }else{
@@ -906,12 +910,12 @@
     const norm=role=>[role+' norm'];
     const plans=[0,1].map(i=>{
       const rows=[];
-      if(depth)rows.push({id:'depth-read'+i,lines:[s.residual==='split'&&!i?'Independent Q / K / V reads':'Depth-weighted read'],tone:'blue',h:42,kind:'depth'});
+      if(depth)rows.push({id:'depth-read'+i,lines:[s.residual==='split'&&!i?'Independent Q / K / V reads':cross&&!i&&attn?'Shared depth read · h':'Depth-weighted read'],tone:'blue',h:42,kind:'depth'});
       if(cross)rows.push({id:'message-gate'+i,lines:[
-        i?'Pass 2 · FFN message gate':attn?'Pass 2 · separate Q / K / V gates':'Pass 2 · token mixer gate',
-        'keep × depth + gain × message'],tone:'green',h:58,kind:'message'});
+        i?'Pass 2 · FFN message gate':attn&&s.heads!=='mla'?'Pass 2 · separate Q / K / V gates':'Pass 2 · token mixer gate',
+        'h′ = (1 − f) ⊙ h + g ⊙ m'],tone:'green',h:58,kind:'message'});
       if(multi)rows.push({id:'stream-read'+i,lines:[s.residual==='hc'?'A_m^T · read streams':'z = H_pre X'],tone:'green',h:42});
-      if(['prenorm','sandwich'].includes(s.norm))rows.push({id:'read'+i,lines:norm('Read'),tone:'green',h:36});
+      if(['prenorm','sandwich'].includes(s.norm))rows.push({id:'read'+i,lines:!i&&s.residual==='split'?['Separate Q / K / V norms']:!i&&cross&&attn&&s.heads!=='mla'?['Q / K / V norms · shared gain']:norm('Read'),tone:'green',h:36});
       if(!i){
         rows.push({id:'token-circuit',h:mixerHeight(s),kind:'token'});
         if(attn&&s.attentionGate!=='off')rows.push({id:'attention-output-gate',kind:'gate',h:186});
@@ -975,7 +979,7 @@
         path(`M 100 ${b.tap} H 238 Q 250 ${b.tap-12} 262 ${b.tap} H 365 V ${b.rows[0].y+12} H 420`,'green');
         path(`M 250 ${b.tap+12} H 345 V ${b.rows[0].y+30} H 420`,'green');
       }else if(multi)readMhcStreams(c,mhcCenters,b.tap,mid,b.rows[0].y);
-      else path(`M ${rail} ${b.tap} H ${mid} V ${b.rows[0].y}`);
+      else if(!depth||i)path(`M ${rail} ${b.tap} H ${mid} V ${b.rows[0].y}`);
       let inputY=b.tap;
       for(const [j,r] of b.rows.entries()){
         const y=r.y;
@@ -1024,7 +1028,11 @@
           }else drawFFN(c,s,{id:'mixer1',x:420,y,width:360,title:ffnType(s).label+' FFN',hidden:ffnType(s).gated?'C_ff':'4C'});
         }else box(r.id,r.lines,x,y,w,r.h,r.tone||'orange');
         if(r.id==='read'+i||r.kind==='depth'||r.id==='stream-read'+i)inputY=y+r.h+7;
-        if(j<b.rows.length-1)path(`M ${mid} ${y+r.h} V ${b.rows[j+1].y}`);
+        if(j<b.rows.length-1){
+          const separate=!i&&attn&&s.heads!=='mla'&&(r.kind==='depth'?s.residual==='split':
+            (r.kind==='message'||r.id==='read0')&&(cross||s.residual==='split'));
+          for(const cx of separate?[460,592,737]:[mid])path(`M ${cx} ${y+r.h} V ${b.rows[j+1].y}`,separate?'blue':'');
+        }
       }
       const last=b.rows.at(-1);
       if(hc){
@@ -1345,7 +1353,7 @@
       const normalized=effectiveConfig(config).embeddingNorm==='rms';
       scope=(normalized?'Save e0 = rms(Embedding(tokens)) once, as in Talkie.':'Save e0 = Embedding(tokens) once. Enable Gain-free RMSNorm to match Talkie’s input.')+' After each A/M pair, add s_l * e0 at the same token position. Each layer learns one scalar s_l, initialized to 0 in the public constructor.';
     }
-    if(id==='attnres'||id==='split')scope='Full AttnRes reads earlier sublayer outputs; the diagram shows Block AttnRes with completed sums and a current partial sum. Kimi K3 normalizes depth keys only; Inkling normalizes depth keys and values. All sources already exist when a sublayer reads them.';
+    if(id==='attnres'||id==='split')scope='Full AttnRes reads earlier sublayer outputs; the diagram shows Block AttnRes with completed sums and a current partial sum. Kimi K3 normalizes depth keys only; Inkling normalizes depth keys and values. The first attention has only one source. Its weight is always 1. The first MLP already has two sources, so its query can learn even from a 50/50 start.';
     if(id==='hc')scope='X has n width-C streams. A_m [n, 1] reads, A_r [n, n] carries, and B [1, n] writes. Static HC learns these coefficients. Dynamic HC adds learned-scale * tanh(projection(Norm(X))) corrections conditioned on the token. Coefficients are shared across channels, can be signed and need not sum to one. Each attention and FFN branch has its own connection. Repeat the embedding at entry and sum streams at exit. Unlike mHC, HC does not constrain A_r to be doubly stochastic.';
     if(id==='dca')scope='Three independent GRN-v3 readers use embedding and previous decoder outputs. Each mixes sources with learned channel-dependent base weights plus an input-dependent term. This is not depth softmax: weights need not sum to one. The token attention still uses a causal softmax. Figure 4 supplies the skip layout: r_Q enters the FFN input through r_Q + a, but the stored decoder output is a + FFN(Norm(r_Q + a)). Section 3.1 also describes a memory-saving bank: embedding, sum of older outputs, and the most recent k outputs. The sketch shows full history. Figure 3 puts Norm and base-weight addition before ReLU, while the displayed section 3.1 equation adds the base after ReLU and omits that Norm; the exact coefficient ordering remains unresolved here, so the reader stays schematic.';
     if(id==='ihc')scope='Hy4 uses four streams. H_pre reads across them, then H_post writes a gated copy of h to each stream. The identity skip fixes only the carry, so the update can change the activation norm.';
@@ -1382,7 +1390,7 @@
     if((id==='ut'||id==='attnres'||id==='split')&&config.execution==='ut'&&['attnres','split'].includes(config.residual)){
       scope='Block AttnRes + looping keeps one history across passes. Pass 2 reads B1 and B2 alongside the current sources in each depth softmax. Cross-loop attention uses a separate softmax for B1 and B2 and a gate for each message.';
     }
-    if(id==='split')scope+=' Songlin Yang cites Value Residual Learning as motivation. In Pengxiang Li’s Mini and VarLoop comparison, the L23 V read gave the embedding a depth softmax weight of 0.87 before V projection.';
+    if(id==='split')scope+=' Inkling 2 Small splits the current read without looping. Mini adds a second softmax over the previous pass for each message. Songlin Yang cites Value Residual Learning as motivation. In Pengxiang Li’s Mini and VarLoop comparison, the L23 V read gave the embedding a depth softmax weight of 0.87 before V projection.';
     if(id==='cross-loop')scope+=' At the first core attention layer (L6), Pengxiang Li reports a message-to-current-pass norm ratio of 8× in Mini and 2× in VarLoop. Goodfire’s Fig. 4 measures each source’s contribution along the combined input direction after gating.';
     if(id==='moeut')scope='The diagram keeps your mixer and norm choices. In the paper, layernorm feeds Q/K, the routers and the final classifier. The V and FFN data paths read the unnormalized stream, so updates can grow with the residual across passes (Fig. 3).';
     if(id==='fbt')scope='During decoding, h_(t-1) branches before the lmhead. One path predicts token t. The other supplies a continuous vector to its input. The stack runs once per new token. Training shifts hidden states one position to the right between parallel passes (Fig. 2).';
@@ -1624,6 +1632,7 @@
       <p class="rsm-primer-source"><a href="${primerEvidence.url}" target="_blank" rel="noopener">Inspired by the MoEUT diagram · Figure 2, section 2.4 (PDF p.4)</a>. Illustrative 2D vectors, not measured training trajectories. Update alignment matters; length need not grow at every addition.</p>
     </section>`;
   }
+  const singleSourceNote = 'AttnRes skips the query for a single source, avoiding the zero-gradient problem of <a href="https://arxiv.org/pdf/1701.06538#page=4" target="_blank" rel="noopener">MoE routing with top-1 before softmax</a>.';
   function designMotivations(){
     const {H,G,c,r}=headEvidence.example;
     // Use the explorer's sources so that each example links to its implementation or paper.
@@ -1670,10 +1679,11 @@
           <h4>Which earlier states should a layer read?</h4>
           <p>Self-attention mixes information across token positions. Here the model learns a weighted sum of earlier outputs at the <strong>same token position</strong>.</p>
           <ul>
-            <li>${cite('attnres','Attention Residuals (AttnRes)')} uses <strong>depth-wise softmax attention</strong>. A learned query scores the embedding and earlier outputs. The weights sum to one for each token.</li>
+            <li>${cite('attnres','Attention Residuals (AttnRes)')} uses <strong>depth-wise softmax attention</strong>. Each reader learns a query shared across tokens. Its scores depend on the token’s earlier states. The weights sum to one for each token.</li>
             <li>${cite('dca','Google’s',1)} ${cite('dca','DeepCrossAttention (DCA)')} builds separate Q, K and V inputs. Channel weights plus token-dependent adjustments need not sum to one.</li>
-            <li>Inkling 2 uses ${cite('split','Q/K/V-split AttnRes')} in global attention. Q, K and V each get their own softmax over depth, so they can read different mixtures of earlier outputs.</li>
+            <li>Inkling 2 uses ${cite('split','Q/K/V-split AttnRes')} in global attention. Three learned queries let V draw on the embedding while Q and K use more context. Small does this without a loop. Mini also uses ${cite('cross-loop','cross-loop attention')} to read the previous pass through separate message gates.</li>
           </ul>
+          ${depthQueryLesson()}
         </section>
 
         <section data-design-group="carry">
@@ -1735,13 +1745,85 @@
     </section>`;
   }
   function startingPointHTML(){return `<section class="rsm-baseline" aria-label="Basic architecture combination"><div class="rsm-baseline-heading"><div><p class="rsm-eyebrow">START HERE</p><h3>${baseline.label}</h3><a class="rsm-method-source" href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf" target="_blank" rel="noopener"><span>Technical report</span> · GPT-2 -&gt;</a></div><button type="button" data-reset-config>Reset to GPT-2</button></div><dl class="rsm-baseline-parts"><div><dt>Token mixing</dt><dd>Global causal MHA</dd></div><div><dt>Channel mixing</dt><dd>Dense GELU FFN</dd></div><div><dt>Normalization</dt><dd>LayerNorm prenorm</dd></div><div><dt>Residual merge</dt><dd>Addition: x + h</dd></div></dl></section>`;}
+  // One depth reader, two fixed sources per position. No training traces.
+  // Take an SGD step from token A alone. Token B is a second forward pass
+  // with the same parameter, so its states cannot change the update.
+  function depthQueryExample(){
+    const states=[[1,1],[1,-1]],g=[0,-1],w0=[0,0],lr=0.5;
+    const dot=(x,y)=>x[0]*y[0]+x[1]*y[1];
+    const read=(w,z)=>{
+      const scores=z.map(k=>dot(w,k));
+      const exp=scores.map(s=>Math.exp(s-Math.max(...scores)));
+      const alpha=exp.map(x=>x/(exp[0]+exp[1]));
+      const h=w.map((_,j)=>alpha[0]*z[0][j]+alpha[1]*z[1][j]);
+      return {alpha,h};
+    };
+    const {alpha,h}=read(w0,states);
+    const delta=states.map((v,i)=>alpha[i]*(dot(g,v)-dot(g,h)));
+    const dw=w0.map((_,j)=>delta[0]*states[0][j]+delta[1]*states[1][j]);
+    return [w0,w0.map((x,j)=>x-lr*dw[j])].map(w=>[read(w,states).alpha,read(w,states.slice().reverse()).alpha]);
+  }
+
+  function depthQueryLesson(){
+    const math=(tex,plain)=>`<span class="atlas-math" data-latex="${esc(tex)}" aria-label="${esc(plain)}">${esc(plain)}</span>`;
+    const paperLink=(page,label)=>`<a href="https://arxiv.org/pdf/2603.15031#page=${page}" target="_blank" rel="noopener">${label}</a>`;
+    return `<details class="dql" data-query-lesson data-math-skip>
+      <summary><span>How does a depth query learn?</span>
+        <small><b>Input-independent query</b> · <strong>Input-dependent weights</strong></small>
+      </summary>
+      <div class="dql-body">
+        <p>Each <b class="dql-param">depth query w</b> is shared across token positions. Each token supplies its own keys and values from earlier depths. With Q/K/V-split AttnRes, each projection gets its own query.</p>
+        <p>The ${paperLink(8,'original AttnRes paper')} initializes each learned query to zero. All N sources start with equal weight 1/N.</p>
+        <pre class="dql-init"><code class="language-python">w = nn.Parameter(torch.zeros(d))</code></pre>
+        <div class="dql-equations">
+          ${math(String.raw`s_i=w^\top k_i`,'sᵢ = wᵀkᵢ')}
+          ${math(String.raw`\alpha_i=\operatorname{softmax}(s)_i`,'αᵢ = softmax(s)ᵢ')}
+          ${math(String.raw`h=\textstyle\sum_i\alpha_i v_i`,'h = Σᵢ αᵢ vᵢ')}
+        </div>
+        <p><strong>Can a zero query learn?</strong> It depends on how many sources the query can read (${paperLink(5,'AttnRes, Eq. (6)')}).</p>
+        <div class="dql-reads">
+          <div>
+            <strong>Before A₁ · one source</strong>
+            ${math(String.raw`\operatorname{softmax}([s])=[1]`,'softmax([s]) = [1]')}
+            <p>Only the embedding is available. Its weight is always 1. ${singleSourceNote} Gradients still reach the embedding through the value.</p>
+          </div>
+          <div>
+            <strong>Before M₁ · two sources</strong>
+            ${math(String.raw`\operatorname{softmax}([0,0])=[\tfrac12,\tfrac12]`,'softmax([0, 0]) = [½, ½]')}
+            <p>The first MLP has its own query. It starts by averaging the embedding and the first attention output. If one helps predict the next token more, the <b>next-token loss</b> can already shift that balance on the first update.</p>
+          </div>
+        </div>
+        <div class="dql-demo">
+          <div class="dql-title"><strong>One query, two tokens</strong><span>Illustrative · d = 2</span></div>
+          <p>AttnRes normalizes the keys and uses the original vectors as values. Token A’s sources (1, 1) and (1, −1) already have unit RMS, so ${math(String.raw`k_i=v_i`,'kᵢ = vᵢ')} in this example. Token B sees them in reverse order.</p>
+          <div class="dql-controls" role="group" aria-label="Depth query training step">
+            <button type="button" aria-pressed="true" data-query-step="0">Zero init</button>
+            <button type="button" aria-pressed="false" data-query-step="1">One SGD step</button>
+          </div>
+          <div class="dql-output" aria-live="polite" aria-atomic="true">${depthQueryBars(0)}</div>
+          <p>After one illustrative update on A, the same query favors (1, 1) at both positions. That’s source 1 for A and source 2 for B.</p>
+        </div>
+        <p><strong>Why not use the token as the query?</strong> In self-attention, the token already has a hidden state to project into Q. Here the depth read is still building that input. A query derived from the preceding sublayer must wait for its output. A learned w lets several layers ${paperLink(7,'read completed blocks in parallel')} while the current block is still being built.</p>
+        <p>In the ${paperLink(11,'16-layer Full AttnRes ablation')}, projecting the current hidden state lowered loss from 1.737 to 1.731. The ${paperLink(12,'tested variant')} added a d × d projection per layer and sequential memory access during decoding.</p>
+      </div>
+    </details>`;
+  }
+
+  function depthQueryBars(step){
+    const rows=depthQueryExample()[step].map((weights,i)=>{
+      const cells=weights.map((a,j)=>`<span class="dql-source" style="flex-basis:${a*100}%" aria-label="Source ${j+1}, ${(a*100).toFixed(1)} percent">${(100*a).toFixed(step)}%</span>`).join('');
+      return `<div class="dql-row"><b>Token ${i?'B':'A'}</b><div>${cells}</div></div>`;
+    });
+    return `<div class="dql-legend"><b>w = ${step?'(0, 0.5)':'(0, 0)'}</b><span>Source 1</span><span>Source 2</span></div>${rows.join('')}`;
+  }
+
   function mount(root){
     if(root.dataset.mounted)return;root.dataset.mounted='true';root.classList.add('residual-map');
     root.innerHTML=`${guideHeader()}${transformerPrimer()}${designMotivations()}
     <section class="rsm-explorer" aria-labelledby="rsm-explorer-title">
       ${guideHeading(4)}
       <p class="rsm-scope-notice"><strong>Scope.</strong> Choose whether to normalize the input embeddings. The diagram omits embedding lookup and lmhead internals. MLA includes the positional key because it contributes to the cache.</p>
-      ${startingPointHTML()}<section class="rsm-current" aria-label="Current architecture combination"><strong>YOUR COMBINATION</strong><div data-map-summary aria-live="polite"></div><p class="rsm-config-status" data-map-status role="status" hidden></p></section><div class="rsm-layout"><details class="rsm-controls" open><summary>Configure modules</summary><p class="rsm-instruction">Your choices are preserved. nGPT sets its normalization and attention recipe while keeping FFN architecture and activation configurable. Details explains the selected option without changing the architecture.</p><div class="rsm-categories">${configurationControls()}</div><section class="rsm-scale-preview" data-attention-scale-preview aria-label="Attention temperature and Q/K scale examples"></section></details><div class="rsm-center" tabindex="0" role="region" aria-label="The residual stream; scroll to explore the full diagram"><div class="rsm-stage"><div class="rsm-stage-heading"><span>THE RESIDUAL STREAM</span><span>[B, T, C]</span></div><div data-fundamental-depth></div><div data-dynamics-summary></div><div data-edm2-explorer hidden></div><div class="rsm-diagram-viewport" data-diagram-viewport="Module map" tabindex="0" aria-label="Module map; enlarge to read and scroll inside the diagram"><div data-map-diagram data-diagram-canvas></div></div><p class="rsm-key"><span>Orange · state / ordinary path</span><span>Blue · selected module / depth sources</span><span>Green · normalization / learned mixing</span><span>Purple · activation / fixed scale</span></p></div></div></div><p class="rsm-footnote">This is a schematic combination, not a named checkpoint or a validated training recipe. Inactive choices are kept and become active when their parent module is selected again. Combinations with unmapped ordering are unavailable with an explanation. Attention includes channel projections as well as token aggregation. In <a href="https://arxiv.org/pdf/2105.01601#page=2" target="_blank" rel="noopener">MLP-Mixer</a>, an MLP can mix either axis: T -> D_T -> T (shared across channels), or C -> D_C -> C (shared across tokens). The execution options isolate weight sharing and cross-token feedback; they do not reproduce a full paper-specific training recipe. Blue mask cells indicate allowed positions, not attention weights. Content-selected positions are illustrative. Norm placement is configurable. nGPT uses explicit unit-L2 normalization. Its original FFN is SwiGLU; other FFN choices are illustrative variants. Other residual choices abstract the norm operator and gain.</p><details class="rsm-evidence"><summary>Sources &amp; scope</summary><p>The GPT-2-style starting point uses <a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf#page=4" target="_blank" rel="noopener">report text, section 2.3 (PDF p.4)</a> and <a href="https://github.com/openai/gpt-2/blob/master/src/model.py" target="_blank" rel="noopener">official code: block, attn, mlp and model</a>; that report section has no internal block figure. Original figures visually inspected: <a href="https://arxiv.org/pdf/2607.24653v2#page=7" target="_blank" rel="noopener">SiTU-GLU · Fig. 4 / Eq. 12, PDF p.7</a>; <a href="https://arxiv.org/pdf/2312.02696v2#page=25" target="_blank" rel="noopener">EDM2 · Fig. 22, PDF p.25; Fig. 21, p.24</a> (original diffusion U-Net; the selectable stream uses only MP-Sum; equations 47/66/81/88/103 and pinned official code supply the operator details); <a href="https://arxiv.org/pdf/2512.17351v1#page=12" target="_blank" rel="noopener">Residual ShortConv · Canon Fig. 6 / Eq. 4.1, PDF p.12</a> (operator basis; Inkling 2 placement and fixed divisors follow its linked implementation); <a href="https://arxiv.org/pdf/2409.19606v3#page=2" target="_blank" rel="noopener">HC · Fig. 2, PDF p.2; Fig. 8, p.14</a> (read/carry/write: Eqs. 1–7; dynamic coefficients: section 2.2); <a href="https://arxiv.org/pdf/2502.06785v2#page=3" target="_blank" rel="noopener">DCA · Fig. 3, PDF p.3; decoder skips: Fig. 4, p.4</a> (GRN-v3 coefficient ordering differs between Fig. 3 and the equation in section 3.1; the exact ordering is left explicit in Details); <a href="https://arxiv.org/pdf/2405.04434v5#page=7" target="_blank" rel="noopener">Head / KV comparison · Fig. 3, PDF p.7</a> (MLA paths in Fig. 2, p.5, positional key on p.8 and cache in Table 1, p.9); <a href="https://arxiv.org/pdf/2512.02556v1#page=4" target="_blank" rel="noopener">DSA · Fig. 2, PDF p.4</a>; <a href="https://arxiv.org/pdf/1807.03819#page=2" target="_blank" rel="noopener">Universal Transformer · Fig. 1, PDF p.2</a>; <a href="https://arxiv.org/pdf/2608.08888v2#page=2" target="_blank" rel="noopener">Full-bandwidth · Fig. 1, PDF p.2; fusion Eq. 4, p.3</a>; <a href="https://arxiv.org/pdf/2510.26692v2#page=6" target="_blank" rel="noopener">KDA · Fig. 3, PDF p.6</a>; <a href="https://arxiv.org/pdf/2501.08313#page=4" target="_blank" rel="noopener">Lightning Attention · Fig. 3, PDF p.4</a>; <a href="https://arxiv.org/pdf/2405.21060#page=23" target="_blank" rel="noopener">Mamba-2 · Fig. 6, PDF p.23</a>; <a href="https://arxiv.org/pdf/2002.04745#page=2" target="_blank" rel="noopener">Pre-/postnorm · Fig. 1, PDF p.2</a>; <a href="https://arxiv.org/pdf/2203.00555#page=2" target="_blank" rel="noopener">DeepNorm · Fig. 2 pseudocode, PDF p.2</a>; <a href="https://arxiv.org/pdf/2603.15031v1#page=5" target="_blank" rel="noopener">AttnRes · Fig. 2, PDF p.5</a>; <a href="https://arxiv.org/pdf/2512.24880v2#page=1" target="_blank" rel="noopener">mHC · Fig. 1, PDF p.1</a>; <a href="https://arxiv.org/pdf/2410.17897v5#page=2" target="_blank" rel="noopener">Value residual · Fig. 1, PDF p.2</a>; <a href="https://arxiv.org/pdf/2105.01601#page=2" target="_blank" rel="noopener">MLP-Mixer · Fig. 1, PDF p.2</a>; <a href="https://arxiv.org/pdf/2505.06708#page=2" target="_blank" rel="noopener">Gated attention · Fig. 1, PDF p.2</a>. Gate placement is also checked in the <a href="https://github.com/qiuzh20/gated_attention/blob/main/modeling_qwen3.py" target="_blank" rel="noopener">official implementation</a>. Inkling’s QKV split and Ripple’s V-input blend use implementation evidence. Q/K control uses <a href="https://arxiv.org/abs/2010.04245" target="_blank" rel="noopener">original QKNorm</a>, <a href="https://allenai.org/papers/olmpool" target="_blank" rel="noopener">RMS variants and long-context ablations (section 2.1, Appendix B)</a>, and <a href="${inkling}#L136-L162" target="_blank" rel="noopener">Inkling clipping code</a>; nGPT Q/K equations are in section 2.3.2. These are text / equation / implementation sources, not inferred block figures. The fixed 1/L branch scale follows <a href="https://arxiv.org/pdf/2512.05620v2#page=8" target="_blank" rel="noopener">section 3.3 and Fig. 4 (PDF p.8)</a>, visually inspected. Fig. 4 is a transfer experiment, not an architecture diagram; branch placement follows the official TransformerBlock code. DSRes scale preservation follows <a href="https://reflection.ai/documents/beam-model-tech-report#page=7" target="_blank" rel="noopener">Beam section 2.1.1, Eqs. 2.4–2.5 (PDF pp.7–8)</a>: equal branch RMS c and negligible cross terms imply stream RMS approximately c. This is equation/text evidence, not an architecture figure. Supporting tradeoffs: <a href="https://arxiv.org/abs/2012.14913" target="_blank" rel="noopener">FFN key-value memories</a>, <a href="https://arxiv.org/abs/2206.02770" target="_blank" rel="noopener">multimodal MoE routing</a>. The drawing abstracts model-specific norms, shapes and caches; each option links its own source. nGPT has no internal block figure: its <a href="https://arxiv.org/pdf/2410.01131v2#page=2" target="_blank" rel="noopener">Table 1 (PDF p.2)</a> and <a href="https://arxiv.org/pdf/2410.01131v2#page=3" target="_blank" rel="noopener">Eqs. 10–11 (PDF p.3)</a> were visually checked. Q/K and FFN paths follow sections 2.3–2.4 and <a href="${ngptEvidence.code}" target="_blank" rel="noopener">official forward code</a>; weight reprojection follows <a href="${ngptEvidence.trainingCode}" target="_blank" rel="noopener">official training code</a>. GPT-oss clamping and bias placement use <a href="https://github.com/openai/gpt-oss/blob/main/gpt_oss/torch/model.py#L232-L239" target="_blank" rel="noopener">official swiglu() code</a>, rather than an architecture figure.</p></details>
+      ${startingPointHTML()}<section class="rsm-current" aria-label="Current architecture combination"><strong>YOUR COMBINATION</strong><div data-map-summary aria-live="polite"></div><p class="rsm-config-status" data-map-status role="status" hidden></p></section><div class="rsm-layout"><details class="rsm-controls" open><summary>Configure modules</summary><p class="rsm-instruction">Your choices are preserved. nGPT sets its normalization and attention recipe while keeping FFN architecture and activation configurable. Details explains the selected option without changing the architecture.</p><div class="rsm-categories">${configurationControls()}</div><section class="rsm-scale-preview" data-attention-scale-preview aria-label="Attention temperature and Q/K scale examples"></section></details><div class="rsm-center" tabindex="0" role="region" aria-label="The residual stream; scroll to explore the full diagram"><div class="rsm-stage"><div class="rsm-stage-heading"><span>THE RESIDUAL STREAM</span><span>[B, T, C]</span></div><div data-fundamental-depth></div><div data-depth-lesson hidden>${depthQueryLesson()}</div><div data-dynamics-summary></div><div data-edm2-explorer hidden></div><div class="rsm-diagram-viewport" data-diagram-viewport="Module map" tabindex="0" aria-label="Module map; enlarge to read and scroll inside the diagram"><div data-map-diagram data-diagram-canvas></div></div><p class="rsm-key"><span>Orange · state / ordinary path</span><span>Blue · selected module / depth sources</span><span>Green · normalization / learned mixing</span><span>Purple · activation / fixed scale</span></p></div></div></div><p class="rsm-footnote">This is a schematic combination, not a named checkpoint or a validated training recipe. Inactive choices are kept and become active when their parent module is selected again. Combinations with unmapped ordering are unavailable with an explanation. Attention includes channel projections as well as token aggregation. In <a href="https://arxiv.org/pdf/2105.01601#page=2" target="_blank" rel="noopener">MLP-Mixer</a>, an MLP can mix either axis: T -> D_T -> T (shared across channels), or C -> D_C -> C (shared across tokens). The execution options isolate weight sharing and cross-token feedback; they do not reproduce a full paper-specific training recipe. Blue mask cells indicate allowed positions, not attention weights. Content-selected positions are illustrative. Norm placement is configurable. nGPT uses explicit unit-L2 normalization. Its original FFN is SwiGLU; other FFN choices are illustrative variants. Other residual choices abstract the norm operator and gain.</p><details class="rsm-evidence"><summary>Sources &amp; scope</summary><p>The GPT-2-style starting point uses <a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf#page=4" target="_blank" rel="noopener">report text, section 2.3 (PDF p.4)</a> and <a href="https://github.com/openai/gpt-2/blob/master/src/model.py" target="_blank" rel="noopener">official code: block, attn, mlp and model</a>; that report section has no internal block figure. Original figures visually inspected: <a href="https://arxiv.org/pdf/2607.24653v2#page=7" target="_blank" rel="noopener">SiTU-GLU · Fig. 4 / Eq. 12, PDF p.7</a>; <a href="https://arxiv.org/pdf/2312.02696v2#page=25" target="_blank" rel="noopener">EDM2 · Fig. 22, PDF p.25; Fig. 21, p.24</a> (original diffusion U-Net; the selectable stream uses only MP-Sum; equations 47/66/81/88/103 and pinned official code supply the operator details); <a href="https://arxiv.org/pdf/2512.17351v1#page=12" target="_blank" rel="noopener">Residual ShortConv · Canon Fig. 6 / Eq. 4.1, PDF p.12</a> (operator basis; Inkling 2 placement and fixed divisors follow its linked implementation); <a href="https://arxiv.org/pdf/2409.19606v3#page=2" target="_blank" rel="noopener">HC · Fig. 2, PDF p.2; Fig. 8, p.14</a> (read/carry/write: Eqs. 1–7; dynamic coefficients: section 2.2); <a href="https://arxiv.org/pdf/2502.06785v2#page=3" target="_blank" rel="noopener">DCA · Fig. 3, PDF p.3; decoder skips: Fig. 4, p.4</a> (GRN-v3 coefficient ordering differs between Fig. 3 and the equation in section 3.1; the exact ordering is left explicit in Details); <a href="https://arxiv.org/pdf/2405.04434v5#page=7" target="_blank" rel="noopener">Head / KV comparison · Fig. 3, PDF p.7</a> (MLA paths in Fig. 2, p.5, positional key on p.8 and cache in Table 1, p.9); <a href="https://arxiv.org/pdf/2512.02556v1#page=4" target="_blank" rel="noopener">DSA · Fig. 2, PDF p.4</a>; <a href="https://arxiv.org/pdf/1807.03819#page=2" target="_blank" rel="noopener">Universal Transformer · Fig. 1, PDF p.2</a>; <a href="https://arxiv.org/pdf/2608.08888v2#page=2" target="_blank" rel="noopener">Full-bandwidth · Fig. 1, PDF p.2; fusion Eq. 4, p.3</a>; <a href="https://arxiv.org/pdf/2510.26692v2#page=6" target="_blank" rel="noopener">KDA · Fig. 3, PDF p.6</a>; <a href="https://arxiv.org/pdf/2501.08313#page=4" target="_blank" rel="noopener">Lightning Attention · Fig. 3, PDF p.4</a>; <a href="https://arxiv.org/pdf/2405.21060#page=23" target="_blank" rel="noopener">Mamba-2 · Fig. 6, PDF p.23</a>; <a href="https://arxiv.org/pdf/2002.04745#page=2" target="_blank" rel="noopener">Pre-/postnorm · Fig. 1, PDF p.2</a>; <a href="https://arxiv.org/pdf/2203.00555#page=2" target="_blank" rel="noopener">DeepNorm · Fig. 2 pseudocode, PDF p.2</a>; <a href="https://arxiv.org/pdf/2603.15031v1#page=5" target="_blank" rel="noopener">AttnRes · Fig. 2, PDF p.5</a>; <a href="https://arxiv.org/pdf/2512.24880v2#page=1" target="_blank" rel="noopener">mHC · Fig. 1, PDF p.1</a>; <a href="https://arxiv.org/pdf/2410.17897v5#page=2" target="_blank" rel="noopener">Value residual · Fig. 1, PDF p.2</a>; <a href="https://arxiv.org/pdf/2105.01601#page=2" target="_blank" rel="noopener">MLP-Mixer · Fig. 1, PDF p.2</a>; <a href="https://arxiv.org/pdf/2505.06708#page=2" target="_blank" rel="noopener">Gated attention · Fig. 1, PDF p.2</a>. Gate placement is also checked in the <a href="https://github.com/qiuzh20/gated_attention/blob/main/modeling_qwen3.py" target="_blank" rel="noopener">official implementation</a>. Inkling’s QKV split and Ripple’s V-input blend use implementation evidence. Q/K control uses <a href="https://arxiv.org/abs/2010.04245" target="_blank" rel="noopener">original QKNorm</a>, <a href="https://allenai.org/papers/olmpool" target="_blank" rel="noopener">RMS variants and long-context ablations (section 2.1, Appendix B)</a>, and <a href="${inkling}#L136-L162" target="_blank" rel="noopener">Inkling clipping code</a>; nGPT Q/K equations are in section 2.3.2. These are text / equation / implementation sources, not inferred block figures. The fixed 1/L branch scale follows <a href="https://arxiv.org/pdf/2512.05620v2#page=8" target="_blank" rel="noopener">section 3.3 and Fig. 4 (PDF p.8)</a>, visually inspected. Fig. 4 is a transfer experiment, not an architecture diagram; branch placement follows the official TransformerBlock code. DSRes scale preservation follows <a href="https://reflection.ai/documents/beam-model-tech-report#page=7" target="_blank" rel="noopener">Beam section 2.1.1, Eqs. 2.4–2.5 (PDF pp.7–8)</a>: equal branch RMS c and negligible cross terms imply stream RMS approximately c. This is equation/text evidence, not an architecture figure. Supporting tradeoffs: <a href="https://arxiv.org/abs/2012.14913" target="_blank" rel="noopener">FFN key-value memories</a>, <a href="https://arxiv.org/abs/2206.02770" target="_blank" rel="noopener">multimodal MoE routing</a>. The drawing abstracts model-specific norms, shapes and caches; each option links its own source. nGPT has no internal block figure: its <a href="https://arxiv.org/pdf/2410.01131v2#page=2" target="_blank" rel="noopener">Table 1 (PDF p.2)</a> and <a href="https://arxiv.org/pdf/2410.01131v2#page=3" target="_blank" rel="noopener">Eqs. 10–11 (PDF p.3)</a> were visually checked. Q/K and FFN paths follow sections 2.3–2.4 and <a href="${ngptEvidence.code}" target="_blank" rel="noopener">official forward code</a>; weight reprojection follows <a href="${ngptEvidence.trainingCode}" target="_blank" rel="noopener">official training code</a>. GPT-oss clamping and bias placement use <a href="https://github.com/openai/gpt-oss/blob/main/gpt_oss/torch/model.py#L232-L239" target="_blank" rel="noopener">official swiglu() code</a>, rather than an architecture figure.</p></details>
     </section>`;
     let state={...defaults},selectedKey='norm',selected='prenorm',demoQkScale=1,demoInputNorm=.5,demoEmbeddingRms=defaultDemoRms,demoDepthStep=2,demoMagnitudeScenario='orthogonal',demoComparisonDepth=32,demoActivationRange='full',demoActivationScale='symlog',demoCacheLength=defaultCacheLength,demoEdm2={...edm2Explorer.defaults};
     const rawConfig=()=>({...state,edm2Balance:demoEdm2.balance,embeddingRms:demoEmbeddingRms});
@@ -1772,6 +1854,8 @@
       const active=demoConfig();
       root.dataset.selected=selected||'';root.dataset.config=JSON.stringify(state);
       renderStreams(active);
+      const lesson=root.querySelector('[data-depth-lesson]');
+      if(lesson)lesson.hidden=!['attnres','split'].includes(active.residual);
       root.querySelector('[data-dynamics-summary]').innerHTML=dynamicsSummary(state,demoMagnitudeScenario);
       const edm=root.querySelector('[data-edm2-explorer]');edm.hidden=active.residual!=='edm2';edm.innerHTML=edm.hidden?'':edm2Explorer.render(demoEdm2);
       renderDetail();
@@ -1881,7 +1965,29 @@
     };
     root.addEventListener('keydown',event=>{if(['Enter',' '].includes(event.key)&&inspectDepth(event))event.preventDefault();});
     root.addEventListener('click',event=>{
+      const stepButton=event.target.closest('[data-query-step]');
+      if(stepButton&&root.contains(stepButton)){
+        const lesson=stepButton.closest('[data-query-lesson]');
+        const step=Number(stepButton.dataset.queryStep);
+        if(!lesson||![0,1].includes(step))return;
+        for(const button of lesson.querySelectorAll('[data-query-step]')){
+          button.setAttribute('aria-pressed',String(button===stepButton));
+        }
+        lesson.querySelector('.dql-output').innerHTML=depthQueryBars(step);
+        return;
+      }
       if(inspectDepth(event))return;
+      const compare=event.target.closest('[data-cross-sparsity]');
+      if(compare&&root.contains(compare)&&state.execution==='cross-loop'){
+        const value=compare.dataset.crossSparsity;
+        const result=changeConfig(state,'sparsity',value);
+        if(!result.error){
+          state=result.state;
+          render();
+          root.querySelector(`[data-cross-sparsity="${value}"]`)?.focus({preventScroll:true});
+        }
+        return;
+      }
       const edmTab=event.target.closest('[data-edm2-tab]');
       if(edmTab&&root.contains(edmTab)){
         demoEdm2=edm2Explorer.clean({...demoEdm2,tab:edmTab.dataset.edm2Tab});

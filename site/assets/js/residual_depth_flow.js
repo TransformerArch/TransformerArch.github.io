@@ -19,6 +19,11 @@
     const sum=(x,y,label='+',cls='')=>{parts.push(`<circle cx="${x}" cy="${y}" r="12" class="df-sum ${cls}"/>`);text(label,x,y+4);};
     return {parts,text,wire,box,sum,finish:()=>`<svg class="depth-flow-svg"${width>760?` style="min-width:${width}px"`:''} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="${parts.some(p=>p.includes('role="button"'))?'group':'img'}" aria-label="${esc(label)}"><title>${esc(label)}</title><defs><marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="context-stroke"/></marker></defs>${parts.join('')}</svg>`};
   }
+  // AttnRes Eq. (6), p. 5. A singleton softmax is constant for every score.
+  function directDepthRead(feedback){
+    const input=feedback?'fused input':'embedding';
+    return 'First attention reads the '+input+' directly. With one source, softmax always returns 1, so a depth query would get zero gradient from this read.';
+  }
   // The read and the write use different paths. The query generates coefficients,
   // while the source vectors feed the weighted sum directly.
   function queryFlow(spec){
@@ -26,7 +31,7 @@
     const triple=q===3,partial=sources.findIndex(v=>v.partial),n=sources.length;
     const d=drawing(720,spec.canvasHeight===408?408:300,'Depth attention at one token. Read source values with learned query weights, then add the sublayer output to the block sum.',spec.id||'df-model-arrow');
     const {parts,wire,text,box,sum}=d;
-    text(direct?'READ · embedding only':triple?'READ · Q, K and V choose independently':'READ · one token across depth',12,17,'df-section','start');
+    text(direct?(spec.feedback?'READ · fused input':'READ · embedding only'):triple?'READ · Q, K and V choose independently':'READ · one token across depth',12,17,'df-section','start');
     const width=Math.min(124,636/n-6),x=i=>33+(i+.5)*640/n;
     sources.forEach((v,i)=>{
       parts.push(`<g data-depth-source="${esc(v.id)}"><title>${esc(v.label)}</title>`);
@@ -50,7 +55,7 @@
       box(triple?'3 weighted sums':'Weighted sum',249,202,214,38,'df-green',triple?'hQ · hK · hV':ink?'h = Σᵢ αᵢ Vᵢ':'r = Σᵢ αᵢ Vᵢ');
       wire('M463 221 H504','df-read-wire');
     }else{
-      box('Direct read · '+(ink?'h':'r')+' = e',249,202,214,38,'df-blue');
+      box('Direct read · '+(ink?'h':'r')+(spec.feedback?' = u_t':' = e'),249,202,214,38,'df-blue');
       wire('M463 221 H504','df-read-wire');
     }
     box(final?'Final norm → lmhead':operation,504,202,165,38,'df-blue',final?'No write':'Sublayer output');
@@ -62,15 +67,15 @@
       if(partial>=0)wire(`M${x(partial)} 61 V68 H695 V271 H574`,'df-carry-wire');
       else{box('P = 0',608,257,85,28,'df-orange');wire('M608 271 H574','df-carry-wire');}
     }
-    const caption=direct?'First attention reads the embedding directly.':
-      'The query is shared across tokens. Each token gets its own depth weights. '+(ink?'Keys and values both use gain-free rmsnorm.':'Only keys use rmsnorm.');
+    const caption=direct?directDepthRead(spec.feedback):
+      (triple?'Each query':'The query')+' is shared across tokens. Each token gets its own depth weights. '+(ink?'Keys and values both use gain-free rmsnorm.':'Only keys use rmsnorm.');
     return `<div class="depth-merge-flow${spec.reading?' is-reading':''}${spec.writing?' is-writing':''}" data-depth-read="${esc(spec.readName)}" data-source-count="${n}" data-depth-query-count="${direct?0:q}"><div class="depth-flow-scroll">${d.finish()}</div><p class="df-caption">${caption} ${final?'The final read uses all retained sums.':partial>=0?'Carry P unchanged and add only the sublayer output.':'The first output starts P in a new block.'}</p></div>`;
   }
 
   function blockReadWrite(spec){
     if(spec.queryName)return queryFlow(spec);
     const input=spec.feedback?'fused input u_t':'embedding';
-    const sources=spec.sources,final=!!spec.final,inkling=!!spec.normalizedValues,queries=spec.queries||1;
+    const sources=spec.sources,final=!!spec.final,inkling=!!spec.normalizedValues,queries=spec.direct?0:spec.queries||1;
     const d=drawing(720,spec.canvasHeight??(final?172:244),'Read available depth sources, compute a sublayer, and add its output to the current block sum',spec.id||'df-model-arrow'),{text,wire,box,sum,parts}=d;
     text(spec.direct?'READ · '+input+' directly':`READ · ${queries===3?'separate Q / K / V depth softmax':'softmax across available sources'}`,12,15,'df-section','start');
     const centers=sources.map((_,i)=>34+(i+.5)*652/sources.length);
@@ -95,7 +100,7 @@
       text('WRITE',350,184,'df-section','start');text("P' = P + h",350,199,'df-small','start');
     }
     const valueRule=inkling?'Keys and values are RMS-normalized before depth attention.':'Keys are RMS-normalized; values keep their original scale.';
-    const formula=spec.direct?'First read uses the '+input+' directly.':`${queries===3?'Three learned depth queries produce separate Q/K/V inputs. ':''}α = softmax(depth scores); Σ α = 1. ${valueRule}`;
+    const formula=spec.direct?directDepthRead(spec.feedback):`${queries===3?'Three learned depth queries produce separate Q/K/V inputs. ':''}α = softmax(depth scores); Σ α = 1. ${valueRule}`;
     return `<div class="depth-merge-flow${spec.reading?' is-reading':''}${spec.writing?' is-writing':''}" data-depth-read="${esc(spec.readName||'Depth read')}" data-source-count="${sources.length}" data-depth-query-count="${queries}"><div class="depth-flow-scroll">${d.finish()}</div><p class="df-caption">${esc(formula)} ${final?'Final read only.':partial<0?'New block: its first branch output starts P.':'Only branch outputs accumulate in P; the weighted read r is not added back.'} Arrows show sources, not measured weights.</p></div>`;
   }
   // Mini has two independent depth readers. Previous-pass states never enter
@@ -151,7 +156,7 @@
     wire('M412 382 H523','df-write-wire');
     box("WRITE · P' = P + output",523,365,184,36,'df-orange');
     const phase=spec.reading?' is-reading':spec.mixing?' is-mixing':spec.writing?' is-writing':'';
-    const readRule=spec.direct?'First attention reads the embedding directly.':spec.queries===3?'GA has separate current-pass Q/K/V readers.':'SWA shares one current-pass read across Q/K/V.';
+    const readRule=spec.direct?directDepthRead(spec.feedback):spec.queries===3?'GA has separate current-pass Q/K/V readers.':'SWA shares one current-pass read across Q/K/V.';
     return `<div class="depth-merge-flow depth-loop-read${phase}" data-depth-read="${esc(spec.readName)}" data-source-count="${spec.sources.length}" data-message-count="${messages.length}"><div class="depth-flow-scroll">${d.finish()}</div><p class="df-caption">${esc(spec.afterAttention?'MoE uses its own depth reader.':readRule)} ${hasMessage?'Previous-pass Q/K/V/MoE messages and gates are separate, including in SWA. ':''}Each read stays at the same token position. Only the new sublayer output is added to P; the mixtures are inputs, not residual writes.</p></div>`;
   }
   // For this illustration L counts executed A/M pairs, with base depth 1.
@@ -613,7 +618,7 @@
       parts.push('<g data-message-from="B1 B2">');
       wire(`M522 93 V${159+gap} H447`,'df-message-wire');
       box('Cross-loop attention (AttnRes)',123,139+gap,324,40,'df-green',
-        config.token==='attention'?'Q, K, V and M each gate their own mix of B1 and B2':'Each A and M gates its own mix of B1 and B2');
+        config.token==='attention'&&config.heads!=='mla'?'Q, K, V and M each gate their own mix of B1 and B2':'Each A and M gates its own mix of B1 and B2');
       [138,248,322,432].forEach((x,j)=>{
         parts.push(`<g data-message-to="${4+j}">`);
         wire(`M${x} ${179+gap} V${228+gap}`,step===j+4?'df-transfer':'df-message-wire');
@@ -649,42 +654,58 @@
   }
 
   // Goodfire Figs. 2–3, simplified to one A/M pair per block and two passes.
+  // Mini looping diagram (Thinking Machines, HTML) and Goodfire Figs. 2–3.
+  // This teaching example has two passes, one A/M pair per block and the same token on both paths.
   function crossLoopRead(config,step){
-    const pass=1+Math.floor(step/4),layer=1+Math.floor(step%4/2),m=step%2;
-    const qkv=!m&&config.token==='attention';
+    const pass=step<4?1:2,layer=1+(step>>1)%2,m=step%2===1,block=(step>>1)+1;
+    const compare=config.token==='attention'&&config.heads!=='mla';
+    const lanes=compare&&!m,split=lanes&&config.residual==='split';
     const sources=[config.feedback==='fbt'?'u_t':'Embedding','Prelude'];
-    if(layer===2)sources.push(pass===1?'B1':'B3');
+    if(layer===2)sources.push('B'+(block-1));
     if(m)sources.push('A output');
-    const d=drawing(570,185,'Separate softmax reads over local depth and previous-pass messages at the same token','df-message-arrow');
-    const {box,parts,wire,text}=d;
-    const label='Pass '+pass+' · Layer '+layer+' · '+(m?'M':'A');
-    text(label,12,17,'df-section','start');
-    text('Same token position',558,17,'df-small','end');
-    parts.push(`<g data-current-sources="${sources.join(',')}">`);
-    box('Depth read · AttnRes',10,30,266,45,'df-blue','softmax over '+sources.join(', '));
-    parts.push('</g>');
-    if(pass===2){
-      parts.push('<g data-message-sources="B1,B2">');
-      box(qkv?'Q / K / V message reads':'Message read · AttnRes',294,30,266,45,'df-green',
-        qkv?'one softmax per input over B1, B2':'softmax over B1, B2 from pass 1');
-      parts.push('</g>');
-      wire('M143 75 V89 H216 V103','df-read-wire');
-      wire('M427 75 V89 H354 V103','df-message-wire');
-      box(qkv?'Q gate · K gate · V gate':(m?'M':'A')+' message gate',
-        139,103,292,37,'df-green','keep × depth + gain × message');
-      wire('M285 140 V151','df-green-wire');
-    }else{
-      text('No previous pass to read',427,56,'df-small');
-      wire('M143 75 V119 H285 V151','df-read-wire');
-    }
-    box(pass===2&&qkv?'Q / K / V inputs':(m?'M':'A')+' input',218,151,134,30,'df-orange');
-    const note=pass===1?'Pass 1 saves B1 and B2 for the next pass.':
-      qkv?'Inkling 2 Mini applies each gate before input rmsnorm and the corresponding Q, K or V projection.':'The sublayer gates its message into the current depth read before input normalization.';
-    return `<div class="depth-rule-detail" data-cross-read="${step}">${d.finish()}<p class="df-caption">${note} Only A and M outputs accumulate in the block sum.</p></div>`;
+    const current=sources.map(s=>s==='A output'?'P = A output':s).join(' · ');
+    const toggle=lanes?`<div class="cr-choose" role="group" aria-label="Compare current attention reads">
+      ${[['dense','Global · 3 reads'],['local','SWA · 1 read']].map(([id,title])=>`<button type="button" data-cross-sparsity="${id}" aria-pressed="${config.sparsity===id}">${title}</button>`).join('')}
+    </div>`:'<span>One current read</span>';
+    const op=m?'M':'A',h=split?'hᵤ':'h',u=lanes?'ᵤ':'';
+    const gate=lanes?'Q gate · K gate · V gate':op+' message gate';
+    const msgQueries=lanes?'vQ · vK · vV':'v'+op;
+    const depthQueries=split?'wQ · wK · wV':'w'+op;
+    const inputs=lanes?'Q / K / V projections':m?(config.channel==='moe'?'MoE':'MLP'):'token mixer';
+    const merge=pass===1?`<div class="cr-merge">${split?'hQ · hK · hV':lanes?'Shared h':'h'} → input rmsnorm → ${inputs}</div>`:
+      `<div class="cr-merge" title="keep × depth + gain × message">
+         <b>${gate}</b>${lanes?' · u ∈ {Q, K, V}':''}
+         <div class="cr-expr">h′${u} = (1 − f${u}) ⊙ ${h} + g${u} ⊙ m${u}</div>
+         h′${u} → input rmsnorm → ${inputs}
+       </div>`;
+    const write=m?`P′ = A output + M output → save B${block}`:'P = 0 → P′ = A output → M reads P′';
+    const note=step===7?'Coda reads the input, prelude, B3 and B4, then includes its own partial sum after the first write.':
+      m?'M reads the running sum P. Only the M output is added to it. Reset P after saving the block.':
+      split?'Each projection chooses its own mixture of sources. The learned depth queries are separate from the Q projection used for token attention.':
+      lanes?'One h feeds all three projections.'+(pass===2?' Each gate can still admit a different message.':''):'Only the sublayer output enters P.';
+    return `<section class="depth-rule-detail cr-detail" data-math-skip data-cross-read="${step}" data-depth-query-count="${split?3:1}" data-message-query-count="${pass===1?0:lanes?3:1}">
+      <div class="cr-header"><strong>Pass ${pass} · L${layer} · ${op}</strong>${toggle}</div>
+      <div class="cr-pools">
+        <div data-current-sources="${sources.join(',')}">
+          <b>Current depth</b><span>${current}</span>
+          <strong>${depthQueries} · ${split?'3 learned queries':'learned query'}</strong>
+          <b>Softmax → ${split?'hQ · hK · hV':lanes?'shared h':'h'}</b>
+        </div>
+        ${pass===2?`<div data-message-sources="B1,B2">
+          <b>Pass 1 messages</b><span>B1 · B2</span>
+          <strong>${msgQueries} · ${lanes?'3 learned queries':'learned query'}</strong>
+          <b>Softmax → ${lanes?'mQ · mK · mV':'m'}</b>
+        </div>`:`<div class="cr-empty"><b>No previous pass</b><span>Save B1 and B2 for the next pass. No message gate runs yet.</span></div>`}
+      </div>
+      ${merge}
+      <div class="cr-write"><b>Write</b> · ${write}</div>
+      <div class="cr-math"><b>One token · softmax over sources</b>
+        <div class="cr-expr"><span>Zᵢ = rms(Sᵢ)</span><span>αᵢ = softmaxᵢ(w · Zᵢ / √d)</span><span>h = Σᵢ αᵢ Zᵢ</span></div>
+        ${pass===2?'For m, use v and a separate softmax over B1 and B2. ':''}${note}
+      </div>
+    </section>`;
   }
 
-  // FBT Fig. 2. The delayed continuous path starts before the vocabulary
-  // projection. No edge returns to the input of the same token.
   function tokenFeedback(embeddingNorm){
     const d=drawing(570,142,'Previous token final hidden state and current token embedding produce the current input','df-time-arrow');
     const {box,parts,wire,text,sum}=d;
@@ -764,17 +785,22 @@
     const schedule=loop?repeatedCore(config,step):distinctLayers();
     const variant=damp?'Looped Transformer w/ damp gates':cross?'Cross-loop attention (AttnRes)':grouped?'MoEUT · grouped sharing':title;
     const intro=damp?'Each pass ends with one damp gate, as in GLM-5.4.':
-      cross?'Both passes use the same saved prelude. Pass 2 reads B1 and B2 through a separate message softmax.':
+      cross?'Both passes start from the saved prelude. Pass 2 reads B1 and B2 through a separate message softmax. Select A or M to follow a read.':
       grouped?'The two-layer loop is unchanged. The diagram keeps your mixers. In MoEUT, each pass routes the updated token state through the same V, O and FFN expert pools.':
-      loop&&attnres?'Pass 2 keeps B1 and B2 in the same depth softmax as the other sources. Cross-loop attention reads them separately.':'';
+      loop&&attnres?'In this example, pass 2 keeps B1 and B2 in the same depth softmax as the current sources. No separate message gates are needed.':'';
     const mixer=esc({attention:'Attention',kda:'KDA',lightning:'Lightning Attention',mamba:'Mamba'}[config.token]||'token mixer');
     let detail='';
     if(cross)detail=crossLoopRead(config,step);
     else if(attnres){
       const input=feedback?'fused input u_t':'embedding';
       const block=Math.floor(step/2),sources=[{id:'embedding',label:feedback?'Fused input u_t':'Token embedding',short:feedback?'Input u_t':'Embedding'}];for(let b=0;b<block;b++)sources.push({id:'block'+(b+1),label:'Completed Block '+(b+1)+' sum',short:'B'+(b+1)});if(part)sources.push({id:'partial',label:'Block '+(block+1)+' partial sum',short:'Current P',partial:true});
-      detail=blockReadWrite({id:'df-fund-read-arrow',sources,feedback,direct:step===0,queries:config.residual==='split'&&!part?3:1,normalizedValues:config.residual==='split',operation:`${loop?'P'+(pass+1)+' ':''}L${layer+1} ${part?'M':'A'}`,readName:`${loop?'Pass '+(pass+1)+' ':''}Layer ${layer+1} ${part?'M':'A'}`,reading:true});
-      detail+='<p class="df-rule-formula">r = sum_i softmax(depth scores)_i * value_i; h = F(r); P_next = P + h.</p><p class="df-caption">One block contains one A/M pair. A reads the '+input+' and completed block sums. M also reads the current partial sum P = A output. Save B = A output + M output, then reset P to zero for the next pair. Before the LM head, a final depth read combines the '+input+' and completed sums. '+(loop?'Pass 2 keeps B1 and B2 from Pass 1, then creates B3 and B4 with the same layer weights.':'Block 2 reads B1; its M read also includes the new partial sum.')+'</p>';
+      detail=blockReadWrite({id:'df-fund-read-arrow',sources,feedback,queryName:'w'+(part?'M':'A')+(layer+1),direct:step===0,queries:config.residual==='split'&&!part?3:1,normalizedValues:config.residual==='split',operation:`${loop?'P'+(pass+1)+' ':''}L${layer+1} ${part?'M':'A'}`,readName:`${loop?'Pass '+(pass+1)+' ':''}Layer ${layer+1} ${part?'M':'A'}`,reading:true});
+      const split=config.residual==='split',write=part?'P = A output → B'+(block+1)+' = P + M output':'P = 0 → P′ = A output';
+      const rule=step===0?'The first MLP can then learn to mix the '+input+' and the attention output.':
+        split&&!part?'Q, K and V each have a learned depth query. Each reads the same sources with its own softmax.':
+        part?'For M, carry P unchanged into the addition. The weighted read '+(split?'h':'r')+' is not added back.':
+        'The first read of a block omits the empty P.';
+      detail+=`<p class="df-rule-formula" data-math-skip>${write}</p><p class="df-caption">${rule} One A/M pair forms a block. ${loop?'The two passes share each layer’s learned queries. ':''}The final read uses the ${input} and all completed sums.</p>`;
     }else detail=config.residual==='dca'?dcaReadWrite(step):mergeRule(config,step);
     if(damp)detail=glmGate(pass+1)+detail;
     if(embeddingSkip)detail+='<p class="df-caption">Add s_l * e0 once after each A/M pair. Each layer learns a scalar s_l, initialized to 0 in Talkie’s public constructor. The illustration uses s_l = 0.2.</p>';

@@ -96,12 +96,14 @@
       if(count%2)pieces.push(term(count-1));
       return pieces.join(' + ');
     }
-    const jumps=[1,2,3].map(pass=>{
-      const i=top.units.findIndex(u=>u.application.pass===pass&&u.application.stored===15);
-      return [i*2,'Pass '+pass,'Layer 16 in pass '+pass];
-    });
+    const refLayer=unit.application.stored===17?18:16;
+    const refPass=unit.application.pass||2;
+    const seek=(pass,layer)=>2*top.units.findIndex(u=>u.application.pass===pass&&u.application.stored===layer-1);
+    const jumps=[1,2,3].map(pass=>[seek(pass,refLayer),'Pass '+pass,'Layer '+refLayer+' in pass '+pass]);
     jumps.push([top.groups[7].start*2,'Coda','First coda layer'],[top.units.length*2,'Final','Final depth read']);
-    const shortcuts=jumps.map(([step,name,hint])=>`<button type="button" data-mini-seek="${step}" title="${hint}" aria-label="${hint}" aria-pressed="${step===group.start*2+before}">${name}</button>`).join('');
+    const shortcuts=links=>links.map(([step,name,hint])=>`<button type="button" data-mini-seek="${step}" title="${hint}" aria-label="${hint}" aria-pressed="${step===group.start*2+before}">${name}</button>`).join('');
+    const reads=[[16,'SWA · 1 read'],[18,'Global · 3 reads']].map(([layer,name])=>
+      [seek(refPass,layer),'L'+layer+' '+name,'Pass '+refPass+' · layer '+layer+' · '+name]);
     const columns=Array.from({length:size},(_,k)=>{
       const buttons=[0,1].map(j=>{
         const pos=k*2+j,active=pos===before,step=group.start*2+pos;
@@ -137,8 +139,11 @@
       ${past.length?miniMessageMath(s):`<div class="dq-route"><b>${direct[0]}</b><div>${direct[1]}</div><span>${direct[2]}</span></div>`}
       <div class="mt-out">${destination}</div>
       </div>
-      <div class="mt-jumps" role="group" aria-label="Compare layer 16 across passes or jump to the coda">
-        <span>Try L16</span>${shortcuts}
+      <div class="mt-jumps mt-reads" role="group" aria-label="Compare current depth reads in pass ${refPass}">
+        <span>Pass ${refPass}</span>${shortcuts(reads)}
+      </div>
+      <div class="mt-jumps mt-passes" role="group" aria-label="Compare layer ${refLayer} across passes or jump to the coda">
+        <span>L${refLayer}</span>${shortcuts(jumps)}
       </div>
     </section>`;
   }
@@ -256,7 +261,7 @@
       node==='source-norm'||node==='values'?'keys':
       /^depth-query/.test(node)?'query':/^(scores|scale)/.test(node)?'score':
       /^weights/.test(node)?'weights':/^mixture/.test(node)?'mix':
-      /^message/.test(node)?'gate':/^read/.test(node)?'norm':'apply';
+      /^(message|past)/.test(node)?'gate':/^read/.test(node)?'norm':'apply';
     const row=(id,label,eq)=>{
       const active=phase===id||(phase==='read'&&['score','weights','mix'].includes(id))||(phase==='write'&&id==='next');
       return `<div class="k3-line${active?' is-current':''}" data-k3-row="${id}"><b>${label}</b><span>${eq}</span></div>`;
@@ -303,7 +308,7 @@
   }
   function miniMessageMath(s,phase){
     const mlp=s.afterAttention,layer=s.unit.application.stored+1;
-    const lanes=mlp?'M':'Q, K, V',h=mlp||s.queries===3?'h<sub>u</sub>':'h';
+    const lanes=mlp?'M':'Q, K, V',h=s.queries===3?'h<sub>u</sub>':'h';
     return `<div class="dq-message${s.mixing||phase==='gate'?' is-current':''}">
       ${queryBadge('v<sub>u'+layer+'</sub>','u ∈ {'+lanes+'}',false,true)}
       <div>Y<sub>j</sub> = rms(Core<sub>j</sub>) · j ∈ {A, B} · pass ${s.unit.application.pass-1}</div>
