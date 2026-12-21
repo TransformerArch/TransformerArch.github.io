@@ -16,7 +16,7 @@
 
 **Inkling 2 Small · Residual stream and self-attention**
 
-[![Follow Inkling 2 Small through five sliding-window layers, then open layer 6 and trace global self-attention from the Q, K and V depth reads to the output projection](previews/inkling-2-small.gif)](https://transformerarch.github.io/#/models/inkling2/)
+[![Inkling 2 Small model details, Block AttnRes alongside the residual stream, layer 12 global attention, and checkpoint weight statistics](previews/inkling-2-small.gif)](https://transformerarch.github.io/#/models/inkling2/)
 
 <details>
 <summary><strong>DeepSeek-V3 · Model details and MLA forward pass</strong></summary>
