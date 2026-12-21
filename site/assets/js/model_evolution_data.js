@@ -21162,7 +21162,12 @@
             {
               "text": "mlp",
               "children": [
-                "[ReLU² (squared ReLU)](https://huggingface.co/nvidia/Nemotron-H-8B-Base-8K/blob/main/modeling_nemotron_h.py) with just two bias-free projections. No separate gate. 8B expands 4,096 to 21,504 (5.25×), 56B expands 8,192 to 32,768 (4×)",
+                {
+                  "text": "[ReLU² (squared ReLU)](https://huggingface.co/nvidia/Nemotron-H-8B-Base-8K/blob/main/modeling_nemotron_h.py) with just two bias-free projections. No separate gate. 8B expands 4,096 to 21,504 (5.25×), 56B expands 8,192 to 32,768 (4×)",
+                  "children": [
+                    "ReLU² sets nonpositive inputs to zero, enabling per-token activation sparsity even in a dense FFN"
+                  ]
+                },
                 "$$u = W_{\\mathrm{up}}\\,\\mathrm{rmsnorm}(x)$$, $$x' = x + W_{\\mathrm{down}}\\,f(u)$$ with $$f(u) = \\max(0,u)^2$$",
                 "Why is the 8B MLP so wide? At a fixed parameter budget we can afford 1.5× as many intermediate channels as in a three-matrix SwiGLU. Here $$2 \\times 4096 \\times 21504 = 3 \\times 4096 \\times 14336$$. Both cost about 176M weights per MLP",
                 "[Primer, Fig. 5](https://arxiv.org/pdf/2109.08668#page=5) gives a useful way to read this. ReGLU multiplies two projections, $$a \\odot \\mathrm{ReLU}(b)$$. Set both to the same $$u$$ and we get $$u \\odot \\mathrm{ReLU}(u) = \\mathrm{ReLU}(u)^2$$. In this view the gate and the value share one projection",
@@ -26655,7 +26660,12 @@
                   "children": [
                     "shared down/up projections around the routed experts",
                     "22/512 routed experts",
-                    "`ReLU^2 activation (not SiLU)`",
+                    {
+                      "text": "`ReLU²` in the [expert FFN](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/blob/main/config.json#L25-L31), SiLU in Mamba-2",
+                      "children": [
+                        "Routing selects experts. ReLU² adds activation sparsity within each selected expert by zeroing nonpositive inputs"
+                      ]
+                    },
                     "1 shared expert at full width",
                     "router at full width; sigmoid scores; selected weights normalized, `then scaled by 5`",
                     "`no normalization inside the latent path (unlike muse spark open)`"
@@ -26793,7 +26803,7 @@
         "`gated rmsnorm before output projection`",
         "`no RoPE; no QK norm`",
         "`latent moe`",
-        "`ReLU^2 activation (not SiLU)`",
+        "`ReLU²` in the [expert FFN](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/blob/main/config.json#L25-L31), SiLU in Mamba-2",
         "router at full width; sigmoid scores; selected weights normalized, `then scaled by 5`",
         "`no normalization inside the latent path (unlike muse spark open)`"
       ],
@@ -29740,7 +29750,13 @@
               "text": "mlp",
               "children": [
                 "route from the full hidden state. Compress 8,192 to 2,048 before dispatch, combine 22 of 512 expert outputs and project back. Routed FFN width 5,120",
-                "the shared expert bypasses the bottleneck and has FFN width 10,240. Doubling the routed and shared widths of Super would give the wrong dimensions"
+                "the shared expert bypasses the bottleneck and has FFN width 10,240. Doubling the routed and shared widths of Super would give the wrong dimensions",
+                {
+                  "text": "[ReLU² in the expert FFN](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-Base-BF16/blob/main/config.json#L136)",
+                  "children": [
+                    "ReLU² enables per-token activation sparsity by setting nonpositive inputs to zero inside each expert"
+                  ]
+                }
               ]
             },
             "two MTP prediction depths share one attention + MoE block. Each contributes 0.05 to the loss weighting"
