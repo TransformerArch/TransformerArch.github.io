@@ -11748,7 +11748,7 @@
                 {
                   "text": "`SwiGLU`",
                   "children": [
-                    "a gated MLP has three matrices. Using about 2/3 of the usual 4d intermediate width keeps its parameter count close to a two-matrix FFN"
+                    "a GLU-based FFN uses three projection matrices (gate, up, down). Setting the intermediate width to about 2/3 of the usual 4d keeps the parameter count close to that of a two-matrix FFN"
                   ]
                 }
               ]
