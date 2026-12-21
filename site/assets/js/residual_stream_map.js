@@ -66,7 +66,7 @@
       ['mlp','Dense FFN / MLP','Expand, transform and recombine features at each position.','The per-token channel transformation.','Any token mixer and residual recipe.',paper('1706.03762')],
       ['glu','GLU / SwiGLU / GeGLU','Use an activated branch to modulate another feature branch.','The ordinary two-projection FFN.','Dense FFNs or individual MoE experts.',paper('2002.05202')],
       ['relu','ReLU','Keep positive features and zero negative features.','The pointwise activation inside a standard FFN or GLU.','Standard FFN or ReGLU.',paper('2002.05202')],
-      ['relu2','ReLU²','Square the positive part: max(0, x)^2.','ReLU or another pointwise FFN activation.','Standard FFNs; optionally the gate branch of a GLU.',paper('2109.08668')],
+      ['relu2','ReLU²','ReLU² squares the output of ReLU. For the same inputs, both have the same activation sparsity because they zero exactly the same channels (x ≤ 0).','ReLU or another pointwise FFN activation.','Primer uses ReLU² in a standard FFN. The optional GLU variant here applies it only to the gate branch.',paper('2109.08668')],
       ['gelu','GELU','Smoothly weight features by their Gaussian cumulative probability.','The pointwise activation inside a standard FFN or GLU.','Standard FFN or GeGLU.',paper('1606.08415')],
       ['silu','SiLU','Use x * sigmoid(x) as a smooth pointwise activation.','The pointwise activation inside a standard FFN or GLU.','Standard FFN or SwiGLU.',paper('1702.03118')],
       ['situ','SiTU-GLU (e.g. Kimi K3)','Smoothly cap both feature branches before their product.','SwiGLU; changes both gate and up factors.','Dense FFNs or individual MoE experts.',situEvidence.paper],
@@ -168,7 +168,7 @@
     mlp:['Simple, efficient per-token feature transformation; can store learned associations.','Every token uses all FFN weights; routed MoE computes only the selected experts.'],
     glu:['Adds multiplicative feature selection within each token.','Three projections instead of two; hidden widths must be matched for a fair compute comparison.'],
     relu:['Simple and cheap.','Zero gradient on the negative side; inactive units may stop learning.'],
-    relu2:['Keeps exact zeros for nonpositive inputs and adds quadratic positive-side curvature.','Large positive activations and gradients grow faster than with ReLU.'],
+    relu2:['Squaring shrinks values between 0 and 1 (0.5 → 0.25) and amplifies values above 1 (2 → 4).','The derivative is zero for x ≤ 0 and 2x for x > 0. Gradients weaken near zero and can grow large for strong positive inputs.'],
     gelu:['Smooth gating around zero, including small negative outputs.','More work than ReLU; implementations may approximate the Gaussian CDF.'],
     silu:['Smooth, with nonzero negative-side gradients near zero.','Large negative inputs still have near-zero gradients.'],
     situ:['Bounds the feature product without a hard clipping boundary, limiting large intermediate activations.','Saturated tails still have small gradients. The cap does not bound the final down-projection output.'],
@@ -1399,7 +1399,7 @@
     const gateInput=active.xsa==='on'?'XSA(SDPA(Q, K, V), V)':'SDPA(Q, K, V)';
     if(id==='situ')scope='Kimi K3 Figure 4 and Eq. 12 use a = 4, b = 25. Gate and up projections are independent: a*tanh(g/a) multiplies sigmoid(g), which receives raw g. The up factor is b*tanh(u/b). Their product is bounded by a*b = 100; the final down projection is not bounded by this number. Near the origin the factors approach SwiGLU. Smooth saturation avoids a hard clipping boundary but still reduces tail gradients. These are illustrative Kimi K3 constants, not universal SiTU-GLU hyperparameters.';
     if(id==='gptoss')scope='Official swiglu() uses sigmoid slope 1.702. The gate is capped only above at 7; the up path is clamped to [-7, 7], then receives a fixed +1. That +1 is not inside SiLU. The graph shows the gate factor separately from the up factor. Projection biases in GPT-oss are additional learned parameters; they are separate from this fixed +1.';
-    if(id==='relu2')scope='Squared ReLU is max(0, x)^2, not max(0, x^2). Primer uses it in the FFN. Selecting GLU here applies ReLU² only to the gate branch; that optional composition is not the original Primer recipe.';
+    if(id==='relu2')scope='A neuron can output zero for one token and fire on the next. A dead neuron contributes little across many inputs and receives persistently small updates during training.';
     if(id==='gelu')scope='Phi is the standard normal CDF. The plotted curve uses an erf approximation; implementations may instead use a tanh approximation.';
     const qkFormula={'qk-rms':'q = rms(q) * g_Q; k = rms(k) * g_K; logits = q @ k^T / sqrt(d)','qk-clip':'q = C_c(g_Q * q); k = C_c(k)','qk-ngpt':'q = L2(q) * s_qk; k = L2(k) * s_qk; logits = sqrt(d) * (q @ k^T)'};
     const f=id==='fbt'?`u_t = (W_H h_(t-1)) × sigmoid(W_G ${effectiveConfig(config).embeddingNorm==='rms'?'rms(e_t)':'e_t'})`:(id==='embedding-skip'?'u = x + A(N(x)); v = u + M(N(u)); x_next = v + s_l * e0':null)||(id==='aux-local'?'static: y[t,c] = (h[t,c] + sum_(j=0..3) w[j,c] * h[t-j,c]) / sqrt(5)':null)||qkFormula[id]||(id==='ngpt'?'b = L2(F(h)); h_next = L2(h + alpha * (b - h))':activationFormula[id]||(id==='attention-gate'?`g = sigmoid(u W_g); z = ${gateInput} * g; output = merge_heads(z) W_O`:formula[id]));
@@ -1429,6 +1429,7 @@
     if(id==='ngpt')return [link('Paper / equations','nGPT · Table 1, Eqs. 6–11 · PDF pp.2–3',ngptEvidence.paper),link('Official code','Forward · normalized channelwise update',ngptEvidence.code+'#L126-L157'),link('Official code','Training · AdamW step, then unit-norm weight projection; weight decay 0',ngptEvidence.trainingCode+'#L358-L461')];
     if(id==='qk-clip')return [link('Official code','Inkling Q/K clipping',inkling+'#L136-L162'),link('Related method','nGPT · unit-L2 normalization',ngptEvidence.paper)];
     if(id==='split')return [link('Technical report','Inkling 2 Small','https://huggingface.co/thinkingmachines/Inkling-2-Small'),link('Official code',m.label,inkling+'#L816-L852'),link('Paper','Value Residual Learning',paper('2410.17897')),link('Design motivation','Songlin Yang · split depth reads',splitMotivation),link('Measurements','Pengxiang Li · L23 V input',miniReads)];
+    if(id==='relu2')return [link('Paper','Primer · squared ReLU',m.source),link('Neuron death','Aurora · §3.2 and Appendix B','https://arxiv.org/html/2606.27715v1#S3.SS2')];
     if(id==='situ')return [link('Paper / figure','Kimi K3 · Figure 4, Eq. 12 · PDF p.7','https://arxiv.org/pdf/2607.24653v2#page=7')];
     if(id==='gptoss')return [link('Model card','GPT-oss',paper('2508.10925')),link('Official code','swiglu()',m.source)];
     if(id==='gated')return [link('Official code','Muse Spark residual gates · TorchTitan',m.source),
