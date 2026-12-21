@@ -821,9 +821,9 @@
   function mountFilters(host,filter,modelCount){
     const {index,chosen}=filter;
     const view=host.ownerDocument?.defaultView;
-    // Choose the initial state once. Model changes must preserve the reader's choice.
+    // Remember each layout independently, including when a phone rotates.
     const mobile=view?.matchMedia?.('(max-width: 760px), (max-width: 950px) and (pointer: coarse)');
-    const folded=mobile?.matches&&!view.location?.hash?.startsWith('#keyword-');
+    const layout=()=>mobile?.matches?'mobile':'desktop';
     // Keep common comparisons together at the start of each scrollable row.
     const first=['normalization-pre','normalization-post','normalization-sandwich',
       'residual-single','residual-multistream','merge-additive','merge-scaled','merge-gated','merge-attnres',
@@ -837,6 +837,9 @@
       'parameterization-sp','parameterization-mup','parameterization-metap','parameterization-unknown'];
     const priority=t=>t.key.endsWith('-unknown')?first.length+1:first.includes(t.key)?first.indexOf(t.key):first.length;
     const tags=[...index.values()].sort((a,b)=>priority(a)-priority(b)||b.ids.size-a.ids.size||a.label.localeCompare(b.label));
+    const linkedRow=tags.some(tag=>view?.location?.hash==='#keyword-'+tag.section);
+    const foldedByLayout={mobile:!linkedRow,desktop:false};
+    const folded=foldedByLayout[layout()];
     host.hidden=false;
     host.innerHTML=`<div class="keyword-toolbar">
       <button type="button" class="keyword-toggle" aria-expanded="${!folded}" aria-controls="history-keyword-options">Sort by keyword</button>
@@ -880,12 +883,17 @@
       status.textContent=chosen.size?summary+' · '+total+(caveats.length?' ('+caveats.join(', ')+')':''):prompt;
       if(!chosen.size)revealModelKeys();
     });
+    function syncFold(){
+      options.hidden=foldedByLayout[layout()];
+      toggle.setAttribute('aria-expanded',String(!options.hidden));
+      if(!chosen.size)revealModelKeys();
+    }
+    mobile?.addEventListener?.('change',syncFold);
     bindKeywordClicks(host,'[data-filter-key]',filter.choose,event=>{
       const button=event.target.closest('button');
       if(button===toggle){
-        options.hidden=!options.hidden;
-        toggle.setAttribute('aria-expanded',String(!options.hidden));
-        if(!chosen.size)revealModelKeys();
+        foldedByLayout[layout()]=!options.hidden;
+        syncFold();
       }else if(button===clear)filter.reset();
       else if(button===useModel&&modelKeys.size){
         filter.replace(modelKeys);

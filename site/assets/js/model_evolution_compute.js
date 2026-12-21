@@ -182,12 +182,12 @@
     const choices=[...new Map([...data.omitted,...points].map(p=>[p.id,p])).values()].sort((a,b)=>(a.date||getModel(a.id)?.date||'9999').localeCompare(b.date||getModel(b.id)?.date||'9999'));
     const selectedLabel=id=>pointsById.get(id)?.label||getModel(id)?.label||omittedById.get(id)?.label||id;
     host.innerHTML=`<div class="compute-heading"><h2 id="compute-heading">Pre-training compute</h2><span class="compute-count">${data.points.length} models · active/total for MoE</span></div>
-      <p class="compute-intro"><strong>Pre-training FLOPs only. SFT and RL post-training are excluded.</strong> Switch the Y-axis between compute, total parameters and processed training tokens. Each logarithmic axis shows all models with a value for that metric. Select a point for inputs and scope.</p>
+      <p class="compute-intro"><strong>Pre-training FLOPs only. SFT and RL post-training are excluded.</strong></p>
       <div class="compute-metric-picker" role="group" aria-label="Y-axis metric"><strong>Y-axis</strong>${Object.entries(metrics).map(([id,m])=>`<button type="button" data-compute-metric="${id}" aria-pressed="${id===metric}" aria-label="${m.label}"><span class="metric-full">${m.label}</span><span class="metric-short">${m.shortLabel}</span></button>`).join('')}</div>
       <p class="compute-axis-note" role="status" aria-live="polite"></p>
       <p class="compute-keyword-status" role="status" hidden></p>
       <div class="compute-lab-picker"><label>Research lab <select class="compute-lab-select" aria-label="Highlight a research lab in the compute graph"><option value="">All labs</option>${labs.map(l=>`<option value="${escape(l.id)}">${escape(l.label)}</option>`).join('')}</select></label><button type="button" data-compute-reset disabled>Show all models</button><span class="compute-lab-status" role="status" aria-live="polite">All labs · ${data.points.length} models</span></div>
-      <p class="compute-lab-hint">Select a model in the timeline or plot to highlight it. Select a lab to compare its models. Dotted lines show release order.</p>
+      <p class="compute-lab-hint">Dotted lines connect each lab’s models in release order.</p>
       <div class="compute-legend">${legend(metric)}</div>
       <label class="compute-model-picker">Model<select class="compute-model-select" aria-label="Select a model in the compute plot"><option value="">Select a model</option>${choices.map(p=>`<option value="${escape(p.id)}">${escape(p.label)}</option>`).join('')}</select></label>
       <div class="compute-plot">

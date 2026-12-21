@@ -25,11 +25,11 @@
 .atlas-contents small{display:block;margin-top:2px;font:400 13px/1.35 system-ui,sans-serif;color:#526576}
 @media(max-width:900px){.atlas-contents small{display:none}.atlas-contents button{min-height:44px;font-size:14px;gap:8px;padding:6px 2px}}
 @media(max-width:760px),(max-width:950px) and (pointer:coarse){
-  .atlas-contents{grid-template-columns:minmax(0,1fr);padding:13px 14px;margin:14px 0 18px}
-  .atlas-contents>div+div{padding:12px 0 0;margin-top:5px;border-left:0;border-top:1px solid #c4d8e9}
+  .atlas-contents{grid-template-columns:minmax(0,1fr);padding:9px 12px;margin:10px 0 14px}
+  .atlas-contents>div+div{padding:7px 0 0;margin-top:3px;border-left:0;border-top:1px solid #c4d8e9}
   .atlas-contents ol{grid-auto-rows:auto}
   .atlas-contents :is(h2,h3){margin-bottom:2px;font-size:16px}
-  .atlas-contents button{min-height:44px}
+  .atlas-contents button{grid-template-columns:22px minmax(0,1fr) auto;min-height:35px;padding-block:3px}
 }
 @media(max-width:600px){
   .architecture-atlas #atlas{padding-top:14px}
@@ -547,7 +547,7 @@
 .flow-strip button{min-width:0;flex:1 1 auto;padding:5px 3px;font-size:13px;min-height:32px}
 #atlas .explorer-grid.outline-active{grid-template-columns:minmax(0,1fr);gap:20px}
 #atlas .outline-active .architecture-pane{max-width:1580px;width:100%;margin:auto}
-#atlas .outline-active :is(.diagram-toolbar,.layer-options,.diagram-footer,.diagram-legend,.projection-legend,.diagram-notation,.comparison,.forward-scope){display:none}
+#atlas .outline-active :is(.diagram-toolbar,.layer-options,.diagram-footer,.forward-scope){display:none}
 #atlas .outline-active .forward-status{min-height:1.35em;font-weight:500;line-height:1.35}
 #atlas .outline-active .forward-controls{padding:10px 16px;margin:0 0 20px}
 #atlas .outline-active .forward-layer-bars{margin:9px 0 1px}

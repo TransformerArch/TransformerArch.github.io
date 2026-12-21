@@ -472,6 +472,7 @@
     el('sources-heading').textContent=notesOnly?'Sources':'Sources & scope';
     el('sources-panel').open=false;
     el('diagram-references').open=false;
+    el('diagram-key').open=false;
     el('dimension-panel').open=false;
     el('source-scope').hidden=notesOnly;
     el('source-scope').textContent=notesOnly?'':[model.scope,profile && profile.scope].filter(Boolean).join(' ');
@@ -662,7 +663,7 @@
   el('flow-links').addEventListener('click',openDetail);
   el('diagram-plane').addEventListener('click',openDetail);
   el('diagram-plane').addEventListener('keydown',openDetail);
-  for(const id of ['sources-panel','diagram-references','dimension-panel'])el(id).addEventListener('toggle',scheduleHeight);
+  for(const id of ['sources-panel','diagram-references','diagram-key','dimension-panel','scope-details','estimator-details'])el(id).addEventListener('toggle',scheduleHeight);
   window.addEventListener('resize',scheduleHeight);
   window.addEventListener('atlas-math-rendered',scheduleHeight);
   const architectureDiff=window.ModelArchitectureDiff?.mount({

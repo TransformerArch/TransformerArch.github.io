@@ -63,9 +63,10 @@
       let target = document.getElementById(controlled || sections[section]);
       if (section === 'selected' && target?.hidden) target = document.getElementById('unknown-model');
       if (!target) return;
-      if (section === 'criteria') target.querySelector('#scope-details').open = true;
       if (section === 'keywords') {
-        target.querySelector('.keyword-toggle[aria-expanded="false"]')?.click();
+        const toggle = target.querySelector('.keyword-toggle');
+        if (!mobile.matches && toggle?.getAttribute('aria-expanded') === 'false') toggle.click();
+        toggle?.focus({preventScroll: true});
       } else if (controlled) {
         target.tabIndex = -1;
         target.focus({preventScroll: true});

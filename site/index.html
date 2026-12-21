@@ -17,16 +17,16 @@
   <meta property="og:description" content="Interactive model history, architecture diagrams, pre-training compute and residual-stream dynamics.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://transformerarch.github.io/">
-  <link rel="stylesheet" href="assets/css/model_evolution.css?v=26a236b868ad">
+  <link rel="stylesheet" href="assets/css/model_evolution.css?v=8b43b3e7ecb7">
   <link rel="stylesheet" href="assets/css/residual_stream_map.css?v=cb44a8818c34"><link rel="stylesheet" href="assets/css/edm2_explorer.css?v=e6b2a97c4e2a"><link rel="stylesheet" href="assets/css/residual_depth_flow.css?v=df5f788697b7">
-  <link rel="stylesheet" href="assets/css/interactive_mobile.css?v=76b50c66d93b">
+  <link rel="stylesheet" href="assets/css/interactive_mobile.css?v=b9aaa1b187f9">
   <link rel="stylesheet" href="assets/css/model_note_hierarchy.css?v=c7b5bee94630">
-  <link rel="stylesheet" href="assets/css/model_compute_code.css?v=33f1990d428c">
+  <link rel="stylesheet" href="assets/css/model_compute_code.css?v=868e94e9c081">
   <link rel="stylesheet" href="assets/css/model_architecture_statistics.css?v=fccdfd2ff662">
   <link rel="stylesheet" href="assets/css/atlas_theme.css?v=db7d025602c0">
   <link rel="stylesheet" href="assets/css/model_architecture_diff.css?v=1d294cfff978">
   <script defer src="assets/js/model_flow_overview.js?v=d962bb7ba7b2"></script>
-  <script defer src="assets/js/residual_depth_flow.js?v=04977db3cddc"></script><script defer src="assets/js/edm2_explorer.js?v=3a9f5345f153"></script><script defer src="assets/js/residual_stream_map.js?v=b74f58a569ce"></script>
+  <script defer src="assets/js/residual_depth_flow.js?v=04977db3cddc"></script><script defer src="assets/js/edm2_explorer.js?v=3a9f5345f153"></script><script defer src="assets/js/residual_stream_map.js?v=57bc639df0d4"></script>
   <script defer src="assets/js/model_evolution_data.js?v=0c2bcb7c4ffe"></script>
   <script defer src="assets/js/model_flops_data.js?v=b8b5e1eb9200"></script>
   <script defer src="assets/js/model_compute_inspector_data.js?v=a3208c14b083"></script>
@@ -36,13 +36,13 @@
   <script defer src="assets/js/model_evolution_forward.js?v=5815e0c32d9e"></script>
   <script defer src="assets/js/model_evolution_depth.js?v=fee0dfe33469"></script>
   <script defer src="assets/js/model_evolution_overview.js?v=ac3596c99862"></script>
-  <script defer src="assets/js/model_evolution_compute.js?v=84968ebe5b9d"></script>
+  <script defer src="assets/js/model_evolution_compute.js?v=fad403393486"></script>
   <script defer src="assets/js/model_evolution_navigation.js?v=4da9085c8412"></script>
   <script defer src="assets/js/model_architecture_diff.js?v=a666598975c9"></script>
-  <script defer src="assets/js/model_evolution.js?v=349cc5c3f699"></script>
-  <script defer src="assets/js/model_architecture_statistics.js?v=fee56260431f"></script>
+  <script defer src="assets/js/model_evolution.js?v=0f4ccbd7f573"></script>
+  <script defer src="assets/js/model_architecture_statistics.js?v=25d7fe6ed903"></script>
   <script defer src="assets/js/model_compute_code.js?v=cd392df9bb09"></script>
-  <script defer src="assets/js/interactive_viewports.js?v=6a7fbd675c17"></script>
+  <script defer src="assets/js/interactive_viewports.js?v=f0601697d1c3"></script>
   <script defer src="assets/js/chart_reveal.js?v=47b0e4b01c67"></script>
 <link rel="stylesheet" href="assets/css/standalone_scope.css?v=8c2f073aec66">
 </head>
@@ -129,7 +129,6 @@
     </div>
     <div class="history-footer"><label> Year <select id="history-year" aria-label="Jump to year in detailed view"></select></label><span id="history-position"></span><button type="button" id="locate-model">Locate selected model</button></div>
     <div class="mobile-selection-links"><button type="button" data-atlas-jump="selected">View selected model</button><button type="button" data-atlas-jump="compute">View compute</button></div>
-    <p class="edge-note" id="date-policy">Dates use arXiv v1 when the report and model announcement are only a few days apart. For substantial gaps, including Grok-1 and Muse Spark, the original model announcement is used rather than the later weight release. Source dates are kept without conversion to KST.</p>
   </section>
 
   <div id="history-keywords" class="history-keywords" hidden></div>
@@ -245,17 +244,20 @@
           <summary>Dimension sources</summary>
           <div id="dimension-evidence"></div>
         </details>
-        <div class="comparison" id="comparison-label"><span>In the model notes, <strong class="legend-blue">blue</strong> highlights notable architectural changes and <strong class="legend-green">green</strong> highlights optimizer changes relative to the model’s predecessor.</span></div>
-        <div class="diagram-legend" aria-label="Block color meanings">
-          <span class="legend-orange"><i class="swatch orange" aria-hidden="true"></i>Orange: established blocks / residual stream</span>
-          <span class="legend-blue"><i class="swatch blue" aria-hidden="true"></i>Blue: notable architectural changes / residual rules</span>
-          <span class="legend-green"><i class="swatch green" aria-hidden="true"></i>Green: normalization / gate projections / learned scales &amp; gains</span>
-          <span class="legend-purple"><i class="swatch purple" aria-hidden="true"></i>Purple: activations (including gate sigmoid) / fixed scales</span>
-          <span class="legend-fused"><i class="swatch fused" aria-hidden="true"></i>Pale red: fused input / output projections</span>
-          <span class="legend-gray"><i class="swatch gray" aria-hidden="true"></i>Gray: unselected / removed experts (labeled)</span>
-        </div>
-        <p class="projection-legend">Wider projections expand the channel dimension, narrower ones compress it, and equal widths preserve it. B = batch, T = tokens. Reshape splits channels into heads and merge joins them.</p>
-        <p class="diagram-notation">* = multiplication · rms(x) = x / sqrt(mean(x^2) + eps). W_g is a learned channel gain; (1 + W_g) denotes zero-centered gain.</p>
+        <details class="module-dimensions" id="diagram-key">
+          <summary>Diagram legend &amp; notation</summary>
+          <div class="comparison" id="comparison-label"><span>In the model notes, <strong class="legend-blue">blue</strong> highlights notable architectural changes and <strong class="legend-green">green</strong> highlights optimizer changes relative to the model’s predecessor.</span></div>
+          <div class="diagram-legend" aria-label="Block color meanings">
+            <span class="legend-orange"><i class="swatch orange" aria-hidden="true"></i>Orange: established blocks / residual stream</span>
+            <span class="legend-blue"><i class="swatch blue" aria-hidden="true"></i>Blue: notable architectural changes / residual rules</span>
+            <span class="legend-green"><i class="swatch green" aria-hidden="true"></i>Green: normalization / gate projections / learned scales &amp; gains</span>
+            <span class="legend-purple"><i class="swatch purple" aria-hidden="true"></i>Purple: activations (including gate sigmoid) / fixed scales</span>
+            <span class="legend-fused"><i class="swatch fused" aria-hidden="true"></i>Pale red: fused input / output projections</span>
+            <span class="legend-gray"><i class="swatch gray" aria-hidden="true"></i>Gray: unselected / removed experts (labeled)</span>
+          </div>
+          <p class="projection-legend">Wider projections expand the channel dimension, narrower ones compress it, and equal widths preserve it. B = batch, T = tokens. Reshape splits channels into heads and merge joins them.</p>
+          <p class="diagram-notation">* = multiplication · rms(x) = x / sqrt(mean(x^2) + eps). W_g is a learned channel gain; (1 + W_g) denotes zero-centered gain.</p>
+        </details>
         <details class="diagram-references" id="diagram-references" hidden></details>
       </section>
       <aside class="notes-pane" aria-label="Model architecture, optimization, compute, training infra and sources">
@@ -295,7 +297,7 @@
   <section id="modules-section" data-residual-map aria-label="Map of architecture contributions"></section>
 
   <!-- scope:begin -->
-  <section id="selection-criteria" class="selection-criteria" aria-labelledby="selection-criteria-title"><p class="eyebrow">ABOUT THIS HISTORY</p><h2 id="selection-criteria-title">Appendix C. Selection criteria &amp; scope</h2><details id="scope-details" open><summary>Model selection, research labs and release dates</summary><p>I compiled this history to trace how decoder-only autoregressive models have evolved, from their architecture to their training dynamics.</p>
+  <section id="selection-criteria" class="selection-criteria" aria-labelledby="selection-criteria-title"><p class="eyebrow">ABOUT THIS HISTORY</p><h2 id="selection-criteria-title">Appendix C. Selection criteria &amp; scope</h2><details id="scope-details"><summary>Model selection, research labs and release dates</summary><p>I compiled this history to trace how decoder-only autoregressive models have evolved, from their architecture to their training dynamics.</p>
 <p>My selection criteria are as follows:</p>
 <ul>
 <li>Works that, in my judgment, substantially influenced later models.</li>
@@ -352,46 +354,49 @@ Dates follow the original sources without conversion to KST. The cutoff applies 
   <section id="compute-code-section" class="compute-code-section" aria-labelledby="compute-code-heading">
     <p class="eyebrow">CODE &amp; INPUTS</p>
     <h2 id="compute-code-heading">Appendix D. Pre-training FLOPs estimation</h2>
-    <p class="compute-code-intro">Each model’s JSON lists its dimensions and training phases. The operator estimate covers forward and backward contractions. Published totals, hardware estimates and public chart values retain their original scope.</p>
-    <details class="compute-formulas">
-      <summary>How the chart counts training FLOPs</summary>
-      <p>One multiply-add counts as two FLOPs. For each stage, multiply the per-token cost by processed tokens. Sum across stages and layer executions, including shared blocks each time they run. With one weight gradient and one input gradient, a linear map from d to f costs 6df per token.</p>
-      <dl>
-        <dt>Attention</dt><dd>QK and AV cost <code>6P Hq (dk + dv)</code> per sequence, with P visible query–key pairs per head. Add Q/K/V/O projections separately. GQA reduces K/V projections. All Hq query heads still attend.</dd>
-        <dt>Causal and local masks</dt><dd>For length S and window w ≤ S including the current token, <code>P ≈ Sw − w²/2</code>. Including the diagonal exactly adds w/2. Set w = S for full causal attention. Count independently masked documents separately.</dd>
-        <dt>Sparse attention</dt><dd>Price the selector over its candidate set and the main attention over selected pairs. A partial current block contributes only its visible prefix. A detached index projection receives a weight gradient only. During indexer-only warm-up the frozen backbone runs forward.</dd>
-        <dt>Mamba-2</dt><dd>With inner width I, state size N, G groups and chunk length C, the forward SSD core per token is <code>4IN + C(GN + I)</code> for full triangular chunks. The CBᵀ product is shared within each group. Add input, output and depthwise convolution separately. The reference is an algorithm estimate.</dd>
-        <dt>MoE and MTP</dt><dd>Count each activated expert, every shared expert, routing projections and any latent adapters. An ungated FFN uses two matrices, a gated FFN uses three. MTP depth determines execution count even with shared weights.</dd>
-      </dl>
-      <p>Excluded from operator totals are embeddings, vocabulary heads, norms, elementwise operations, optimizer steps, communication, recomputation and post-training. Unreported packing, dropped expert assignments and fused kernels can change measured work.</p>
+    <details id="estimator-details">
+      <summary>FLOPs formulas, Python source and model configs</summary>
+      <p class="compute-code-intro">Each model’s JSON lists its dimensions and training phases. The operator estimate covers forward and backward contractions. Published totals, hardware estimates and public chart values retain their original scope.</p>
+      <details class="compute-formulas">
+        <summary>How the chart counts training FLOPs</summary>
+        <p>One multiply-add counts as two FLOPs. For each stage, multiply the per-token cost by processed tokens. Sum across stages and layer executions, including shared blocks each time they run. With one weight gradient and one input gradient, a linear map from d to f costs 6df per token.</p>
+        <dl>
+          <dt>Attention</dt><dd>QK and AV cost <code>6P Hq (dk + dv)</code> per sequence, with P visible query–key pairs per head. Add Q/K/V/O projections separately. GQA reduces K/V projections. All Hq query heads still attend.</dd>
+          <dt>Causal and local masks</dt><dd>For length S and window w ≤ S including the current token, <code>P ≈ Sw − w²/2</code>. Including the diagonal exactly adds w/2. Set w = S for full causal attention. Count independently masked documents separately.</dd>
+          <dt>Sparse attention</dt><dd>Price the selector over its candidate set and the main attention over selected pairs. A partial current block contributes only its visible prefix. A detached index projection receives a weight gradient only. During indexer-only warm-up the frozen backbone runs forward.</dd>
+          <dt>Mamba-2</dt><dd>With inner width I, state size N, G groups and chunk length C, the forward SSD core per token is <code>4IN + C(GN + I)</code> for full triangular chunks. The CBᵀ product is shared within each group. Add input, output and depthwise convolution separately. The reference is an algorithm estimate.</dd>
+          <dt>MoE and MTP</dt><dd>Count each activated expert, every shared expert, routing projections and any latent adapters. An ungated FFN uses two matrices, a gated FFN uses three. MTP depth determines execution count even with shared weights.</dd>
+        </dl>
+        <p>Excluded from operator totals are embeddings, vocabulary heads, norms, elementwise operations, optimizer steps, communication, recomputation and post-training. Unreported packing, dropped expert assignments and fused kernels can change measured work.</p>
+      </details>
+      <div class="compute-code-grid">
+        <section class="compute-code-pane" aria-labelledby="compute-python-label">
+          <div class="compute-code-toolbar">
+            <label id="compute-python-label" for="compute-python-file">Python source<select id="compute-python-file" disabled><option>Loading source…</option></select></label>
+            <button type="button" id="compute-python-copy" disabled>Copy Python</button>
+            <a id="compute-python-download" class="compute-code-download" href="flops_estimate.py?v=cdedbd109fc3" download="flops_estimate.py">Download .py</a>
+          </div>
+          <p class="compute-code-context" id="compute-python-context">Module-level forward + backward FLOPs.</p>
+          <pre class="compute-code-scroll" tabindex="0" aria-label="Python source; scroll to read"><code id="compute-python-code" class="language-python">Loading Python source…</code></pre>
+          <button type="button" class="compute-code-toggle" aria-controls="compute-python-code" aria-expanded="false">Expand Python</button>
+        </section>
+        <section class="compute-code-pane" aria-labelledby="compute-config-label">
+          <label class="compute-model-search" for="compute-config-search">Find a model<input id="compute-config-search" type="search" placeholder="e.g. Inkling 2 Small" autocomplete="off"></label>
+          <div class="compute-code-toolbar">
+            <label id="compute-config-label" for="compute-config-model">Model config · JSON<select id="compute-config-model" disabled><option>Loading models…</option></select></label>
+            <button type="button" id="compute-config-copy" disabled>Copy JSON</button>
+          </div>
+          <p class="compute-code-context" id="compute-config-context" aria-live="polite"></p>
+          <pre class="compute-code-scroll" tabindex="0" aria-label="Model config JSON; scroll to read"><code id="compute-config-code" class="language-json">Loading model config…</code></pre>
+          <button type="button" class="compute-code-toggle" aria-controls="compute-config-code" aria-expanded="false">Expand JSON</button>
+          <details class="compute-code-details">
+            <summary>Calculation details &amp; scope</summary>
+            <div id="compute-config-details"></div>
+          </details>
+        </section>
+      </div>
+      <p class="compute-code-status" id="compute-code-status" role="status" aria-live="polite"></p>
     </details>
-    <div class="compute-code-grid">
-      <section class="compute-code-pane" aria-labelledby="compute-python-label">
-        <div class="compute-code-toolbar">
-          <label id="compute-python-label" for="compute-python-file">Python source<select id="compute-python-file" disabled><option>Loading source…</option></select></label>
-          <button type="button" id="compute-python-copy" disabled>Copy Python</button>
-          <a id="compute-python-download" class="compute-code-download" href="flops_estimate.py?v=cdedbd109fc3" download="flops_estimate.py">Download .py</a>
-        </div>
-        <p class="compute-code-context" id="compute-python-context">Module-level forward + backward FLOPs.</p>
-        <pre class="compute-code-scroll" tabindex="0" aria-label="Python source; scroll to read"><code id="compute-python-code" class="language-python">Loading Python source…</code></pre>
-        <button type="button" class="compute-code-toggle" aria-controls="compute-python-code" aria-expanded="false">Expand Python</button>
-      </section>
-      <section class="compute-code-pane" aria-labelledby="compute-config-label">
-        <label class="compute-model-search" for="compute-config-search">Find a model<input id="compute-config-search" type="search" placeholder="e.g. Inkling 2 Small" autocomplete="off"></label>
-        <div class="compute-code-toolbar">
-          <label id="compute-config-label" for="compute-config-model">Model config · JSON<select id="compute-config-model" disabled><option>Loading models…</option></select></label>
-          <button type="button" id="compute-config-copy" disabled>Copy JSON</button>
-        </div>
-        <p class="compute-code-context" id="compute-config-context" aria-live="polite"></p>
-        <pre class="compute-code-scroll" tabindex="0" aria-label="Model config JSON; scroll to read"><code id="compute-config-code" class="language-json">Loading model config…</code></pre>
-        <button type="button" class="compute-code-toggle" aria-controls="compute-config-code" aria-expanded="false">Expand JSON</button>
-        <details class="compute-code-details">
-          <summary>Calculation details &amp; scope</summary>
-          <div id="compute-config-details"></div>
-        </details>
-      </section>
-    </div>
-    <p class="compute-code-status" id="compute-code-status" role="status" aria-live="polite"></p>
   </section>
 
   <section class="atlas-contact-section" aria-labelledby="contact-heading">
