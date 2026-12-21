@@ -342,11 +342,11 @@
     'minicpm4','glm46','mistral3','glm47','glm51','minicpm5','glm52','hy3','glm53','hy4preview','minicpm5_2b','llama4']);
   function mlpType(m,p){
     if(m.id==='pangupi')return 'SwiGLU base with SIAF. Figure 2 omits the gate wiring.';
-    if(m.id==='glam')return 'GLU in dense layers, classic MLP in experts';
+    if(m.id==='glam')return 'GLU in dense layers, Standard FFN in experts';
     const functions=[p?.activation,p?.denseActivation];
     if(gatedFFNs.has(m.id)||functions.some(a=>a?.includes('GLU')))return 'GLU';
-    if(p?.activation==='ReLU²')return 'Classic MLP · ReLU² (ungated)';
-    if(classicFFNs.has(m.id)||functions.some(a=>['ReLU','GELU','ReLU²','FastGELU','SIAF'].includes(a)))return 'Classic MLP';
+    if(p?.activation==='ReLU²')return 'Standard FFN · ReLU² (ungated)';
+    if(classicFFNs.has(m.id)||functions.some(a=>['ReLU','GELU','ReLU²','FastGELU','SIAF'].includes(a)))return 'Standard FFN';
     return '';
   }
   // Keep reported families separate from editorial inferences in the UI.
@@ -565,8 +565,8 @@
     if(mlp){
       const gated=mlp.includes('GLU');
       const tag=gated?add('mlp','gated','GLU','At least one FFN or expert uses a Gated Linear Unit (GLU) or a variant such as SwiGLU.'):
-        add('mlp','classic','Classic MLP','The MLP uses an activation between two projections without a separate gate.');
-      if(mlp.startsWith('Classic MLP ·'))tag.modelLabel=mlp;
+        add('mlp','classic','Standard FFN','Two projections with an activation in between and no separate gate.');
+      if(mlp.startsWith('Standard FFN ·'))tag.modelLabel=mlp;
       tag.detail=mlp==='GLU'?(p?.activation?.includes('GLU')?p.activation:'GLU'):mlp;
     }
     if(looped.has(m.id))add('execution','looped','Looped','The same group of layers runs multiple times with shared weights within one forward pass.');

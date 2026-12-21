@@ -50,9 +50,11 @@
 [![Adjust the embedding RMS, inspect attention and MLP updates with Block Attention Residuals, vary the mHC mixing ratio and switch to nGPT](previews/residual-dynamics.gif)](https://transformerarch.github.io/#rsm-explorer-title)
 
 <details>
-<summary>Close-ups of depth propagation, attention temperature and activations</summary>
+<summary>Close-ups of depth propagation, value residuals, attention temperature and activations</summary>
 
 [![Trace attention and MLP updates through additive, gated, attention residual, mHC and looped blocks](previews/residual-stream.gif)](https://transformerarch.github.io/#modules-section)
+
+[![Follow the first-layer V in ResFormer, inspect nanochat’s learned value embeddings and switch to Ripple’s embedding path](previews/value-residual.gif)](https://transformerarch.github.io/#rsm-explorer-title)
 
 [![Adjust the QK scale on a causal attention map, then compare Q/K rmsnorm and L2 clipping against the Inkling 2 Small cap](previews/attention-temperature.gif)](https://transformerarch.github.io/#modules-section)
 

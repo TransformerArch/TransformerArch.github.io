@@ -5,6 +5,7 @@
   const inkling='https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling2/modeling_inkling2.py';
   const splitMotivation='https://x.com/SonglinYang4/status/2124821731055714668';
   const miniReads='https://x.com/pixeli99/status/2124771094905377201';
+  const nanochat='https://github.com/karpathy/nanochat/blob/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd/nanochat/gpt.py';
   const ripple='https://huggingface.co/ricursiveAI/Ripple-65B-Preview/blob/b172323ffd63e62de9ce1ba3830dfffe493c7671/modeling_ricursive.py';
   // Eq. 2 (p.2) and Algorithm 1 (p.3) specify XSA. Marin’s HTML Figure 2 shows its position before the headwise gate.
   const xsaEvidence={paper:paper('2603.09078'),report:'https://openathena.ai/blog/marin-535b-architecture/',figure:2,pdfPage:null,code:'https://github.com/marin-community/marin/blob/12d8b6f09f96ad4f0277445765c1a00dbc81d5be/experiments/grug/moe_hero_ep/model.py#L573-L591'};
@@ -1348,6 +1349,12 @@
     const ref=(label,url)=>`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
     return `<p class="rsm-scope">NVIDIA kept ReLU² as it moved from dense FFNs in ${ref('Nemotron-3 (2023)','https://github.com/NVIDIA/NeMo-Framework-Launcher/blob/main/launcher_scripts/conf/training/nemotron/nemotron_8b.yaml#L87')} and ${ref('Nemotron-H','https://arxiv.org/pdf/2504.03624#page=4')} to MoE in ${ref('Nemotron 3 Nano','https://arxiv.org/pdf/2512.20848#page=3')} and LatentMoE in ${ref('Super','https://arxiv.org/pdf/2604.12374#page=5')} and ${ref('Ultra','https://arxiv.org/pdf/2606.15007#page=3')}.</p>`;
   }
+  function valueEmbeddingNote(){
+    const ref=(label,url)=>`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+    return `<p class="rsm-scope"><strong>Learned value embeddings · nanochat.</strong> Every other layer, including the last, has its own ${ref('lookup table',nanochat+'#L174-L178')}. The ${ref('token ID',nanochat+'#L456-L459')} picks the vector <code>ve</code>. Each KV head uses the first 12 channels of the normalized attention input to decide how much to add before attention.</p>
+      <code class="rsm-formula" data-math-skip>gate = 3 * sigmoid(gate_proj(x[..., :12]))<br>v = v + gate[..., None] * ve</code>
+      <p class="rsm-scope">${ref('Xidulu','https://x.com/xidulu/status/2124885229852676407')} trained a 16-layer nanochat for 14 passes over a code corpus. Stronger weight decay lowered validation loss with value embeddings (500M parameters) and raised it without them (250M). The twofold difference in parameter count makes it hard to isolate the effect of the tables on ${ref('overfitting','https://x.com/xidulu/status/2124872904462532660')}.</p>`;
+  }
   function detail(id,config=defaults){
     if(id==='baseline')return `<p class="rsm-detail-kicker">STARTING COMBINATION</p><h3>${baseline.label}</h3><p class="rsm-scope">Global causal MHA + dense GELU FFN + LayerNorm prenorm + additive residuals. Each sublayer reads a normalized copy; the main state continues through the skip path.</p><code class="rsm-formula">a = x + MHA(LayerNorm(x))<br>y = a + FFN(LayerNorm(a))</code><dl class="rsm-relations"><div><dt>Branch read</dt><dd>LayerNorm before attention and FFN</dd></div><div><dt>Branch write</dt><dd>No output norm before addition</dd></div><div><dt>Stream after merge</dt><dd>No per-sublayer stream norm; final LayerNorm before the LM head</dd></div><div><dt>Merge rule</dt><dd>Old state + branch output, both with coefficient 1</dd></div></dl><p class="rsm-scope">A schematic starting point, with checkpoint dimensions and training details omitted. The FFN expands [B, T, C] to [B, T, 4C], applies GELU, then projects back to [B, T, C].</p><a href="https://github.com/openai/gpt-2/blob/master/src/model.py" target="_blank" rel="noopener">Official code -></a>`;
     const m=items.get(id);let scope='';
@@ -1409,7 +1416,7 @@
     const f=id==='fbt'?`u_t = (W_H h_(t-1)) × sigmoid(W_G ${effectiveConfig(config).embeddingNorm==='rms'?'rms(e_t)':'e_t'})`:(id==='embedding-skip'?'u = x + A(N(x)); v = u + M(N(u)); x_next = v + s_l * e0':null)||(id==='aux-local'?'static: y[t,c] = (h[t,c] + sum_(j=0..3) w[j,c] * h[t-j,c]) / sqrt(5)':null)||qkFormula[id]||(id==='ngpt'?'b = L2(F(h)); h_next = L2(h + alpha * (b - h))':activationFormula[id]||(id==='attention-gate'?`g = sigmoid(u W_g); z = ${gateInput} * g; output = merge_heads(z) W_O`:formula[id]));
     const roles=residualRoles[id],roleHTML=roles?['read','carry','write'].map(key=>`<div><dt>${key.toUpperCase()}</dt><dd>${esc(roles[key])}</dd></div>`).join(''):'';
     const comparison=['glm-loop','cross-loop','moeut','fbt'].includes(id);
-    return `<p class="rsm-detail-kicker">${roles?'RESIDUAL CONNECTIONS · READ / CARRY / WRITE':'SELECTED CONTRIBUTION'}</p><h3>${esc(m.label)}</h3><dl class="rsm-tradeoffs"><div><dt>Summary</dt><dd>${esc(m.why)}</dd></div>${comparison?`<div class="rsm-loop-difference"><dt>Compared with a plain loop</dt><dd>${esc(m.alternative)}</dd></div>`:''}<div><dt>Pros</dt><dd>${esc(m.pros)}</dd></div><div><dt>Cons</dt><dd>${esc(m.cons)}</dd></div></dl>${f?`<code class="rsm-formula">${esc(f)}</code>`:''}${id==='xsa'?xsaExample():''}${id==='attention-gate'?`<div class="rsm-focus">${gateDiagram(active.attentionGate,active.xsa==='on')}</div>`:''}<dl class="rsm-relations">${roleHTML}${comparison?'':`<div><dt>Changes / alternative to</dt><dd>${esc(m.alternative)}</dd></div>`}<div><dt>Works with</dt><dd>${esc(m.with)}</dd></div></dl>${scope?`<p class="rsm-scope">${esc(scope)}</p>`:''}${id==='relu2'?relu2History():''}${id==='edm2'?edm2Operators():''}${id==='ngpt'?depthFlow.ngptGeometry('rsm-ngpt-contribution'):''}${['qk-clip','qk-ngpt'].includes(id)?qkNgptComparison():''}${methodSourcesHTML(id)}`;
+    return `<p class="rsm-detail-kicker">${roles?'RESIDUAL CONNECTIONS · READ / CARRY / WRITE':'SELECTED CONTRIBUTION'}</p><h3>${esc(m.label)}</h3><dl class="rsm-tradeoffs"><div><dt>Summary</dt><dd>${esc(m.why)}</dd></div>${comparison?`<div class="rsm-loop-difference"><dt>Compared with a plain loop</dt><dd>${esc(m.alternative)}</dd></div>`:''}<div><dt>Pros</dt><dd>${esc(m.pros)}</dd></div><div><dt>Cons</dt><dd>${esc(m.cons)}</dd></div></dl>${f?`<code class="rsm-formula">${esc(f)}</code>`:''}${id==='xsa'?xsaExample():''}${id==='attention-gate'?`<div class="rsm-focus">${gateDiagram(active.attentionGate,active.xsa==='on')}</div>`:''}<dl class="rsm-relations">${roleHTML}${comparison?'':`<div><dt>Changes / alternative to</dt><dd>${esc(m.alternative)}</dd></div>`}<div><dt>Works with</dt><dd>${esc(m.with)}</dd></div></dl>${scope?`<p class="rsm-scope">${esc(scope)}</p>`:''}${id==='value'?valueEmbeddingNote():''}${id==='relu2'?relu2History():''}${id==='edm2'?edm2Operators():''}${id==='ngpt'?depthFlow.ngptGeometry('rsm-ngpt-contribution'):''}${['qk-clip','qk-ngpt'].includes(id)?qkNgptComparison():''}${methodSourcesHTML(id)}`;
   }
 
   function methodSources(id){
@@ -1438,7 +1445,8 @@
     if(id==='gptoss')return [link('Model card','GPT-oss',paper('2508.10925')),link('Official code','swiglu()',m.source)];
     if(id==='gated')return [link('Official code','Muse Spark residual gates · TorchTitan',m.source),
       link('Official code','Muse Spark residual gates · Transformers','https://github.com/huggingface/transformers/blob/683b721971417b3b2c64fba9001f525607547e5a/src/transformers/models/muse_spark/modeling_muse_spark.py#L432-L444')];
-    if(id==='value')return [link('Paper / figure','ResFormer · Fig. 1(d), PDF p. 2','https://arxiv.org/pdf/2410.17897v5#page=2'),link('Design motivation','Songlin Yang · Inkling 2',splitMotivation)];
+    if(id==='value')return [link('Paper / figure','ResFormer · Fig. 1(d), PDF p. 2','https://arxiv.org/pdf/2410.17897v5#page=2'),link('Design motivation','Songlin Yang · Inkling 2',splitMotivation),
+      link('Official code','nanochat · per-head value gate',nanochat+'#L73-L88')];
     if(id==='ripple')return [link('Official code','Ripple · save the input embedding',m.source+'#L655-L714'),link('Official code','Blend before the V projection',m.source+'#L320-L331'),link('Official code','Inkling 2 · separate depth reads',inkling+'#L816-L852')];
     if(id==='xsa')return [link('Paper','Exclusive Self Attention · Eq. 2 and Algorithm 1 (PDF pp. 2–3)',m.source),link('Architecture',`Marin 535B-A23B · Figure ${xsaEvidence.figure}`,xsaEvidence.report),link('Official code','Marin · GQA head alignment, XSA and output gate',xsaEvidence.code)];
     if(id==='depthscale')return [link('Paper','Depthwise HP transfer · section 3.3',m.source),link('Official code','TransformerBlock','https://github.com/charliezchen/scaling-matrix-preconditioning/blob/main/model.py')];
@@ -1716,7 +1724,8 @@
           <p>A shortcut keeps one early feature available without storing every layer output.</p>
           <ul>
             <li>${cite('embedding-skip','Talkie’s embedding skip')} adds a learned multiple of the initial embedding after each attention–MLP pair.</li>
-            <li>${cite('value','Value residuals')} bring the first layer’s projected values into later attention layers.</li>
+            <li>${cite('value','Value residuals')} in ResFormer bring the first layer’s projected values into later attention layers.</li>
+            <li>${cite('value','nanochat',2)} looks up a separate value vector by token ID and gates it into the projected V of alternating layers.</li>
             <li>${cite('ripple','Ripple')} mixes the embedding with the current normalized state before each layer’s own value projection.</li>
           </ul>
         </section>
@@ -1740,6 +1749,14 @@
               <li>${cite('mha','MHA')} stores a separate K/V pair per query head (${H} pairs).</li>
               <li>${cite('gqa','GQA')} shares a pair within each group (${G} pairs for ${G} groups). ${cite('mqa','MQA')} shares one pair across all heads.</li>
               <li>DeepSeek-V2’s ${cite('mla','MLA')} stores a ${c}-dimensional KV latent and a ${r}-dimensional RoPE key. See the ${cite('mla','cache comparison',2)}.</li>
+            </ul>
+          </dd></div>
+        <div><dt>Auxiliary memory · N-gram lookup</dt>
+          <dd><strong>Which local patterns can the model look up directly?</strong> <a href="https://arxiv.org/abs/2601.07372" target="_blank" rel="noopener">Engram</a> hashes recent token sequences into a separate embedding table. The current context gates the retrieved features. Adding rows leaves the tokenizer vocabulary unchanged.
+            <ul>
+              <li><strong>Repeated data.</strong> A <a href="https://wenhaochai.com/blogs/vocab-multi-epoch.html" target="_blank" rel="noopener">larger tokenizer vocabulary</a> can make validation loss more sensitive to data repetition, especially for rare tokens.</li>
+              <li>With a fixed tokenizer, <a href="https://arxiv.org/pdf/2610.00394#page=5" target="_blank" rel="noopener">larger N-gram tables in NanoGPT</a> generally widened the train–validation loss gap on a small, repeated corpus. In a <a href="https://arxiv.org/pdf/2610.00394#page=40" target="_blank" rel="noopener">small Engram experiment</a>, masking rare N-grams during replay reduced overfitting.</li>
+              <li>In the <a href="https://arxiv.org/html/2601.07372v2#S3.SS2" target="_blank" rel="noopener">original Engram study</a>, larger tables improved validation loss across the sizes tested at 100B training tokens.</li>
             </ul>
           </dd></div>
         <div><dt>MLP sparsity</dt>

@@ -10266,7 +10266,7 @@
             {
               "text": "mlp",
               "children": [
-                "classic MLP (d x 4d)"
+                "Standard FFN (d x 4d)"
               ]
             }
           ]
