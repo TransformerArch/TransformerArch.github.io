@@ -1751,14 +1751,6 @@
               <li>DeepSeek-V2’s ${cite('mla','MLA')} stores a ${c}-dimensional KV latent and a ${r}-dimensional RoPE key. See the ${cite('mla','cache comparison',2)}.</li>
             </ul>
           </dd></div>
-        <div><dt>Auxiliary memory · N-gram lookup</dt>
-          <dd><strong>Which local patterns can the model look up directly?</strong> <a href="https://arxiv.org/abs/2601.07372" target="_blank" rel="noopener">Engram</a> hashes recent token sequences into a separate embedding table. The current context gates the retrieved features. Adding rows leaves the tokenizer vocabulary unchanged.
-            <ul>
-              <li><strong>Repeated data.</strong> A <a href="https://wenhaochai.com/blogs/vocab-multi-epoch.html" target="_blank" rel="noopener">larger tokenizer vocabulary</a> can make validation loss more sensitive to data repetition, especially for rare tokens.</li>
-              <li>With a fixed tokenizer, <a href="https://arxiv.org/pdf/2610.00394#page=5" target="_blank" rel="noopener">larger N-gram tables in NanoGPT</a> generally widened the train–validation loss gap on a small, repeated corpus. In a <a href="https://arxiv.org/pdf/2610.00394#page=40" target="_blank" rel="noopener">small Engram experiment</a>, masking rare N-grams during replay reduced overfitting.</li>
-              <li>In the <a href="https://arxiv.org/html/2601.07372v2#S3.SS2" target="_blank" rel="noopener">original Engram study</a>, larger tables improved validation loss across the sizes tested at 100B training tokens.</li>
-            </ul>
-          </dd></div>
         <div><dt>MLP sparsity</dt>
           <dd>A ${cite('mlp','dense MLP')} uses all its weights for every token, even when a token may need only a fraction of them. In a ${cite('moe','routed MoE')}, the router activates just a few experts per token and combines their outputs.</dd></div>
         <div><dt>More steps with the same weights</dt>

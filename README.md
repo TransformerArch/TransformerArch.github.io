@@ -14,9 +14,9 @@
 
 [![Switch between pre-training FLOPs, parameter counts and training tokens by release date](previews/pretraining-compute.gif)](https://transformerarch.github.io/#compute-section)
 
-**Inkling 1 · Residual stream and self-attention**
+**Inkling 2 Small · Residual stream and self-attention**
 
-[![Follow the residual stream through Inkling 1, then open attention and trace all 12 stages through the output projection](previews/inkling-1.gif)](https://transformerarch.github.io/#/models/inkling1/)
+[![Follow Inkling 2 Small through five sliding-window layers, then open layer 6 and trace global self-attention from the Q, K and V depth reads to the output projection](previews/inkling-2-small.gif)](https://transformerarch.github.io/#/models/inkling2/)
 
 <details>
 <summary><strong>DeepSeek-V3 · Model details and MLA forward pass</strong></summary>
