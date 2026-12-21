@@ -33840,7 +33840,8 @@
               "children": [
                 "hashed 2/3/4-gram lookups, eight hash heads per order, context-aware gating",
                 "writes to the residual streams before the entire attention / MoE block",
-                "no Engram ShortConv in this version"
+                "no Engram ShortConv in this version",
+                "[N-gram memory can increase the risk of overfitting under data repetition, especially with larger lookup tables.](https://arxiv.org/abs/2610.00394)"
               ]
             },
             {
@@ -37631,7 +37632,8 @@
                 {
                   "text": "`Engram adds bigram and trigram features before the attention read in layers 2, 12, 22 and 32`",
                   "children": [
-                    "[eight hash lookups per order](https://github.com/huggingface/transformers/blob/1690a1d3ae778f7e0dc81ee87ba13a9513c8dde9/src/transformers/models/hy_v4_flash/modeling_hy_v4_flash.py#L828-L919). Each stream gates a common value using its own state and also receives a learned channelwise contribution"
+                    "[eight hash lookups per order](https://github.com/huggingface/transformers/blob/1690a1d3ae778f7e0dc81ee87ba13a9513c8dde9/src/transformers/models/hy_v4_flash/modeling_hy_v4_flash.py#L828-L919). Each stream gates a common value using its own state and also receives a learned channelwise contribution",
+                    "[N-gram memory can increase the risk of overfitting under data repetition, especially with larger lookup tables.](https://arxiv.org/abs/2610.00394)"
                   ]
                 }
               ]
@@ -37792,7 +37794,8 @@
               "text": "`N-gram Embedding at the second layer`",
               "children": [
                 "local token-pattern lookup adds capacity with little computation",
-                "Engram-like conditional memory; an identical implementation is not established"
+                "Engram-like conditional memory; an identical implementation is not established",
+                "[N-gram memory can increase the risk of overfitting under data repetition, especially with larger lookup tables.](https://arxiv.org/abs/2610.00394)"
               ]
             },
             {
