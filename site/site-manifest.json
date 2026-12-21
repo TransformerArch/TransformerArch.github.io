@@ -5,9 +5,9 @@
     "assets/css/atlas_math.css": "c77fd1ea1386951cced8b27be40ec42864f044115c9b80c37b016e1ebb0ee195",
     "assets/css/atlas_theme.css": "db7d025602c06595f9ebdb2ff4d4c90d5df8d3b6e0b2976c6e2f7d27415dad7d",
     "assets/css/edm2_explorer.css": "e6b2a97c4e2a409b5a2b7ea706d54e47ed0c7a67b5de4a038b13d0107df0ef52",
-    "assets/css/interactive_mobile.css": "4c474306277fca5636755fb502f870f5688073c6eea2276d958b9f872390d7ac",
-    "assets/css/model_architecture_diff.css": "7a5300cd17f74fc43bb84ebb96291a7565a9eeec2dab05c54f19ee8740d026c5",
-    "assets/css/model_architecture_statistics.css": "7306d019d5b9a44d2f87832ec21459b27b1b728bcbc76e903009e7ff126fb7e1",
+    "assets/css/interactive_mobile.css": "76b50c66d93b3f93bc81b96ec0ee01a8c8dbcd446ea8ac877f273443ca0342bf",
+    "assets/css/model_architecture_diff.css": "1d294cfff978bd8dbf32469e336fd743dd04ee607e2b04b49041d1fb5a30a19a",
+    "assets/css/model_architecture_statistics.css": "fccdfd2ff66238d68672ae08879151276fb932b9402cfc3e28f8d6f90a3af1ff",
     "assets/css/model_compute_code.css": "33f1990d428c918e119864cef174d932e9507c6eb46c0ebb34f77b2e42493e47",
     "assets/css/model_evolution.css": "26a236b868adc1abdfbb880c78d84a9fc20f05327be72fc8002fd99e01ab9dc7",
     "assets/css/model_note_hierarchy.css": "c7b5bee9463063d09e0ee60b7887afc24a1c64ef4bf7fcddf024c17e3fde17db",
@@ -110,11 +110,11 @@
     "assets/js/interactive_viewports.js": "6a7fbd675c17edcd992b85344b6482c29cced1639c35927b9f9651dbb2ead059",
     "assets/js/lineage_spotlight.js": "4495dd544181385a83600174142728b0b788618855a8a498c6c28026758ba64a",
     "assets/js/model_architecture_diff.js": "a666598975c9fb180a193c20ff907a38e47921a9275bb50f6ad1e85f059f097e",
-    "assets/js/model_architecture_statistics.js": "3eaf381954d2ffef1655f72ebb40e2669b62b77ed40e2eddda697c3f2ae9695d",
+    "assets/js/model_architecture_statistics.js": "fee56260431f9cb93bcf8d47840f74c31a72850fce16f2cc5bf556d0e16229aa",
     "assets/js/model_compute_code.js": "cd392df9bb094e65a9c85baead5772e028ef62a7215dd1eb5c2569e755dfb4de",
     "assets/js/model_compute_inspector_data.js": "a3208c14b0837b0be703c0e651804344c55befafcfd349731542909d6e71c58c",
     "assets/js/model_evolution.js": "349cc5c3f69923a0dac501ff6713478040696be7a6aed00f14115deef941bb17",
-    "assets/js/model_evolution_compute.js": "8aba1279a645a1d28550c239275a4159257b936dbe56c8441f859c3fee502597",
+    "assets/js/model_evolution_compute.js": "84968ebe5b9d56fbf3c084ef218074d80a6d8b2e3103d58be37a2b6565a7bc00",
     "assets/js/model_evolution_core.js": "b900494fa486853a419d4cd9bbc54d346b82f10045c19489a697ef8b74e5c42c",
     "assets/js/model_evolution_data.js": "0c2bcb7c4ffefbda03cec1b204a90bc9a9b9a381d905cb6b35bfaf443c630ced",
     "assets/js/model_evolution_depth.js": "fee0dfe334690d7d81e01c10f28e2dc8815da36db05d1ae681744a69ed818f2a",
@@ -138,6 +138,6 @@
     "favicon.ico": "6eec1cd690165792daf1a5b649e4004fe6615436d87d9401345dbe910475df1d",
     "favicon.svg": "b6c328ae63fd387d5eed0fab59da61c7d5bcd93e059068a8eac7db58f9e32515",
     "flops_estimate.py": "cdedbd109fc3679585894503d1976dcd72012ca2cde3a70e234d89291a2e1086",
-    "index.html": "0e9c67b7617b91f2292f5a3ebbe592ce7535376c4c061ddefba61d3e4efc24ce"
+    "index.html": "d746b347b82f7fe5b688720bcd7eb4ad3ab7fef21290cd5436fe3e3a54edd0dd"
   }
 }

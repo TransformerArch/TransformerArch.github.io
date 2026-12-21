@@ -111,7 +111,7 @@
   #architecture-diff-toggle{grid-column:1/-1;min-height:44px;padding:0 8px}
 }
 @media(pointer:coarse),(max-width:760px){
-  .arch-diff button,.diff-filter label{min-height:44px}
+  .arch-diff button,.diff-filter label{min-height:36px}
 }
 @container diff (max-width:740px){
   .diff-models{gap:10px}
@@ -119,7 +119,7 @@
   .diff-models select{padding-inline:6px}
   .diff-toolbar{margin-top:12px}
   #diff-views,.diff-filter{width:100%;justify-content:space-between}
-  .diff-switch button{font-size:12px;padding-inline:6px}
+  .diff-switch button{font-size:12px;padding-inline:5px}
   #diff-rows tr{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;padding-bottom:6px}
   #diff-rows th{grid-column:1/-1;grid-row:1;padding:5px}
   #diff-rows td:first-of-type,#diff-rows td:last-child{grid-column:auto;grid-row:2;font-size:13px;padding:6px;border-radius:5px}

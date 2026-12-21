@@ -820,6 +820,10 @@
   }
   function mountFilters(host,filter,modelCount){
     const {index,chosen}=filter;
+    const view=host.ownerDocument?.defaultView;
+    // Choose the initial state once. Model changes must preserve the reader's choice.
+    const mobile=view?.matchMedia?.('(max-width: 760px), (max-width: 950px) and (pointer: coarse)');
+    const folded=mobile?.matches&&!view.location?.hash?.startsWith('#keyword-');
     // Keep common comparisons together at the start of each scrollable row.
     const first=['normalization-pre','normalization-post','normalization-sandwich',
       'residual-single','residual-multistream','merge-additive','merge-scaled','merge-gated','merge-attnres',
@@ -835,14 +839,14 @@
     const tags=[...index.values()].sort((a,b)=>priority(a)-priority(b)||b.ids.size-a.ids.size||a.label.localeCompare(b.label));
     host.hidden=false;
     host.innerHTML=`<div class="keyword-toolbar">
-      <button type="button" class="keyword-toggle" aria-expanded="true" aria-controls="history-keyword-options">Sort by keyword</button>
+      <button type="button" class="keyword-toggle" aria-expanded="${!folded}" aria-controls="history-keyword-options">Sort by keyword</button>
       <span class="keyword-model" aria-live="polite"></span>
       <button type="button" class="keyword-use-model" title="Replace the filters with the selected model’s keywords" disabled>Use model keywords</button>
       <button type="button" class="keyword-clear" disabled>Clear</button>
       <button type="button" data-atlas-jump="history">↑ History</button>
     </div>
     <div class="keyword-status" role="status" aria-live="polite">Each row covers all ${modelCount} models in the effective count. Timeline-only entries and milestones are excluded. Outlines show the selected model. Filled keywords filter both charts. OR within a row, AND across rows. Double-click or double-tap to keep one keyword.</div>
-    <div id="history-keyword-options">${tagRows('keyword',tags,t=>
+    <div id="history-keyword-options"${folded?' hidden':''}>${tagRows('keyword',tags,t=>
       `<button type="button" data-filter-key="${esc(t.key)}" aria-pressed="false" title="${esc(t.description)} ${keywordHint}">${esc(t.label)} <small>${t.ids.size}</small></button>`)}
       ${normScope}
       <p class="stats-norm-scope"><strong>“+ Softmax Attn”</strong> reflects how DeltaNet variants (Kimi K3’s KDA) and SSMs (Nemotron’s Mamba-2) typically pair with global softmax attention, though some hybrids use sparse attention.</p></div>`;

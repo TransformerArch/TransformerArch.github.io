@@ -17,9 +17,9 @@
     ? `${sizeLabel(p.parameters.activeB)} active / ${sizeLabel(p.parameters.totalB)} total parameters`
     : `${sizeLabel(p.parameters.totalB)} parameters · dense`)+(p.parameters.rumor?' (rumor)':'');
   const metrics = {
-    compute:{label:'Pre-training compute',unit:'FLOPs',missing:'total pre-training compute',value:p=>p.flops},
-    parameters:{label:'Total parameters',unit:'parameters',missing:'total parameter counts',value:p=>p.parameters?.totalB*1e9},
-    tokens:{label:'Training tokens',unit:'tokens',missing:'total training tokens',value:p=>p.knownTrainingTokens||p.tokens}
+    compute:{label:'Pre-training compute',shortLabel:'FLOPs',unit:'FLOPs',missing:'total pre-training compute',value:p=>p.flops},
+    parameters:{label:'Total parameters',shortLabel:'Parameters',unit:'parameters',missing:'total parameter counts',value:p=>p.parameters?.totalB*1e9},
+    tokens:{label:'Training tokens',shortLabel:'Tokens',unit:'tokens',missing:'total training tokens',value:p=>p.knownTrainingTokens||p.tokens}
   };
   const positive=value=>Number.isFinite(value)&&value>0;
   const metricValue=(p,metric='compute')=>metrics[metric].value(p);
@@ -183,7 +183,7 @@
     const selectedLabel=id=>pointsById.get(id)?.label||getModel(id)?.label||omittedById.get(id)?.label||id;
     host.innerHTML=`<div class="compute-heading"><h2 id="compute-heading">Pre-training compute</h2><span class="compute-count">${data.points.length} models · active/total for MoE</span></div>
       <p class="compute-intro"><strong>Pre-training FLOPs only. SFT and RL post-training are excluded.</strong> Switch the Y-axis between compute, total parameters and processed training tokens. Each logarithmic axis shows all models with a value for that metric. Select a point for inputs and scope.</p>
-      <div class="compute-metric-picker" role="group" aria-label="Y-axis metric"><strong>Y-axis</strong>${Object.entries(metrics).map(([id,m])=>`<button type="button" data-compute-metric="${id}" aria-pressed="${id===metric}">${m.label}</button>`).join('')}</div>
+      <div class="compute-metric-picker" role="group" aria-label="Y-axis metric"><strong>Y-axis</strong>${Object.entries(metrics).map(([id,m])=>`<button type="button" data-compute-metric="${id}" aria-pressed="${id===metric}" aria-label="${m.label}"><span class="metric-full">${m.label}</span><span class="metric-short">${m.shortLabel}</span></button>`).join('')}</div>
       <p class="compute-axis-note" role="status" aria-live="polite"></p>
       <p class="compute-keyword-status" role="status" hidden></p>
       <div class="compute-lab-picker"><label>Research lab <select class="compute-lab-select" aria-label="Highlight a research lab in the compute graph"><option value="">All labs</option>${labs.map(l=>`<option value="${escape(l.id)}">${escape(l.label)}</option>`).join('')}</select></label><button type="button" data-compute-reset disabled>Show all models</button><span class="compute-lab-status" role="status" aria-live="polite">All labs · ${data.points.length} models</span></div>
