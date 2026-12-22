@@ -16,12 +16,12 @@
 
 **Inkling 2 Small · Residual stream and self-attention**
 
-[![Inkling 2 Small model details, Block AttnRes alongside the residual stream, layer 12 global attention, and checkpoint weight statistics](previews/inkling-2-small.gif)](https://transformerarch.github.io/#/models/inkling2/)
+[![Follow Inkling 2 Small’s Block AttnRes and layer 12 global attention, then review model notes and weight statistics](previews/inkling-2-small.gif)](https://transformerarch.github.io/#/models/inkling2/)
 
 <details>
 <summary><strong>DeepSeek-V3 · Model details and MLA forward pass</strong></summary>
 
-[![Filter DeepSeek-V3 peers by MLA, MoE and AdamW, then open DeepSeek-V2](previews/model-details.gif)](https://transformerarch.github.io/#/models/dsv3/)
+[![Follow the links between DeepSeek-V3 and DeepSeek-V2 to compare active parameters and expert routing per token](previews/model-details.gif)](https://transformerarch.github.io/#/models/dsv3/)
 
 [![Step through multi-head latent attention from the normalized input to the output projection](previews/mla-forward-pass.gif)](https://transformerarch.github.io/#/models/dsv3/attention/)
 
@@ -30,7 +30,7 @@
 <details>
 <summary><strong>Appendix A · Architecture statistics</strong></summary>
 
-[![Watch attention patterns by release year and switch from model counts to percentages](previews/architecture-statistics.gif)](https://transformerarch.github.io/#statistics-section)
+[![Compare attention patterns by year, switch to percentages and expand the interleaved SWA / GA model list](previews/architecture-statistics.gif)](https://transformerarch.github.io/#statistics-section)
 
 </details>
 
