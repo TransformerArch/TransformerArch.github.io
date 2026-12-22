@@ -17,13 +17,13 @@
   <meta property="og:description" content="Interactive model history, architecture diagrams, pre-training compute and residual-stream dynamics.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://transformerarch.github.io/">
-  <link rel="stylesheet" href="assets/css/model_evolution.css?v=8b43b3e7ecb7">
+  <link rel="stylesheet" href="assets/css/model_evolution.css?v=ba3ce4c49aa3">
   <link rel="stylesheet" href="assets/css/residual_stream_map.css?v=cb44a8818c34"><link rel="stylesheet" href="assets/css/edm2_explorer.css?v=e6b2a97c4e2a"><link rel="stylesheet" href="assets/css/residual_depth_flow.css?v=df5f788697b7">
-  <link rel="stylesheet" href="assets/css/interactive_mobile.css?v=b9aaa1b187f9">
+  <link rel="stylesheet" href="assets/css/interactive_mobile.css?v=dfb483e33c29">
   <link rel="stylesheet" href="assets/css/model_note_hierarchy.css?v=c7b5bee94630">
   <link rel="stylesheet" href="assets/css/model_compute_code.css?v=868e94e9c081">
-  <link rel="stylesheet" href="assets/css/model_architecture_statistics.css?v=fccdfd2ff662">
-  <link rel="stylesheet" href="assets/css/atlas_theme.css?v=db7d025602c0">
+  <link rel="stylesheet" href="assets/css/model_architecture_statistics.css?v=a61eac8dd7d5">
+  <link rel="stylesheet" href="assets/css/atlas_theme.css?v=8ef7a0c7012b">
   <link rel="stylesheet" href="assets/css/model_architecture_diff.css?v=1d294cfff978">
   <script defer src="assets/js/model_flow_overview.js?v=d962bb7ba7b2"></script>
   <script defer src="assets/js/residual_depth_flow.js?v=04977db3cddc"></script><script defer src="assets/js/edm2_explorer.js?v=3a9f5345f153"></script><script defer src="assets/js/residual_stream_map.js?v=5b7e528f5382"></script>
@@ -35,14 +35,14 @@
   <script defer src="assets/js/model_history_map.js?v=2a4974dad5fb"></script>
   <script defer src="assets/js/model_evolution_forward.js?v=5815e0c32d9e"></script>
   <script defer src="assets/js/model_evolution_depth.js?v=fee0dfe33469"></script>
-  <script defer src="assets/js/model_evolution_overview.js?v=ac3596c99862"></script>
-  <script defer src="assets/js/model_evolution_compute.js?v=fad403393486"></script>
+  <script defer src="assets/js/model_evolution_overview.js?v=f55f00abbd52"></script>
+  <script defer src="assets/js/model_evolution_compute.js?v=5c52f940bf34"></script>
   <script defer src="assets/js/model_evolution_navigation.js?v=4da9085c8412"></script>
   <script defer src="assets/js/model_architecture_diff.js?v=a666598975c9"></script>
-  <script defer src="assets/js/model_evolution.js?v=0f4ccbd7f573"></script>
-  <script defer src="assets/js/model_architecture_statistics.js?v=1c8fbae087d9"></script>
+  <script defer src="assets/js/model_evolution.js?v=ddf5392df70a"></script>
+  <script defer src="assets/js/model_architecture_statistics.js?v=9b012e913f39"></script>
   <script defer src="assets/js/model_compute_code.js?v=cd392df9bb09"></script>
-  <script defer src="assets/js/interactive_viewports.js?v=f0601697d1c3"></script>
+  <script defer src="assets/js/interactive_viewports.js?v=4e513ba4c249"></script>
   <script defer src="assets/js/chart_reveal.js?v=47b0e4b01c67"></script>
 <link rel="stylesheet" href="assets/css/standalone_scope.css?v=8c2f073aec66">
 </head>
@@ -68,9 +68,9 @@
     <div>
       <h2 id="contents-title">Table of contents</h2>
       <ol>
-        <li><button type="button" data-atlas-jump="history" aria-controls="history-section"><span>01</span><span>Model history<small>Follow model families across labs and releases.</small></span></button></li>
-        <li><button type="button" data-atlas-jump="compute" aria-controls="compute-section"><span>02</span><span>Pre-training compute<small>Compare FLOPs, parameter counts and training tokens.</small></span></button></li>
-        <li><button type="button" data-atlas-jump="selected" aria-controls="selected-model-section"><span>03</span><span>Model details<small>Inspect the selected model’s architecture and training dynamics.</small></span></button></li>
+        <li><button type="button" data-atlas-jump="history" aria-controls="history-section"><span>01</span><span>Model history</span></button></li>
+        <li><button type="button" data-atlas-jump="compute" aria-controls="compute-section"><span>02</span><span>Pre-training compute</span></button></li>
+        <li><button type="button" data-atlas-jump="selected" aria-controls="selected-model-section"><span>03</span><span>Model details</span></button></li>
       </ol>
     </div>
     <div>
@@ -85,7 +85,25 @@
   </nav>
 
   <section id="history-section" class="history-section" aria-label="Model history by region and research lab">
-    <div class="history-top"><h2>Model history</h2><div class="history-key"><span><i class="line-sample foundation"></i>Transformer origin</span><span><i class="line-sample"></i>Family successor</span><span><i class="line-sample sibling"></i>Sibling designs</span><span><i class="line-sample chronology"></i>Lab order</span><span><i class="line-sample dotted"></i>Design / research</span><span><i class="line-sample people"></i>Researchers</span><span><i class="line-sample parallel"></i>Shared method</span><span><i class="line-sample transfer"></i>Checkpoint / teacher</span><span><i class="diamond-sample"></i>Research / training</span><span><i class="tree-box-sample"></i>Notes available</span><span><i class="timeline-only-sample"></i>Timeline only</span></div></div>
+    <div class="history-top">
+      <h2>Model history</h2>
+      <details id="history-legend">
+        <summary>Legend</summary>
+        <div class="history-key">
+          <span><i class="line-sample foundation"></i>Transformer origin</span>
+          <span><i class="line-sample"></i>Family successor</span>
+          <span><i class="line-sample sibling"></i>Sibling designs</span>
+          <span><i class="line-sample chronology"></i>Lab order</span>
+          <span><i class="line-sample dotted"></i>Design / research</span>
+          <span><i class="line-sample people"></i>Researchers</span>
+          <span><i class="line-sample parallel"></i>Shared method</span>
+          <span><i class="line-sample transfer"></i>Checkpoint / teacher</span>
+          <span><i class="diamond-sample"></i>Research / training</span>
+          <span><i class="tree-box-sample"></i>Notes available</span>
+          <span><i class="timeline-only-sample"></i>Timeline only</span>
+        </div>
+      </details>
+    </div>
     <div class="model-finder" aria-label="Find a model">
       <label for="model-list">Browse models · by date<select id="model-list"></select></label>
       <label for="model-search">Search models<input id="model-search" type="search" placeholder="Model or lab name" autocomplete="off" spellcheck="false" aria-controls="model-search-results" aria-describedby="model-search-status"></label>
@@ -99,11 +117,14 @@
       <button type="button" id="tree-region" hidden>Zoomed view</button>
       <button type="button" id="tree-prev-lab" hidden aria-label="Pan one lab left" title="Pan left">←</button>
       <button type="button" id="tree-next-lab" hidden aria-label="Pan one lab right" title="Pan right">→</button>
-      <span id="tree-summary" aria-describedby="tree-count-note" role="status" aria-live="polite"></span>
+      <span class="tree-count">
+        <span id="tree-summary" role="status" aria-live="polite"></span>
+        <button type="button" id="tree-count-help" aria-label="Which models count?" aria-describedby="tree-count-note" aria-controls="tree-count-note" aria-expanded="false"><span aria-hidden="true">i</span></button>
+        <span class="tree-count-note" id="tree-count-note" role="tooltip" hidden>Only models with architecture or training details count. Timeline-only entries and milestones are excluded.</span>
+      </span>
       <button type="button" id="tree-detail" aria-pressed="false">Detailed view</button>
       <button type="button" data-atlas-jump="keywords" aria-controls="history-keywords">Keywords ↓</button>
     </div>
-    <p class="tree-count-note" id="tree-count-note"><span aria-hidden="true">⚠</span> Counts include only models with detailed architecture or training notes in this guide. They do not represent all models released during this period.</p>
     <p class="tree-guide" id="tree-guide">Select a region to zoom in. Select a dot to explore a model.</p>
     <div class="history-connections">
       <nav id="history-trace" aria-label="Models connected to the selection"></nav>
@@ -138,7 +159,7 @@
   <section id="selected-model-section" class="model-section" aria-labelledby="model-name">
     <div class="mobile-selection-links"><button type="button" data-atlas-jump="history">Choose another model</button><button type="button" data-atlas-jump="compute">View compute</button></div>
     <header class="model-header">
-      <div><p class="eyebrow" id="model-lab"></p><h2 id="model-name">GPT-2</h2><p class="model-meta" id="model-meta"></p><nav id="model-lineage" aria-label="Model lineage and lab release order" hidden></nav><nav id="model-publication-links" class="model-publication-links" aria-label="Model publications and release links"></nav>
+      <div><p class="eyebrow" id="model-lab"></p><h2 id="model-name">GPT-2</h2><p class="model-meta" id="model-meta"></p><nav id="model-lineage" aria-label="Model lineage and lab release order" hidden></nav>
       </div>
       <nav class="model-navigation" aria-label="Model navigation">
         <button type="button" id="architecture-diff-toggle" aria-expanded="false" aria-controls="architecture-diff" title="Compare model architectures" hidden>
@@ -147,6 +168,7 @@
         </button>
         <button type="button" id="previous-model" aria-label="Previous model">&lt;-</button><button type="button" id="next-model" aria-label="Next model">-></button>
       </nav>
+      <nav id="model-publication-links" class="model-publication-links" aria-label="Model publications and release links"></nav>
       <div id="model-keywords" class="model-keywords" hidden></div>
     </header>
     <section class="arch-diff" id="architecture-diff" aria-labelledby="diff-title" hidden>
@@ -279,14 +301,16 @@
             <details class="training-timeline" id="training-section" open><summary>Learning rate &amp; batch size over training</summary><div id="training-timeline"></div></details>
           </section>
           <section class="compute-notes" aria-labelledby="compute-notes-heading">
-            <p class="column-number">03 / COMPUTE</p>
-            <h3 id="compute-notes-heading">Compute</h3>
-            <ul class="model-notes" id="compute-notes"></ul>
+            <details id="compute-details" class="note-fold">
+              <summary><h3 id="compute-notes-heading"><span class="column-number">03 / </span>Compute</h3></summary>
+              <ul class="model-notes" id="compute-notes"></ul>
+            </details>
           </section>
           <section class="infra-notes" aria-labelledby="infra-notes-heading">
-            <p class="column-number">04 / TRAINING INFRA</p>
-            <h3 id="infra-notes-heading">Training infra</h3>
-            <ul class="model-notes" id="infra-notes"></ul>
+            <details id="infra-details" class="note-fold">
+              <summary><h3 id="infra-notes-heading"><span class="column-number">04 / </span>Training infra</h3></summary>
+              <ul class="model-notes" id="infra-notes"></ul>
+            </details>
           </section>
         </div>
         <details class="sources" id="sources-panel"><summary id="sources-heading">Sources & scope</summary><p id="source-scope"></p><ul id="model-sources"></ul></details>

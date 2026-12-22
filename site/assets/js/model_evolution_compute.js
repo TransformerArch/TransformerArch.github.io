@@ -17,9 +17,9 @@
     ? `${sizeLabel(p.parameters.activeB)} active / ${sizeLabel(p.parameters.totalB)} total parameters`
     : `${sizeLabel(p.parameters.totalB)} parameters · dense`)+(p.parameters.rumor?' (rumor)':'');
   const metrics = {
-    compute:{label:'Pre-training compute',shortLabel:'FLOPs',unit:'FLOPs',missing:'total pre-training compute',value:p=>p.flops},
-    parameters:{label:'Total parameters',shortLabel:'Parameters',unit:'parameters',missing:'total parameter counts',value:p=>p.parameters?.totalB*1e9},
-    tokens:{label:'Training tokens',shortLabel:'Tokens',unit:'tokens',missing:'total training tokens',value:p=>p.knownTrainingTokens||p.tokens}
+    compute:{label:'Pre-training compute',shortLabel:'FLOPs',unit:'FLOPs',scope:'Excludes SFT and RL',missing:'total pre-training compute',value:p=>p.flops},
+    parameters:{label:'Total parameters',shortLabel:'Parameters',unit:'parameters',scope:'Includes inactive MoE experts',missing:'total parameter counts',value:p=>p.parameters?.totalB*1e9},
+    tokens:{label:'Training tokens',shortLabel:'Tokens',unit:'tokens',scope:'Processed tokens, including repeats',missing:'total training tokens',value:p=>p.knownTrainingTokens||p.tokens}
   };
   const positive=value=>Number.isFinite(value)&&value>0;
   const metricValue=(p,metric='compute')=>metrics[metric].value(p);
@@ -171,7 +171,7 @@
       <div class="compute-sources">${p.sources.filter(u=>/^https:\/\//.test(u)).map((u,i)=>`<a href="${escape(u)}" target="_blank" rel="noopener noreferrer">${u.includes('reflection.ai/api/interactive-app/')?'Official chart source':u.includes('reflection.ai/blog/')?'Announcement':u.includes('observablehq.com')?'Public chart source':u.includes('ridgerzhu.com')?'Reconstruction':u.includes('x.com/')?'Discovery post':u.includes('openai.com')?'Announcement':u.includes('nvidia.com')?'Hardware specifications':u.includes('reddit.com')?'Leak (unverified)':u.includes('arxiv')||u.includes('.pdf')?'Paper':u.includes('config.json')?'Model config':u.includes('huggingface.co')?'Model card / code':'Implementation'}${i?' '+(i+1):''} -></a>`).join(' · ')} · <a href="/assets/data/${escape(p.inputPath)}" target="_blank" rel="noopener">${escape(p.label)} · compute inputs -></a></div>`;
   }
   function legend(metric){
-    return `<span><i style="background:${plotInk('dense')}"></i>Dense</span><span><i style="background:${plotInk('moe')}"></i>MoE</span><span><i style="background:${plotInk('hybrid')}"></i>Hybrid</span>${metric!=='compute'?`<span><i style="background:${plotInk('unknown')}"></i>Unspecified architecture</span>`: ''}${metric==='compute'?`<span style="color:${plotInk('reported')}">□ Paper-reported</span><span style="color:${plotInk('hardware')}">Hardware-derived range</span><span style="color:${plotInk('chart')}">◌ Chart-derived · check scope</span><span>Context / phase-coverage scenarios</span>`:''}<span style="color:${plotInk('rumor')}">◆ Rumor</span>`;
+    return `<span><i style="background:${plotInk('dense')}"></i>Dense</span><span><i style="background:${plotInk('moe')}"></i>MoE</span><span><i style="background:${plotInk('hybrid')}"></i>Hybrid</span>${metric!=='compute'?`<span><i style="background:${plotInk('unknown')}"></i>Unspecified architecture</span>`: ''}${metric==='compute'?`<span style="color:${plotInk('reported')}">□ Paper-reported</span><span style="color:${plotInk('hardware')}">Hardware-derived range</span><span style="color:${plotInk('chart')}">◌ Chart-derived</span><span>Context / phase scenarios</span>`:''}<span style="color:${plotInk('rumor')}">◆ Rumor</span><span><svg width="22" height="6" aria-hidden="true"><path d="M0 3H22" stroke="currentColor" stroke-width="2" stroke-dasharray="5 3"/></svg>Lab release order</span>`;
   }
   function mount(host,data,{onSelect=()=>{},onResize=()=>{},hasArchitecture=()=>false,getModel=()=>null}={}){
     let selected=data.points[0]?.id||'',selectedLab='',metric='compute',focusModel=false;
@@ -181,13 +181,10 @@
     const omittedById=new Map(data.omitted.map(p=>[p.id,p]));
     const choices=[...new Map([...data.omitted,...points].map(p=>[p.id,p])).values()].sort((a,b)=>(a.date||getModel(a.id)?.date||'9999').localeCompare(b.date||getModel(b.id)?.date||'9999'));
     const selectedLabel=id=>pointsById.get(id)?.label||getModel(id)?.label||omittedById.get(id)?.label||id;
-    host.innerHTML=`<div class="compute-heading"><h2 id="compute-heading">Pre-training compute</h2><span class="compute-count">${data.points.length} models · active/total for MoE</span></div>
-      <p class="compute-intro"><strong>Pre-training FLOPs only. SFT and RL post-training are excluded.</strong></p>
+    host.innerHTML=`<div class="compute-heading"><h2 id="compute-heading">Pre-training compute</h2><span class="compute-scope"></span></div>
       <div class="compute-metric-picker" role="group" aria-label="Y-axis metric"><strong>Y-axis</strong>${Object.entries(metrics).map(([id,m])=>`<button type="button" data-compute-metric="${id}" aria-pressed="${id===metric}" aria-label="${m.label}"><span class="metric-full">${m.label}</span><span class="metric-short">${m.shortLabel}</span></button>`).join('')}</div>
-      <p class="compute-axis-note" role="status" aria-live="polite"></p>
+      <div class="compute-lab-picker"><label>Research lab <select class="compute-lab-select" aria-label="Highlight a research lab in the compute graph"><option value="">All labs</option>${labs.map(l=>`<option value="${escape(l.id)}">${escape(l.label)}</option>`).join('')}</select></label><button type="button" data-compute-reset disabled>Show all models</button><span class="compute-lab-status" role="status"></span></div>
       <p class="compute-keyword-status" role="status" hidden></p>
-      <div class="compute-lab-picker"><label>Research lab <select class="compute-lab-select" aria-label="Highlight a research lab in the compute graph"><option value="">All labs</option>${labs.map(l=>`<option value="${escape(l.id)}">${escape(l.label)}</option>`).join('')}</select></label><button type="button" data-compute-reset disabled>Show all models</button><span class="compute-lab-status" role="status" aria-live="polite">All labs · ${data.points.length} models</span></div>
-      <p class="compute-lab-hint">Dotted lines connect each lab’s models in release order.</p>
       <div class="compute-legend">${legend(metric)}</div>
       <label class="compute-model-picker">Model<select class="compute-model-select" aria-label="Select a model in the compute plot"><option value="">Select a model</option>${choices.map(p=>`<option value="${escape(p.id)}">${escape(p.label)}</option>`).join('')}</select></label>
       <div class="compute-plot">
@@ -196,21 +193,30 @@
       <div class="compute-detail" aria-live="polite"></div>
       <div class="mobile-selection-links"><button type="button" data-atlas-jump="selected">View selected architecture</button><button type="button" data-atlas-jump="history">Model history</button></div>
       <details class="compute-table"><summary>Details</summary>
+        <p class="compute-axis-note"></p>
+        <p>Dotted lines connect each lab’s models in release order. FLOPs exclude SFT and RL post-training. Parameter counts include inactive MoE experts. Training tokens count all processed tokens, including repeats.</p>
         <details class="compute-estimates"><summary>Compute estimates and omitted models</summary>
           <p class="compute-method">Operator estimates count forward + backward matmuls, causal attention, selected routed and shared experts. Embedding / LM head, norms, optimizer updates and recomputation excluded. Paper-reported, hardware-derived, chart-derived and rumor values keep their original scope. Chart-derived units may be inferred. Weight release is not an inclusion requirement.</p>
           <div class="compute-table-scroll"><table><thead><tr><th>Model</th><th>Date</th><th>FLOPs</th></tr></thead><tbody>${data.points.map(p=>`<tr><td><button type="button" data-compute-id="${escape(p.id)}">${escape(p.label)}</button></td><td>${escape(p.date)}</td><td>${scientific(p.flops)}${p.upperFlops?' – '+scientific(p.upperFlops):''}</td></tr>`).join('')}</tbody></table></div><p>Operator estimates need architecture dimensions and a processed-token workload, regardless of weight release. Separately labeled hardware estimates use GPU time and utilization. Missing inputs and related checkpoints:</p><ul>${omitted.map(p=>`<li><strong>${escape(p.label)}</strong>: ${escape(p.reason)}</li>`).join('')}</ul></details>
         ${(data.perToken||[]).length?`<details class="compute-token-panel"><summary>FLOPs/token · total training tokens unverified</summary><div class="compute-per-token">${data.perToken.map(p=>`<button type="button" data-compute-id="${escape(p.id)}">${escape(p.label)} · ${scientificRange(p.flopsPerToken,p.upperFlopsPerToken)} FLOPs/token</button>`).join('')}</div></details>`:''}
       </details>`;
     const axisStatus=()=>{
-      const shown=metricPoints(data,metric),missing=(data.catalogSize||points.length)-shown.length;
-      const status=host.querySelector('.compute-keyword-status');
-      if(status){
-        status.hidden=!matches;
-        const count=matches?shown.filter(p=>matches.has(p.id)).length:0;
-        status.textContent=matches?`${keywordLabels.join(' AND ')} · ${count} of ${matches.size} matches on this axis`:'';
+      const shown=points.filter(p=>positive(metricValue(p,metric))),missing=(data.catalogSize||points.length)-shown.length;
+      host.querySelector('.compute-scope').textContent=metrics[metric].scope;
+      host.querySelector('.compute-axis-note').textContent=missing?`This axis excludes ${missing} models without a recorded value for ${metrics[metric].missing}.`:'All models have a value on this axis.';
+      const lab=labs.find(l=>l.id===selectedLab);
+      const inLab=p=>!lab||p.labs?.includes(lab.id);
+      const labStatus=host.querySelector('.compute-lab-status'),status=host.querySelector('.compute-keyword-status');
+      labStatus.hidden=!!matches;
+      status.hidden=!matches;
+      if(matches){
+        const plotted=shown.filter(p=>matches.has(p.id));
+        const subset=lab?` · ${plotted.filter(inLab).length} from ${lab.label}`:'';
+        status.textContent=`${keywordLabels.join(' AND ')} · ${plotted.length} of ${matches.size} matches on this axis${subset}`;
+      }else{
+        const count=shown.filter(inLab).length;
+        labStatus.textContent=count===1?'1 model':count?`${count} models`:'0 models on this axis';
       }
-      host.querySelector('.compute-axis-note').textContent=`${shown.length} models shown${missing?` · ${missing} without ${metrics[metric].missing} excluded`:''}.`+(metric==='parameters'?' MoE uses total parameters, including inactive experts.':metric==='tokens'?' Processed pre-training tokens, not unique corpus size.':'');
-      host.querySelector('.compute-count').textContent=`${shown.length} models · ${metrics[metric].label}`;
     };
     const setFocus=enabled=>{
       host.classList.toggle('has-model-focus',enabled);
@@ -229,11 +235,7 @@
         n.classList.toggle('is-lab-active',!!selectedLab&&active);
         n.classList.toggle('is-lab-dimmed',!!selectedLab&&!active);
       });
-      const lab=labs.find(l=>l.id===selectedLab),shown=metricPoints(data,metric);
-      const count=lab?shown.filter(p=>p.labs.includes(selectedLab)).length:shown.length;
-      host.querySelector('.compute-lab-status').textContent=lab
-        ? `${lab.label} · ${count} ${count===1?'model · no connecting line':'models'}${count===0?' on this axis':''}`
-        : `All labs · ${count} models`;
+      axisStatus();
     };
     const mobile=host.ownerDocument?.defaultView?.matchMedia('(max-width: 760px), (max-width: 950px) and (pointer: coarse)');
     const card=host.querySelector('.compute-detail');
@@ -291,7 +293,6 @@
           onResize();
         });
       }
-      axisStatus();
       if(notify)onSelect(id);
       onResize();
     };
@@ -328,12 +329,12 @@
       onResize();
     });
     host.querySelector('.compute-model-select').addEventListener('change',e=>{if(e.target.value)update(e.target.value,true);});
+    axisStatus();
     update(selected,false,false);
     function highlight(ids,labels=[],clear){
       matches=ids;keywordLabels=labels;clearKeywords=ids?clear:null;
       host.classList.toggle('has-keyword-filter',!!matches);
       focusLab();
-      axisStatus();
       setFocus(focusModel&&positive(metricValue(pointsById.get(selected)||{},metric)));
     }
     return {select:(id,focus=true)=>update(id,false,focus),highlight};

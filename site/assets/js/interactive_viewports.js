@@ -65,7 +65,7 @@
       if (!target) return;
       if (section === 'keywords') {
         const toggle = target.querySelector('.keyword-toggle');
-        if (!mobile.matches && toggle?.getAttribute('aria-expanded') === 'false') toggle.click();
+        if (toggle?.getAttribute('aria-expanded') === 'false') toggle.click();
         toggle?.focus({preventScroll: true});
       } else if (controlled) {
         target.tabIndex = -1;

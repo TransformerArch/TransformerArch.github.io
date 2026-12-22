@@ -58,7 +58,7 @@ html[data-theme="dark"] .atlas-theme input:checked+span{background:var(--blue);b
 /* Page furniture, contents and navigation. */
 html[data-theme="dark"] :is(.atlas-contents,.atlas-contact,.tree-tip,.detail-unimplemented){background:var(--block);border-color:var(--line);color:var(--ink)}
 html[data-theme="dark"] .atlas-contents :is(div+div,li+li){border-color:var(--line)}
-html[data-theme="dark"] :is(.atlas-contents small,.atlas-contents button>span:first-child,.tree-guide,.tree-tip span,.detail-unimplemented h3,.diagram-viewport-tools){color:var(--muted)}
+html[data-theme="dark"] :is(.atlas-contents button>span:first-child,.tree-guide,.tree-tip span,.detail-unimplemented h3,.diagram-viewport-tools){color:var(--muted)}
 html[data-theme="dark"] .atlas-contents button::after,
 html[data-theme="dark"] :is(.atlas-contact a,.atlas-contents button:is(:hover,:focus-visible),#model-list:not(.is-timeline-only),#model-list option:not(:disabled,.timeline-only),.model-search-results button:not(.timeline-only,:disabled) strong){color:var(--blue-ink)}
 html[data-theme="dark"] :is(.tree-tools button,.compute-metric-picker button,.compute-lab-select,.compute-model-select,.diagram-viewport-tools button,.mobile-selection-links button){
@@ -67,7 +67,6 @@ html[data-theme="dark"] :is(.tree-tools button,.compute-metric-picker button,.co
 html[data-theme="dark"] :is(.tree-tools,.compute-metric-picker,.diagram-viewport-tools,.mobile-selection-links) button:is([aria-pressed=true],:hover,:focus-visible),
 html[data-theme="dark"] .compute-lab-picker [data-compute-reset]:is(:enabled,:disabled){color:var(--blue-ink);background:var(--blue);border-color:var(--blue-line)}
 html[data-theme="dark"] :is(.diagram-viewport-tools small,[data-diagram-viewport]){border-color:var(--line)}
-html[data-theme="dark"] :is(.tree-count-note,.tree-count-note span){color:var(--accent)}
 html[data-theme="dark"] :is(.tree-window,.compute-section){background:var(--paper)}
 html[data-theme="dark"] :is(#history-trace button,#edge-note button,#history-evidence summary,#edge-note .module-papers a){color:var(--blue-ink);border-color:var(--line)}
 html[data-theme="dark"] #history-trace button:is(:hover,:focus-visible){background:var(--blue);border-color:var(--blue-line)}
@@ -102,7 +101,7 @@ html[data-theme="dark"] .tree-tip{border:1px solid var(--blue-line);box-shadow:0
 
 /* Match the chart marks and their legend on every metric. */
 html[data-theme="dark"] :is(.compute-detail,.compute-badge,.compute-sensitivity,.comparison){background:var(--block);color:var(--ink);border-color:var(--line)}
-html[data-theme="dark"] :is(.compute-table,.compute-lab-status,.compute-lab-hint,.compute-axis-note,.compute-sensitivity caption,.diagram-legend .legend-gray){color:var(--muted)}
+html[data-theme="dark"] :is(.compute-table,.compute-lab-status,.compute-axis-note,.compute-sensitivity caption,.diagram-legend .legend-gray){color:var(--muted)}
 html[data-theme="dark"] .swatch.gray{background:var(--soft);border-color:var(--muted)}
 html[data-theme="dark"] :is(.compute-detail-title>b,.compute-section a,.compute-explanation>summary,.compute-table button){color:var(--blue-ink)}
 html[data-theme="dark"] :is(.rumor-alert,.compute-badge.rumor){color:var(--plot-rumor);border-color:#9d6069}
@@ -127,11 +126,8 @@ html[data-theme="dark"] .model-notes .note-item-label a{color:var(--blue-ink)}
 html[data-theme="dark"] .model-notes .training-highlight>.note-item-label a{color:var(--green-ink)}
 html[data-theme="dark"] .training-evidence img{background:#e9eff4;filter:brightness(.82)}
 html[data-theme="dark"] .openness{background:var(--block)}
-html[data-theme="dark"] .openness-score{color:var(--green-ink)!important}
-html[data-theme="dark"] :is(.openness-item,.openness-item small){color:var(--muted)}
-html[data-theme="dark"] .openness-item i{background:var(--line);border-color:var(--muted)}
-html[data-theme="dark"] .openness-item.is-disclosed{color:var(--green-ink)}
-html[data-theme="dark"] .openness-item.is-disclosed i{background:var(--green);border-color:var(--green-line);box-shadow:0 0 0 4px var(--green-fill)}
+html[data-theme="dark"] .openness-item i{border-color:var(--muted)}
+html[data-theme="dark"] .openness-item.is-disclosed i{background:var(--green);border-color:var(--green)}
 html[data-theme="dark"] .parameter-track{background:repeating-linear-gradient(135deg,var(--line),var(--line) 5px,var(--soft) 5px,var(--soft) 10px)}
 html[data-theme="dark"] :is(.schedule-chart,.schedule-charts) svg text{fill:var(--muted)}
 html[data-theme="dark"] .schedule-charts rect[fill=white]{fill:var(--block)}

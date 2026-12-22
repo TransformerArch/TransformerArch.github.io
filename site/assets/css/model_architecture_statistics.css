@@ -72,6 +72,16 @@
 .keyword-list :is([data-filter-key$="-unknown"],[data-keyword$="-unknown"]){--tag-ink:#526479;--tag-bg:#edf1f6}
 .keyword-list button:hover{border-color:var(--tag-ink)}
 .keyword-list button[aria-pressed=true]{background:var(--tag-ink);color:white}
+/* Keep one set of buttons so expanding the model never resets a filter,
+   its peer list or its keyboard focus. */
+.model-keyword-picker{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.model-keyword-toggle{min-height:30px;padding:2px 6px 2px 0;border:0;background:none;color:var(--blue-ink,#194f80);font:650 13px/1.5 system-ui,sans-serif;cursor:pointer}
+.model-keyword-toggle:hover{text-decoration:underline}
+.model-keyword-picker .keyword-panels{flex:0 0 100%;min-width:0}
+.model-keyword-toggle[aria-expanded=false]+.keyword-panels,
+.model-keyword-toggle[aria-expanded=false]+.keyword-panels .keyword-panel{display:contents}
+.model-keyword-toggle[aria-expanded=false]+.keyword-panels :is(.keyword-panel-title,.keyword-row>strong,.keyword-row:not([data-featured])){display:none}
+.model-keyword-toggle[aria-expanded=false]+.keyword-panels .keyword-row[data-featured]{display:block;max-width:100%;margin:0;padding:0;border:0}
 .model-keywords :focus-visible,.history-keywords :focus-visible,#model-lineage a:focus-visible{outline:2px solid #2876b5;outline-offset:2px}
 #keyword-peers{margin-top:9px;max-width:850px;padding:10px 13px;border-left:3px solid #7ba3c5;background:#f6f9fc}
 #keyword-peers p,.architecture-statistics .stats-variants{font:12px/1.65 system-ui,sans-serif;color:#445e71;margin:0 0 6px}
@@ -94,8 +104,8 @@
 .keyword-toolbar button{border:0;background:none;font:650 13px/1.6 system-ui,sans-serif;color:#194f80;cursor:pointer;padding:2px;white-space:nowrap}
 .keyword-toolbar button:hover:not(:disabled){text-decoration:underline}
 .keyword-toolbar button:disabled{opacity:.45;cursor:default}
-.keyword-toggle::before{content:'▾';display:inline-block;margin-right:6px}
-.keyword-toggle[aria-expanded=false]::before{transform:rotate(-90deg)}
+:is(.keyword-toggle,.model-keyword-toggle)::before{content:'▾';display:inline-block;margin-right:6px}
+:is(.keyword-toggle,.model-keyword-toggle)[aria-expanded=false]::before{transform:rotate(-90deg)}
 .keyword-toolbar .keyword-toggle{font-size:15px}
 .keyword-model{font-weight:650;color:#1d5586;margin-right:auto;overflow-wrap:anywhere}
 .keyword-model::before{content:"";display:inline-block;width:13px;height:9px;border:2px solid #246cb1;border-radius:9px;margin-right:5px;vertical-align:-2px}
@@ -130,11 +140,8 @@
 #compute-section .is-keyword-match.selected .compute-focus-ring{display:inline;stroke:#174f82;stroke-width:3.5}
 #compute-section .is-keyword-match.selected .compute-label-bg{fill:#174f82;stroke:#174f82;opacity:1}
 #compute-section .is-keyword-match.selected .compute-label{fill:white}
-@media(max-width:760px),(max-width:950px) and (pointer:coarse){
-  /* Keep the result summary and Clear available when filters are active. */
-  .keyword-toolbar:has(.keyword-toggle[aria-expanded=false]):has(.keyword-clear:disabled) button:not(.keyword-toggle),
-  .keyword-toolbar:has(.keyword-toggle[aria-expanded=false]):has(.keyword-clear:disabled)+.keyword-status{display:none}
-}
+/* Keep the result summary and Clear available when filters are active. */
+.keyword-toolbar:has(.keyword-toggle[aria-expanded=false]):has(.keyword-clear:disabled) button:not(.keyword-toggle){display:none}
 @media(max-width:700px){
   .history-keywords{padding:7px 5px}
   .keyword-panels{gap:6px}

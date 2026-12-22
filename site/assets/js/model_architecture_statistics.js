@@ -703,17 +703,33 @@
       ${panel('residual','How the residual stream updates','Each model counts once. Scaled addition includes DSSN’s depth-scaled initial gain. A gate inside attention or at a pass boundary does not gate every residual update.',stats.residual,maximum,mode)}
     </div><details class="stats-scope"><summary>Counting rules &amp; scope</summary><ul><li>The filters and charts use the same ${stats.records.length} models as Model history’s effective count. The other ${stats.excluded.length} entries are timeline-only releases or milestones.</li><li>Each row counts every model exactly once, including Unknown when the evidence is insufficient. The charts exclude unclassified entries from percentages. Select a keyword under the model to see its specific implementation. The filters separate sublayer norm placement, stream count, residual stream control and layer execution. A loop reuses the same layers within a forward pass. A depth read alone does not imply a loop. Hyper-Connections covers HC, mHC and iHC. Gated addition includes Qwen4-Max’s GR. Panel 04 counts each multi-stream model once. Mixer layout compares how attention and the FFN read the residual stream. The GLU category includes models that use a Gated Linear Unit or one of its variants in at least one FFN or expert. GPT-4, Llama 4 and Reflection Beam 2 count as None for both auxiliary features because the available sources do not document them. Use the MLP sparsity row to filter by Dense or MoE. Token mixer describes the whole stack. Attention type describes the softmax layers, including those in hybrid stacks. Attention sparsity describes which positions those layers can read.</li><li>Absolute includes fixed sinusoidal and learned positions. Partial RoPE rotates a subset of Q/K channels in a head. RoPE + NoPE takes precedence over Partial RoPE when a stack includes unencoded layers. No explicit encoding covers models that use NoPE throughout. A linear mixer can coexist with rotary softmax attention.</li><li>AdamW and AdamC have separate keywords. Unknown marks an unclassified optimizer. Hybrid Muon runs count once under their Muon variant. Muon(W) includes MuonClip and denotes weight decay. MuonH uses Hyperball projection. An inferred Muon(W) tag means the decay setting is uncertain.</li><li>Locality-based covers local-only stacks. Interleaved local + dense covers SWA with global layers. Local + content-based covers indexers combined with local reads, even when the stack also has dense layers. Panel 01 counts each model once. GPT-4’s unverified MQA and MoE tags are searchable and excluded from these counts. Dense prefixes and alternating dense/MoE layers still count as MoE.</li><li>Text backbones only; vision encoders and draft/MTP heads are excluded. The historical encoder–decoder entries are included, using their text self-attention patterns.</li><li>Global MLA counts as GA; MLA with sparse selection does not. Mistral Large 4 uses its final MLA + DSA architecture, not its initial SWA experiments. Reflection confirms interleaved local and global attention for Beam 2. The 5:1 ratio in the diagram is illustrative.</li><li>Content-based sparse attention includes DSA, MSA/MSA2, CSA/CSA2 and QSA. DeepSeek-V4 qualifies through CSA’s indexer; HCA compression alone is not content-based selection. Global or local layers may coexist with these sparse layers.</li><li>Linear + Softmax Attn groups KDA, Gated DeltaNet and Lightning Attention paired with softmax attention. Panel 01 splits these hybrids by dense or content-based sparse softmax. SSM + Softmax Attn groups state-space and softmax layers. Each model counts once. The Auxiliary local token mixer row counts ShortConv wherever it appears, including inside KDA and Mamba-2.</li><li>Panel 03 tracks normalization around sublayer reads and writes. It excludes Q/K, embedding, final and expert-internal norms. Postnorm acts on the sum. DeepNorm counts as postnorm in 03 and depth-scaled addition in 04.</li><li>Panel 04 includes DSSN under scaled addition. Its learned output gain starts at c/√L. Beam applies explicit depth scaling at every update. Muse Spark learns residual gates, while Glimmer adds the normalized branch output directly.</li><li>For models with several mechanisms, count the stream structure first. Multi-stream groups mHC, iHC and GR by their parallel streams. mHC constrains the learned skip matrix. iHC fixes it to the identity. Qwen4-Max does not specify the GR skip matrix. Inkling 2 Mini uses attention residuals with cross-loop messages. Beam 2 uses mHC with unit-L2 updates. GLM-5.4 uses additive sublayers and a separate gate at each pass boundary.</li><li>The original Transformer counts as postnorm, before the later Tensor2Tensor default change. GShard, MAI-Base-2 and Beam 2 remain unclassified for norm placement. MiniMax-M4’s MSA2 diagram shows prenorm on both branches.</li><li>Classifications follow the model details, figure/code reviews and layer inventories recorded here. Qwen 4 Max’s official figure leaves exact norm placement unresolved.</li><li>Chinchilla counts as a distinct pre-trained model. Auxiliary memory groups Engram and N-gram Embedding by their local token lookups. Attention caches and expert routing tables are separate.</li></ul></details>`;
   }
-  function tagRows(idPrefix,tags,button){
+  // Pick from the same 15 rows used for filtering. Prefer distinctive paths,
+  // then fill the space with the model's attention, FFN and training choices.
+  function featuredSections(tags){
+    const order=['execution-looped','merge-attnres','merge-hc','merge-gated','merge-scaled',
+      'attention-linear','attention-ssm','memory-ngram','heads','sparsity','ffn-moe','layout-parallel',
+      'method-shortconv','normalization-sandwich','normalization-post','optimizer-muonh','optimizer-muonw',
+      'optimizer-adamc','parameterization-mup','parameterization-metap','position','mlp','normalization',
+      'ffn','optimizer','attention'];
+    const sections=new Set();
+    for(const key of order){
+      const tag=tags.find(t=>(t.key===key||t.section===key)&&!t.key.endsWith('-unknown')&&t.key!=='sparsity-dense');
+      if(tag)sections.add(tag.section);
+      if(sections.size===5)break;
+    }
+    return sections;
+  }
+  function tagRows(idPrefix,tags,button,featured){
     function row(section,label){
       const body=tags.filter(t=>t.section===section).map(button).join('');
       if(!body)return '';
-      return `<div class="keyword-row" data-keyword-group="${section}" id="${idPrefix}-${section}" role="group" aria-label="${label}"><strong>${label}</strong><div class="keyword-list">${body}</div></div>`;
+      return `<div class="keyword-row" data-keyword-group="${section}" id="${idPrefix}-${section}" role="group" aria-label="${label}"${featured?.has(section)?' data-featured':''}><strong>${label}</strong><div class="keyword-list">${body}</div></div>`;
     }
     const panels=keywordPanels.map(([title,sections])=>{
       const rows=Object.entries(sections).map(([section,label])=>row(section,label)).join('');
       return rows?`<div class="keyword-panel" role="group" aria-label="${title}"><div class="keyword-panel-title">${title}</div>${rows}</div>`:'';
     }).join('');
-    return `<div class="keyword-panels">${panels}${row('execution',keywordRows.execution)}</div>`;
+    return `<div class="keyword-panels" id="${idPrefix}-panels">${panels}${row('execution',keywordRows.execution)}</div>`;
   }
   function keywordIndex(records){
     const index=new Map();
@@ -818,6 +834,18 @@
   function matchLink(m,uncertain,selected){
     return `<a href="#/models/${esc(m.id)}/" data-stat-model="${esc(m.id)}" data-atlas-jump="selected"${selected?' aria-current="true"':''}><time datetime="${esc(m.date)}">${esc(m.date.slice(0,4))}</time> ${esc(m.label)}${uncertain.has(m.id)?' ('+uncertain.get(m.id)+')':''}</a>`;
   }
+  // A link to a particular row should reveal it even if the reader folded
+  // the group earlier. Leave unrelated links and the model route untouched.
+  function watchKeywordLinks(host,prefix,reveal){
+    const view=host.ownerDocument?.defaultView;
+    const linked=()=>Object.keys(keywordRows).some(section=>view?.location?.hash==='#'+prefix+'-'+section);
+    view?.addEventListener?.('hashchange',()=>{
+      if(!linked())return;
+      reveal();
+      host.querySelector(view.location.hash)?.scrollIntoView({block:'nearest'});
+    });
+    return linked();
+  }
   function mountFilters(host,filter,modelCount){
     const {index,chosen}=filter;
     const view=host.ownerDocument?.defaultView;
@@ -837,8 +865,11 @@
       'parameterization-sp','parameterization-mup','parameterization-metap','parameterization-unknown'];
     const priority=t=>t.key.endsWith('-unknown')?first.length+1:first.includes(t.key)?first.indexOf(t.key):first.length;
     const tags=[...index.values()].sort((a,b)=>priority(a)-priority(b)||b.ids.size-a.ids.size||a.label.localeCompare(b.label));
-    const linkedRow=tags.some(tag=>view?.location?.hash==='#keyword-'+tag.section);
-    const foldedByLayout={mobile:!linkedRow,desktop:false};
+    const linkedRow=watchKeywordLinks(host,'keyword',()=>{
+      foldedByLayout[layout()]=false;
+      syncFold();
+    });
+    const foldedByLayout={mobile:!linkedRow,desktop:!linkedRow};
     const folded=foldedByLayout[layout()];
     host.hidden=false;
     host.innerHTML=`<div class="keyword-toolbar">
@@ -848,7 +879,7 @@
       <button type="button" class="keyword-clear" disabled>Clear</button>
       <button type="button" data-atlas-jump="history">↑ History</button>
     </div>
-    <div class="keyword-status" role="status" aria-live="polite">Each row covers all ${modelCount} models in the effective count. Timeline-only entries and milestones are excluded. Outlines show the selected model. Filled keywords filter both charts. OR within a row, AND across rows. Double-click or double-tap to keep one keyword.</div>
+    <div class="keyword-status" role="status" aria-live="polite"${folded?' hidden':''}>${modelCount} models · Outlines show the selected model. Filled keywords filter both charts. OR within a row, AND across rows. Double-click or double-tap to keep one keyword.</div>
     <div id="history-keyword-options"${folded?' hidden':''}>${tagRows('keyword',tags,t=>
       `<button type="button" data-filter-key="${esc(t.key)}" aria-pressed="false" title="${esc(t.description)} ${keywordHint}">${esc(t.label)} <small>${t.ids.size}</small></button>`)}
       ${normScope}
@@ -875,6 +906,7 @@
         b.setAttribute('aria-pressed',String(chosen.has(b.dataset.filterKey)));
       }
       clear.disabled=!chosen.size;
+      status.hidden=options.hidden&&!chosen.size;
       const total=matches.length===1?'1 match':matches.length?matches.length+' matches':'No matches. Remove a keyword or clear the filter.';
       const caveats=['unverified','inferred'].map(kind=>{
         const count=[...uncertain.values()].filter(s=>s===kind).length;
@@ -886,6 +918,7 @@
     function syncFold(){
       options.hidden=foldedByLayout[layout()];
       toggle.setAttribute('aria-expanded',String(!options.hidden));
+      status.hidden=options.hidden&&!chosen.size;
       if(!chosen.size)revealModelKeys();
     }
     mobile?.addEventListener?.('change',syncFold);
@@ -915,9 +948,18 @@
   }
   function mountKeywords(host,filter,followLink){
     let current,expanded;
+    let showAll=watchKeywordLinks(host,'model-keyword',()=>{
+      showAll=true;
+      host.querySelector('.model-keyword-toggle')?.setAttribute('aria-expanded','true');
+    });
     bindKeywordClicks(host,'[data-keyword]',(key,only)=>{
       if(current?.keywords.some(t=>t.key===key))filter.choose(key,only,key);
-    },followLink);
+    },event=>{
+      const toggle=event.target.closest('.model-keyword-toggle');
+      if(!toggle)return followLink(event);
+      showAll=!showAll;
+      toggle.setAttribute('aria-expanded',String(showAll));
+    });
     filter.subscribe(({source,summary,matches,uncertain})=>{
       if(!current?.keywords.length)return;
       expanded=source||expanded;
@@ -942,9 +984,12 @@
       expanded=null;
       host.hidden=!current;
       if(!current){host.innerHTML='';return;}
-      host.innerHTML=tagRows('model-keyword',current.keywords,t=>
-        `<button type="button" data-keyword="${esc(t.key)}" data-axis="${esc(t.axis)}" aria-pressed="${filter.chosen.has(t.key)}" aria-controls="keyword-peers" aria-expanded="false" title="${esc(t.detail||t.description)} ${keywordHint}">${esc(t.modelLabel||t.label)}${t.unverified?' (unverified)':t.inferred?' (inferred)':''}</button>`)+
-        '<div id="keyword-peers" hidden></div>';
+      const rows=tagRows('model-keyword',current.keywords,t=>
+        `<button type="button" data-keyword="${esc(t.key)}" data-axis="${esc(t.axis)}" aria-pressed="${filter.chosen.has(t.key)}" aria-controls="keyword-peers" aria-expanded="false" title="${esc(t.detail||t.description)} ${keywordHint}">${esc(t.modelLabel||t.label)}${t.unverified?' (unverified)':t.inferred?' (inferred)':''}</button>`,
+        featuredSections(current.keywords));
+      host.innerHTML=`<div class="model-keyword-picker">
+        <button type="button" class="model-keyword-toggle" aria-expanded="${showAll}" aria-controls="model-keyword-panels">All keywords</button>
+        ${rows}</div><div id="keyword-peers" hidden></div>`;
     };
   }
   function mount(section,data,inputs,onSelect,keywordHost,filterHost,highlight){

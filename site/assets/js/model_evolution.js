@@ -288,6 +288,46 @@
       return `<button type="button" class="history-node ${esc(model.kind)}${timelineOnly?' timeline-only':''}" data-model="${esc(model.id)}" style="left:${p.x}px;top:${p.y}px;width:${p.width}px;--lab-color:${labs.get(model.lab).color}" aria-pressed="false"${timelineOnly?' title="'+esc(model.summary||"Timeline only. Details not implemented.")+'"':''} aria-label="${esc(model.label+' · '+labLabel(model)+' · '+model.dateLabel+status)}"><span class="model-dot" aria-hidden="true"></span><span class="history-node-label"><strong>${esc(model.label)}</strong><small>${esc(model.dateLabel)}${timelineOnly?' · Timeline only':''}</small></span></button>`;
     }).join('');
   }
+  function renderPublications(model) {
+    const publications=[...(model.publicationLinks||[])];
+    const code=model.modelCode;
+    if(code){
+      const [repository,permalink]=code.url.split('/blob/');
+      const [commit,...path]=permalink.split('/');
+      const revision=commit.slice(0,8);
+      publications.push({
+        label:'Model code · '+code.source,url:code.url,
+        date:code.revisionDate,dateLabel:'rev. '+(code.revisionDate||revision),
+        description:repository.split('/').slice(-2).join('/')+' · '+path.join('/')+' @ '+revision
+      });
+    }
+    // One source per event. A related paper should not displace the model report.
+    const find=pattern=>publications.find(p=>pattern.test(p.label));
+    const primary=new Set([
+      find(/^Announcement$/)||find(/^Announcement \/ weights$/)||find(/^(Blog \/ news|Research page|Project page|Architecture blog|Release history)$/),
+      find(/^arXiv v1$/)||find(/^Report/)||find(/(family|system card|withdrawn).*arXiv v1$/i),
+      find(/^Weight(s| release)/)||find(/^Base weight release$/),
+      find(/^Model code · /)||find(/^Repository$/)
+    ].filter(Boolean));
+    if(!primary.size&&publications.length)primary.add(publications[0]);
+    const extra=publications.filter(p=>!primary.has(p));
+    const totals={},counts={};
+    for(const p of publications)totals[p.label]=(totals[p.label]||0)+1;
+    const linkHTML=link=>{
+      const suffix=totals[link.label]>1?' '+(counts[link.label]=(counts[link.label]||0)+1):'';
+      const label=link.label+suffix;
+      const shortLabel=link.label.startsWith('Model code · ')?'Code':
+        ({'Report / model card':'Model card','Weight release':'Weights'}[link.label]||link.label)+suffix;
+      const date=link.date?`<time datetime="${esc(link.date)}">${esc(link.dateLabel)}</time>`:`<span>${esc(link.dateLabel||'Date unverified')}</span>`;
+      const description=[label,link.description,link.dateBasis].filter(Boolean).join(' · ');
+      return `<a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer" title="${esc(description)}" aria-label="${esc(label+' · '+(link.dateLabel||'Date unverified'))}"><span>${esc(shortLabel)}</span><span class="publication-date">${date}</span></a>`;
+    };
+    const host=el('model-publication-links');
+    host.hidden=!publications.length;
+    host.innerHTML=[...primary].map(linkHTML).join('')+(extra.length?`
+      <button type="button" class="more-sources" aria-expanded="false" aria-controls="secondary-sources">More sources (${extra.length})</button>
+      <div id="secondary-sources" hidden>${extra.map(linkHTML).join('')}</div>`:'');
+  }
   function renderSelection(model) {
     architectureDiff?.update(model);
     historyMap.onSelection(model.id);
@@ -309,27 +349,6 @@
     el('model-lineage').hidden=!relatives;
     const kindLabel = model.kind==='exception' ? 'Encoder–decoder exception' : '';
     el('model-meta').textContent = !hasDetails(model.id) ? model.dateLabel : [model.dateLabel,kindLabel,model.baseLabel ? 'Base architecture: '+model.baseLabel : ''].filter(Boolean).join(' · ');
-    const publications=[...(model.publicationLinks||[])],totals={},counts={};
-    const code=model.modelCode;
-    if(code){
-      const [repository,permalink]=code.url.split('/blob/');
-      const [commit,...path]=permalink.split('/');
-      const revision=commit.slice(0,8);
-      publications.push({
-        label:'Model code · '+code.source,url:code.url,
-        date:code.revisionDate,dateLabel:'rev. '+(code.revisionDate||revision),
-        description:repository.split('/').slice(-2).join('/')+' · '+path.join('/')+' @ '+revision
-      });
-    }
-    publications.forEach(link=>{totals[link.label]=(totals[link.label]||0)+1;});
-    el('model-publication-links').innerHTML=publications.map(link=>{
-      counts[link.label]=(counts[link.label]||0)+1;
-      const label=link.label+(totals[link.label]>1?' '+counts[link.label]:'');
-      const date=link.date?`<time datetime="${esc(link.date)}">${esc(link.dateLabel)}</time>`:`<span>${esc(link.dateLabel||'Date unverified')}</span>`;
-      const description=[link.description,link.dateBasis].filter(Boolean).join(' · ');
-      return `<a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer" title="${esc(description)}" aria-label="${esc(label+' · '+(link.dateLabel||'Date unverified')+': '+description)}"><span>${esc(label)}</span><span class="publication-date">${date}</span><span aria-hidden="true">-&gt;</span></a>`;
-    }).join('');
-    el('model-publication-links').hidden=!publications.length;
     const index=chronologicalModels.indexOf(model);
     el('model-count').textContent = String(index+1).padStart(2,'0')+' / '+chronologicalModels.length;
     el('previous-model').disabled = index===0;
@@ -408,6 +427,7 @@
     el('compute-notes').innerHTML=noteList(model.notesFromChronology?computeNotes:[...recipeNotes(recipe,{tokens:'Training tokens'}),...computeNotes],new Set(model.highlightNotes || []));
     const infraNotes=model.notesFromChronology?model.infraNotes:[...recipeNotes(model.infra,{hardware:'Hardware',precision:'Precision',duration:'Training time',utilization:'Utilization'}),...model.infraNotes];
     el('infra-notes').innerHTML=noteList(infraNotes);
+    for(const group of ['compute','infra'])el(group+'-details').hidden=!el(group+'-notes').innerHTML;
   }
   let fullDiagram='',outlineActive=false;
   function flowMode(full){
@@ -428,7 +448,12 @@
     if(missingRoute)return;
     el('unknown-model').hidden=true;
     el('selected-model-section').hidden=false;
-    if(announcedModel!==state.selected){announcedModel=state.selected;modelSelectionListeners.forEach(listener=>listener(state.selected));}
+    if(announcedModel!==state.selected){
+      announcedModel=state.selected;
+      renderPublications(byId.get(state.selected));
+      el('compute-details').open=el('infra-details').open=false;
+      modelSelectionListeners.forEach(listener=>listener(state.selected));
+    }
     const model=byId.get(state.selected),profile=core.stageProfile(data.profiles[model.profile],state.stage);
     const hasOutline=window.ModelFlowOverview.supports(model.id)&&state.view==='overview';
     if(fullDiagram!==model.id)fullDiagram='';
@@ -572,7 +597,25 @@
     historyMap.follow(button.dataset.traceModel);
     if(event.detail===0)el('history-trace').querySelector('[data-trace-model="'+previous+'"]')?.focus({preventScroll:true});
   });
-  el('history-evidence').addEventListener('toggle',scheduleHeight);
+  const countHelp=el('tree-count-help'),countNote=el('tree-count-note');
+  function showCountHelp(visible){
+    countHelp.setAttribute('aria-expanded',String(visible));
+    countNote.hidden=!visible;
+  }
+  countHelp.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')showCountHelp(true);});
+  countHelp.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')showCountHelp(false);});
+  countHelp.addEventListener('click',event=>showCountHelp(event.pointerType==='mouse'||countNote.hidden));
+  countHelp.addEventListener('blur',()=>showCountHelp(false));
+  document.addEventListener('pointerdown',event=>{if(!countNote.hidden&&!countHelp.contains(event.target))showCountHelp(false);});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!countNote.hidden)showCountHelp(false);});
+  el('model-publication-links').addEventListener('click',event=>{
+    const toggle=event.target.closest('.more-sources');
+    if(!toggle)return;
+    const group=el(toggle.getAttribute('aria-controls'));
+    group.hidden=!group.hidden;
+    toggle.setAttribute('aria-expanded',String(!group.hidden));
+    scheduleHeight();
+  });
   el('stream-carry-example').addEventListener('input',event=>window.ResidualDepthFlow.updateCarryGeometry(event.target));
   el('history-nodes').addEventListener('click',event=>{const button=event.target.closest('[data-model]');if(button)selectModel(button.dataset.model);});
   el('model-lineage').addEventListener('click',event=>{
@@ -663,7 +706,7 @@
   el('flow-links').addEventListener('click',openDetail);
   el('diagram-plane').addEventListener('click',openDetail);
   el('diagram-plane').addEventListener('keydown',openDetail);
-  for(const id of ['sources-panel','diagram-references','diagram-key','dimension-panel','scope-details','estimator-details'])el(id).addEventListener('toggle',scheduleHeight);
+  for(const id of ['history-legend','history-evidence','compute-details','infra-details','sources-panel','diagram-references','diagram-key','dimension-panel','scope-details','estimator-details'])el(id).addEventListener('toggle',scheduleHeight);
   window.addEventListener('resize',scheduleHeight);
   window.addEventListener('atlas-math-rendered',scheduleHeight);
   const architectureDiff=window.ModelArchitectureDiff?.mount({

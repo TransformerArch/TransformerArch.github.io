@@ -9,10 +9,29 @@
   const number=n=>{if(n>=1e12)return +(n/1e12).toPrecision(4)+'T';if(n>=1e9)return +(n/1e9).toPrecision(4)+'B';if(n>=1e6)return +(n/1e6).toPrecision(4)+'M';if(n>=1e3)return +(n/1e3).toPrecision(4)+'K';return String(+n.toPrecision(4));};
   const disclosureLabels={architecture:'Model architecture',pretraining:'Pre-training amount',optimization:'Optimization',infra:'Infrastructure',codebase:'Training codebase',weights:'Model weights',data:'Pre-training corpus'};
   function disclosureScore(m){return Object.keys(disclosureLabels).filter(k=>m.openness?.items?.[k]?.disclosed===true).length;}
+  function disclosureStatus(key,item){
+    if(item.status==='partial')return item.disclosed?'Partial · counted':'Partial · no point';
+    if(!item.disclosed)return item.status==='unreleased'?'Not released':'Not verified';
+    return key==='weights'?'Released':key==='data'?'Publicly available':'Disclosed';
+  }
   function openness(m){
     const count=disclosureScore(m),total=Object.keys(disclosureLabels).length;
-    const items=Object.entries(disclosureLabels).map(([key,label])=>({key,label,...m.openness?.items?.[key]}));
-    return `<section class="openness"><div class="stack-heading"><strong>Openness · public disclosure</strong><span class="openness-score">${count}/${total} · ${+(count/total*100).toFixed(1)}%</span></div><div class="openness-lights">${items.map(i=>`<div class="openness-item ${i.disclosed?'is-disclosed':''}" title="${esc(i.note)}"><i aria-hidden="true"></i><span>${i.label}<small>${i.disclosed?(i.key==='weights'?'Released':i.key==='data'?'Publicly available':'Disclosed'):(i.status==='partial'?'Partial · no point':i.status==='unreleased'?'Not released':'Not verified')}</small></span></div>`).join('')}</div><details class="openness-evidence"><summary>What counts?</summary><p>Seven equally weighted categories; each contributes 1/7 of the score. This checks public disclosure, not an open-source license or complete reproducibility. Training codebase means a public pre-training implementation; inference code, fine-tuning recipes and isolated kernels do not count. Model weights means a released checkpoint for the model shown, including official license-gated research releases. API access, promised releases and private partner licensing do not count. The data point requires public access to the full pre-training corpus, either as a corpus release or through public upstream datasets together with preprocessing code and mixture weights. Rehosting is not required. Upstream deletions and opt-outs are reproducibility limitations, not automatic grounds for withholding the point. Partial datasets, source descriptions without access to the data, and post-training data do not earn this point. Later public releases are included.</p><p><a href="/docs/CORPUS_DISCLOSURE_AUDIT.md" target="_blank" rel="noopener noreferrer">Corpus disclosure review · December 2nd 2026</a></p><ul>${items.map(i=>`<li><strong>${i.label}</strong> · ${esc(i.note)}${/^https:\/\//.test(i.source||'')?` <a href="${esc(i.source)}" target="_blank" rel="noopener noreferrer">Evidence -></a>`:''}</li>`).join('')}</ul></details></section>`;
+    const items=Object.entries(disclosureLabels).map(([key,label])=>{
+      const item=m.openness?.items?.[key]||{};
+      return {...item,label,state:disclosureStatus(key,item)};
+    });
+    return `<details class="openness">
+      <summary><strong>Openness</strong> <span class="openness-score">${count}/${total}</span>
+        <span class="openness-lights" aria-hidden="true">${items.map(i=>`<span class="openness-item${i.disclosed?' is-disclosed':''}" title="${i.label} · ${i.state}"><i></i></span>`).join('')}</span>
+      </summary>
+      <div class="openness-evidence">
+        <ul>${items.map(i=>`<li><strong>${i.label}</strong> · ${i.state}${i.note?` · ${esc(i.note)}`:''}${/^https:\/\//.test(i.source||'')?` <a href="${esc(i.source)}" target="_blank" rel="noopener noreferrer" aria-label="${i.label} evidence">Evidence -></a>`:''}</li>`).join('')}</ul>
+        <p><strong>Public disclosure · ${count}/${total} · ${+(count/total*100).toFixed(1)}%</strong>. Each disclosed category earns one point. The score includes later public releases and does not assess licensing or reproducibility.</p>
+        <p>Training code requires a public pre-training implementation. Inference code, fine-tuning recipes and isolated kernels do not qualify. Released weights include official license-gated research checkpoints. API access, promised releases and private partner licensing do not qualify.</p>
+        <p>The full pre-training corpus must be available directly or through public upstream datasets with preprocessing code and mixture weights. Rehosting is optional. Upstream deletions and opt-outs can limit reproducibility without automatically disqualifying a release. Partial datasets, descriptions without data access and post-training data do not qualify.</p>
+        <p><a href="/docs/CORPUS_DISCLOSURE_AUDIT.md" target="_blank" rel="noopener noreferrer">Corpus disclosure review · December 2nd 2026</a></p>
+      </div>
+    </details>`;
   }
   function layers(p,m){
     const s=m.stack||{},n=s.layers||p?.layers;
