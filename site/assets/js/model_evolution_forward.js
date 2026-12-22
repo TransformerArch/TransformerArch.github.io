@@ -579,19 +579,20 @@
       if(Number.isFinite(options.resumeAt))progress=options.resumeAt;
       const available=current.steps.length>0;play.disabled=reset.disabled=slider.disabled=speed.disabled=!available;
       if(previous)previous.disabled=!available;if(next)next.disabled=!available;
-      scope.textContent=available?(sequence?.kind==='encoder-decoder'?'Encoder -> Decoder -> LM head. ':sequence?.kind==='layer-module'?`Attention paths follow layers 1–${sequence.total}; FFN steps are omitted in this detail view. `:sequence?'Embedding -> layer loop -> LM head. ':'Module view · looping. ')+'Animation speed is illustrative, not compute time.':current.reason;
-      if(available&&g.playbackScope==='topology')scope.textContent='Topology only · '+scope.textContent;
-      if(g.hybridCells)scope.textContent='M2 = Mamba-2 · GQA = global attention · MoE = LatentMoE. Each cell is one residual update.';
-      if(sequence?.kind==='glm-loop')scope.textContent='Initial 26 -> core 28 -> damp gate 1 -> same core 28 -> damp gate 2 -> final 24. Animation speed is illustrative, not compute time.';
-      if(sequence?.inventory.attention.includes('SWA')&&sequence.inventory.attention.includes('GA'))scope.textContent+=' SWA/GA switches follow the layer schedule.';
-      if(sequence?.inventory.attentionAssumption)scope.textContent+=' '+sequence.inventory.attentionAssumption;
-      if(sequence?.inventory.ffn.includes('FFN')&&sequence.inventory.ffn.includes('MoE'))scope.textContent+=' Dense/MoE switches follow the fixed layer schedule; expert routing happens inside MoE.';
+      // The layer bars already show the schedule, counts and any assumed ratio.
+      scope.textContent='';
+      if(!available)scope.textContent=current.reason;
+      else if(g.hybridCells)scope.textContent='M2 = Mamba-2 · GQA = global attention · MoE = LatentMoE. Each cell is one residual update.';
+      else if(sequence?.kind==='glm-loop')scope.textContent='Initial 26 -> core 28 -> damp gate 1 -> same core 28 -> damp gate 2 -> final 24.';
+      else if(sequence?.kind==='encoder-decoder')scope.textContent=(g.playbackScope==='topology'?'Topology only · ':'')+'Encoder -> Decoder -> LM head.';
+      else if(sequence?.inventory.ffn.includes('FFN')&&sequence.inventory.ffn.includes('MoE'))scope.textContent='Expert routing happens within each MoE layer.';
       if(bars){bars.innerHTML=options.hideLayerBars?'':barsHTML(options.inventory);bars.hidden=!!options.hideLayerBars||!options.inventory?.n;cells=[...bars.querySelectorAll('[data-forward-layer]')];typeLabels=[...bars.querySelectorAll('[data-bar-type]')];}
       if(options.outline){
         bars.hidden=!options.outline.controls;bars.innerHTML=options.outline.controls;
         cells=[];typeLabels=[];blockLabels=[];
         scope.textContent='Choose a stage or drag the slider. Select a module to inspect it.';
       }else if(!sequence)bind();
+      scope.hidden=!scope.textContent;
       indexRows=[];activeIndex=activeStage=null;
       if(bars&&sequence?.kind==='glm-loop'){
         bars.hidden=false;bars.innerHTML=(options.outline?.controls||'')+glmIndexBars();

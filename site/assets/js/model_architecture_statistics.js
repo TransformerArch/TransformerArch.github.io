@@ -689,7 +689,7 @@
       <p class="stats-denominator"><strong>${summary.known} classified models</strong> · ${summary.unknown.length} unclassified, excluded from percentages</p>
       <div data-stats-chart="${key}">${countChart(summary,maximum,mode)}</div>
       ${key==='residual'?streamBreakdown(summary):''}
-      <div class="stats-groups">${summary.groups.map(g=>`<details class="stats-group" style="--stats-color:${g.color}"><summary><span>${esc(g.label)}</span><strong>${g.count}<small>${g.percent.toFixed(1)}%</small></strong></summary><p>${g.description}</p><div class="stats-list-scroll" tabindex="0" role="region" aria-label="${esc(g.label)} models, oldest first">${modelList(g.models,key)}</div></details>`).join('')}</div>
+      <div class="stats-groups">${summary.groups.map(g=>`<details class="stats-group" style="--stats-color:${g.color}"><summary><span>${esc(g.label)}</span><strong>${g.count}&nbsp;<small>(${g.percent.toFixed(1)}%)</small></strong></summary><p>${g.description}</p><div class="stats-list-scroll" tabindex="0" role="region" aria-label="${esc(g.label)} models, oldest first">${modelList(g.models,key)}</div></details>`).join('')}</div>
       <details class="stats-unknown"><summary>Unclassified · ${summary.unknown.length} models</summary><p>Undisclosed, unresolved, assumed or unreviewed settings are not assigned to a category.${key==='normalization'?' Partial placement evidence and residual rules outside these three categories are also kept here.':''}</p><div class="stats-list-scroll" tabindex="0" role="region" aria-label="Unclassified ${key} models, oldest first">${modelList(summary.unknown,key)}</div></details>
     </article>`;
   }

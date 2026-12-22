@@ -39771,9 +39771,8 @@
         ],
         "ffn": "unknown",
         "attentionLabel": "Attention · assumed 5:1",
-        "attentionNote": "Reflection confirms interleaved local and global attention. The diagram assumes a 5:1 SWA/GA ratio. Five SWA layers then one GA; 50 SWA / 10 GA in 60 layers.",
-        "attentionAssumption": "Reflection confirms interleaved local and global attention. The diagram assumes a 5:1 SWA/GA ratio.",
-        "note": "Reflection confirms interleaved local and global attention. The diagram assumes a 5:1 SWA/GA ratio. 57 MoE layers are reported, but their positions are not disclosed."
+        "attentionAssumption": "The 5:1 SWA/GA ratio is illustrative.",
+        "note": "The positions of the 57 MoE layers are undisclosed."
       },
       "trainingFigures": [
         {
