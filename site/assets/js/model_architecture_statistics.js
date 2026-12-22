@@ -50,7 +50,7 @@
   // an explicit review, not a default inferred from RMSNorm or a decoder family.
   // Do not classify Q/K, embedding, final or expert-internal norms as placement.
   const normalizationModels={
-    pre:new Set(['commandr','commandrplus','commandr7b','commanda','commandaplus','hy4','pangupi','hunyuanlarge','pangupro','nemotronh','qwen3','glm45','nemotron3ultra','glm53flash','gpt2','megatron','turing','gpt3','switch','gptneo','gptj','gopher','glam','gptneox','chinchilla','palm','opt','llama1','llama2','mistral7b','dsv1','mixtral','minicpm1','llama3','dsv2','phi4','dsv3','kimik2','gptoss','qwen3next','minimaxm2','glm5','nemotron3super','talkie1930','dsv4','minimaxm3','inkling1','kimik3','dsv41','mistral4','inkling2','marin535b','inkling2mini','glm54','minimaxm4']),
+    pre:new Set(['commandr','commandrplus','commandr7b','commanda','commandaplus','hy4','pangupi','hunyuanlarge','pangupro','nemotronh','qwen3','glm45','nemotron3ultra','glm53flash','gpt2','megatron','turing','gpt3','switch','gptneo','gptj','gopher','glam','gptneox','chinchilla','palm','opt','llama1','llama2','mistral7b','dsv1','mixtral','minicpm1','llama3','dsv2','phi4','dsv3','kimik2','gptoss','qwen3next','minimaxm2','glm5','nemotron3super','talkie1930','dsv4','minimaxm3','inkling1','kimik3','kimik31','dsv41','mistral4','inkling2','marin535b','inkling2mini','glm54','minimaxm4']),
     post:new Set(['glm130b','transformer','gpt1','minimax01']),
     sandwich:new Set(['hy4flash','pangu718','pangur','pangu2pro','grok1','grok2','muse','museglimmer','mai1','beam','panguultra','trinitylarge'])
   };
@@ -67,6 +67,7 @@
     inkling2:'Prenorm with Block Attention Residuals; Q/K L2 clipping is a separate operation.',
     inkling2mini:'Prenorm with Block Attention Residuals; repeated core passes count once.',
     kimik3:'Prenorm with Block Attention Residuals.',
+    kimik31:'The K3 backbone applies rmsnorm before KDA, gated DSA and the FFN.',
     glm54:'Prenorm inherited from the explicitly identified GLM-5 base; GLM-5.4-specific norm gains are not disclosed.',
     dsv4:'Prenorm on the sublayer read from the mHC streams.',
     dsv41:'Prenorm with Single-Pass mHC.',
@@ -94,7 +95,7 @@
     ]),
     scaled:new Set(['glm130b','minicpm1','minimax01','beam',...dssn]),
     gated:new Set(['talkie1930','muse']),
-    attnres:new Set(['kimik3','inkling2','inkling2mini']),
+    attnres:new Set(['kimik3','kimik31','inkling2','inkling2mini']),
     mhc:new Set(['dsv4','pangu2pro','glm53flash','dsv41','beam2']),
     ihc:new Set(['hy4','hy4flash']),
     gr:new Set(['qwen4max'])
@@ -124,6 +125,7 @@
     talkie1930:'Separate learned scalar gains on attention and MLP outputs. An extra embedding skip follows each pair.',
     muse:'Learned channelwise gates balance the skip and the branch output.',
     kimik3:'Block AttnRes with one depth read per sublayer.',
+    kimik31:'Block AttnRes keeps the same eight depth blocks as K3.',
     inkling2:'QKV-split AttnRes with separate Q/K/V reads in global attention.',
     inkling2mini:'QKV-split AttnRes uses separate global Q, K and V reads. Later passes also receive gated messages from the previous pass.',
     dsv4:'Four-stream mHC.',
@@ -255,7 +257,7 @@
   // Count undocumented auxiliaries as None for these entries only.
   const assumeNoAuxiliary=new Set(['gpt4','llama4','beam2']);
   // Count a local convolution wherever it sits, including inside a recurrent mixer.
-  const shortConv=new Set(['marin535b','inkling1','inkling2','inkling2mini','qwen3next','kimik3','glm53flash','pangu2pro',
+  const shortConv=new Set(['marin535b','inkling1','inkling2','inkling2mini','qwen3next','kimik3','kimik31','glm53flash','pangu2pro',
     'nemotronh','nemotron3super','nemotron3ultra']);
   // A loop revisits the SAME stored layer group within a forward pass.
   // Keep undisclosed backbones out of both sets, including new timeline entries.
@@ -266,12 +268,12 @@
     'grok1','dsv1','mixtral','pangupi','minicpm1','commandr','commandrplus','llama3','dsv2','grok2','hunyuanlarge',
     'phi4','commandr7b','dsv3','minimax01','commanda','nemotronh','panguultra','qwen3','pangu718','pangupro',
     'kimik2','glm45','gptoss','qwen3next','minimaxm2','pangur','trinitylarge','glm5','nemotron3super',
-    'talkie1930','muse','dsv4','commandaplus','minimaxm3','nemotron3ultra','inkling1','kimik3','pangu2pro',
+    'talkie1930','muse','dsv4','commandaplus','minimaxm3','nemotron3ultra','inkling1','kimik3','kimik31','pangu2pro',
     'museglimmer','mai1','glm53flash','dsv41','beam','mistral4','mai2','hy4','inkling2','marin535b','hy4flash',
     'qwen4max','minimaxm4','beam2',...releaseReviews.keys()
   ]);
   const headsByFamily={
-    MLA:['minicpm3','kimik3','mistral4','glm53flash','glm54','hy4','hy4flash'],
+    MLA:['minicpm3','kimik3','kimik31','mistral4','glm53flash','glm54','hy4','hy4flash'],
     MQA:['dsv4','dsv41','minimaxm4'],
     GQA:['minimax01','minimaxm3','qwen3next']
   };
@@ -328,7 +330,7 @@
   // Parallel branches read the same incoming state, even with separate norms.
   const parallelMixers=new Set(['phi1','phi2','ayaexpanse']);
   const serialBlocks=new Set(['transformer','gshard','lamda','pangusigma','pangupi','hunyuanlarge','pangu718','pangupro','qwen3next',
-    'pangur','trinitylarge','pangu2pro','dsv41','beam','inkling2','qwen4max','inkling2mini','glm54','kimik3','dsv4']);
+    'pangur','trinitylarge','pangu2pro','dsv41','beam','inkling2','qwen4max','inkling2mini','glm54','kimik3','kimik31','dsv4']);
   function mixerLayout(m,p,add){
     if(p?.topology==='parallel'||parallelMixers.has(m.id)){
       add('layout','parallel','Parallel','The token mixer and channel mixer read the same incoming state before their outputs merge.');
@@ -415,10 +417,11 @@
       const tag=add('attention','linear','Linear + Softmax Attn','Linear attention layers share the stack with softmax attention layers. Use Attention sparsity to distinguish dense and sparse softmax.');
       tag.variant=variant;
       const softmax=types.includes('QSA')?'Qwen Sparse Attention':m.id==='kimik3'?'gated MLA':
-        m.id==='glm53flash'?'MLA with KPool DSA':hasHeads?heads:'softmax attention';
+        m.id==='kimik31'?'gated DSA (sparse MLA)':m.id==='glm53flash'?'MLA with KPool DSA':hasHeads?heads:'softmax attention';
       tag.pair=(variant||'Linear attention')+' + '+softmax;
       tag.detail=tag.pair+'.';
       if(m.id==='kimik3')tag.detail+=' Each of 23 groups has three KDA layers and one gated MLA layer. A final gated MLA layer brings the totals to 69 KDA and 24 MLA layers.';
+      if(m.id==='kimik31')tag.detail+=' K3.1 Pro keeps all 69 KDA layers. A DSA indexer selects positions for each of K3’s 24 gated MLA layers.';
       if(m.id==='glm53flash')tag.detail+=' The stack has 34 KDA layers and 11 sparse softmax layers. MLA compresses KV channels. KPool DSA selects which token positions to read.';
       if(variant==='KDA'){
         tag.detail+=' Kimi Delta Attention uses a channel-wise decay gate where Gated DeltaNet uses a scalar per head.';
@@ -441,7 +444,10 @@
       tag.detail=localReads[m.id]||r.attentionNote;
     }else if(content){
       const tag=add('sparsity','content','Content-based','An indexer selects positions or blocks by content.');
-      if(heads==='MLA')tag.detail='Here the indexer selects from the compressed KV cache.';
+      if(m.id==='kimik31'){
+        tag.detail='Each gated DSA layer selects up to 2,048 positions per query from its compressed KV cache. KDA layers skip the indexer.';
+        tag.reference='https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/config.json';
+      }else if(heads==='MLA')tag.detail='Here the indexer selects from the compressed KV cache.';
     }else if(r.attention==='interleaved'){
       const tag=add('sparsity','local-dense','Interleaved local + dense','Local-window and dense global attention run in different layers.');
       if(m.id==='beam2')tag.detail=r.attentionNote;
@@ -596,7 +602,8 @@
       const tag=add(section,'unknown','Unknown',unknownLabels[section]+'.');
       if(section==='optimizer'){
         const optim=m.trainingNotes?.find(n=>n.category&&n.text==='optim');
-        tag.detail=optim?.children?.length?'The optimization notes do not establish the main pre-training optimizer.':
+        tag.detail=m.id==='kimik31'?'K3.1 Pro builds on K3. The release does not identify a separate optimizer for the conversion to gated DSA.':
+          optim?.children?.length?'The optimization notes do not establish the main pre-training optimizer.':
           'This entry has no pre-training optimization notes.';
       }else if(section==='heads'&&m.id==='qwen4max'){
         tag.detail='QSA selects context by micro-block. The announcement does not specify how its heads share keys and values.';

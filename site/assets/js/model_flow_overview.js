@@ -5,7 +5,7 @@
   else root.ModelFlowOverview=factory();
 })(typeof window==='undefined'?globalThis:window,function(){
   'use strict';
-  const supported=new Set(['glm54','inkling2mini','inkling2','kimik3','qwen4max']);
+  const supported=new Set(['glm54','inkling2mini','inkling2','kimik3','kimik31','qwen4max']);
   const ink='#32465a',blue='#296699',warm='#a85827',green='#2c765d';
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -127,16 +127,16 @@
 
   // Spatial order follows the actual inventory. Every cell opens that layer.
   function stack(id,inventory,top){
-    const kimi=id==='kimik3';
+    const kimi=id==='kimik3'||id==='kimik31';
     const rows=top.groups.map(g=>{
       const cells=inventory.attention.slice(g.start,g.end).map((name,k)=>{
-        const index=g.start+k,wide=name==='GA'||name==='MLA';
+        const index=g.start+k,wide=name==='GA'||name==='MLA'||name==='DSA';
         const description=`Layer ${index+1} · ${name} + ${inventory.ffn[index]}`;
         return `<button type="button" class="flow-cell${wide?' global':''}" title="${esc(description)}" aria-label="${esc(description)}" data-flow-start="${index}">${index+1}</button>`;
       }).join('');
       return `<div class="flow-block" data-node="group${g.index}"><strong>B${g.index+1}</strong><div style="--count:${top.blockSize}">${cells}</div><span>Σ${g.index+1}</span></div>`;
     }).join('');
-    return `<div class="flow-stack"><div class="flow-stack-key"><span>${kimi?'KDA':'SWA'}</span><span>${kimi?'Gated MLA':'Global GQA'}</span></div>
+    return `<div class="flow-stack"><div class="flow-stack-key"><span>${kimi?'KDA':'SWA'}</span><span>${id==='kimik31'?'Gated DSA':kimi?'Gated MLA':'Global GQA'}</span></div>
       <div class="flow-store">Embedding</div>${rows}
       <button type="button" class="flow-store" data-detail="attnres-final">Final read · input + ${top.groups.length} block sums ↗</button></div>`;
   }

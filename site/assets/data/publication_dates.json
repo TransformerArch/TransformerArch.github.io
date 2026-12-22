@@ -725,6 +725,18 @@
         "dateBasis": "Cohere release announcement",
         "dateSource": "https://cohere.com/blog/aya-expanse-connecting-our-world"
       }
+    },
+    "kimik31": {
+      "https://www.kimi.com/en/blog/kimi-k3-1-pro": {
+        "date": "2026-10-24",
+        "dateBasis": "Official Kimi research chronology",
+        "dateSource": "https://www.kimi.com/en/blog/"
+      },
+      "https://huggingface.co/moonshotai/Kimi-K3.1-Pro": {
+        "date": "2026-11-04",
+        "dateBasis": "Weight release and launch-day vLLM support",
+        "dateSource": "https://github.com/vllm-project/vllm-project.github.io/blob/main/_posts/2026-11-04-kimi-k31-pro.md"
+      }
     }
   }
 }

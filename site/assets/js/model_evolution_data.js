@@ -980,6 +980,127 @@
       },
       "predictionBranch": "One training layer in Table 1 · absent from the inference config"
     },
+    "kimik31": {
+      "decoderVariant": "kimik31",
+      "diagramReviewed": true,
+      "norm": "RMSNorm",
+      "position": "NoPE",
+      "attention": "KDA",
+      "activation": "SiTU-GLU",
+      "topology": "block-attnres",
+      "layers": 93,
+      "heads": 96,
+      "hiddenSize": 7168,
+      "headSize": 128,
+      "tied": false,
+      "densePrefix": 1,
+      "moe": {
+        "experts": 896,
+        "active": 16,
+        "shared": 2
+      },
+      "attnResBlockSize": 12,
+      "attnResBlocks": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        9
+      ],
+      "shortConv": {
+        "kernel": 4,
+        "paths": [
+          "q",
+          "k",
+          "v"
+        ],
+        "residual": false
+      },
+      "layerVariants": [
+        {
+          "id": "primary",
+          "label": "Layer 2 · KDA + LatentMoE",
+          "attention": "KDA"
+        },
+        {
+          "id": "global",
+          "label": "Layer 4 · gated DSA + LatentMoE",
+          "attention": "DSA"
+        },
+        {
+          "id": "dense",
+          "label": "Layer 1 · KDA + dense FFN",
+          "attention": "KDA"
+        }
+      ],
+      "scope": "K3.1 Pro keeps K3’s 69 KDA layers. The 24 gated MLA layers now use a fresh DSA top-2,048 selection for each query. The text decoder is shown here.",
+      "kind": "decoder",
+      "headDim": 128,
+      "ffnSize": 3072,
+      "sharedFfnSize": 3072,
+      "denseFfnSize": 33792,
+      "dimensionSources": [
+        "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+        "https://arxiv.org/abs/2607.24653",
+        "https://arxiv.org/pdf/2607.24653v2#page=3",
+        "https://arxiv.org/pdf/2607.24653v2#page=7",
+        "https://arxiv.org/abs/2512.02556",
+        "https://arxiv.org/pdf/2512.02556#page=4",
+        "https://github.com/vllm-project/vllm/blob/18d8b5e7024d9f373ba96c2ec613f8de09346213/vllm/models/kimi_k3/nvidia/dsa.py",
+        "https://github.com/vllm-project/vllm/blob/1491f68cfca1b9133ca863a9d885ca8763be23cc/vllm/models/kimi_k3/nvidia/model.py#L825-L963",
+        "https://github.com/vllm-project/vllm/blob/1491f68cfca1b9133ca863a9d885ca8763be23cc/vllm/models/kimi_k3/nvidia/model.py#L1368-L1424",
+        "https://github.com/vllm-project/vllm/blob/1491f68cfca1b9133ca863a9d885ca8763be23cc/vllm/models/kimi_k3/nvidia/model.py#L490-L649",
+        "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/6d0a0202956796543364d666ab19c6ad1a494ee1/config.json"
+      ],
+      "qRank": 1536,
+      "kvRank": 512,
+      "qkNopeDim": 128,
+      "qkRopeDim": 64,
+      "valueDim": 128,
+      "vocabSize": 163840,
+      "dimensionEvidence": {
+        "paper": [
+          "https://arxiv.org/abs/2607.24653",
+          "https://arxiv.org/pdf/2607.24653v2#page=3",
+          "https://arxiv.org/pdf/2607.24653v2#page=7",
+          "https://arxiv.org/abs/2512.02556",
+          "https://arxiv.org/pdf/2512.02556#page=4"
+        ],
+        "code": [
+          "https://github.com/vllm-project/vllm/blob/18d8b5e7024d9f373ba96c2ec613f8de09346213/vllm/models/kimi_k3/nvidia/dsa.py",
+          "https://github.com/vllm-project/vllm/blob/1491f68cfca1b9133ca863a9d885ca8763be23cc/vllm/models/kimi_k3/nvidia/model.py#L825-L963",
+          "https://github.com/vllm-project/vllm/blob/1491f68cfca1b9133ca863a9d885ca8763be23cc/vllm/models/kimi_k3/nvidia/model.py#L1368-L1424",
+          "https://github.com/vllm-project/vllm/blob/1491f68cfca1b9133ca863a9d885ca8763be23cc/vllm/models/kimi_k3/nvidia/model.py#L490-L649"
+        ],
+        "config": [
+          "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/6d0a0202956796543364d666ab19c6ad1a494ee1/config.json"
+        ]
+      },
+      "latentMoe": {
+        "hidden": 7168,
+        "width": 3584,
+        "norm": true
+      },
+      "sharedFfnCombined": 6144,
+      "depthAggregation": {
+        "kind": "block-attention-residuals",
+        "layersPerBlock": 12
+      },
+      "expertBias": {
+        "target": "selection",
+        "additionNode": false,
+        "domain": "scores",
+        "update": "K3.1 update rule undisclosed"
+      },
+      "indexHeads": 32,
+      "indexHeadDim": 128,
+      "indexTopK": 2048,
+      "indexRopeDim": 0,
+      "indexKeyNorm": "LayerNorm"
+    },
     "mai2": {
       "norm": "RMSNorm",
       "normBias": false,
@@ -31439,7 +31560,7 @@
               "children": []
             },
             {
-              "text": "Each routed expert: 7,168 -> 3,072 -> 7,168",
+              "text": "Routed input: 7,168 -> 3,584. Each selected expert: 3,584 -> 3,072 -> 3,584",
               "children": []
             },
             {
@@ -31451,7 +31572,7 @@
               "children": []
             },
             {
-              "text": "Selected expert outputs are weighted and added; routing does not concatenate them into the residual width",
+              "text": "Weighted sum at width 3,584 -> rmsnorm -> project to 7,168 -> add the shared output",
               "children": []
             }
           ]
@@ -35742,6 +35863,465 @@
           "dateLabel": "Date unverified"
         }
       ]
+    },
+    {
+      "id": "kimik31",
+      "label": "Kimi K3.1 Pro",
+      "lab": "moonshot",
+      "date": "2026-10-24",
+      "dateLabel": "Oct 24th 2026",
+      "profile": "kimik31",
+      "kind": "model",
+      "summary": "K3’s 69 KDA layers plus 24 gated sparse MLA layers. Each indexer selects up to 2,048 positions per query.",
+      "sources": [
+        {
+          "label": "Moonshot AI · announcement",
+          "url": "https://www.kimi.com/en/blog/kimi-k3-1-pro"
+        },
+        {
+          "label": "Weight release (Nov 4th 2026)",
+          "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+        },
+        {
+          "label": "K3 backbone",
+          "url": "https://arxiv.org/abs/2607.24653",
+          "paperRole": "K3 backbone"
+        },
+        {
+          "label": "DSA",
+          "url": "https://arxiv.org/abs/2512.02556",
+          "paperRole": "DSA"
+        },
+        {
+          "label": "Released configuration",
+          "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/6d0a0202956796543364d666ab19c6ad1a494ee1/config.json"
+        },
+        {
+          "label": "vLLM · indexer and cache reference",
+          "url": "https://github.com/vllm-project/vllm-project.github.io/blob/main/_posts/2026-11-04-kimi-k31-pro.md"
+        }
+      ],
+      "architectureNotes": [
+        {
+          "text": "notes",
+          "category": true,
+          "children": [
+            "`K3.1 Pro keeps all 69 KDA layers and adds a sparse indexer to each of K3’s 24 gated MLA layers`",
+            "KDA compresses history into a recurrent state. MLA compresses the KV channels at each position. DSA chooses which positions MLA reads.",
+            "Moonshot [post-trained K3](https://www.kimi.com/en/blog/kimi-k3-1-pro) with a larger joint RL budget across hundreds of domains"
+          ]
+        },
+        {
+          "text": "arch",
+          "category": true,
+          "children": [
+            "93 layers",
+            {
+              "text": "prenorm",
+              "children": [
+                "rmsnorm"
+              ]
+            },
+            {
+              "text": "[Block Attention Residuals](https://arxiv.org/abs/2603.15031) as in [Kimi K3](https://arxiv.org/abs/2607.24653)",
+              "children": [
+                "seven 12-layer blocks and a final 9-layer block",
+                "attention and FFN each read the embedding, completed block sums and the current partial sum (when present) with separate learned queries"
+              ]
+            },
+            {
+              "text": "attn",
+              "children": [
+                "`(3 KDA + 1 gated DSA) × 23, then one extra gated DSA`",
+                "[Kimi Delta Attention](https://arxiv.org/abs/2510.26692) (KDA) uses causal Q/K/V ShortConv and a gated delta update",
+                {
+                  "text": "[`Gated DeepSeek Sparse Attention (DSA)`](https://arxiv.org/abs/2512.02556)",
+                  "children": [
+                    "each layer uses 32 index heads to score the causal prefix independently. They share one index key per token, normalized with LayerNorm.",
+                    "`all 96 MLA heads attend to the same set of up to 2,048 positions per query`",
+                    "NoPE in both the indexer and MLA. A channel-wise sigmoid gate scales the attention output before projection.",
+                    "[the indexer scans the full prefix](https://github.com/vllm-project/vllm-project.github.io/blob/main/_posts/2026-11-04-kimi-k31-pro.md). It stores an extra key per token. At long context, it saves bandwidth by reading full MLA latents only for selected positions."
+                  ]
+                }
+              ]
+            },
+            {
+              "text": "mlp",
+              "children": [
+                "one dense FFN, then 92 Stable LatentMoE layers with SiTU-GLU",
+                "the router reads the full-width input and selects 16 of 896 experts. The routed path narrows to a latent space. Both shared experts stay at full width.",
+                "routed weighted sum -> rmsnorm -> up-projection -> add shared output"
+              ]
+            },
+            {
+              "text": "unembedding (lmhead)",
+              "children": [
+                "final AttnRes read -> rmsnorm -> untied lmhead"
+              ]
+            },
+            {
+              "text": "vision encoder",
+              "children": [
+                "MoonViT-V2"
+              ]
+            }
+          ]
+        }
+      ],
+      "training": {},
+      "trainingNotes": [
+        {
+          "text": "compute",
+          "category": true,
+          "children": [
+            "104B active / 2.8T total parameters, 1M context",
+            "K3 supplies the pre-trained backbone. No separate pre-training FLOPs are reported for Pro."
+          ]
+        },
+        {
+          "text": "optim",
+          "category": true,
+          "children": [
+            {
+              "text": "[`quantization-aware training with MXFP4 weights and MXFP8 activations`](https://huggingface.co/moonshotai/Kimi-K3.1-Pro#2-model-summary)",
+              "highlight": "green"
+            }
+          ]
+        }
+      ],
+      "notesFromChronology": true,
+      "highlights": [
+        "attention"
+      ],
+      "infra": {},
+      "infraNotes": [],
+      "highlightNotes": [
+        "`K3.1 Pro keeps all 69 KDA layers and adds a sparse indexer to each of K3’s 24 gated MLA layers`",
+        "`(3 KDA + 1 gated DSA) × 23, then one extra gated DSA`",
+        "[`Gated DeepSeek Sparse Attention (DSA)`](https://arxiv.org/abs/2512.02556)",
+        "`all 96 MLA heads attend to the same set of up to 2,048 positions per query`"
+      ],
+      "scope": "Announced October 24th, 2026. Weights released November 4th. K3 supplies the pre-trained backbone.",
+      "chronologySources": [
+        "https://www.kimi.com/en/blog/kimi-k3-1-pro"
+      ],
+      "parameters": {
+        "totalB": 2800,
+        "activeB": 104
+      },
+      "stack": {
+        "attentionTypes": [
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "KDA",
+          "KDA",
+          "KDA",
+          "DSA",
+          "DSA"
+        ],
+        "note": "Three KDA layers followed by one gated DSA layer, repeated 23 times. Layer 93 is also gated DSA. Only the first FFN is dense."
+      },
+      "openness": {
+        "items": {
+          "architecture": {
+            "disclosed": true,
+            "note": "The released configuration and model card give the KDA and DSA schedule and the expert dimensions.",
+            "source": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/6d0a0202956796543364d666ab19c6ad1a494ee1/config.json"
+          },
+          "pretraining": {
+            "disclosed": false,
+            "note": "Not verified in the mapped public sources."
+          },
+          "optimization": {
+            "disclosed": false,
+            "note": "The release describes post-training. K3’s pre-training recipe is recorded with the base model."
+          },
+          "infra": {
+            "disclosed": false,
+            "note": "The release describes post-training. K3’s pre-training recipe is recorded with the base model."
+          },
+          "codebase": {
+            "disclosed": false,
+            "note": "A public pre-training codebase is not verified; inference or fine-tuning code does not count."
+          },
+          "weights": {
+            "disclosed": true,
+            "source": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+            "note": "Released model checkpoint; license restrictions do not determine this disclosure indicator."
+          },
+          "data": {
+            "disclosed": false,
+            "status": "not-verified",
+            "note": "Neither a full corpus release nor a complete public upstream-data, preprocessing and mixture recipe is verified in the linked sources. Source descriptions alone do not establish corpus access.",
+            "source": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+            "reviewedAt": "2026-12-08",
+            "criterion": "full-corpus-or-public-inputs-preprocessing-and-mixture"
+          }
+        },
+        "asOf": "2026-12-08",
+        "weightsAsOf": "2026-11-04",
+        "dataAsOf": "2026-12-08"
+      },
+      "sourceOpenness": {
+        "modelWeight": true,
+        "technicalDetail": true
+      },
+      "trainingHighlightNotes": [
+        "[`quantization-aware training with MXFP4 weights and MXFP8 activations`](https://huggingface.co/moonshotai/Kimi-K3.1-Pro#2-model-summary)"
+      ],
+      "moduleDimensions": [
+        {
+          "text": "Hidden state: [B, T, 7,168]; B = batch, T = tokens",
+          "children": []
+        },
+        {
+          "text": "attention",
+          "children": [
+            {
+              "text": "KDA",
+              "children": [
+                {
+                  "text": "Q / K / V, each: 7,168 -> 12,288; reshape [B, T, 96, 128]",
+                  "children": []
+                },
+                {
+                  "text": "ShortConv: 12,288 channels, kernel 4; width unchanged",
+                  "children": []
+                },
+                {
+                  "text": "Decay gate: 7,168 -> 128 -> 12,288; update gate: 7,168 -> 96",
+                  "children": []
+                },
+                {
+                  "text": "Output gate: 7,168 -> 12,288; merge 96 * 128 -> 12,288 -> 7,168",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "text": "Gated DSA · sparse MLA",
+              "children": [
+                {
+                  "text": "Q: 7,168 -> 1,536 -> 18,432; reshape [B, 96, T, 192]",
+                  "children": []
+                },
+                {
+                  "text": "KV down: 7,168 -> 576; split latent 512 + shared K 64",
+                  "children": []
+                },
+                {
+                  "text": "Index Q: normalized Q latent 1,536 -> 4,096 -> [B, T, 32, 128]",
+                  "children": []
+                },
+                {
+                  "text": "Index K: 7,168 -> 128 -> LayerNorm. Head weights: 7,168 -> 32",
+                  "children": []
+                },
+                {
+                  "text": "Rank the causal prefix and gather up to 2,048 positions shared by 96 MLA heads",
+                  "children": []
+                },
+                {
+                  "text": "Selected KV latents: 512 -> 24,576 per position -> 96 heads, each with K 128 + V 128",
+                  "children": []
+                },
+                {
+                  "text": "K: 128 + shared 64 -> 192 per selected position and head, with no RoPE",
+                  "children": []
+                },
+                {
+                  "text": "Output gate: 7,168 -> 12,288; merge 96 * 128 -> 12,288 -> 7,168",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "mlp",
+          "children": [
+            {
+              "text": "moe",
+              "children": []
+            },
+            {
+              "text": "Router: 7,168 -> 896; select 16 of 896 routed experts",
+              "children": []
+            },
+            {
+              "text": "Routed input: 7,168 -> 3,584. Each selected expert: 3,584 -> 3,072 -> 3,584",
+              "children": []
+            },
+            {
+              "text": "Shared experts: 2, always active; each 7,168 -> 3,072 -> 7,168",
+              "children": []
+            },
+            {
+              "text": "Dense FFN layers: 7,168 -> 33,792 -> 7,168",
+              "children": []
+            },
+            {
+              "text": "Weighted sum at width 3,584 -> rmsnorm -> project to 7,168 -> add the shared output",
+              "children": []
+            }
+          ]
+        },
+        {
+          "text": "Embedding table: 163,840 * 7,168; token lookup -> [B, T, 7,168]; LM head 7,168 -> 163,840",
+          "children": []
+        },
+        {
+          "text": "Normalization, elementwise activation, gains and residual addition preserve their input shape",
+          "children": []
+        }
+      ],
+      "dimensionEvidence": {
+        "paper": [
+          "https://arxiv.org/abs/2607.24653",
+          "https://arxiv.org/pdf/2607.24653v2#page=3",
+          "https://arxiv.org/pdf/2607.24653v2#page=7",
+          "https://arxiv.org/abs/2512.02556",
+          "https://arxiv.org/pdf/2512.02556#page=4"
+        ],
+        "code": [
+          "https://github.com/vllm-project/vllm/blob/18d8b5e7024d9f373ba96c2ec613f8de09346213/vllm/models/kimi_k3/nvidia/dsa.py",
+          "https://github.com/vllm-project/vllm/blob/1491f68cfca1b9133ca863a9d885ca8763be23cc/vllm/models/kimi_k3/nvidia/model.py#L825-L963",
+          "https://github.com/vllm-project/vllm/blob/1491f68cfca1b9133ca863a9d885ca8763be23cc/vllm/models/kimi_k3/nvidia/model.py#L1368-L1424",
+          "https://github.com/vllm-project/vllm/blob/1491f68cfca1b9133ca863a9d885ca8763be23cc/vllm/models/kimi_k3/nvidia/model.py#L490-L649"
+        ],
+        "config": [
+          "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/6d0a0202956796543364d666ab19c6ad1a494ee1/config.json"
+        ]
+      },
+      "publicationLinks": [
+        {
+          "label": "Announcement",
+          "url": "https://www.kimi.com/en/blog/kimi-k3-1-pro",
+          "description": "Moonshot AI · announcement",
+          "date": "2026-10-24",
+          "dateBasis": "Official Kimi research chronology",
+          "dateSource": "https://www.kimi.com/en/blog/",
+          "dateLabel": "Oct 24th 2026"
+        },
+        {
+          "label": "Weight release",
+          "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+          "description": "Weight release (Nov 4th 2026)",
+          "date": "2026-11-04",
+          "dateBasis": "Weight release and launch-day vLLM support",
+          "dateSource": "https://github.com/vllm-project/vllm-project.github.io/blob/main/_posts/2026-11-04-kimi-k31-pro.md",
+          "dateLabel": "Nov 4th 2026"
+        },
+        {
+          "label": "K3 backbone · arXiv v1",
+          "url": "https://arxiv.org/abs/2607.24653",
+          "description": "K3 backbone",
+          "date": "2026-07-27",
+          "dateBasis": "arXiv submission history: v1",
+          "dateSource": "https://arxiv.org/abs/2607.24653",
+          "dateLabel": "Jul 27th 2026"
+        },
+        {
+          "label": "DSA · arXiv v1",
+          "url": "https://arxiv.org/abs/2512.02556",
+          "description": "DSA",
+          "date": "2025-12-02",
+          "dateBasis": "arXiv submission history: v1",
+          "dateSource": "https://arxiv.org/abs/2512.02556",
+          "dateLabel": "Dec 2nd 2025"
+        }
+      ],
+      "modelCode": {
+        "source": "vLLM · gated DSA",
+        "url": "https://github.com/vllm-project/vllm/blob/18d8b5e7024d9f373ba96c2ec613f8de09346213/vllm/models/kimi_k3/nvidia/dsa.py",
+        "revisionDate": "2026-11-27"
+      }
     },
     {
       "id": "gemini4",
@@ -43486,6 +44066,29 @@
         "https://qwen.ai/blog?id=qwen4-max"
       ],
       "onFocus": true
+    },
+    {
+      "fromId": "kimik3",
+      "toId": "kimik31",
+      "kind": "family",
+      "note": "Moonshot post-trained K3 into K3.1 Pro. A DSA indexer now selects positions for each of the 24 gated MLA layers.",
+      "source": "https://www.kimi.com/en/blog/kimi-k3-1-pro",
+      "also": [
+        "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+        "https://arxiv.org/abs/2607.24653"
+      ]
+    },
+    {
+      "fromId": "glm5",
+      "toId": "kimik31",
+      "kind": "parallel",
+      "note": "Both use the DeepSeek-V3.2 sparse indexer with MLA. K3.1 Pro interleaves its 24 indexed layers with KDA.",
+      "source": "https://arxiv.org/abs/2512.02556",
+      "also": [
+        "https://arxiv.org/abs/2602.15763",
+        "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+      ],
+      "onFocus": true
     }
   ],
   "diagramReviews": {
@@ -45064,6 +45667,67 @@
         "basis": "Existing figure/code review; stored per-expert selection bias is now drawn as a side table. Addition uses scores. Original expert-output weights exclude the bias. No optimizer for these offsets is inferred.",
         "references": "See this model’s reviewed routing references."
       }
+    },
+    "kimik31": {
+      "note": "K3.1 Pro has no separate architecture report in the reviewed sources. K3 Figure 2 (PDF p.3) shows the inherited KDA, block reads and expert paths. DeepSeek-V3.2 Figure 2 (PDF p.4) illustrates the selector only. The Pro config and vLLM implementation determine the layer schedule, index projections, NoPE and output gate.",
+      "refs": [
+        {
+          "basis": "text",
+          "label": "K3.1 Pro · model summary",
+          "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro#2-model-summary"
+        },
+        {
+          "basis": "config",
+          "label": "K3.1 Pro · attention schedule, indexer and experts",
+          "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/6d0a0202956796543364d666ab19c6ad1a494ee1/config.json"
+        },
+        {
+          "basis": "code",
+          "label": "K3.1 Pro · index keys, query heads and weights",
+          "url": "https://github.com/vllm-project/vllm/blob/18d8b5e7024d9f373ba96c2ec613f8de09346213/vllm/models/kimi_k3/nvidia/dsa.py#L332-L370"
+        },
+        {
+          "basis": "code",
+          "label": "K3.1 Pro · per-layer selection",
+          "url": "https://github.com/vllm-project/vllm/blob/18d8b5e7024d9f373ba96c2ec613f8de09346213/vllm/models/kimi_k3/nvidia/dsa.py#L611-L630"
+        },
+        {
+          "basis": "code",
+          "label": "K3.1 Pro · output gate",
+          "url": "https://github.com/vllm-project/vllm/blob/18d8b5e7024d9f373ba96c2ec613f8de09346213/vllm/models/kimi_k3/nvidia/dsa.py#L752-L774"
+        },
+        {
+          "basis": "code",
+          "label": "vLLM · hybrid decoder and AttnRes reads",
+          "url": "https://github.com/vllm-project/vllm/blob/1491f68cfca1b9133ca863a9d885ca8763be23cc/vllm/models/kimi_k3/nvidia/model.py#L825-L963"
+        },
+        {
+          "basis": "text",
+          "label": "vLLM · index keys and latent cache",
+          "url": "https://github.com/vllm-project/vllm-project.github.io/blob/main/_posts/2026-11-04-kimi-k31-pro.md"
+        },
+        {
+          "basis": "figure",
+          "label": "Kimi K3 · Figure 2, PDF p.3",
+          "url": "https://arxiv.org/pdf/2607.24653v2#page=3",
+          "figure": "Figure 2",
+          "page": 3
+        },
+        {
+          "basis": "figure",
+          "label": "Kimi K3 · SiTU-GLU",
+          "figure": "Figure 4",
+          "page": 7,
+          "url": "https://arxiv.org/pdf/2607.24653v2#page=7"
+        },
+        {
+          "basis": "figure",
+          "label": "DeepSeek-V3.2 · DSA selector only, PDF p.4",
+          "figure": "Figure 2",
+          "page": 4,
+          "url": "https://arxiv.org/pdf/2512.02556#page=4"
+        }
+      ]
     },
     "minicpm1": {
       "note": "Tables 2 and 7, Fig. 12 and its caption visually checked in the PDF. The paper has no full decoder-block figure; residual and module wiring are reconstructed from pinned official code. The 5,000-step value is the exponential half-life, not the total decay duration. Warmup and endpoint are not fabricated. Initialization follows Appendix A.1 and Table 7 of the paper.",
@@ -47713,7 +48377,8 @@
       "o1",
       "kimi15",
       "kimik2",
-      "kimik3"
+      "kimik3",
+      "kimik31"
     ],
     [
       "gpt2",
@@ -47738,7 +48403,8 @@
       "dsv2",
       "dsv3",
       "kimik2",
-      "kimik3"
+      "kimik3",
+      "kimik31"
     ],
     [
       "dsv2",
@@ -48112,6 +48778,7 @@
         "glm53flash",
         "hy4preview",
         "mistral4",
+        "kimik31",
         "hy4",
         "hy4flash",
         "glm54"
@@ -48210,6 +48877,7 @@
         "kimik3",
         "museglimmer",
         "beam",
+        "kimik31",
         "hy4",
         "inkling2",
         "hy4flash",
@@ -48221,7 +48889,8 @@
       "url": "https://arxiv.org/abs/2510.26692",
       "models": [
         "kimik3",
-        "glm53flash"
+        "glm53flash",
+        "kimik31"
       ]
     },
     {
@@ -48233,6 +48902,7 @@
         "glm53flash",
         "hy4preview",
         "mistral4",
+        "kimik31",
         "hy4",
         "hy4flash",
         "glm54"
@@ -48311,6 +48981,7 @@
         "nemotron3ultra",
         "kimik3",
         "mai1",
+        "kimik31",
         "marin535b",
         "hy4flash"
       ]
@@ -48320,6 +48991,7 @@
       "url": "https://arxiv.org/abs/2603.15031",
       "models": [
         "kimik3",
+        "kimik31",
         "inkling2",
         "inkling2mini"
       ]
@@ -48345,6 +49017,7 @@
       "url": "https://arxiv.org/abs/2607.24653",
       "models": [
         "kimik3",
+        "kimik31",
         "beam2"
       ]
     },

@@ -1791,8 +1791,15 @@
     g.note='NeMo MetaP computes 1 / sqrt(8,192 / 256) = 1 / sqrt(32). This may scale from a small width-256 proxy to the width-8,192 target, similar in spirit to muP; the actual proxy setup is not confirmed.';
     return g;
   }
+  // K3 Fig. 2 (p. 3) and Fig. 4 (p. 7): https://arxiv.org/pdf/2607.24653v2
+  // K3.1 Pro keeps the depth, KDA and expert paths. Each former MLA layer
+  // gains its own indexer per https://huggingface.co/moonshotai/Kimi-K3.1-Pro
+  const kimiFamily=p=>p.decoderVariant==='kimik3'||p.decoderVariant==='kimik31';
+  const kimiName=p=>p.decoderVariant==='kimik31'?'Kimi K3.1 Pro':'Kimi K3';
   function kimiOverview(p) {
-    const first=p.id==='dense',g=graph('Kimi K3 · block attention residuals',1290);g.width=880;
+    const first=p.id==='dense',g=graph(kimiName(p)+' · block attention residuals',1290);g.width=880;
+    const sparse=p.attention==='DSA',mixer=sparse?'Gated DSA':p.attention==='MLA'?'Gated MLA':'Kimi Delta Attention';
+    const mixerSub=sparse?'Top 2,048 · sparse MLA · NoPE':p.attention==='MLA'?'Global causal · NoPE':'Q/K/V ShortConv · NoPE';
     const rail=160,branch=440;
     g.node('embedding','Token embedding',30,20,260,55,{sub:'Width 7,168 · untied head'});
     g.path('M 160 75 L 160 95 L 732 95 L 732 120',{flow:'store-embedding',tone:'blue'});
@@ -1809,7 +1816,7 @@
       g.line(branch,read+33,branch,normY);
       g.node('norm'+i,'RMSNorm',310,normY,260,50,{sub:'Pre-norm for this sublayer'});
       g.line(branch,normY+50,branch,opY);
-      g.node(i?'ffn':'attention',i?(first?'Dense SiTU-GLU':'Stable LatentMoE'):(p.attention==='MLA'?'Gated MLA':'Kimi Delta Attention'),310,opY,260,80,{detail:i?(first?'mlp':'moe'):'attention',changed:!i||!first,sub:i?(first?'First FFN · hidden 33,792':'16/896 routed + 2 shared'):(p.attention==='MLA'?'Global causal · NoPE':'Q/K/V ShortConv · NoPE')});
+      g.node(i?'ffn':'attention',i?(first?'Dense SiTU-GLU':'Stable LatentMoE'):mixer,310,opY,260,80,{detail:i?(first?'mlp':'moe'):'attention',changed:!i||!first,sub:i?(first?'First FFN · hidden 33,792':'16/896 routed + 2 shared'):mixerSub});
       g.path(`M ${branch} ${opY+80} L ${branch} ${write} L ${rail+12} ${write}`,{flow:'write-'+i});
       g.sum(rail,write,'+',true);
     }
@@ -1826,13 +1833,14 @@
     g.line(rail,1195,rail,1225);g.node('head','LM head',30,1225,260,45,{projection:{widths:[7168,163840]},sub:'7,168 -> 163,840'});
     g.forwardDependencies=[['embedding','block-input'],['block-end','all-sources']];
     g.description='Orange flow accumulates sublayer outputs within one AttnRes block. Each sublayer reads a learned mixture of the stored depth sources and the current partial sum, then applies its own RMSNorm. The mixture is not added back as the residual. A separate final AttnRes read precedes the final norm and LM head.';
-    g.note='93 layers: (KDA, KDA, KDA, gated MLA) * 23, then one gated MLA. AttnRes groups span 12 decoder layers, independently of the 4-layer attention pattern. First FFN dense; layers 2-93 use LatentMoE. The source bank is retained across groups; the orange sum resets at group boundaries.';
+    const fourth=p.decoderVariant==='kimik31'?'gated DSA':'gated MLA';
+    g.note=`93 layers: (KDA, KDA, KDA, ${fourth}) * 23, then one ${fourth}. AttnRes groups span 12 decoder layers, independently of the 4-layer attention pattern. First FFN dense; layers 2-93 use LatentMoE. The source bank is retained across groups; the orange sum resets at group boundaries.`;
     return g;
   }
   // Fig. 2 and Eqs. 8–10 of the K3 report. Only draw sources present at this read.
-  function k3Detail(c){
+  function k3Detail(c,modelName){
     const {layer,first,block,completed,final,partial,mlp,direct,count,size,op,n}=c;
-    const g=graph('Kimi K3 · '+(final?'final depth read':'L'+layer+' · '+op+' read'),direct?530:final?850:970);
+    const g=graph(modelName+' · '+(final?'final depth read':'L'+layer+' · '+op+' read'),direct?530:final?850:970);
     g.width=800;
     const branch=(mlp?'M':'A')+layer;
     const inputs=[['source0','Token embedding','e']];
@@ -1885,8 +1893,8 @@
   }
 
   function kimiAttnRes(p,read='attention') {
-    if(p.k3Read)return k3Detail(p.k3Read);
-    const g=graph('Kimi K3 · selective reads across depth',1070);g.width=880;
+    if(p.k3Read)return k3Detail(p.k3Read,kimiName(p));
+    const g=graph(kimiName(p)+' · selective reads across depth',1070);g.width=880;
     for(const [i,x,label,sub] of [[0,15,'Embedding e','Always available'],[1,310,'Completed block sums','b1, ..., b(n-1)'],[2,605,'Current partial sum','b_n · omit when empty']]){
       g.node('source'+i,label,x,25,250,75,{sub,changed:i!==2});
       g.path(`M ${x+125} 100 L ${x+125} 140 L 435 140 L 435 180`);
@@ -1908,8 +1916,8 @@
     g.note='Blocks are layers 1-12, 13-24, 25-36, 37-48, 49-60, 61-72, 73-84 and 85-93. At the first layer, the attention input is the embedding itself. No empty block or duplicate completed sum is included in a source list.';
     return g;
   }
-  function kimiKda() {
-    const g=graph('Kimi K3 · KDA paths and gates',1140);g.width=1000;
+  function kimiKda(p) {
+    const g=graph(kimiName(p)+' · KDA paths and gates',1140);g.width=1000;
     g.node('input','Normalized sublayer input x',290,20,420,60,{sub:'Width 7,168'});
     g.path('M 500 80 L 500 100 L 975 100 L 975 760');
     for(const [i,x,key] of [[0,20,'q'],[1,215,'k'],[2,410,'v']]){
@@ -1938,8 +1946,8 @@
     g.note='KDA uses NoPE. The diagram shows SiLU after ShortConv, L2 normalization of Q and K, bounded decay and the sigmoid for beta. Click ShortConv or the recurrent state for details.';
     return g;
   }
-  function kimiShortConv() {
-    const g=graph('Kimi K3 · causal depthwise ShortConv',690);g.width=840;
+  function kimiShortConv(p) {
+    const g=graph(kimiName(p)+' · causal depthwise ShortConv',690);g.width=840;
     const taps=['t - 3','t - 2','t - 1','t'];
     for(let i=0;i<4;i++){
       const x=20+i*205,c=x+85;
@@ -1993,25 +2001,99 @@
     g.node('k','Concatenate K',330,660,210,65,{sub:'128 + shared 64 = 192'});
     g.line(140,495,140,790);g.line(415,725,415,790);
     g.node('scores','QK scores + causal mask',100,790,390,70,{sub:'Scale by 1 / sqrt(192)'});
-    g.line(295,860,295,890);g.node('softmax','Softmax',100,890,390,50,{activation:true});
-    g.line(295,940,295,980);g.node('weighted','Weighted sum of V',100,980,390,70,{sub:'96 * 128 output channels'});
-    g.path('M 635 615 L 635 1015 L 490 1015');
-    g.node('gate-proj','Full-rank gate projection',700,840,260,65,{projection:{widths:[7168,12288]},sub:'7,168 -> 12,288'});
-    g.line(830,905,830,960);g.node('gate','Sigmoid',700,960,260,50,{sub:'One gate per output channel',activation:true});
-    g.line(295,1050,295,1088);g.path('M 830 1010 L 830 1100 L 307 1100');g.sum(295,1100,'*');
-    g.line(295,1112,295,1160);g.node('output-proj','Output projection',100,1160,390,65,{projection:{widths:[12288,7168]},sub:'12,288 -> 7,168'});
-    g.line(295,1225,295,1260);g.node('output','Add to current block sum',100,1260,390,55);
+    kimiGatedReadout(g,0);
     g.description='The released code normalizes the compressed Q and KV latents before their up-projections. It retains a separate shared 64-dimensional key component but applies no RoPE. The channel-wise sigmoid gate multiplies the global attention output before its output projection.';
     g.note='Code-specific expansion of the report\'s Gated MLA. Q/K head width is 192, V width is 128; a legacy rope-dimension config field does not mean RoPE is used. Unlike KDA, this MLA has no per-head output RMSNorm or ShortConv. The two latent norms are not additional head-wise Q/K norms.';
     return g;
   }
-  function kimiMoe() {
-    const g=graph('Kimi K3 · normalized LatentMoE',1250);g.width=860;
+  function kimiGatedReadout(g,dy) {
+    g.line(295,860+dy,295,890+dy);g.node('softmax','Softmax',100,890+dy,390,50,{activation:true});
+    g.line(295,940+dy,295,980+dy);g.node('weighted','Weighted sum of V',100,980+dy,390,70,{sub:'96 * 128 output channels'});
+    g.path(`M 635 ${615+dy} L 635 ${1015+dy} L 490 ${1015+dy}`);
+    g.node('gate-proj','Full-rank gate projection',700,840+dy,260,65,{projection:{widths:[7168,12288]},sub:'7,168 -> 12,288'});
+    g.line(830,905+dy,830,960+dy);g.node('gate','Sigmoid',700,960+dy,260,50,{sub:'One gate per output channel',activation:true});
+    g.line(295,1050+dy,295,1088+dy);g.path(`M 830 ${1010+dy} L 830 ${1100+dy} L 307 ${1100+dy}`);g.sum(295,1100+dy,'*');
+    g.line(295,1112+dy,295,1160+dy);g.node('output-proj','Output projection',100,1160+dy,390,65,{projection:{widths:[12288,7168]},sub:'12,288 -> 7,168'});
+    g.line(295,1225+dy,295,1260+dy);g.node('output','Add to current block sum',100,1260+dy,390,55);
+  }
+  // Selection topology: DeepSeek-V3.2 Fig. 2 (p. 4), https://arxiv.org/pdf/2512.02556#page=4.
+  // K3.1-specific projection sources, norms, no RoPE and output gate:
+  // https://github.com/vllm-project/vllm/blob/1491f68cfca1b9133ca863a9d885ca8763be23cc/vllm/models/kimi_k3/nvidia/dsa.py
+  function kimiDsa(p) {
+    const g=graph(kimiName(p)+' · gated DSA',1550);g.width=1000;
+    const count=(p.indexTopK??2048).toLocaleString('en-US');
+    const detail='dsa-indexer';
+    g.node('input','Normalized sublayer input x',330,20,400,60,{sub:'Width 7,168'});
+    g.path('M 530 80 L 530 100 L 140 100 L 140 135');
+    g.path('M 530 100 L 985 100 L 985 1090 L 960 1090');
+    g.line(790,100,790,135);
+    g.node('q-down','Q down projection',20,135,240,60,{projection:{widths:[7168,1536]},sub:'7,168 -> 1,536'});
+    g.line(140,195,140,235);g.node('q-norm','Q latent rmsnorm',20,235,240,55,{sub:'Normalize rank-1,536 latent'});
+    g.line(140,290,140,330);g.node('q-up','Q up projection',20,330,240,65,{projection:{widths:[1536,18432]},sub:'1,536 -> 96 * 192'});
+    g.line(140,395,140,435);g.node('q','Q per head',20,435,240,65);
+    g.node('kv-down','KV down projection',620,135,340,60,{projection:{widths:[7168,576]},sub:'7,168 -> 512 + 64'});
+    g.path('M 790 195 L 790 215 L 700 215 L 700 235');g.path('M 790 215 L 880 215 L 880 235');
+    g.node('kv-latent','Compressed KV',620,235,160,55,{sub:'512 dims'});
+    g.node('k-shared','Shared K component',800,235,160,55,{sub:'64 dims · no rotation'});
+    g.line(700,290,700,330);g.node('kv-norm','KV latent rmsnorm',598,330,204,65,{sub:'512 dims'});
+    g.line(700,395,700,435);g.line(880,290,880,435);
+    g.node('cache','MLA cache',620,435,340,65,{sub:'512 + 64 per position · NoPE'});
+    g.line(430,100,430,330);g.path('M 140 310 L 300 310 L 300 362 L 320 362');
+    g.node('indexer','DSA indexer',320,330,240,65,{detail,changed:true,sub:'32 heads · one score per token'});
+    g.line(440,395,440,435);g.node('topk','Top '+count,320,435,240,65,{detail,changed:true,sub:'Causal position IDs per query'});
+    g.line(440,500,440,545,{tone:'blue',dashed:true});g.line(790,500,790,545);
+    g.node('selected','Gather selected KV entries',320,545,535,70,{detail,changed:true,sub:'Same k positions for all 96 heads · keep 512 + 64'});
+    g.line(475,615,475,655);g.node('kv-up','KV up projection',350,655,250,65,{projection:{widths:[512,24576]},tokenAxis:'k',sub:'512 -> 96 * (128 + 128)'});
+    g.path('M 475 720 L 475 740 L 415 740 L 415 775');g.path('M 475 740 L 635 740 L 635 775');
+    g.node('k-content','K content',330,775,170,60,{sub:'128 dims / head'});
+    g.node('v','V',550,775,170,60,{sub:'128 dims / head'});
+    g.line(415,835,415,880);g.path('M 340 615 L 340 635 L 293 635 L 293 910 L 330 910');
+    g.text('Shared K · 64',218,806,{size:12,width:134});
+    g.node('k','Concatenate K',330,880,210,65);
+    g.line(140,500,140,1010);g.line(415,945,415,1010);
+    g.node('scores','QK scores over selected positions',100,1010,390,70,{sub:'Scale by 1 / sqrt(192)'});
+    kimiGatedReadout(g,220);
+    g.description='The indexer ranks causal positions. Its top-k IDs select whole MLA cache entries, including the shared key channels. The 96 attention heads then compute their own scores and softmax weights over those positions.';
+    g.note='Logical expansion for one query. All 24 gated DSA layers select independently. Both the main path and indexer use NoPE. The output gate still acts before the output projection.';
+    return g;
+  }
+  function kimiDsaIndexer(p) {
+    const g=graph(kimiName(p)+' · DSA indexer',1100);g.width=960;
+    const h=p.indexHeads??32,d=p.indexHeadDim??128,k=p.indexTopK??2048;
+    const top=k.toLocaleString('en-US');
+    g.node('q-norm','Normalized Q latent',20,26,280,64,{sub:'[B, T, 1536] · shared with main Q'});
+    g.node('input','Normalized sublayer input x',386,26,460,64,{sub:'[B, T, 7168]'});
+    g.line(160,90,160,150);g.path('M 616 90 L 616 120 L 480 120 L 480 150');g.path('M 616 120 L 800 120 L 800 150');
+    g.node('index-q','Index Q projection',20,150,280,72,{projection:{widths:[p.qRank,h*d]},changed:true});
+    g.node('index-k','Index K projection',340,150,280,72,{projection:{widths:[p.hiddenSize,d]},changed:true});
+    g.node('index-weights','Head-weight projection',660,150,280,72,{projection:{widths:[p.hiddenSize,h]},changed:true});
+    g.line(160,222,160,263);g.line(480,222,480,263);g.line(800,222,800,263);
+    g.node('split','Split heads',20,263,280,66,{sub:`[B, ${h}, T, ${d}] · NoPE`,tensorOperation:true});
+    g.node('key-norm','LayerNorm',340,263,280,66,{sub:'Per token · learned gain and bias'});
+    g.node('weight','Per-query weights',660,263,280,66,{sub:`[B, T, ${h}] · one per index head`});
+    g.line(480,329,480,370);g.node('key-cache','Index key cache',340,370,280,66,{sub:`[B, S, ${d}] · one shared key`});
+    g.line(160,329,160,479);g.line(480,436,480,479);
+    g.node('dot','ReLU(Q[i] · K[j] / √'+d+')',74,479,496,68,{sub:`[B, ${h}, T, S] · logical scores before reduction`,activation:true});
+    g.line(322,547,322,595);g.line(800,329,800,595);
+    g.node('reduce','Weighted sum over index heads / √'+h,174,595,677,72,{sub:'[B, T, S] · rank only positions j ≤ i',changed:true});
+    g.line(512,667,512,715);g.node('topk','Top '+top+' causal positions',274,715,476,74,{sub:'[B, T, k] · k = min(visible positions, '+top+')',changed:true});
+    g.line(512,789,512,859,{tone:'blue',dashed:true});
+    g.node('cache','MLA cache',20,856,304,80,{sub:'[B, S, 576] · 512 latent + 64 key'});
+    g.line(324,896,398,896);
+    g.node('selected','Gather by ID',398,859,444,74,{sub:'[B, T, k, 576] · shared across attention heads',changed:true});
+    g.line(620,933,620,979);
+    g.node('output','Sparse MLA',398,979,444,74,{sub:'Compute new attention weights over k entries'});
+    g.description='The indexer shares the 1,536-channel Q latent with the main attention path. A separate projection of x supplies one index key and 32 mixing weights. The indexer returns position IDs. Sparse MLA uses those IDs to read the main cache.';
+    g.note='T counts queries, S counts cached positions. The indexer scores all causal candidates. The top-k cap applies to main attention. Shapes show logical axes and omit any implementation-specific packing.';
+    return g;
+  }
+  function kimiMoe(p) {
+    const g=graph(kimiName(p)+' · normalized LatentMoE',1250);g.width=860;
     g.node('input','Normalized FFN input x',240,20,380,60,{sub:'Full model width 7,168'});
     g.path('M 430 80 L 430 105 L 170 105 L 170 145');g.path('M 430 105 L 615 105 L 615 145');
     g.node('router','Router projection',30,145,280,60,{projection:{widths:[7168,896]},sub:'7,168 -> 896'});
     g.line(170,205,170,245);g.node('scores','Sigmoid scores',30,245,280,55,{gate:true});
-    g.line(170,300,170,340);g.node('selection','Top-16(scores + bias)',30,340,280,70,{changed:true,sub:'Quantile balancing · choice only'});
+    g.line(170,300,170,340);g.node('selection','Top-16(scores + bias)',30,340,280,70,{changed:true,sub:p.decoderVariant==='kimik31'?'Bias affects selection only':'Quantile balancing · choice only'});
     g.line(170,410,170,455);g.node('weights','Normalize selected scores',30,455,280,70,{gate:true,sub:'Original scores; sum to 1'});
     g.path('M 30 272 L 8 272 L 8 490 L 30 490');
     g.node('down','Latent down projection',460,145,310,65,{projection:{widths:[7168,3584]},sub:'7,168 -> 3,584',changed:true});
@@ -2032,7 +2114,7 @@
   function kimiFfn(p,view) {
     const shared=view==='shared-expert',routed=view==='expert';
     const width=routed?3584:7168,hidden=routed?3072:shared?6144:33792;
-    const g=graph('Kimi K3 · '+(routed?'routed expert':shared?'shared experts':'first dense FFN'),790);g.width=800;
+    const g=graph(kimiName(p)+' · '+(routed?'routed expert':shared?'shared experts':'first dense FFN'),790);g.width=800;
     g.node('input','FFN input',220,20,360,55,{sub:'Width '+width.toLocaleString('en-US')});
     g.path('M 400 75 L 400 100 L 200 100 L 200 140');g.path('M 400 100 L 600 100 L 600 140');
     g.node('gate-proj','Gate projection',40,140,320,65,{projection:{widths:[width,hidden]},sub:width.toLocaleString('en-US')+' -> '+hidden.toLocaleString('en-US')});
@@ -5684,13 +5766,14 @@
       if(view==='moe'&&p.moe)return minimaxMoe(p);
       if(['mlp','expert','shared-expert'].includes(view))return p.decoderVariant==='minimaxm3'?minimaxClampedMlp(p,view):mlp(p,view!=='mlp',changes);
     }
-    if(p.decoderVariant==='kimik3'){
+    if(kimiFamily(p)){
       if(view==='overview')return kimiOverview(p);
-      if(view==='attention')return p.attention==='MLA'?kimiMla():kimiKda();
+      if(view==='attention')return p.attention==='DSA'?kimiDsa(p):p.attention==='MLA'?kimiMla():kimiKda(p);
+      if(view==='dsa-indexer'&&p.attention==='DSA')return kimiDsaIndexer(p);
       if(view.startsWith('attnres'))return kimiAttnRes(p,view==='attnres-final'?'final':view==='attnres-mlp'?'mlp':'attention');
-      if(view==='shortconv')return kimiShortConv();
-      if(view==='kda-state')return deltaRuleState('Kimi K3');
-      if(view==='moe')return kimiMoe();
+      if(view==='shortconv')return kimiShortConv(p);
+      if(view==='kda-state')return deltaRuleState(kimiName(p));
+      if(view==='moe')return kimiMoe(p);
       if(['mlp','expert','shared-expert'].includes(view))return kimiFfn(p,view);
     }
     if(p.decoderVariant==='minicpm'){
@@ -5850,11 +5933,19 @@
       byId('qrope').sub=`[B, ${h}, T, ${p.qkRopeDim}]`;
       insertHeadMerge(g,'out',h,p.valueDim);return;
     }
-    if(p.decoderVariant==='kimik3'&&byId('kv-up')){
+    if(kimiFamily(p)&&byId('kv-up')){
       byId('q').label='Reshape Q';byId('q').sub='[B, T, 18432] -> [B, 96, T, 192]';byId('q').tensorOperation=true;
       insertAfterBand(g,[{id:'kv-up',steps:[projected(24576,96,256),shape('Split K / V','K: [B, 96, T, 128]; V: [B, 96, T, 128]')]}]);
       byId('k').sub='[B, 96, T, 128]; broadcast [B, 1, T, 64] -> [B, 96, T, 192]';
-      byId('k-shared').sub='[B, T, 64] -> [B, 1, T, 64]';insertHeadMerge(g,'output-proj',96,128);return;
+      byId('k-shared').sub='[B, T, 64] -> [B, 1, T, 64]';
+      if(p.attention==='DSA'){
+        for(const id of ['kv-up-shape-0','kv-up-shape-1','k']){
+          const n=byId(id);
+          n.sub=n.sub.replace(/, T,/g,', k,');
+          if(n.tensorShape)n.tensorShape=n.tensorShape.replace(/, T,/g,', k,');
+        }
+      }
+      insertHeadMerge(g,'output-proj',96,128);return;
     }
     if(p.decoderVariant==='mistral4'){
       const kd=p.useRope?p.qkNopeDim:p.qkNopeDim+p.qkRopeDim;
@@ -5869,7 +5960,7 @@
       const k=byId('k');if(k){k.label=p.useRope?'Broadcast + concat K':'K · NoPE';k.sub=p.useRope?`Content ${kd} + broadcast position ${p.qkRopeDim} -> [B, ${h}, T, 128]`:`[B, ${h}, T, 128]`;}
       insertHeadMerge(g,'out',h,p.valueDim);return;
     }
-    if(p.decoderVariant==='kimik3'&&byId('q-proj')){
+    if(kimiFamily(p)&&byId('q-proj')){
       insertAfterBand(g,['q-silu','k-silu','v-silu'].map(id=>({id,steps:[shape('Reshape','[B, T, 12288] -> [B, T, 96, 128]','[B, T, 96, 128]')]})));
       insertHeadMerge(g,'output-proj',96,128,true);return;
     }
@@ -6265,9 +6356,9 @@
   }
   function buildGraph(profile,model,view='overview',layer='primary',changes=model?.highlights || []) {
     const g=rawGraph(profile,model,view,layer,changes),p={...resolvedProfile(profile||{},layer),...(view==='cross-attention'?{crossAttention:true}:{})};
-    if(view==='overview'&&['kimik3','inkling2','inkling2mini'].includes(p.decoderVariant)){
+    if(view==='overview'&&['kimik3','kimik31','inkling2','inkling2mini'].includes(p.decoderVariant)){
       for(const n of g.nodes){
-        if(n.id==='attnres0'&&n.label==='Block AttnRes')n.queryBadge=p.decoderVariant!=='kimik3'&&!p.window?'3 learned queries · Q / K / V':'Learned query · attention';
+        if(n.id==='attnres0'&&n.label==='Block AttnRes')n.queryBadge=!kimiFamily(p)&&!p.window?'3 learned queries · Q / K / V':'Learned query · attention';
         if(n.id==='attnres1')n.queryBadge='Learned query · '+(p.id==='dense'?'FFN':'MoE');
         if(n.id==='final-attnres')n.queryBadge='Learned query · final read';
         if(n.id==='previous-messages')n.queryBadge='Learned queries · Q / K / V / M';
@@ -6306,11 +6397,16 @@
     addHeadOperators(g,p,view);
     annotateTensorOutputs(g,p,view);
     describeExpertTokens(g,p,view);
-    if(p.decoderVariant==='glm5'&&p.sparseAttention&&view==='attention'){
+    if(view==='attention'&&((p.decoderVariant==='glm5'&&p.sparseAttention)||(p.decoderVariant==='kimik31'&&p.attention==='DSA'))){
       for(const n of g.nodes)if(['scores','softmax'].includes(n.id))n.sub=n.sub.replace(/, S\]/g,', k]');
       g.note+=' Here k is the selected causal count (at most 2,048), not the complete context length.';
     }
     attachMaskPreviews(g,p,view);
+    // Only the new sparse selection path is a change relative to K3.
+    if(p.decoderVariant==='kimik31'&&view!=='dsa-indexer'){
+      for(const n of g.nodes)n.changed=(view==='overview'&&n.id==='attention'&&p.attention==='DSA')||
+        (view==='attention'&&n.detail==='dsa-indexer');
+    }
     if(p.fusedParallel&&['attention','mlp'].includes(view))g.note+=' Projections are expanded here as mathematical slices of the fused MQA + MLP block.';
     if(g.nodes.some(n=>n.selectedExpert))g.description+=' i1, i2, ..., ik denote token-dependent selected expert IDs. The ellipsis abbreviates additional selected branches; gray experts are not evaluated for this token. Solid arrows carry token data; dashed arrows carry routing decisions or weights.';
     for(const n of g.nodes){
@@ -6338,7 +6434,7 @@
         if(n.id==='temperature')n.fixedScale=true;
       }
       if(p.decoderVariant==='muse'&&view==='attention'&&n.id==='sigmoid')n.gate=true;
-      if(p.decoderVariant==='kimik3'&&['gate','gate-proj','output-gate','gate-up','beta','alpha','decay-proj','decay','retention','beta-proj'].includes(n.id))n.gate=true;
+      if(kimiFamily(p)&&['gate','gate-proj','output-gate','gate-up','beta','alpha','decay-proj','decay','retention','beta-proj'].includes(n.id))n.gate=true;
       if(p.sharedScoreNormalization&&n.id==='weights')n.gate=true;
       if(view==='moe'&&['router','score','sigmoid'].includes(n.id))n.gate=true;
       if(view.startsWith('attnres')&&/^(query|scores|weights|mixture)(-|$)/.test(n.id))n.gate=true;
@@ -6377,7 +6473,7 @@
     }
     annotateAttentionHeads(g,profile||{},p,view);
     annotateAttentionPositions(g,profile||{},p,view);
-    if((p.shortConv&&p.position==='relative-input')||['inkling2','inkling2mini','glm54','trinity','hy4','hy4flash'].includes(p.decoderVariant)){
+    if((p.shortConv&&p.position==='relative-input')||['inkling2','inkling2mini','glm54','trinity','hy4','hy4flash','kimik31'].includes(p.decoderVariant)){
       // Display terminology follows the chronology; internal type keys keep their API spelling.
       const wording=s=>typeof s==='string'?s.replace(/\bRMSNorm\b/g,'rmsnorm').replace(/\bLM[ -]?head\b/gi,'lmhead'):s;
       for(const key of ['title','description','note'])g[key]=wording(g[key]);
@@ -6496,7 +6592,7 @@
       const sharedActivation=profile.sharedActivation!==undefined?profile.sharedActivation:profile.activation;
       const component=(kind,label,widths,activation)=>({kind,label,widths,activation});
       n.circuit={kind:'ffn',route,portX:old.x+old.w/2,label:old.label,sub:old.sub||'',choices:['FFN','MoE'],
-        routeLabels:{FFN:'Dense FFN',MoE:profile.latentMoe||profile.decoderVariant==='kimik3'||/latent/i.test(old.label)?'LatentMoE':'MoE'},
+        routeLabels:{FFN:'Dense FFN',MoE:profile.latentMoe||kimiFamily(profile)||/latent/i.test(old.label)?'LatentMoE':'MoE'},
         routeDetails:{FFN:'mlp',MoE:'moe'},
         dimensions:{
           FFN:[component('dense',denseActivation||'Activation unspecified',[d,profile.denseFfnSize,d],denseActivation)],

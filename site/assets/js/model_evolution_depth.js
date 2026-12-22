@@ -159,7 +159,7 @@
     const count=final?size:2*(unit.index-group.start)+Number(mlp);
     const completed=final?block:block-1,partial=!final&&count>0;
     const op=final?'lmhead':mlp?(unit.parts[1]==='FFN'?'Dense FFN':'LatentMoE'):
-      (unit.parts[0]==='MLA'?'Gated MLA':'KDA');
+      (unit.parts[0]==='DSA'?'Gated DSA':unit.parts[0]==='MLA'?'Gated MLA':'KDA');
     return {layer,block,size,count,completed,partial,final,mlp,op,first:group.start+1,end:top.units.length*2,
       direct:!final&&!mlp&&layer===1,n:1+completed+Number(partial)};
   }
@@ -212,7 +212,7 @@
       row('score','Score','s'+sub('i')+' = <strong class="dq-symbol">'+q+'</strong> · K'+sub('i'))+
       row('weights','Softmax','α'+sub('i')+' = '+fraction)+
       row('mix','Read','r = '+read);
-    return `<section class="k3-trace" data-math-skip data-k3-count="${n}" data-k3-phase="${phase}" aria-label="Kimi K3 block attention residuals">
+    return `<section class="k3-trace" data-math-skip data-k3-count="${n}" data-k3-phase="${phase}" aria-label="Block attention residuals">
       <header><strong>${head}</strong><span>${n} source${n===1?'':'s'} · B${block}</span></header>
       <div class="k3-partial${phase==='partial'?' is-current':''}"><span>${left}</span><small>${right}</small></div>
       ${row('sources','Values','V = ['+sources(partial?P:'')+']')}
@@ -324,7 +324,7 @@
     const spec={sources:s.sources.map(v=>({...v,short:v.id==='embedding'?'Embedding':v.group===s.group.index&&!s.output?'Current P':mini?short(v.group):`B${v.group+1} sum`,partial:v.group===s.group.index&&!s.output})),final:s.output,direct:s.direct,queries:s.queries,normalizedValues:['inkling2','inkling2mini'].includes(top.variant),operation:mini?(s.afterAttention?'MoE':sequence.inventory.attention[event.layer]):s.afterAttention?'FFN / MoE':'Attention / token mixer',readName:s.readName,reading:s.reading,writing:s.writing,mixing:s.mixing,afterAttention:s.afterAttention,pass:s.unit.application?.pass,messages:s.messages.map(g=>({id:'group-'+g.index,label:g.label,short:short(g.index)+' · pass '+(s.unit.application.pass-1)}))};
     // The final read omits the write path. Retain its space through the restart.
     spec.canvasHeight=mini?408:244;
-    if(top.variant==='kimik3'){
+    if(['kimik3','kimik31'].includes(top.variant)){
       const c=k3Context(top,s.unit.index,s.output?'final':s.afterAttention?'mlp':'attention');
       spec.operation=c.op;
       spec.queryName=c.final?'wout':'w'+(c.mlp?'M':'A')+c.layer;

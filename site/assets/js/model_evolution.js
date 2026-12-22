@@ -120,6 +120,7 @@
       if(route.view==='dsa-indexer'&&inventory.attention[index]!=='DSA')index=0;
     }
     if(model.id==='glm53flash'&&route.view==='kpool'&&inventory.attention[index]!=='DSA')index=inventory.attention.indexOf('DSA');
+    if(model.id==='kimik31'&&route.view==='dsa-indexer'&&inventory.attention[index]!=='DSA')index=inventory.attention.indexOf('DSA');
     const layer=profile&&inventory.n?window.ModelEvolutionForward.variantFor(profile,inventory,index):'primary';
     let view=Object.hasOwn(viewNames,route.view)?route.view:'overview';
     if(!hasDetails(model.id))view='overview';
@@ -361,7 +362,7 @@
     if((profile?.fusedParallel||profile?.parallelBlock)&&['attention','mlp'].includes(state.view))trail.push('parallel-block');
     if (['expert','shared-expert'].includes(state.view)) trail.push('moe');
     if(state.selected==='glm54'&&state.view==='dsa-indexer')trail.push('glm-pass1');
-    else if (['mla-inference','mla-absorbed','mla-cache','dsa-indexer','dsa-selection','msa-indexer','msa2-indexer','msa2-pooling','msa2-training','msa2-lookahead','mistral-cache','kda-state'].includes(state.view) || (state.view==='shortconv' && state.selected==='kimik3')) trail.push('attention');
+    else if (['mla-inference','mla-absorbed','mla-cache','dsa-indexer','dsa-selection','msa-indexer','msa2-indexer','msa2-pooling','msa2-training','msa2-lookahead','mistral-cache','kda-state'].includes(state.view) || (state.view==='shortconv' && ['kimik3','kimik31'].includes(state.selected))) trail.push('attention');
     if(state.view==='msa-training')trail.push('attention','msa-indexer');
     if(state.view==='kpool')trail.push('attention');
     if (state.view!=='overview') trail.push(state.view);
@@ -441,6 +442,7 @@
     inkling2mini:[['attnres','Attention read'],['attnres-mlp','MoE read'],['attnres-final','Final read'],['attention','Attention'],['moe','MoE'],['loop-message','Messages']],
     inkling2:[['attnres','Attention read'],['attnres-mlp','MoE read'],['static-shortconv','ShortConv'],['attnres-final','Final read']],
     kimik3:[['attnres','Attention read'],['attnres-mlp','FFN / MoE read'],['attnres-final','Final read']],
+    kimik31:[['attnres','Attention read'],['attnres-mlp','FFN / MoE read'],['attention','Gated DSA','DSA'],['dsa-indexer','DSA indexer','DSA'],['attnres-final','Final read']],
     glm54:[['loop-schedule','Loop schedule'],['glm-pass1','Pass 1 MLA'],['attention','Pass 2 MLA'],['residual-gate','Gate equation']],
     qwen4max:[['qwen-gr','Gated residual']]
   };
@@ -464,7 +466,7 @@
     el('model-explorer').classList.toggle('outline-active',outlineActive);
     el('flow-layer').hidden=el('flow-links').hidden=el('flow-summary').hidden=!outlineActive;
     if(!outlineActive)for(const id of ['flow-map','flow-depth','flow-layers'])el(id).innerHTML='';
-    el('flow-links').innerHTML=outlineActive?flowLinks[model.id].map(([view,label])=>`<button type="button" data-detail="${view}">${label} ↗</button>`).join(''):'';
+    el('flow-links').innerHTML=outlineActive?flowLinks[model.id].map(([view,label,route])=>`<button type="button" data-detail="${view}"${route?' data-attention-route="'+route+'"':''}>${label} ↗</button>`).join(''):'';
     const notesOnly=!hasDetails(model.id);
     const comparison=el('stream-carry-example');
     const beamRotation=state.view==='beam2-residual';
@@ -522,7 +524,7 @@
     const readers=window.ModelEvolutionDepth;
     const kind=state.view==='attnres-final'?'final':state.view==='attnres-mlp'?'mlp':'attention';
     const read=state.view.startsWith('attnres');
-    const k3Read=read&&model.id==='kimik3'?readers.k3Context(depthTopology,indexForGraph,kind):null;
+    const k3Read=read&&['kimik3','kimik31'].includes(model.id)?readers.k3Context(depthTopology,indexForGraph,kind):null;
     const inklingRead=read&&['inkling2','inkling2mini'].includes(model.id)?readers.inklingContext(depthTopology,indexForGraph,kind):null;
     const readFormula=k3Read?items=>readers.k3Trace(k3Read,items,true):
       inklingRead?items=>readers.inklingTrace(depthTopology,inklingRead,items):null;

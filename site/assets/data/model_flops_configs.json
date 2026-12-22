@@ -30389,6 +30389,13 @@
       "category": "not_reconstructed"
     },
     {
+      "id": "kimik31",
+      "label": "Kimi K3.1 Pro",
+      "date": "2026-10-24",
+      "reason": "Moonshot reports no separate pre-training run for K3.1 Pro. The estimate excludes post-training.",
+      "category": "not_reconstructed"
+    },
+    {
       "id": "gemini4",
       "label": "Gemini 4 Carbon",
       "date": "2026-10-28",
@@ -30913,6 +30920,14 @@
     "hy4flash": {
       "series": "moe",
       "scope": "The reported total already includes 63.5B Engram parameters."
+    },
+    "kimik31": {
+      "series": "hybrid",
+      "scope": "K3.1 Pro is a post-trained version of K3. Gated DSA replaces the 24 full-attention layers.",
+      "sources": [
+        "https://www.kimi.com/en/blog/kimi-k3-1-pro",
+        "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+      ]
     },
     "qwen4max": {
       "series": "hybrid",

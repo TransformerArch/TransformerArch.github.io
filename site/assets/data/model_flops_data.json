@@ -27,7 +27,7 @@
     "huawei": "Huawei",
     "tencent": "Tencent"
   },
-  "catalogSize": 141,
+  "catalogSize": 142,
   "metricOnly": [
     {
       "id": "transformer",
@@ -1054,6 +1054,26 @@
       "scope": "552B backbone + 196B Engram = 748B total. Active parameters vary between prefill and decoding. The training run processed 45T multimodal tokens.",
       "sources": [
         "https://arxiv.org/pdf/2609.19969#page=7"
+      ]
+    },
+    {
+      "id": "kimik31",
+      "label": "Kimi K3.1 Pro",
+      "date": "2026-10-24",
+      "labs": [
+        "moonshot"
+      ],
+      "basis": "metric-only",
+      "series": "hybrid",
+      "parameters": {
+        "totalB": 2800,
+        "activeB": 104
+      },
+      "tokens": null,
+      "scope": "K3.1 Pro is a post-trained version of K3. Gated DSA replaces the 24 full-attention layers.",
+      "sources": [
+        "https://www.kimi.com/en/blog/kimi-k3-1-pro",
+        "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
       ]
     },
     {
@@ -5771,6 +5791,13 @@
       "label": "DeepSeek-V4.1 Flash",
       "date": "2026-09-17",
       "reason": "45T tokens and the 64K/1M schedule are disclosed. A training operator ledger for CED, CSA2 sharing, Engram and multimodal inputs has not yet been reconstructed; inference 8B/16B activation counts are not training FLOP estimates.",
+      "category": "not_reconstructed"
+    },
+    {
+      "id": "kimik31",
+      "label": "Kimi K3.1 Pro",
+      "date": "2026-10-24",
+      "reason": "Moonshot reports no separate pre-training run for K3.1 Pro. The estimate excludes post-training.",
       "category": "not_reconstructed"
     },
     {

@@ -10,6 +10,20 @@
 
 [![Watch the model tree grow from the Transformer, then select Llama 3 to trace its lineage](previews/model-history.gif)](https://transformerarch.github.io/#history-section)
 
+<details>
+<summary><strong>Sort by keyword · MLA, DSA and interleaved SWA by region</strong></summary>
+
+[![Filter for MLA, add content-based attention and local hybrids, then compare with interleaved sliding-window and global attention](previews/attention-by-region.gif)](https://transformerarch.github.io/#keyword-heads)
+
+</details>
+
+<details>
+<summary><strong>Sort by keyword · Dense vs. MoE over time</strong></summary>
+
+[![Switch from dense FFNs to MoE on the same timeline to see when each model was released](previews/dense-vs-moe.gif)](https://transformerarch.github.io/#keyword-ffn)
+
+</details>
+
 **Pre-training compute**
 
 [![Switch between pre-training FLOPs, parameter counts and training tokens by release date](previews/pretraining-compute.gif)](https://transformerarch.github.io/#compute-section)

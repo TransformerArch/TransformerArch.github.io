@@ -136,7 +136,8 @@
     return diagnostic+(cases?`<h4>Separate calculations · outside the plotted value</h4>${cases}`:'');
   }
   function disclosedDetails(p,metric){
-    const value=metricText(p,metric)+' '+metrics[metric].unit;
+    const active=metric==='parameters'&&p.parameters?.activeB>0&&p.parameters.activeB<p.parameters.totalB;
+    const value=metricText(p,metric)+' '+metrics[metric].unit+(active?' · '+sizeLabel(p.parameters.activeB)+' active':'');
     const sources=p.sources.filter(url=>url.startsWith('https://')).map((url,i)=>
       `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">Source${p.sources.length>1?' '+(i+1):''} ↗</a>`).join(' · ');
     return `<div class="compute-detail-title"><strong>${escape(p.label)}</strong><span>${escape(p.date)}</span><b>${escape(value)}</b></div>

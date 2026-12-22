@@ -97,6 +97,9 @@
   // For a combined block, use the same expanded layer that the main viewer
   // opens. It exposes separate attention and feed-forward targets.
   const expandedViews={dsv41:'ced-block',qwen4max:'qwen-gdn-block'};
+  // Surface the sparse layer first. When K3 is the other pane, align its
+  // gated MLA with the same layer in K3.1. A manual layer pick always wins.
+  const defaultVariant=(id,other)=>id==='kimik31'||(id==='kimik3'&&other==='kimik31')?'global':'primary';
   function variants({model,profile}){
     if(model.id==='qwen4max')return [{id:'primary',label:'Gated DeltaNet + MoE'},{id:'qsa',label:'QSA + MoE'}];
     if(model.id==='glm54')return [{id:'primary',label:'Pass 2 · two banks'},{id:'glm-pass1',label:'Pass 1 · sparse MLA'}];
@@ -106,7 +109,7 @@
     ];
     return [];
   }
-  function graphFor(core,entry,section,variant='primary'){
+  function graphFor(core,entry,section,variant=defaultVariant(entry.model.id)){
     const {model,profile,record}=entry;
     const specific=variant==='qsa'||variant==='glm-pass1';
     const layer=specific?'primary':variant;
@@ -187,7 +190,8 @@
       if(role==='attention'){
         const known=key=>tags.get(key)?.endsWith('-unknown')?null:tags.get(key);
         const partial=tags.get('heads')==='heads-unknown';
-        return [known('attention'),known('heads'),known('sparsity'),known('position'),
+        // A hybrid's sparsity tag describes only its softmax layers.
+        return [known('attention'),known('heads'),p.attention==='KDA'?null:known('sparsity'),known('position'),
           partial?null:label,partial?null:sub,partial?null:n.headLines];
       }
       if(role==='ffn')return [label,sub,p.activation,p.moe?.active,p.moe?.experts,p.moe?.shared,p.ffnSize];
@@ -226,6 +230,9 @@
     }
     if(section==='ffn'){
       if(role==='token')return [label];
+      // K3 describes the bias update during training. Both inference
+      // paths make the same biased top-16 selection.
+      if(role==='selection'&&['kimik3','kimik31'].includes(p.decoderVariant))return [label,p.moe.active,p.moe.experts];
       if(n.expertBiasTable)return ['bias',n.expertBiasTable.experts];
       if(n.selectedExpert||/^expert\d+$/.test(role))return ['expert',p.activation,p.ffnSize];
       if(role==='combine'&&/sum|weighted/.test(label))return ['weighted sum',formula];
@@ -255,6 +262,11 @@
     if(!op)return true;
     const {node,role}=op;
     if(node.unknown||node.inactive)return false;
+    if([pane,other].every(p=>['kimik3','kimik31'].includes(p.profile.decoderVariant))){
+      // Training-only MTP is outside both inference backbones. The extra
+      // cache box in the sparse drawing shows where the new gather reads.
+      if(role==='mtp'||role==='cache')return false;
+    }
     if(pane.section==='overview'&&/^(attn-pre|attn-post|ffn-pre|ffn-post|finalnorm)$/.test(role)
         &&other.tags.get('normalization')==='normalization-unknown')return false;
     if(/^(q-rope|k-rope|position)$/.test(role)&&other.tags.get('position')==='position-unknown')return false;
@@ -384,8 +396,9 @@
       const evidence=item.heading?` <small>${esc(item.heading)}</small>`:'';
       return `<span${item.detail?' title="'+esc(item.detail)+'"':''}>${esc(item.value)}${evidence}</span>`;
     }
+    const diagramLayer=id=>layers.get(id)??defaultVariant(id,id===base?selected:base);
     function displayedFields(id){
-      const item=items.get(id),layer=layers.get(id)||'primary';
+      const item=items.get(id),layer=diagramLayer(id);
       if(section==='overview'||layer==='primary')return item.values;
       const profile=core.resolvedProfile(item.profile,layer);
       if(section==='ffn'&&item.record.ffn==='moe'&&item.profile.moe&&!profile.moe){
@@ -419,7 +432,7 @@
       a.value=base;b.value=selected;
       press('diff-views','diffView',section);
       table();
-      const panes=pair.map(item=>graphFor(core,item,section,layers.get(item.model.id)));
+      const panes=pair.map(item=>graphFor(core,item,section,diagramLayer(item.model.id)));
       const hint=el('diff-hint');
       const parallel=panes.filter(p=>p.parallel).length;
       hint.hidden=section!=='overview'&&!parallel;
@@ -437,7 +450,7 @@
         el('diff-meta-'+side).textContent=record.lab+' · '+record.dateLabel;
         const title=badge+' · '+model.label;
         const choices=section==='ffn'&&model.id==='beam2'?[]:variants(item);
-        const layer=layers.get(model.id)||'primary';
+        const layer=diagramLayer(model.id);
         const pick=choices.length>1?`<select data-diff-layer="${side}" aria-label="Diagram layer for ${esc(title)}">`+
           choices.map(v=>`<option value="${esc(v.id)}"${v.id===layer?' selected':''}>${esc(v.label)}</option>`).join('')+'</select>':'';
         const pane=panes[i];

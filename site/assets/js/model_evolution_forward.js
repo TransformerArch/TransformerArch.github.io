@@ -123,7 +123,7 @@
       if((index+1)%4===0&&has('nope'))return 'nope';
       if(index+1>=18&&[1,2].includes(index%4)&&has('shared-index'))return 'shared-index';
     }
-    if((['GA','MLA','GQA'].includes(a)||(profile.decoderVariant==='glm53flash'&&a==='DSA'))&&has('global'))return 'global';
+    if((['GA','MLA','GQA'].includes(a)||(['glm53flash','kimik31'].includes(profile.decoderVariant)&&a==='DSA'))&&has('global'))return 'global';
     return 'primary';
   }
   function layerViews(profile,inventory,build,{perLayer=false}={}){

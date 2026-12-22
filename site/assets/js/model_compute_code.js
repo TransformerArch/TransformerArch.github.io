@@ -88,6 +88,18 @@
             per_head_qk_layernorm:profile.qkLayerNorm,logit_scale:profile.logitMultiplier,vocab_size:profile.vocabSize,
             shared_ffn_width:profile.sharedFfnSize,training_sequence_length:null
           }:{}),
+          ...(known&&model.id==='kimik31'?{
+            base_model:'Kimi K3',stage:'post-training',
+            schedule:{kda_layer_count:model.stack.attentionTypes.filter(t=>t==='KDA').length,
+              gated_dsa_layer_numbers:model.stack.attentionTypes.flatMap((t,i)=>t==='DSA'?[i+1]:[])},
+            mla:{q_rank:profile.qRank,kv_rank:profile.kvRank,heads:profile.heads,
+              qk_head_dim:profile.qkNopeDim+profile.qkRopeDim,value_head_dim:profile.valueDim},
+            dsa_indexer:{heads:profile.indexHeads,head_dim:profile.indexHeadDim,top_k:profile.indexTopK},
+            attention_residual_blocks:profile.attnResBlocks,position:profile.position,
+            ffn:{dense_layers:profile.densePrefix,dense_width:profile.denseFfnSize,
+              latent_width:profile.latentMoe.width,routed_expert_width:profile.ffnSize,
+              shared_expert_width:profile.sharedFfnSize,shared_combined_width:profile.sharedFfnCombined}
+          }:{}),
           ...(known&&profile?.decoderVariant?.startsWith('hy4')?{
             schedule:model.stack,
             mla:{q_rank:profile.qRank,kv_rank:profile.kvRank,head_dim:profile.headDim,heads:profile.heads,swa_heads:profile.attentionHeadSettings?.SWA?.qHeads,index_heads:profile.indexHeads,top_k:profile.indexTopK,indexer_layers:profile.indexerLayers},
