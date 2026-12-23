@@ -74,10 +74,11 @@ function blockPlan(svg,s){
     mask.setAttribute('tabindex','0');mask.setAttribute('role','button');
   }
   svg.setAttribute('role','group');
-  const edges=all('path.rsm-wire,path.rsm-token-feedback',svg).filter(p=>p.getTotalLength()>.01).map(p=>{
+  const edges=all('path.rsm-wire,path.rsm-token-feedback,path.rsm-message-return,path.rsm-loop-return',svg).filter(p=>p.getTotalLength()>.01).map(p=>{
     const len=p.getTotalLength(),from=point(p,0),to=point(p,len);
     const dest=nodes.filter(n=>capRect(n.b,to)<5.5).sort((a,b)=>capRect(a.b,to)-capRect(b.b,to))[0];
-    return {p,len,from,to,stage:dest?.index,own:!!dest};
+    const loopSource=p.classList.contains('rsm-loop-return')&&nodes.find(n=>['execution-damp','execution-second','execution-group-b'].includes(n.k));
+    return {p,len,from,to,stage:loopSource?loopSource.index:dest?.index,own:!!dest};
   });
   for(let pass=0;pass<5;pass++){
     for(const edge of edges){
@@ -88,7 +89,7 @@ function blockPlan(svg,s){
   }
   for(const e of edges){
     const g=groups[e.stage]||groups.find(g=>g.y+8>=e.to.y)||groups.at(-1);
-    const ink=highlight(e.p,'var(--mx-flow)');
+    const ink=highlight(e.p,e.p.classList.contains('rsm-message-return')?'#249666':'var(--mx-flow)');
     if(ink)g.traces.push(ink);
   }
   // The carry is continuous. Reveal only as far as the branch that has been read.
@@ -116,24 +117,37 @@ function blockPlan(svg,s){
 }
 function depthMath(s,i){
   const r=s.residual,a=i%2?'M':'A',l=1+(i>>1)%2,n=i+2,p=1+Math.floor(i/4),name=a+'_{'+l+'}',f=name;
-  const post=s.norm==='deepnorm'||s.norm==='postnorm',x='x_{'+i+'}',y='x_{'+(i+1)+'}',N=z=>T`\operatorname{Norm}(${z})`;
-  const F=z=>T`${f}\big(${z}\big)`;
-  let update=F(post?x:N(x));
-  if(s.norm==='sandwich')update=T`\operatorname{Norm}_{o}\!\big(${update}\big)`;
+  const post=s.norm==='deepnorm'||s.norm==='postnorm',damp=s.execution==='glm-loop';
+  const state=j=>damp?(j%4?`x_{${p},${j%4}}`:`x_{${j/4}}`):`x_{${j}}`;
+  const x=state(i),y=state(i+1),N=z=>T`\operatorname{Norm}(${z})`;
+  const branch=z=>{
+    let h=T`${f}\big(${post?z:N(z)}\big)`;
+    if(['after','both'].includes(s.auxLocal))h=T`\mathrm{SC}(${h})`;
+    return s.norm==='sandwich'?T`\operatorname{Norm}_{o}\!\big(${h}\big)`:h;
+  };
+  const update=branch(x);
   let expr=T`${x}+${update}`;
   let hint=a==='A'?'Read across tokens and write the result to the stream.':'Transform channels at each position, then write back.';
   const b=Math.floor(i/2)+1;
   if(r==='gr')return [T`R'_{j}=R_{j}+s_{j}${f}\big(\tfrac14\sum_{k=1}^4 G_k\odot\widehat R_k\big)`,'Read by channel. Write one scaled update per stream.'];
-  if(r==='hc')return [T`X'=A_r^\top X+\beta\,${f}(A_m^\top X)`,'Mix carried streams and add the branch output.'];
-  if(r==='ihc'||r==='mhc')return [T`X'=${r==='ihc'?'X':'H_{\\rm res}X'}+H_{\rm post}${f}(H_{\rm pre}X)`,r==='ihc'?'Each stream keeps its own skip.':'The carry mixes streams before the write.'];
+  if(r==='hc')return [T`X'=A_r^\top X+\beta\,${branch(T`A_m^\top X`)}`,'Mix carried streams and add the branch output.'];
+  if(r==='ihc'||r==='mhc')return [T`X'=${r==='ihc'?'X':'H_{\\rm res}X'}+H_{\rm post}${branch(T`H_{\rm pre}X`)}`,r==='ihc'?'Each stream keeps its own skip.':'The carry mixes streams before the write.'];
   if(r==='ngpt')return [T`x'=\operatorname{unit}\big(x+\alpha_{${a}}\odot(\widehat h_{${a}}-x)\big)`,'Take a learned step and project back to the unit sphere.'];
   if(r==='dca')return a==='A'?[T`z_u=\sum_{j} w_{uj}\,G_{${l},j},\quad u\in\{Q,K,V\}`,'Read the retained history for the attention branch.']:[T`G_{${l+1}}=[G_{${l}},y_{${l}}]`,'Keep the previous history and append the new layer output.'];
   if(['split','attnres'].includes(r)){
     const cross=s.execution==='cross-loop';
-    const msg=cross&&p===2;
-    const read=msg?T`h'_u=(1-f_u)\odot h_u+g_u\odot m_u`:!cross&&!i?T`r=e_0`:r==='split'&&a==='A'?T`h_u=\sum_j\alpha_{u,j}v_j,\ u\in\{Q,K,V\}`:T`r=\sum_j\alpha_j v_j`;
-    const write=a==='M'?T`B_{${b}}=P+M_{${l}}^{\rm out}`:T`P'=A_{${l}}^{\rm out}`;
-    return [read+T`\quad\to\quad `+write,msg?'Gate the previous pass’s message before the new branch.':a==='A'?'Store the attention output as the partial sum.':'Add the MLP output to complete this block.'];
+    const msg=cross&&p===2,normalized=r==='split'||cross;
+    const lanes=a==='A'&&s.token==='attention'&&s.heads!=='mla',split=lanes&&r==='split';
+    const sub=lanes?'_u':'',h=split?'h_u':normalized?'h':'r';
+    const seed=s.feedback==='fbt'?'u_t':s.embeddingNorm==='rms'?T`\widehat e`:'e';
+    const read=msg?T`h'${sub}=(1-f${sub})\odot ${h}+g${sub}\odot m${sub}`:
+      !cross&&!i?T`${h}=${seed}`:
+      T`${h}=\sum_j\alpha_{${split?'u,':''}j} ${normalized?'z':'v'}_j`;
+    const write=a==='M'?T`B_{${b}}=P+y_M`:T`P'=y_A`;
+    const hint=msg&&lanes?(split?'Each Q, K and V gate blends its own read and message.':'Three gates blend one shared read with separate Q, K and V messages.'):
+      msg?'Blend the current read with the message from pass 1.':
+      a==='A'?'Store the attention output as the partial sum.':'Add the MLP output to complete this block.';
+    return [read+T`\quad\to\quad `+write,hint];
   }
   if(r==='dsres')expr=T`\frac{\sqrt{${n-1}}}{\sqrt{${n}}}\,${x}+\frac{1}{\sqrt{${n}}}\,${update}`;
   if(r==='depthscale')expr=T`${x}+\frac{1}{${s.execution==='untied'?2:4}}\,${update}`;
@@ -145,7 +159,7 @@ function depthMath(s,i){
   if(s.norm==='deepnorm')expr=T`\alpha ${x}+${update}`;
   if(post)expr=N(expr);
   if(s.embeddingSkip==='talkie'&&a==='M')expr+=T`+s_{${l}} e_0`;
-  if(s.execution==='glm-loop'&&i%4===3)return [T`h_{${p}}=${expr},\quad z_{${p}}=z_{${p-1}}+\beta_{${p}}(h_{${p}}-z_{${p-1}})`,'Damp only after all four updates in this pass.'];
+  if(damp&&i%4===3)return [T`h_{${p}}=${expr},\quad x_{${p}}=x_{${p-1}}+\beta_{${p}}(h_{${p}}-x_{${p-1}})`,'Damp only after all four updates in this pass.'];
   return [y+'='+expr,hint];
 }
 
@@ -321,6 +335,12 @@ function mount(){
    const from=selected.querySelector('rect'),x=+from.getAttribute('x'),y=+from.getAttribute('y')+Number(from.getAttribute('height'))/2;
    for(const p of all('path.df-wire',sched)){
      const len=p.getTotalLength(),start=point(p,0),end=point(p,len);
+     const transfer=p.closest('[data-message-to],[data-value-to],[data-value-source="first-v"]');
+     if(transfer){
+       const step=Number(transfer.dataset.messageTo??transfer.dataset.valueTo??0);
+       if(step===dep)ink(p,0,.4,transfer.hasAttribute('data-message-to')?'#249666':'var(--mx-flow)');
+       continue;
+     }
      if(p.closest('.df-step')){
        if(p.closest('.df-step')!==selected)continue;
        if(p.matches('.df-carry-wire'))ink(p,.15,.7,'var(--mx-skip)');
@@ -369,7 +389,7 @@ function mount(){
    }else last=0;
    frame=requestAnimationFrame(tick);
  }
- function configState(){return window.ResidualStreamMap.effectiveConfig({...JSON.parse(root.dataset.config||'{}'),...root.mxLive})}
+ function configState(){return root.mxLive||window.ResidualStreamMap.effectiveConfig(JSON.parse(root.dataset.config||'{}'))}
  const observer=new MutationObserver(list=>{
    const replaced=list.some(v=>v.target===canvas),steps=list.some(v=>v.target===depth);
    config=configState();

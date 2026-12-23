@@ -96,6 +96,13 @@ html:not(.folio) #atlas :is(.mx-extra,.mx-trace){display:none!important}
 .folio #atlas .mx-step-choices{grid-row:1/3;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .folio #atlas .mx-step-choices button{font:12px var(--mono);padding:5px 8px}
 .folio #atlas .rsm-stage :is(.depth-rule-detail,.df-norm-flow,.rsm-dynamics-summary>div){background:var(--block);border-color:var(--line)}
+.folio #atlas #modules-section .df-magnitude-step{fill:var(--blue);stroke:var(--ocean);stroke-width:.8}
+.folio #atlas #modules-section .df-active-label{fill:var(--ocean)}
+@media(min-width:1111px){
+  .folio #atlas .mx-depth-math{margin:3px 0 7px;padding:8px}
+  .folio #atlas .fundamental-depth :is(.depth-norm-detail,.depth-rule-detail){margin-top:6px;padding-block:5px}
+  .folio #atlas #modules-section .fundamental-depth :is(.df-caption,.df-rule-formula){margin-top:4px}
+}
 @media(max-width:1110px){
 .folio #atlas .mx-caption,.folio #atlas .mx-tabs button span{display:none}
 .folio #atlas .mx-board{grid-template-columns:minmax(0,1.42fr) minmax(240px,1fr)}
@@ -146,6 +153,10 @@ html:not(.folio) #atlas :is(.mx-extra,.mx-trace){display:none!important}
 .folio #atlas .mx-tabs [data-cat]{min-width:0;text-align:left;white-space:normal}
 .folio #atlas .mx-tabs [data-cat] span{flex-shrink:0}
 .folio #atlas .mx-equations{overflow-x:hidden}
+@media(min-width:681px){
+  /* The sticky rail can have an overlay scrollbar over the end of a formula. */
+  .folio #atlas .mx-equations{padding-right:16px}
+}
 .folio #atlas .mx-extra [data-mx=math][aria-pressed=true]{background:none}
 .folio #atlas #modules-section [data-mask-pattern]{cursor:pointer}
 .folio #atlas .rsm-stage .rsm-node.mx-hot{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--mx-flow) 18%,transparent))}
@@ -162,5 +173,13 @@ html:not(.folio) #atlas :is(.mx-circuit,.mx-board,.mx-canvas){display:contents}
   .folio #atlas .mx-rail .mx-eq .atlas-math{font-size:16px}
   .folio #atlas #modules-section .mx-rail .mx-eq{min-height:75px}
   .folio #atlas .mx-top [data-mx=options]{white-space:nowrap}
+  .folio #atlas #modules-section .fundamental-depth .df-step text{font-size:17px;font-weight:650}
+  .folio #atlas #modules-section .fundamental-depth:not(.df-loop-demo)>.depth-flow-scroll .df-section,
+  .folio #atlas #modules-section .fundamental-depth .depth-rule-detail .df-section,
+  .folio #atlas #modules-section .fundamental-depth .depth-norm-detail .df-section{font-size:15px}
+  .folio #atlas #modules-section .fundamental-depth .depth-norm-detail .df-active-label{font-size:14px}
+  .folio #atlas #modules-section .df-single-update .depth-flow-svg text:not(.df-small,.df-green-text){font-size:14px}
+  .folio #atlas #modules-section .df-single-update .depth-flow-svg .df-small{font-size:12px}
+  .folio #atlas #modules-section .fundamental-depth .df-rule-formula .atlas-math>svg{max-width:100%!important}
 }
 @media(max-width:365px){.folio #atlas .mx-top [data-mx=math]::before{display:none}.folio #atlas .mx-buttons{gap:3px}}

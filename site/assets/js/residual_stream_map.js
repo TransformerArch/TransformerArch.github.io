@@ -242,6 +242,10 @@
   function loopSettings(s){
     if(s.execution==='cross-loop')return {...s,residual:softmax(s)&&s.heads!=='mla'&&s.sparsity==='dense'?'split':'attnres',norm:s.norm==='sandwich'?'sandwich':'prenorm'};
     if(s.execution==='glm-loop'&&incompatibleWithDamping(s.residual))return {...s,residual:'add'};
+    // A loop override can hide an earlier choice while its prerequisites change.
+    // Apply the same fallback to option validation, the selected value and the drawing.
+    if(s.residual==='split'&&(!softmax(s)||s.sparsity!=='dense'||s.heads==='mla'))s={...s,residual:'attnres'};
+    if(['attnres','split','hc','mhc','ihc'].includes(s.residual)&&!['prenorm','sandwich'].includes(s.norm))s={...s,norm:'prenorm'};
     return s;
   }
   function settingReason(s,key){
@@ -301,9 +305,7 @@
     if(s.qkScale==='ngpt'&&s.heads!=='mha')s.qkScale='off';
     if(s.value!=='none')s.conv='off';
     if(s.channel!=='moe'){s.shared='off';s.latent='off';}
-    if(s.residual==='split'&&(!softmax(s)||s.sparsity!=='dense'||s.heads==='mla'))s.residual='attnres';
     if(['before','both'].includes(s.auxLocal)&&s.conv==='off')s.auxLocal=s.auxLocal==='both'?'after':'off';
-    if(['attnres','split','hc','mhc','ihc'].includes(s.residual)&&!['prenorm','sandwich'].includes(s.norm))s.norm='prenorm';
     if(s.norm==='deepnorm')s.residual='add';
     if(s.residual!=='add'||s.norm!=='prenorm'||s.feedback!=='off'||s.execution!=='untied')s.embeddingSkip='off';
     return s;
@@ -670,12 +672,17 @@
     const {box,path,text}=c,mid=600,h=mixerHeight(s),attn=softmax(s);
     c.rails.push(`<rect x="400" y="${y}" width="${s.xsa==='on'?440:420}" height="${h}" rx="10" fill="#f7fbff" stroke="#a9c7df" stroke-dasharray="5 4"/>`);
     const row=(id,lines,yy,tone='orange',xx=430,ww=260,hh=34)=>box(id,lines,xx,yy,ww,hh,tone);
-    text(attn?s.heads.toUpperCase()+' · '+({dense:'Dense causal',local:'Locality-based sparse',content:'Content-based sparse'})[s.sparsity]:choiceLabel('token',s.token),610,y+23,'rsm-mixer-title');
+    const splitInputs=attn&&s.heads!=='mla'&&(s.residual==='split'||s.execution==='cross-loop');
+    if(splitInputs){
+      // Keep the projection inputs continuous through the title row.
+      text(s.heads.toUpperCase(),526,y+23,'rsm-mixer-title');
+      text(({dense:'Causal',local:'Local',content:'Content'})[s.sparsity],665,y+23,'rsm-mixer-title');
+    }else text(attn?s.heads.toUpperCase()+' · '+({dense:'Dense causal',local:'Locality-based sparse',content:'Content-based sparse'})[s.sparsity]:choiceLabel('token',s.token),610,y+23,'rsm-mixer-title');
     if(attn){
       let p=y+42;
       const mla=s.heads==='mla';
-      if(!mla&&(s.residual==='split'||s.execution==='cross-loop')){
-        for(const x of [460,592,737])path(`M ${x} ${y+28} V ${p}`,'blue');
+      if(splitInputs){
+        for(const x of [460,592,737])path(`M ${x} ${y} V ${p}`,'blue');
       }else{
         path(`M 600 ${y} V ${y+31} H 460 V ${p}`);
         path(`M 600 ${y+31} H 592 V ${p}`);
@@ -747,7 +754,7 @@
       const tapX=sparse?826:800,tapY=sparse?p+126:p-7;
       if(sparse){
         row('dsa-indexer-projections',['Indexer Q_I / K_I / w_I'],p,'blue',430,240,32);
-        path(`M 600 ${y+31} H 814 V ${p+16} H 670`,'blue');
+        path(`M ${splitInputs?460:600} ${y+31} H 814 V ${p+16} H 670`,'blue');
         row('dsa-relu',['ReLU(Q_I * K_I^T)'],p+44,'purple',430,240,30);path(`M 550 ${p+32} V ${p+44}`);
         row('dsa-scores',['sum_h w_h * score_h'],p+86,'green',430,240,30);path(`M 550 ${p+74} V ${p+86}`);
         row('dsa-topk',['Causal top-k','j ≤ i'],p+42,'blue',690,115,48);path(`M 670 ${p+101} H 678 V ${p+66} H 690`,'blue');
@@ -1020,8 +1027,9 @@
         }else if(r.kind==='token')drawMixer(c,s,y);
         else if(r.kind==='gate'){
           path(`M ${mid} ${y} H 490 V ${y+133}`);
-          path(`M ${mid} ${inputY} H 850 V ${y+21} H 800`,'green');
-          box('gate-projection',['u W_g'],625,y,175,42,'green');path(`M 712 ${y+42} V ${y+56}`,'green');
+          const separateInputs=s.heads!=='mla'&&(cross||s.residual==='split');
+          path(`M ${separateInputs?460:mid} ${inputY} H 850 V ${y+21} H 800`,'green');
+          box('gate-projection',[separateInputs?'X_Q W_g':post?'x W_g':'X W_g'],625,y,175,42,'green');path(`M 712 ${y+42} V ${y+56}`,'green');
           box('sigmoid',['Sigmoid'],625,y+56,175,40,'purple');
           text(gateShape(s.attentionGate),635,y+116,'rsm-small');path(`M 712 ${y+96} V ${y+154} H 580`,'green');
           box('gate-product',[s.xsa==='on'?'z_t * gate':'Context * gate'],400,y+133,180,42,'green');path(`M 490 ${y+175} V ${y+r.h} H ${mid}`);
@@ -1388,7 +1396,7 @@
       const normalized=effectiveConfig(config).embeddingNorm==='rms';
       scope=(normalized?'Save e0 = rms(Embedding(tokens)) once, as in Talkie.':'Save e0 = Embedding(tokens) once. Enable Gain-free RMSNorm to match Talkie’s input.')+' After each A/M pair, add s_l * e0 at the same token position. Each layer learns one scalar s_l, initialized to 0 in the public constructor.';
     }
-    if(id==='attnres'||id==='split')scope='Full AttnRes reads earlier sublayer outputs; the diagram shows Block AttnRes with completed sums and a current partial sum. Kimi K3 normalizes depth keys only; Inkling normalizes depth keys and values. The first attention has only one source. Its weight is always 1. The first MLP already has two sources, so its query can learn even from a 50/50 start.';
+    if(id==='attnres'||id==='split')scope='Full AttnRes reads earlier sublayer outputs; the diagram shows Block AttnRes with completed sums and a current partial sum. Kimi K3 normalizes depth keys only; Inkling normalizes depth keys and values. With just the embedding available, the first attention has one source with weight 1. With two sources, the first MLP’s query can learn even from a 50/50 start.';
     if(id==='hc')scope='X has n width-C streams. A_m [n, 1] reads, A_r [n, n] carries, and B [1, n] writes. Static HC learns these coefficients. Dynamic HC adds learned-scale * tanh(projection(Norm(X))) corrections conditioned on the token. Coefficients are shared across channels, can be signed and need not sum to one. Each attention and FFN branch has its own connection. Repeat the embedding at entry and sum streams at exit. Unlike mHC, HC does not constrain A_r to be doubly stochastic.';
     if(id==='dca')scope='Three independent GRN-v3 readers use embedding and previous decoder outputs. Each mixes sources with learned channel-dependent base weights plus an input-dependent term. This is not depth softmax: weights need not sum to one. The token attention still uses a causal softmax. Figure 4 supplies the skip layout: r_Q enters the FFN input through r_Q + a, but the stored decoder output is a + FFN(Norm(r_Q + a)). Section 3.1 also describes a memory-saving bank: embedding, sum of older outputs, and the most recent k outputs. The sketch shows full history. Figure 3 puts Norm and base-weight addition before ReLU, while the displayed section 3.1 equation adds the base after ReLU and omits that Norm; the exact coefficient ordering remains unresolved here, so the reader stays schematic.';
     if(id==='gr')scope='In Qwen’s 20-layer experiment, one stream carried early features across more than ten layers. The other three mostly served short paths. The model learned these roles during training.';
@@ -1674,7 +1682,7 @@
       <p class="rsm-primer-source"><a href="${primerEvidence.url}" target="_blank" rel="noopener">Inspired by the MoEUT diagram · Figure 2, section 2.4 (PDF p.4)</a>. Illustrative 2D vectors, not measured training trajectories. Update alignment matters; length need not grow at every addition.</p>
     </section>`;
   }
-  const singleSourceNote = 'AttnRes skips the query for a single source, avoiding the zero-gradient problem of <a href="https://arxiv.org/pdf/1701.06538#page=4" target="_blank" rel="noopener">MoE routing with top-1 before softmax</a>.';
+  const singleSourceNote = 'Here AttnRes skips the query for a single source. A one-element softmax gives the query the same zero-gradient signal as <a href="https://arxiv.org/pdf/1701.06538#page=4" target="_blank" rel="noopener">MoE routing with top-1 before softmax</a>.';
   function designMotivations(){
     const {H,G,c,r}=headEvidence.example;
     // Use the explorer's sources so that each example links to its implementation or paper.
@@ -1817,7 +1825,7 @@
       </summary>
       <div class="dql-body">
         <p>Each <b class="dql-param">depth query w</b> is shared across token positions. Each token supplies its own keys and values from earlier depths. With Q/K/V-split AttnRes, each projection gets its own query.</p>
-        <p>The ${paperLink(8,'original AttnRes paper')} initializes each learned query to zero. All N sources start with equal weight 1/N.</p>
+        <p>The ${paperLink(8,'original AttnRes paper')} initializes each learned query to zero. All N sources start with equal weight 1/N. The example below starts from the embedding alone. A cross-loop core also has the prelude output.</p>
         <pre class="dql-init"><code class="language-python">w = nn.Parameter(torch.zeros(d))</code></pre>
         <div class="dql-equations">
           ${math(String.raw`s_i=w^\top k_i`,'sᵢ = wᵀkᵢ')}
@@ -1874,10 +1882,10 @@
       <p>Execution options isolate weight sharing and cross-token feedback. nGPT uses explicit unit-L2 normalization and SwiGLU. Other FFN choices are illustrative variants.</p>
       <p>The GPT-2-style starting point uses <a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf#page=4" target="_blank" rel="noopener">report text, section 2.3 (PDF p.4)</a> and <a href="https://github.com/openai/gpt-2/blob/master/src/model.py" target="_blank" rel="noopener">official code: block, attn, mlp and model</a>; that report section has no internal block figure. Original figures visually inspected: <a href="https://arxiv.org/pdf/2607.24653v2#page=7" target="_blank" rel="noopener">SiTU-GLU · Fig. 4 / Eq. 12, PDF p.7</a>; <a href="https://arxiv.org/pdf/2312.02696v2#page=25" target="_blank" rel="noopener">EDM2 · Fig. 22, PDF p.25; Fig. 21, p.24</a> (original diffusion U-Net; the selectable stream uses only MP-Sum; equations 47/66/81/88/103 and pinned official code supply the operator details); <a href="https://arxiv.org/pdf/2512.17351v1#page=12" target="_blank" rel="noopener">Residual ShortConv · Canon Fig. 6 / Eq. 4.1, PDF p.12</a> (operator basis; Inkling 2 placement and fixed divisors follow its linked implementation); <a href="https://arxiv.org/pdf/2409.19606v3#page=2" target="_blank" rel="noopener">HC · Fig. 2, PDF p.2; Fig. 8, p.14</a> (read/carry/write: Eqs. 1–7; dynamic coefficients: section 2.2); <a href="https://arxiv.org/pdf/2502.06785v2#page=3" target="_blank" rel="noopener">DCA · Fig. 3, PDF p.3; decoder skips: Fig. 4, p.4</a> (GRN-v3 coefficient ordering differs between Fig. 3 and the equation in section 3.1; the exact ordering is left explicit in Details); <a href="https://arxiv.org/pdf/2405.04434v5#page=7" target="_blank" rel="noopener">Head / KV comparison · Fig. 3, PDF p.7</a> (MLA paths in Fig. 2, p.5, positional key on p.8 and cache in Table 1, p.9); <a href="https://arxiv.org/pdf/2512.02556v1#page=4" target="_blank" rel="noopener">DSA · Fig. 2, PDF p.4</a>; <a href="https://arxiv.org/pdf/1807.03819#page=2" target="_blank" rel="noopener">Universal Transformer · Fig. 1, PDF p.2</a>; <a href="https://arxiv.org/pdf/2608.08888v2#page=2" target="_blank" rel="noopener">Full-bandwidth · Fig. 1, PDF p.2; fusion Eq. 4, p.3</a>; <a href="https://arxiv.org/pdf/2510.26692v2#page=6" target="_blank" rel="noopener">KDA · Fig. 3, PDF p.6</a>; <a href="https://arxiv.org/pdf/2501.08313#page=4" target="_blank" rel="noopener">Lightning Attention · Fig. 3, PDF p.4</a>; <a href="https://arxiv.org/pdf/2405.21060#page=23" target="_blank" rel="noopener">Mamba-2 · Fig. 6, PDF p.23</a>; <a href="https://arxiv.org/pdf/2002.04745#page=2" target="_blank" rel="noopener">Pre-/postnorm · Fig. 1, PDF p.2</a>; <a href="https://arxiv.org/pdf/2203.00555#page=2" target="_blank" rel="noopener">DeepNorm · Fig. 2 pseudocode, PDF p.2</a>; <a href="https://arxiv.org/pdf/2603.15031v1#page=5" target="_blank" rel="noopener">AttnRes · Fig. 2, PDF p.5</a>; <a href="https://arxiv.org/pdf/2512.24880v2#page=1" target="_blank" rel="noopener">mHC · Fig. 1, PDF p.1</a>; <a href="https://arxiv.org/pdf/2410.17897v5#page=2" target="_blank" rel="noopener">Value residual · Fig. 1, PDF p.2</a>; <a href="https://arxiv.org/pdf/2105.01601#page=2" target="_blank" rel="noopener">MLP-Mixer · Fig. 1, PDF p.2</a>; <a href="https://arxiv.org/pdf/2505.06708#page=2" target="_blank" rel="noopener">Gated attention · Fig. 1, PDF p.2</a>. Gate placement is also checked in the <a href="https://github.com/qiuzh20/gated_attention/blob/main/modeling_qwen3.py" target="_blank" rel="noopener">official implementation</a>. Inkling’s QKV split and Ripple’s V-input blend use implementation evidence. Q/K control uses <a href="https://arxiv.org/abs/2010.04245" target="_blank" rel="noopener">original QKNorm</a>, <a href="https://allenai.org/papers/olmpool" target="_blank" rel="noopener">RMS variants and long-context ablations (section 2.1, Appendix B)</a>, and <a href="${inkling}#L136-L162" target="_blank" rel="noopener">Inkling clipping code</a>; nGPT Q/K equations are in section 2.3.2. These are text / equation / implementation sources, not inferred block figures. The fixed 1/L branch scale follows <a href="https://arxiv.org/pdf/2512.05620v2#page=8" target="_blank" rel="noopener">section 3.3 and Fig. 4 (PDF p.8)</a>, visually inspected. Fig. 4 is a transfer experiment, not an architecture diagram; branch placement follows the official TransformerBlock code. DSRes scale preservation follows <a href="https://reflection.ai/documents/beam-model-tech-report#page=7" target="_blank" rel="noopener">Beam section 2.1.1, Eqs. 2.4–2.5 (PDF pp.7–8)</a>: equal branch RMS c and negligible cross terms imply stream RMS approximately c. This is equation/text evidence, not an architecture figure. Supporting tradeoffs: <a href="https://arxiv.org/abs/2012.14913" target="_blank" rel="noopener">FFN key-value memories</a>, <a href="https://arxiv.org/abs/2206.02770" target="_blank" rel="noopener">multimodal MoE routing</a>. The drawing abstracts model-specific norms, shapes and caches; each option links its own source. nGPT has no internal block figure: its <a href="https://arxiv.org/pdf/2410.01131v2#page=2" target="_blank" rel="noopener">Table 1 (PDF p.2)</a> and <a href="https://arxiv.org/pdf/2410.01131v2#page=3" target="_blank" rel="noopener">Eqs. 10–11 (PDF p.3)</a> were visually checked. Q/K and FFN paths follow sections 2.3–2.4 and <a href="${ngptEvidence.code}" target="_blank" rel="noopener">official forward code</a>; weight reprojection follows <a href="${ngptEvidence.trainingCode}" target="_blank" rel="noopener">official training code</a>. GPT-oss clamping and bias placement use <a href="https://github.com/openai/gpt-oss/blob/main/gpt_oss/torch/model.py#L232-L239" target="_blank" rel="noopener">official swiglu() code</a>, rather than an architecture figure.</p></details>
     </section>`;
-    let state={...defaults},selectedKey='norm',selected='prenorm',demoQkScale=1,demoInputNorm=.5,demoEmbeddingRms=defaultDemoRms,demoDepthStep=2,demoMagnitudeScenario='orthogonal',demoComparisonDepth=32,demoActivationRange='full',demoActivationScale='symlog',demoCacheLength=defaultCacheLength,demoEdm2={...edm2Explorer.defaults};
+    let state={...defaults},selectedKey='norm',selected='prenorm',demoQkScale=1,demoInputNorm=.5,demoEmbeddingRms=defaultDemoRms,demoDepthStep=2,demoMagnitudeScenario='orthogonal',demoComparisonDepth=32,demoDamp=[.5,.5],demoActivationRange='full',demoActivationScale='symlog',demoCacheLength=defaultCacheLength,demoEdm2={...edm2Explorer.defaults};
     const rawConfig=()=>({...state,edm2Balance:demoEdm2.balance,embeddingRms:demoEmbeddingRms});
     const updateReset=()=>{
-      root.querySelector('[data-reset-config]').disabled=demoCacheLength===defaultCacheLength&&demoEmbeddingRms===defaultDemoRms&&demoActivationRange==='full'&&demoActivationScale==='symlog'&&demoMagnitudeScenario==='orthogonal'&&settings.every(s=>state[s.key]===defaults[s.key]);
+      root.querySelector('[data-reset-config]').disabled=demoQkScale===1&&demoInputNorm===.5&&demoComparisonDepth===32&&demoDamp.every(x=>x===.5)&&demoCacheLength===defaultCacheLength&&demoEmbeddingRms===defaultDemoRms&&demoActivationRange==='full'&&demoActivationScale==='symlog'&&demoMagnitudeScenario==='orthogonal'&&settings.every(s=>state[s.key]===defaults[s.key]);
     };
     const renderStreams=active=>{
       root.mxLive=active;
@@ -1892,7 +1900,7 @@
       root.querySelector('[data-map-diagram]').innerHTML=configuredDiagram({...rawConfig(),magnitudeScenario:demoMagnitudeScenario});
       const depth=root.querySelector('[data-fundamental-depth]');if(depth)depth.innerHTML=depthFlow.fundamental(active,demoDepthStep);
     };
-    const demoConfig=()=>({...effectiveConfig(rawConfig()),magnitudeScenario:demoMagnitudeScenario,comparisonDepth:demoComparisonDepth});
+    const demoConfig=()=>({...effectiveConfig(rawConfig()),magnitudeScenario:demoMagnitudeScenario,comparisonDepth:demoComparisonDepth,damp:demoDamp});
     const renderDetail=()=>{
       root.dataset.selected=selected||'';
       for(const panel of root.querySelectorAll('[data-setting-detail]')){
@@ -1925,7 +1933,7 @@
       const visible=['ngpt','dca'].includes(state.residual)?active:loopSettings(state);
       for(const field of root.querySelectorAll('[data-setting]')){
         const key=field.dataset.setting,reason=settingReason(visible,key);
-        field.value=key==='norm'&&active.residual==='gr'?'gr':visible[key];field.disabled=!!reason;
+        field.value=reason&&key!=='norm'?visible[key]:active[key];field.disabled=!!reason;
         const unavailable=[];
         for(const option of field.options){
           if(key==='norm'&&option.value==='gr'){
@@ -1935,7 +1943,10 @@
           const why=optionReason(state,key,option.value);option.disabled=!!why;option.title=why;if(why)unavailable.push(why);
         }
         const help=root.querySelector(`[data-setting-help="${key}"]`),inactive=active[key]!==state[key];
-        help.textContent=reason+(inactive?' Saved choice is inactive.':'')||[...new Set(unavailable)].join(' ');help.hidden=!help.textContent;
+        const saved=inactive&&visible[key]!==active[key]&&!reason
+          ?`Saved choice “${choiceLabel(key,state[key])}” is inactive for this combination.`:'';
+        help.textContent=reason?reason+(inactive?' Saved choice is inactive.':''):saved||[...new Set(unavailable)].join(' ');
+        help.hidden=!help.textContent;
         root.querySelector(`[data-setting-row="${key}"]`).classList.toggle('is-inactive',!!reason);
         const explain=root.querySelector(`[data-explain="${key}"]`);
         if(explain)explain.disabled=!conceptFor(key,active[key]||state[key]);
@@ -1955,6 +1966,8 @@
       const slider=event.target.closest('[data-damp-slider]');
       if(slider&&root.contains(slider)){
         const beta=Number(slider.value);
+        demoDamp[Math.floor(demoDepthStep/4)]=beta;
+        updateReset();
         root.querySelector('[data-damp-point]').style.left=(100*beta)+'%';
         root.querySelector('[data-damp-value]').textContent=beta.toFixed(2);
         return;
@@ -1969,7 +1982,7 @@
       const scale=event.target.closest('[data-qk-scale-factor]');
       if(scale&&root.contains(scale)){
         const value=Number(scale.value);if(!Number.isFinite(value))return;
-        demoQkScale=Math.max(0,Math.min(8,value));
+        demoQkScale=Math.max(0,Math.min(8,value));updateReset();
         root.querySelector('[data-qk-scale-value]').textContent=demoQkScale.toFixed(2);
         root.querySelector('[data-equivalent-temperature]').textContent=demoQkScale===0?'∞':(1/demoQkScale).toFixed(2);
         root.querySelector('[data-qk-score-map]').innerHTML=attentionMapGraph('scores',demoQkScale);
@@ -1979,7 +1992,7 @@
       const norm=event.target.closest('[data-qk-input-norm]');
       if(norm&&root.contains(norm)){
         const value=Number(norm.value);if(!Number.isFinite(value))return;
-        demoInputNorm=Math.max(.05,Math.min(2.5,value/qkNormExample.cap));
+        demoInputNorm=Math.max(.05,Math.min(2.5,value/qkNormExample.cap));updateReset();
         root.querySelector('[data-input-norm-value]').textContent=(demoInputNorm*qkNormExample.cap).toFixed(2);
         root.querySelector('[data-qk-norm-graph]').innerHTML=qkNormGraph(demoInputNorm,effectiveConfig(state).qkScale);
         root.querySelector('[data-norm-result]').textContent=`Output L2 · ${qkNormResult(demoInputNorm)}`;
@@ -2064,7 +2077,7 @@
         updateReset();
         return;
       }
-      const reset=event.target.closest('[data-reset-config]');if(reset&&root.contains(reset)){state={...defaults};demoEmbeddingRms=defaultDemoRms;demoDepthStep=2;demoCacheLength=defaultCacheLength;demoEdm2={...edm2Explorer.defaults};demoMagnitudeScenario='orthogonal';demoActivationRange='full';demoActivationScale='symlog';selectedKey='norm';selected='prenorm';render('Reset to the GPT-2-style starting point.');return;}
+      const reset=event.target.closest('[data-reset-config]');if(reset&&root.contains(reset)){state={...defaults};demoQkScale=1;demoInputNorm=.5;demoComparisonDepth=32;demoDamp=[.5,.5];demoEmbeddingRms=defaultDemoRms;demoDepthStep=2;demoCacheLength=defaultCacheLength;demoEdm2={...edm2Explorer.defaults};demoMagnitudeScenario='orthogonal';demoActivationRange='full';demoActivationScale='symlog';selectedKey='norm';selected='prenorm';render('Reset to the GPT-2-style starting point.');return;}
       const activation=event.target.closest('[data-activation-choice]');
       if(activation&&root.contains(activation)){
         const result=changeConfig(state,'activation',activation.dataset.activationChoice);state=result.state;

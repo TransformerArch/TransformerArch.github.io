@@ -7,7 +7,7 @@
     const L=branchDepthScale(config).layers;
     return {L,alpha:(2*L)**.25,beta:(8*L)**(-.25)};
   }
-  function drawing(width,height,label,id){
+  function drawing(width,height,label,id,top=0){
     const parts=[],text=(s,x,y,cls='',anchor='middle')=>parts.push(`<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${esc(s)}</text>`);
     const wire=(d,cls='',arrow=id)=>parts.push(`<path d="${d}" class="df-wire ${cls}" marker-end="url(#${arrow})"/>`);
     const box=(s,x,y,w,h,cls='',sub='')=>{
@@ -17,7 +17,7 @@
       else if(sub)text(sub,x+w/2,y+h/2+12,'df-small');
     };
     const sum=(x,y,label='+',cls='')=>{parts.push(`<circle cx="${x}" cy="${y}" r="12" class="df-sum ${cls}"/>`);text(label,x,y+4);};
-    return {parts,text,wire,box,sum,finish:()=>`<svg class="depth-flow-svg"${width>760?` style="min-width:${width}px"`:''} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="${parts.some(p=>p.includes('role="button"'))?'group':'img'}" aria-label="${esc(label)}"><title>${esc(label)}</title><defs><marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="context-stroke"/></marker></defs>${parts.join('')}</svg>`};
+    return {parts,text,wire,box,sum,finish:()=>`<svg class="depth-flow-svg"${width>760?` style="min-width:${width}px"`:''} xmlns="http://www.w3.org/2000/svg" viewBox="0 ${top} ${width} ${height-top}" role="${parts.some(p=>p.includes('role="button"'))?'group':'img'}" aria-label="${esc(label)}"><title>${esc(label)}</title><defs><marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="context-stroke"/></marker></defs>${parts.join('')}</svg>`};
   }
   // AttnRes Eq. (6), p. 5. A singleton softmax is constant for every score.
   function directDepthRead(feedback){
@@ -271,40 +271,40 @@
     if(rule==='gr')return gatedResidual(config,step);
     if(rule==='hc')return hcReadWrite(config,step);
     if(rule==='ngpt')return `<div class="depth-rule-detail"><strong>nGPT · unit hypersphere</strong>${ngptGeometry('df-ngpt-depth')}</div>`;
-    const d=drawing(720,['mhc','ihc'].includes(rule)?225:270,'Selected '+op+' residual update','df-rule-arrow'),{text,wire,box,sum,parts}=d;
+    const d=drawing(720,['mhc','ihc'].includes(rule)?225:223,'Selected '+op+' residual update','df-rule-arrow'),{text,wire,box,sum,parts}=d;
     text((isLoop(config)?'Pass '+(Math.floor(step/4)+1)+' · ':'')+'Layer '+(Math.floor(step/2)%2+1)+' · '+op+' · '+(op==='A'?'TOKEN MIXING':'CHANNEL MIXING'),12,18,'df-section','start');
     let formula='',explanation='';
     if(['mhc','ihc'].includes(rule)){
       const identity=rule==='ihc';
       box('Parallel states X',12,65,160,72,'df-orange','4 streams, each C');
       wire('M172 87 H203 V64 H235','df-read-wire');box('READ',235,40,210,48,'df-green',{formula:'z = H_pre X'});
-      wire('M445 64 H490');box(op+' branch F',490,40,200,48,'df-blue');
+      wire('M445 64 H490');box(op+' branch F',490,40,200,48,'df-blue',config.norm==='sandwich'?'Norm in + out':'Norm in');
       wire('M590 88 V117','df-green-wire');box('WRITE',490,117,200,48,'df-green',{formula:'U = H_post h'});
       wire('M172 116 H203 V144 H235','df-carry-wire');box(identity?'CARRY · identity':'CARRY · mix',235,120,210,48,'df-green',{formula:identity?'Y = X':'Y = H_res X'});
       wire('M340 168 V195 H518');wire('M590 165 V173 H530 V183','df-green-wire');sum(530,195);wire('M542 195 H610');box('X_next',610,179,85,32,'df-orange');
-      formula='h = F(H_pre X)   ·   X_next = '+(identity?'X':'H_res X')+' + H_post h';
+      formula=(config.norm==='sandwich'?'h = Norm_out(F(Norm_in(H_pre X)))':'h = F(Norm_in(H_pre X))')+'   ·   X_next = '+(identity?'X':'H_res X')+' + H_post h';
       explanation=identity?'Each skip stays separate. The sublayer reads across streams and writes one scaled copy of h to each.':'Sinkhorn makes the nonnegative carry matrix approximately doubly stochastic. Each output stream receives a weighted average, then a gated write.';
     }else{
       const gated=rule==='gated',scaled=rule==='dsres',fixed=rule==='depthscale',mp=rule==='edm2',mpc=magnitudePreservingCoefficients(config.edm2Balance),deep=config.norm==='deepnorm',post=['postnorm','deepnorm'].includes(config.norm);
-      parts.push('<rect x="12" y="195" width="696" height="20" class="df-norm-band"/><path d="M12 205 H708" class="df-carry-wire df-norm-center"/>');
-      box('Current x',12,188,90,34,'df-orange');wire('M102 205 H120');
-      text('READ',120,154,'df-section');text('WRITE',620,180,'df-section');
-      const start=post?284:144;wire(`M120 205 V88 H${start}`,'df-read-wire');
-      if(!post){box('Norm_in',144,66,120,44,'df-green','Learned gain');wire('M264 88 H284','df-read-wire');}
-      box(op,284,66,150,44,'df-blue',op==='A'?({attention:'Attention',kda:'KDA',lightning:'Lightning Attention',mamba:'Mamba'}[config.token]||'Token mixer'):config.channel==='moe'?'MoE':'MLP');
-      const writeTarget=gated||scaled||fixed||mp?136:193;
+      parts.push('<rect x="12" y="159" width="696" height="20" class="df-norm-band"/><path d="M12 169 H708" class="df-carry-wire df-norm-center"/>');
+      box('Current x',12,152,90,34,'df-orange');wire('M102 169 H120');
+      text('READ',88,129,'df-section');text('WRITE',672,145,'df-section');
+      const start=post?284:144;wire(`M120 169 V71 H${start}`,'df-read-wire');
+      if(!post){box('Norm_in',144,49,120,44,'df-green','Learned gain');wire('M264 71 H284','df-read-wire');}
+      box(op,284,49,150,44,'df-blue',op==='A'?({attention:'Attention',kda:'KDA',lightning:'Lightning Attention',mamba:'Mamba'}[config.token]||'Token mixer'):config.channel==='moe'?'MoE':'MLP');
+      const writeTarget=gated||scaled||fixed||mp?110:157;
       if(config.norm==='sandwich'){
-        wire('M434 88 H508');box('Norm_out',508,66,120,44,'df-green','Learned gain');
-        wire(`M568 110 V${writeTarget}`,'df-write-wire');
-      }else wire(`M434 88 H568 V${writeTarget}`,'df-write-wire');
-      if(gated||scaled||fixed||mp){box(gated?'beta_'+op+' * h':mp?mpc.write.toFixed(3)+' * h':fixed?'h / L = h / '+branchDepthScale(config).layers:'h / sqrt('+n+')',478,136,180,30,gated?'df-green':'df-purple');wire('M568 166 V193','df-write-wire');}
-      else text('h',594,143,'df-small');
-      wire('M120 205 H280','df-carry-wire');
-      box(gated?'alpha_'+op+' * x':mp?mpc.carry.toFixed(3)+' * x':scaled?'sqrt('+ (n-1) +' / '+n+') * x':deep?'alpha * x':'x (unchanged)',280,188,220,34,gated?'df-green':scaled||deep||mp?'df-purple':'df-orange');
-      wire('M500 205 H556','df-carry-wire');sum(568,205);wire('M580 205 H610');
-      box(post?'Norm(sum)':'Next x',610,188,96,34,post?'df-green':'df-orange');
-      text('RESIDUAL STREAM',12,246,'df-section','start');
-      if(deep)text('Branch weights: beta-scaled initialization',440,50,'df-green-text');
+        wire('M434 71 H508');box('Norm_out',508,49,120,44,'df-green','Learned gain');
+        wire(`M568 93 V${writeTarget}`,'df-write-wire');
+      }else wire(`M434 71 H568 V${writeTarget}`,'df-write-wire');
+      if(gated||scaled||fixed||mp){box(gated?'beta_'+op+' * h':mp?mpc.write.toFixed(3)+' * h':fixed?'h / L = h / '+branchDepthScale(config).layers:'h / sqrt('+n+')',478,110,180,30,gated?'df-green':'df-purple');wire('M568 140 V157','df-write-wire');}
+      else text('h',594,119,'df-small');
+      wire('M120 169 H280','df-carry-wire');
+      box(gated?'alpha_'+op+' * x':mp?mpc.carry.toFixed(3)+' * x':scaled?'sqrt('+ (n-1) +' / '+n+') * x':deep?'alpha * x':'x (unchanged)',280,152,220,34,gated?'df-green':scaled||deep||mp?'df-purple':'df-orange');
+      wire('M500 169 H556','df-carry-wire');sum(568,169);wire('M580 169 H610');
+      box(post?'Norm(sum)':'Next x',610,152,96,34,post?'df-green':'df-orange');
+      text('RESIDUAL STREAM',12,208,'df-section','start');
+      if(deep)text('Branch weights: beta-scaled initialization',440,36,'df-green-text');
       const update=expr=>'x_next = '+(post?'Norm('+expr+')':expr);
       if(gated){formula=update('alpha_A/M * x + beta_A/M * h')+'.';explanation='Example: Muse Spark directly learns one vector u [C] per branch / layer. beta = sigmoid(u / 0.3); alpha = sqrt(max(1 - beta^2, 0.001)). Alpha and beta are derived, not independently learned; temperature and floor are fixed. The vectors are shared across tokens. Squared coefficients sum to 1 unless the floor is active. Norm placement is a separate choice.';}
       else if(mp){formula=update('((1 - t) * x + t * h) / sqrt((1 - t)^2 + t^2)')+'; t = '+mpc.t.toFixed(2)+'.';explanation='EDM2 MP-Sum uses a fixed blend at every depth. Squared coefficients sum to 1. Equal input RMS and zero cross moment preserve expected RMS before any optional postnorm. The selected branch / stream normalization remains a separate illustrative choice. The original EDM2 is a diffusion U-Net with normalized weights, corrected SiLU and width-aware skip concatenation.';}
@@ -318,7 +318,7 @@
       }
       else{formula=post?'x_next = Norm(x + F(x)).':config.norm==='sandwich'?'x_next = x + Norm_out(F(Norm_in(x))).':'x_next = x + F(Norm_in(x)).';explanation=post?'Postnorm normalizes the main stream after every addition.':'Carry the existing state unchanged and add one branch output. '+(config.norm==='sandwich'?'Sandwichnorm normalizes both the branch input and output.':'Prenorm normalizes the branch read, preserving the direct skip path.');}
     }
-    return `<div class="depth-rule-detail"><div class="depth-flow-scroll">${d.finish()}</div><p class="df-rule-formula">${esc(formula)}</p><p class="df-caption">${esc(explanation)}</p>${['mhc','ihc'].includes(rule)?carryGeometry(rule):''}</div>`;
+    return `<div class="depth-rule-detail${['mhc','ihc'].includes(rule)?'':' df-single-update'}"><div class="depth-flow-scroll">${d.finish()}</div><p class="df-rule-formula">${esc(formula)}</p><p class="df-caption">${esc(explanation)}</p>${['mhc','ihc'].includes(rule)?carryGeometry(rule):''}</div>`;
   }
   // Qwen3.8-Flash-Next, Fig. 1 (p. 2) and Eqs. 30–34 (p. 11).
   // Both gates use the pre-sublayer normalized state. Only the original
@@ -370,7 +370,7 @@
     text('Layer '+(Math.floor(step/2)%2+1)+' · '+op+' · TWO STREAMS',12,18,'df-section','start');
     box('X = [x1; x2]',12,65,160,80,'df-orange','Each stream has width C');
     wire('M172 84 H235 V64','df-read-wire');box('READ: A_m^T * X',235,40,210,48,'df-green');
-    wire('M445 64 H490');box(op+' branch -> h',490,40,200,48,'df-blue','Selected branch normalization');
+    wire('M445 64 H490');box(op+' branch -> h',490,40,200,48,'df-blue',config.norm==='sandwich'?'Norm in + out':'Norm in');
     wire('M172 125 H210 V156 H235','df-carry-wire');box('CARRY: A_r^T * X',235,132,210,50,'df-green','Two mixed states c1, c2');
     wire('M590 88 V110 H540 V132','df-green-wire');wire('M590 110 H650 V132','df-green-wire');
     box('beta_1 * h',495,132,90,34,'df-green');box('beta_2 * h',605,132,90,34,'df-green');
@@ -446,7 +446,10 @@
       if(['attnres','split'].includes(rule)){
         // Equal illustrative depth weights: actual alpha is learned and token-dependent.
         if(i>0&&i%2===0){completed.push([...partial]);partial=initial.map(()=>0);}
-        const sources=[initial,...completed,...(i%2?[partial]:[])],read=initial.map((_,c)=>sources.reduce((s,v)=>s+v[c],0)/sources.length);readNorms.push(len(read)/base);
+        const sources=[initial,...completed,...(i%2?[partial]:[])];
+        // The first direct read bypasses depth attention. Later Inkling reads normalize both K and V.
+        const values=sources.length>1&&(rule==='split'||config.execution==='cross-loop')?sources.map(rms):sources;
+        const read=initial.map((_,c)=>values.reduce((s,v)=>s+v[c],0)/values.length);readNorms.push(len(read)/base);
         carry=[...partial];x=partial=partial.map((a,c)=>a+h[c]);
       }else if(['hc','mhc','ihc','gr'].includes(rule)){
         // Illustrative coefficients: unconstrained HC versus doubly stochastic mHC.
@@ -474,17 +477,18 @@
     }
     return {embedding,states,merged,carried,readNorms,writes,branchRms,normalized,gainVectors,steps,laneStates,laneCarried,dimension,scenario:aligned?'aligned':'orthogonal'};
   }
-  function normFlow(config){
+  function normFlow(config,step){
     if(config.residual==='dca')return '<p class="df-caption">History entries are retained independently; there is no single accumulated stream.</p>';
     if(['hc','mhc','ihc','gr'].includes(config.residual))return '<p class="df-caption">The expanded diagram shows the parallel residual streams separately.</p>';
     const t=normTrajectory(config),reset=['postnorm','deepnorm'].includes(config.norm)||config.residual==='ngpt',attnres=['attnres','split'].includes(config.residual);
-    const width=760,pitch=640/t.steps,d=drawing(width,172,'Qualitative residual magnitude; no measured scale or numerical bound','df-norm-arrow'),{text,parts}=d,centers=Array.from({length:t.steps+1},(_,i)=>65+i*pitch),cy=96;
+    const normalizeInput=t.embedding&&!attnres&&config.embeddingNorm==='rms';
+    const cy=t.steps>4?96:84, height=cy+(reset||attnres||normalizeInput?58:40);
+    const width=760,pitch=640/t.steps,d=drawing(width,height,'Qualitative residual magnitude; no measured scale or numerical bound','df-norm-arrow'),{text,parts}=d,centers=Array.from({length:t.steps+1},(_,i)=>65+i*pitch);
     text(attnres?'BLOCK SUM · accumulate writes, then start a new block':'RESIDUAL STREAM · qualitative magnitude',12,18,'df-section','start');
     if(t.embedding){
       const label=attnres?'Stored embedding':'Stream input';
       text(label+' · RMS '+(config.embeddingNorm==='rms'?'≈ 1':t.embedding.start),width-12,18,'df-section','end');
     }
-    const normalizeInput=t.embedding&&!attnres&&config.embeddingNorm==='rms';
     const dx=pitch/160,points=normalizeInput?
       [{x:20,n:t.embedding.raw},{x:51,n:t.embedding.raw},{x:59,n:t.states[0]},{x:65,n:t.states[0]}]:
       [{x:20,n:t.states[0]},{x:65,n:t.states[0]}];
@@ -498,13 +502,14 @@
     parts.push(`<polygon points="${outline}" class="df-norm-band"/><path d="M20 ${cy} H${width-22}" class="df-carry-wire df-norm-center"/>`);
     if(normalizeInput){
       parts.push(`<rect data-embedding-normalization="" x="51" y="${cy-29}" width="8" height="58" class="df-norm-reset"/>`);
-      text(reset&&t.steps>4?'RMSNorm':'Gain-free RMSNorm',55,157,'df-green-text');
+      text(reset&&t.steps>4?'RMSNorm':'Gain-free RMSNorm',55,cy+49,'df-green-text');
     }
     centers.forEach((x,i)=>{
-      text(i===0?(attnres?'New block':config.feedback==='fbt'?'Input u_t':'Embedding'):(i%2?'A':'M')+(Math.floor((i-1)%4/2)+1)+(t.steps>4?' · P'+(Math.floor((i-1)/4)+1):''),x,51,'df-section');
-      if(i>0&&reset){parts.push(`<rect x="${x-17*dx-4}" y="${cy-29}" width="8" height="58" class="df-norm-reset"/>`);text(config.residual==='ngpt'?'Unit L2':'Norm + gain',x-17*dx,157,'df-green-text');}
+      if(i===step+1)parts.push(`<rect class="df-magnitude-step" data-magnitude-step="${step}" x="${x-33}" y="${cy-56}" width="66" height="19" rx="5"/>`);
+      text(i===0?(attnres?'New block':config.feedback==='fbt'?'Input u_t':'Embedding'):(i%2?'A':'M')+(Math.floor((i-1)%4/2)+1)+(t.steps>4?' · P'+(Math.floor((i-1)/4)+1):''),x,cy-42,i===step+1?'df-section df-active-label':'df-section');
+      if(i>0&&reset){parts.push(`<rect x="${x-17*dx-4}" y="${cy-29}" width="8" height="58" class="df-norm-reset"/>`);text(config.residual==='ngpt'?'Unit L2':'Norm + gain',x-17*dx,cy+49,'df-green-text');}
     });
-    if(attnres)for(let b=1;b<t.steps/2;b++){const x=centers[b*2]+40*dx;parts.push(`<path data-block-sum-reset="${b}" d="M${x} 66 V123" class="df-sharing"/>`);text('Save B'+b+'; restart sum',x,155,'df-small');}
+    if(attnres)for(let b=1;b<t.steps/2;b++){const x=centers[b*2]+40*dx;parts.push(`<path data-block-sum-reset="${b}" d="M${x} ${cy-28} V${cy+28}" class="df-sharing"/>`);text('Save B'+b+'; restart sum',x,cy+48,'df-small');}
     if(t.steps>4)text(attnres?'Pass 2 · keep B1 and B2':'Pass 2 · continue',centers[4]+pitch/2,29,'df-small');
     const note=attnres?'Writes accumulate within each block. Completed sums remain available for later depth-attention reads.':reset?(config.residual==='ngpt'?'Each update returns to the unit-L2 sphere.':'Normalization acts on the merged stream; learned gain sets its outgoing scale.'):config.norm==='sandwich'?'Normalizing branch outputs can temper accumulation, while the carried stream remains unnormalized.':config.residual==='dsres'?'Rescaling the carry and write counteracts depth-wise accumulation.':config.residual==='depthscale'?'Smaller branch writes temper accumulation; the carried stream is unchanged.':config.residual==='gated'?'Learned gates control how much of the old stream and new write is retained.':config.residual==='edm2'?'The weighted sum balances the carried state and the new write.':'Repeated additions can grow the stream; later writes must steer a larger vector.';
     return `<div class="depth-norm-detail"><div class="depth-flow-scroll">${d.finish()}</div><p class="df-caption"><strong>Qualitative illustration.</strong> ${note} Thickness is not a measured norm or a numerical bound.${t.steps>4&&!attnres?' Loop 2 reuses the weights and continues from the existing state.':''}</p></div>`;
@@ -696,14 +701,15 @@
 
   // Z.ai's unnumbered GLM-5.4 diagram. Reduce the full core to two
   // illustrative layers, retaining the pass input and the end-of-pass gate.
-  function glmGate(pass){
+  function glmGate(pass,damp){
     const p=pass===2?2:1,prev=p===1?'x₀':'x₁',out=p===1?'x₁':'x₂',candidate=p===1?'h₁':'h₂';
+    const beta=damp?.[p-1]??.5;
     return `<section class="depth-rule-detail df-gate-demo" data-execution-scope="glm-loop">
       <div class="df-heading"><strong>Pass ${p} · damp gate after both layers</strong><span>One gate per token</span></div>
       <p class="df-caption">β = sigmoid(Linear${p}(rmsnorm(${prev})))</p>
       <p class="df-selection">${out} = ${prev} + β × (${candidate} − ${prev})</p>
-      <label>Illustrative β <input type="range" data-damp-slider min="0" max="1" step=".01" value="0.5"><output data-damp-value>0.50</output></label>
-      <div class="df-damp-track"><span data-damp-point style="left:50%">${out}</span></div>
+      <label>Illustrative β <input type="range" data-damp-slider="${p}" min="0" max="1" step=".01" value="${beta}"><output data-damp-value>${beta.toFixed(2)}</output></label>
+      <div class="df-damp-track"><span data-damp-point style="left:${100*beta}%">${out}</span></div>
       <div class="df-heading"><span>Keep input ${prev}</span><span>Accept candidate ${candidate}</span></div>
     </section>`;
   }
@@ -788,12 +794,14 @@
     if(config.residual==='dca')return dcaFundamental(config,selected);
     const grouped=config.execution==='moeut',loop=isLoop(config),pairs=loop?4:2,step=Math.max(0,Math.min(pairs*2-1,Number(selected)||0)),layer=Math.floor(step/2)%2,part=step%2,pass=Math.floor(step/4),extra=(config.embeddingSkip==='talkie'?pairs*50:0),width=760+extra;
     const attnres=['attnres','split'].includes(config.residual),scaled=config.residual==='dsres',fixed=config.residual==='depthscale',mp=config.residual==='edm2',gated=config.residual==='gated',complex=['hc','mhc','ihc','gr','dca','ngpt'].includes(config.residual),orderOnly=attnres||complex,post=['postnorm','deepnorm'].includes(config.norm);
-    const title=mp?'Magnitude-preserving sum · EDM2':attnres?'Block Attention Residuals':scaled?'Depth-scaled addition':fixed?'1/L branch scaling':gated?'Learned residual gates':config.residual==='hc'?'Hyper-Connections':config.residual==='dca'?'DeepCrossAttention':config.residual==='gr'?'Gated Residual · GR':config.residual==='ihc'?'Identity Hyper-Connections':config.residual==='mhc'?'Manifold-constrained Hyper-Connections':config.residual==='ngpt'?'nGPT · unit hypersphere':config.norm==='deepnorm'?'DeepNorm':config.norm==='postnorm'?'Additive + postnorm':'Additive residual';
+    const title=mp?'Magnitude-preserving sum · EDM2':config.residual==='split'?'QKV-split Block AttnRes':attnres?'Block Attention Residuals':scaled?'Depth-scaled addition':fixed?'1/L branch scaling':gated?'Learned residual gates':config.residual==='hc'?'Hyper-Connections':config.residual==='dca'?'DeepCrossAttention':config.residual==='gr'?'Gated Residual · GR':config.residual==='ihc'?'Identity Hyper-Connections':config.residual==='mhc'?'Manifold-constrained Hyper-Connections':config.residual==='ngpt'?'nGPT · unit hypersphere':config.norm==='deepnorm'?'DeepNorm':config.norm==='postnorm'?'Additive + postnorm':config.norm==='sandwich'?'Additive + sandwichnorm':'Additive residual';
     const damp=config.execution==='glm-loop',cross=config.execution==='cross-loop',feedback=config.feedback==='fbt';
     const embeddingNorm=config.embeddingNorm==='rms',embeddingSkip=config.embeddingSkip==='talkie',value=valuePath(config);
     function distinctLayers(){
       const lift=value?(attnres?50:16):0,lowerSkip=embeddingSkip&&!!value;
-      const d=drawing(width,220+lift+(lowerSkip?62:0),'Depth propagation: embedding, '+pairs+' A/M applications, LM head; '+title,'df-fund-arrow'),{text,wire,box,sum,parts}=d;
+      const top=value||embeddingSkip?0:attnres?12:42;
+      const captionY=lowerSkip?253:post||attnres?203:orderOnly&&!['dca','gr'].includes(config.residual)?142:182;
+      const d=drawing(width,captionY+11+lift,'Depth propagation: embedding, '+pairs+' A/M applications, LM head; '+title,'df-fund-arrow',top),{text,wire,box,sum,parts}=d;
       if(lift)parts.push(`<g transform="translate(0 ${lift})">`);
       if(attnres)for(let b=0;b<pairs;b++){
         parts.push(`<rect class="df-block" x="${112+b*310}" y="26" width="222" height="157" rx="7" data-demo-block="${b}"/>`);
@@ -834,7 +842,7 @@
       else if(config.residual==='dca'){wire(`M${last} 95 H650`,'df-order-wire');box('GRN',650,80,36,30,'df-green');wire('M686 95 H690','df-order-wire');text('Final read',668,143,'df-small');}
       else wire(`M${last} ${orderOnly?95:145} H${690+extra}`,orderOnly?'df-order-wire':'');
       box('LM head',690+extra,orderOnly?76:125,64,38);
-      text(orderOnly?'Execution order; selected update is expanded below.':post?'N normalizes the updated stream, then applies learned gain.':'Click A or M to inspect its READ / CARRY / WRITE rule.',width/2,lowerSkip?259:210,'df-small');
+      text(orderOnly?'Execution order; selected update is expanded below.':post?'N normalizes the updated stream, then applies learned gain.':'Click A or M to inspect its READ / CARRY / WRITE rule.',width/2,captionY,'df-small');
       if(lift)parts.push('</g>');
       return d.finish();
     }
@@ -858,7 +866,7 @@
         'The first read of a block omits the empty P.';
       detail+=`<p class="df-rule-formula" data-math-skip>${write}</p><p class="df-caption">${rule} One A/M pair forms a block. ${loop?'The two passes share each layer’s learned queries. ':''}The final read uses the ${input} and all completed sums.</p>`;
     }else detail=config.residual==='dca'?dcaReadWrite(step):mergeRule(config,step);
-    if(damp)detail=glmGate(pass+1)+detail;
+    if(damp)detail=glmGate(pass+1,config.damp)+detail;
     if(embeddingSkip)detail+='<p class="df-caption">Add s_l * e0 once after each A/M pair. Each layer learns a scalar s_l, initialized to 0 in Talkie’s public constructor. The illustration uses s_l = 0.2.</p>';
     const embeddingNote=embeddingNorm?'Gain-free RMSNorm · e0 = rms(Embedding(tokens))':embeddingSkip?'Raw input · e0 = Embedding(tokens)':'';
     return `<section class="fundamental-depth${loop?' df-loop-demo':''}" aria-label="${loop?'Two-pass':'Two-layer'} depth propagation">
@@ -866,7 +874,7 @@
       ${feedback?tokenFeedback(embeddingNorm):''}
       <p class="df-caption">A = ${mixer} · M = ${config.channel==='moe'?'MoE':'MLP'}. ${loop?'Two passes through one shared parameter set give eight sublayer updates.':'Two A/M pairs give four sublayer updates.'} ${intro}</p>
       ${embeddingNote?`<p class="df-caption">${embeddingNote}${embeddingSkip?' · Save e0 once and reuse it in every layer.':''}</p>`:''}
-      <div class="depth-flow-scroll">${schedule}</div>${grouped?'<p class="df-caption" data-moeut-example><strong>Example · Layer A, one head, same token</strong><br>Pass 1 · V {1, 3} · O {2, 4}<br>Pass 2 · V {2, 3} · O {2, 4}<br>V and O route independently. Here only the V selection changes.</p>':''}${valueCaption(value,loop)}${damp||cross?'':normFlow(config)}${detail}</section>`;
+      <div class="depth-flow-scroll">${schedule}</div>${grouped?'<p class="df-caption" data-moeut-example><strong>Example · Layer A, one head, same token</strong><br>Pass 1 · V {1, 3} · O {2, 4}<br>Pass 2 · V {2, 3} · O {2, 4}<br>V and O route independently. Here only the V selection changes.</p>':''}${valueCaption(value,loop)}${damp||cross?'':normFlow(config,step)}${detail}</section>`;
   }
   return {carryExample,carryGeometry,updateCarryGeometry,miniBanks,miniStep,ngptSphere,ngptGeometry,magnitudePreservingCoefficients,blockReadWrite,loopBlockReadWrite,fundamental,embeddingScale,normTrajectory,branchDepthScale,scaleComparisonData,scaleComparison};
 });

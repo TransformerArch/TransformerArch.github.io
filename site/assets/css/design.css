@@ -9,8 +9,6 @@ html[data-theme=dark]{--ocean:#8ec6ff;--jade:#79d6ba;--berry:#eaa9d4}
 .embedded #proof{position:relative}
 .proof-inner{width:min(88%,1470px);margin:auto;display:flex;flex-wrap:nowrap;align-items:center;gap:18px;height:calc(var(--proof-height) - 1px)}
 #proof :is(a,button),#parts a,#eq-switch{margin:0;background:transparent;text-decoration:none;box-shadow:none;line-height:1.2;border:0;color:var(--muted);padding:8px 11px;display:inline-flex;align-items:center;align-self:center;border-radius:6px;font:550 13px/1.2 var(--ui);cursor:pointer;white-space:nowrap}
-#proof .wordmark{color:var(--ink);font-weight:740;font-size:17px;letter-spacing:-.6px;padding-left:0}
-#proof .wordmark span{color:var(--ocean)}
 #proof .proof-nav,#proof .proof-quick{display:flex;align-items:center;gap:2px}
 #proof .proof-nav{position:relative;gap:14px}
 #proof .proof-quick{padding-left:12px;border-left:1px solid var(--line)}
@@ -58,7 +56,6 @@ html[data-theme=dark]{--ocean:#8ec6ff;--jade:#79d6ba;--berry:#eaa9d4}
 @media(max-width:760px){
  :root{--proof-height:53px}
  .proof-inner{width:100%;padding-inline:18px;gap:4px}
- #proof .wordmark{font-size:15px;padding:12px 0}
  #proof .proof-nav,#proof .proof-picker{position:static}
  #proof .proof-picker{flex:1 1 auto;max-width:218px;margin-inline:auto}
  #proof #proof-model{height:40px;font-size:13px;padding-inline:8px;gap:4px}
@@ -69,8 +66,6 @@ html[data-theme=dark]{--ocean:#8ec6ff;--jade:#79d6ba;--berry:#eaa9d4}
 }
 @media(max-width:540px){
  .proof-inner{gap:3px}
- #proof .wordmark{font-size:0;letter-spacing:0;padding-inline:3px}
- #proof .wordmark::before{content:"TA";font-size:15px;color:var(--ocean)}
  #proof #proof-contents svg:first-child{display:none}
  #proof .atlas-theme span{width:34px}
 }
@@ -87,7 +82,6 @@ html[data-theme=dark]{--ocean:#8ec6ff;--jade:#79d6ba;--berry:#eaa9d4}
 }
 @media(max-width:319px){
  .proof-inner{padding-inline:8px}
- #proof .wordmark{display:none}
 }
 @media print{#proof{display:none}}
 #parts{display:flex;align-items:center;background:var(--soft);padding:3px;border-radius:8px;gap:3px;margin-left:auto}

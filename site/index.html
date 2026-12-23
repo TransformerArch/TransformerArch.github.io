@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="assets/css/atlas_theme.css?v=ac365c7fb1ee">
   <link rel="stylesheet" href="assets/css/model_architecture_diff.css?v=1d294cfff978">
   <script defer src="assets/js/model_flow_overview.js?v=af4661899af8"></script>
-  <script defer src="assets/js/residual_depth_flow.js?v=30ccf6e20e6e"></script><script defer src="assets/js/edm2_explorer.js?v=3a9f5345f153"></script><script defer src="assets/js/residual_stream_map.js?v=4bb4dad9c253"></script>
+  <script defer src="assets/js/residual_depth_flow.js?v=47d7dc8865aa"></script><script defer src="assets/js/edm2_explorer.js?v=3a9f5345f153"></script><script defer src="assets/js/residual_stream_map.js?v=e94942e24c92"></script>
   <script defer src="assets/js/model_evolution_data.js?v=cdbf7513b3d3"></script>
   <script defer src="assets/js/model_flops_data.js?v=68c2f722a76b"></script>
   <script defer src="assets/js/model_compute_inspector_data.js?v=a3208c14b083"></script>
@@ -53,20 +53,19 @@
   <script defer src="assets/js/interactive_viewports.js?v=e738a16df366"></script>
   <script defer src="assets/js/chart_reveal.js?v=b428933e3130"></script>
   <link rel="stylesheet" href="assets/css/standalone_scope.css?v=8c2f073aec66">
-  <link rel="stylesheet" href="assets/css/design.css?v=50399495d148">
+  <link rel="stylesheet" href="assets/css/design.css?v=90e211514b05">
   <script defer src="assets/js/study.js?v=9a6606cf3591"></script>
   <link rel="stylesheet" href="assets/css/water.css?v=8d064eb6d7dc">
   <link rel="stylesheet" href="assets/css/primer-study.css?v=add6d3f61b60">
-  <link rel="stylesheet" href="assets/css/mix.css?v=8370e4dc347c">
+  <link rel="stylesheet" href="assets/css/mix.css?v=26748acecc45">
   <script defer src="assets/js/water.js?v=46e8e351ffba"></script>
   <script defer src="assets/js/primer-study.js?v=4dd1ac9f139c"></script>
-  <script defer src="assets/js/op-math.js?v=27fbf8da39c5"></script>
-  <script defer src="assets/js/mix.js?v=1bf847be3d61"></script>
+  <script defer src="assets/js/op-math.js?v=e4cab9994460"></script>
+  <script defer src="assets/js/mix.js?v=486580ade228"></script>
 </head>
 <body class="architecture-atlas" data-timeline-density="compact">
 <header id="proof" data-math-skip>
   <div class="proof-inner">
-    <button data-to="top" class="wordmark" title="Back to title">Transformer<span>Arch</span></button>
     <nav class="proof-nav" aria-label="Atlas navigation">
       <button id="proof-contents" type="button" aria-label="Contents" aria-expanded="false" aria-controls="proof-menu">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 3h.3M5.5 3H14M2 8h.3M5.5 8H14M2 13h.3M5.5 13H14"/></svg>
@@ -74,7 +73,9 @@
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m2 4 4 4 4-4"/></svg>
       </button>
       <div id="proof-menu" hidden>
-        <div class="proof-sections"></div>
+        <div class="proof-sections">
+          <button type="button" data-to="top"><span aria-hidden="true">↑</span>Back to top</button>
+        </div>
         <div class="proof-examples">
           <span>Examples</span>
           <a href="#/models/llama3/attention/" data-to="llama3">Llama 3</a>
