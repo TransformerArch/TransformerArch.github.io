@@ -1,6 +1,9 @@
 .fundamental-depth,.depth-merge-flow{min-width:0;margin:10px 0;padding:9px;background:#fffdf9;border:1px solid #e5ddd2;border-radius:7px}
 .df-heading{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;font:12px/1.5 system-ui,sans-serif;color:#48606e}.df-heading strong{color:#765030}
 .depth-flow-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.fundamental-depth:has([data-gr-step]) .depth-flow-svg{min-width:0}
+[data-gr-step] .df-rule-formula .atlas-math{overflow-x:auto;vertical-align:middle}
+[data-gr-step] .df-rule-formula .atlas-math svg{max-width:100%!important;height:auto!important}
 .depth-flow-svg{display:block;width:100%;min-width:520px;height:auto}.depth-flow-svg text{font:12px system-ui,sans-serif;fill:#3d525e}.depth-flow-svg .df-small{font-size:10px}.depth-flow-svg .df-section{font-size:12px;font-weight:700}.depth-flow-svg .df-weight{fill:#39825a;font-size:11px}.depth-flow-svg .df-coefficient{fill:#77519b;font-size:10px}
 .df-box,.df-sum{fill:#fff0db;stroke:#cd9964;stroke-width:1.2}.df-blue{fill:#e6f1fc;stroke:#75a4cd}.df-orange{fill:#fff0db;stroke:#cd9964}.df-green{fill:#e5f3e9;stroke:#73a789}.df-purple{fill:#f0e6fa;stroke:#a482c2}
 .df-wire{fill:none;stroke:#c79258;stroke-width:1.6}.df-read-wire{stroke:#6b9dca}.df-carry-wire{stroke:#ca975c}.df-write-wire{stroke:#cc9858;stroke-width:2}.df-sharing{stroke:#5791bd;stroke-dasharray:5 4}
@@ -8,6 +11,10 @@
 .df-caption,.residual-map .df-caption{font:11px/1.5 system-ui,sans-serif;color:#687982;margin:7px 0 0;overflow-wrap:anywhere}.df-equation{color:#79529b}.df-sharing-note{color:#346f9c}
 .depth-merge-flow.is-reading .df-read-wire{stroke:#397fae;stroke-width:2.5}.depth-merge-flow.is-writing .df-write-wire{stroke:#bd7933;stroke-width:3}
 .df-message-wire{stroke:#57916b;stroke-dasharray:5 3}
+.depth-merge-flow.depth-loop-read .df-read-wire{stroke:var(--blue-ink,#296699)}
+.depth-merge-flow.depth-loop-read .df-message-wire{stroke:var(--green-ink,#2c765d)}
+.depth-merge-flow.depth-loop-read .depth-flow-svg .df-depth-label{fill:var(--blue-ink,#296699)}
+.depth-merge-flow.depth-loop-read .depth-flow-svg .df-loop-label{fill:var(--green-ink,#2c765d)}
 .depth-loop-read.is-mixing .df-green-wire{stroke-width:3;stroke:#34825a}
 .depth-loop-read .depth-flow-svg{min-width:620px}
 .df-order-wire{stroke:#7c8993;stroke-dasharray:3 3}

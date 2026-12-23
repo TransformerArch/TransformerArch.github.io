@@ -78,6 +78,7 @@
   function resolvedProfile(profile, layer) {
     const p={...profile};
     Object.assign(p,p.layerVariants?.find(v=>v.id===layer)||{});
+    if(p.shortConv&&p.position==='relative-input')p.inkGlobal=layer==='global';
     if ((layer==='dense'||layer==='dense-global'||layer==='dense-local') && p.moe) {p.moe=null;p.activation=p.denseActivation!==undefined?p.denseActivation:p.activation;p.ffnSize=p.denseFfnSize!==undefined?p.denseFfnSize:p.ffnSize;}
     return p;
   }
@@ -1135,6 +1136,54 @@
     g.note='No final logit softcap. The readout multiplier is fixed, while the final rmsnorm channel gain is learned. The config name alone does not establish the complete muP training parameterization.';
     return g;
   }
+  // The query-side input predicts signed coefficients. The bank is learned once per layer.
+  function inklingBias(p) {
+    const legacy=p.position==='relative-input',global=legacy?p.inkGlobal:!p.window;
+    const L=legacy&&!global?512:1024,H=legacy?64:p.heads,D=p.hiddenSize;
+    const count=D*H*16+(legacy?0:H*16)+16*L;
+    const g=graph('Input-dependent position bias · '+(global?'global':'sliding window'));
+    g.width=736;
+    g.biasSpec={L,H,D,global,legacy,count};
+    const left=182,right=554;
+    const box=(id,x,y,label,sub,opts={})=>g.node('bias-'+id,label,x-163,y,326,62,{sub,...opts});
+    const down=(x,y)=>g.line(x,y+62,x,y+94);
+    const join=y=>g.line(right-163,y+31,left+163,y+31);
+    let y=22;
+    box('input',left,y,'Normalized query-side input',`[B, T, ${D}] · before Q projection`,{normalization:true});
+    down(left,y);y+=94;
+    box('proj',left,y,'Predict 16 weights per head',`Wᵣ · ${D} → ${H} × 16 · no bias`,{changed:true});
+    if(!legacy){
+      down(left,y);y+=94;
+      box('clip',left,y,'Learned gain, then L2 clip','16 channels per head · cap 8',{normalization:true});
+    }
+    if(global&&!legacy){
+      down(left,y);y+=94;
+      box('tau',left,y,'Scale the mixing weights','τ(i) · beyond position 8,192',{fixedScale:true});
+    }
+    down(left,y);y+=94;join(y);
+    box('bank',right,y,'Learned distance profiles',`P [16, ${L}] · shared across heads`,{changed:true});
+    box('mix',left,y,'Mix the 16 profiles',`[B, ${H}, T, ${L}] · signed sum`,{changed:true});
+    down(left,y);y+=94;join(y);
+    box('distance',right,y,'Query i and key j','Distance δ = i − j');
+    box('gather',left,y,'Read the bias at distance δ',global?`δ ≥ ${L} → zero bias · key stays visible`:`Distances 0 to ${L-1} in the window`);
+    if(legacy&&global){
+      down(left,y);y+=94;
+      box('tau',left,y,'Scale the position bias','τ(i) · beyond position 128,000',{fixedScale:true});
+    }
+    down(left,y);y+=94;join(y);
+    box('content',right,y,'Content scores',(global?'τ(i) · ':'')+'QKᵀ / '+(legacy?'128':'√128'));
+    box('add',left,y,'Add the position bias','One logit per head and key',{changed:true});
+    down(left,y);y+=94;
+    box('probs',left,y,'Mask and apply softmax',legacy?'Causal attention over visible keys':'Include the sink logit · no sink V',{activation:true});
+    // Align the key and content examples with their first use in playback.
+    g.forwardDependencies=[['bias-proj','bias-bank'],['bias-mix','bias-distance'],['bias-gather','bias-content']];
+    g.description='Each token predicts how to mix 16 learned distance profiles for each head. Two queries can assign different biases to the same distance.';
+    g.note=`${count.toLocaleString('en-US')} learned parameters per layer · projection + ${legacy?'':'gain + '}shared profile bank.`;
+    g.height=y+86;
+    return g;
+  }
+
+
   function inklingAttention(p,changes){
     const g=graph('Inkling · local / global attention',1030);g.width=740;
     g.node('input','Normalized attention input',230,20,240,50);
@@ -2523,6 +2572,9 @@
     g.description='Both gains are learned channel vectors. A small output gain initially limits the branch contribution; the residual skip has coefficient 1. The main stream is not normalized after the addition.';
     g.note='Pangu Ultra Eq. 1 uses 0.283/√L for attention and 0.432/√L for the FFN. Trinity Eqs. 33–35 use 1/√L for both. L is total depth (60), not the current layer index.';return g;
   }
+  // Same unscaled stream and postnorm update as the DSRes equations (Beam, Eq. 2.5).
+  const beamCarryTex=String.raw`a_n=\frac{\sqrt{n-1}}{\sqrt{n}}`;
+  const beamWriteTex=String.raw`b_n=\frac{1}{\sqrt{n}}`;
   function beamOverview(p,changes=[]) {
     const g=graph('Beam · depth-scaled residual stream',1440);g.width=730;
     const rail=165,branch=515,l=p.referenceLayer||4;
@@ -2536,10 +2588,10 @@
       g.line(branch,y+55,branch,y+85);
       g.node(i?'ffn':'attention',i?(p.moe?'Sparse MoE':'Dense SwiGLU'):(p.window?'SWA · gated GQA':'Global · gated GQA'),365,y+85,300,65,{detail:i?(p.moe?'moe':'mlp'):'attention',changed:!i&&changes.includes('attentionGate'),sub:i?(p.moe?'Top-8 / 256 · no shared expert':'Layers 1-3 · hidden 20,480'):(p.window?'512-token window · RoPE':'Full context · NoPE')});
       g.line(branch,y+150,branch,y+180);
-      g.node('postnorm'+i,'RMSNorm',365,y+180,300,60,{detail:'norm',sub:'Output norm · gain initialized to 1 / sqrt(52)'});
+      g.node('postnorm'+i,'RMSNorm',365,y+180,300,60,{detail:'norm',sub:'Output norm · learned gain'});
       g.line(branch,y+240,branch,y+270);
-      g.node('branch-scale'+i,'* 1 / sqrt(n)',365,y+270,300,50,{fixedScale:true,detail:'depth-residual',sub:'n = '+n+' in this layer'});
-      g.node('stream-scale'+i,'* sqrt((n - 1) / n)',25,y+270,280,50,{fixedScale:true,detail:'depth-residual',sub:'Scale the skip path too'});
+      g.node('branch-scale'+i,'Scale update by b[n]',365,y+270,300,50,{fixedScale:true,detail:'depth-residual',labelTex:beamWriteTex,sublayerOffset:i,sub:'n = '+n+' in this layer'});
+      g.node('stream-scale'+i,'Scale stream by a[n]',25,y+270,280,50,{fixedScale:true,detail:'depth-residual',labelTex:beamCarryTex,sub:'Scale the previous stream'});
       g.path(`M ${branch} ${y+320} L ${branch} ${write} L ${rail+12} ${write}`,{flow:'write-'+i});g.sum(rail,write,'+',true);
     }
     g.line(rail,1120,rail,1160,{flow:'output'});g.node('finalnorm','Final RMSNorm',25,1160,280,55,{detail:'norm'});
@@ -2551,15 +2603,15 @@
   }
   function beamDepthResidual() {
     const g=graph('Beam · DSRes',750);g.width=800;
-    g.node('skip','Previous stream x[n-1]',30,30,330,70);g.node('branch','Sublayer output',440,30,330,70);
-    g.line(605,100,605,140);g.node('postnorm','RMSNorm',440,140,330,75,{sub:'Learned output gain · init 1 / sqrt(52)'});
+    g.node('skip','Previous stream r[n] = x[n−1]',30,30,330,70);g.node('branch','Sublayer output u[n]',440,30,330,70);
+    g.line(605,100,605,140);g.node('postnorm','RMSNorm',440,140,330,75,{sub:'Update Δ[n] · learned gain'});
     g.line(195,100,195,270);g.line(605,215,605,270);
-    g.node('skip-scale','* sqrt((n - 1) / n)',30,270,330,70,{fixedScale:true});
-    g.node('branch-scale','* 1 / sqrt(n)',440,270,330,70,{fixedScale:true});
+    g.node('skip-scale','Scale stream by a[n]',30,270,330,70,{fixedScale:true,labelTex:beamCarryTex});
+    g.node('branch-scale','Scale update by b[n]',440,270,330,70,{fixedScale:true,labelTex:beamWriteTex});
     g.path('M 195 340 L 195 410 L 388 410');g.path('M 605 340 L 605 410 L 412 410');g.sum(400,410);
     g.line(400,422,400,470);g.node('output','Updated stream x[n]',210,470,380,65,{architecturalRule:true,changed:true});
-    g.text('x[n] = sqrt((n-1)/n) * x[n-1] + RMSNorm(h) / sqrt(n)',400,610,{size:12,width:750,changed:true});
-    g.text('n = 2*l for attention; n = 2*l + 1 for FFN (l starts at 1)',400,690,{size:11,width:750});
+    g.text('x[n] = a[n] · r[n] + b[n] · Δ[n]',400,610,{size:16,width:750,changed:true,labelTex:String.raw`x_n=a_n\,r_n+b_n\,\Delta_n`});
+    g.text('n = 2ℓ for attention and 2ℓ + 1 for FFN (ℓ starts at 1)',400,690,{size:11,width:750});
     g.description='Both coefficients are deterministic functions of depth. They are not learned gates. Output RMSNorm retains a learned gain; its small initialization does not replace either runtime scale.';
     g.note='Beam report §2.1.1, PDF pp.7-8; exact two-branch recurrence from depth_scaled_residual_add in the pinned release.';return g;
   }
@@ -2617,10 +2669,13 @@
     g.node('final-attnres','Final Block AttnRes',20,1350,280,65,{detail:'attnres-final',changed:true,sub:'Embedding + all 8 block sums'});
     g.path('M 160 1275 L 160 1350');g.path('M 800 320 L 950 340 L 950 1382 L 300 1382',{tone:'blue',flow:'final-depth-read'});
     g.line(rail,1415,rail,1440);g.node('finalnorm','Final RMSNorm',20,1440,280,50,{detail:'norm'});
-    g.line(rail,1490,rail,1515);g.node('head','LM head',20,1515,280,65,{detail:'lm-head',sub:'Untied · 201,024 padded logits'});g.line(300,1547,335,1547);g.node('softcap','30 * tanh(logits / 30)',335,1515,300,65,{activation:true,detail:'lm-head',sub:'Then keep 200,058 logits'});
+    g.line(rail,1490,rail,1515);g.node('head','LM head',20,1515,280,65,{detail:'lm-head',sub:'Untied · 200,058 logits'});g.line(300,1547,335,1547);g.node('softcap','30 * tanh(logits / 30)',335,1515,300,65,{activation:true,detail:'lm-head',sub:'Fixed logit softcap'});
     g.description='Orange flow is the current block sum, not the depth-attention mixture. Each branch reads across depth, then adds only its output after static ShortConv. Global layers read three independent mixtures for Q/K/V.';
     g.note='SWA: learned static K/V kernels. Global: static K/V kernels plus input-dependent learned taps. Attention-output and MoE-output convolutions stay static in all 48 layers. At each 6-layer boundary the old sum is stored, not added into the new sum.';return g;
   }
+  // Inkling 2 Mini, Goodfire Figs. 1–3. Keep read provenance separate
+  // from residual writes, module colors and the player's dependency graph.
+  const miniDepth={inklingRead:'depth'},miniCross={inklingRead:'cross-loop',dashed:true};
   function inkling2AttnRes(p,read='attention') {
     const state=p.inklingRead;
     const triple=state?state.queries===3:read==='attention'&&!p.window,final=read==='final';
@@ -2679,10 +2734,10 @@
       const y=message?965:765;
       if(message){
         const u=key||(read==='mlp'?'M':'Q/K/V');
-        g.path(`M ${c} 732 L ${c} 746 L ${x+35} 746 L ${x+35} 865`);
+        g.path(`M ${c} 732 L ${c} 746 L ${x+35} 746 L ${x+35} 865`,miniDepth);
         g.node('past'+suffix,u+' message read',x+65,765,215,70,
           {depthQuery:true,detail:'loop-message',sub:'Prior A, B · '+(u==='Q/K/V'?'3 queries':'query v'+u)});
-        g.line(x+172,835,x+172,865);
+        g.line(x+172,835,x+172,865,miniCross);
         g.node('message'+suffix,key?key+' message gate':read==='mlp'?'MoE message gate':'Q / K / V message gates',x,865,280,70,
           {gate:true,detail:'loop-message',sub:'(1 − f) ⊙ h'+key+' + g ⊙ m'+u});
       }
@@ -2822,10 +2877,10 @@
   }
   function inkling2Head() {
     const g=graph('Inkling 2 · final output',720);g.width=600;
-    for(const [i,label,detail,sub] of [[0,'Final Block AttnRes','attnres','Embedding + all 8 block sums'],[1,'Final RMSNorm','norm','Learned gain'],[2,'Untied LM head',null,'4,608 -> 201,024'],[3,'30 * tanh(logits / 30)',null,'Fixed logit softcap'],[4,'Keep first 200,058 logits',null,'Remove vocabulary padding']]){
+    for(const [i,label,detail,sub] of [[0,'Final Block AttnRes','attnres','Embedding + all 8 block sums'],[1,'Final RMSNorm','norm','Learned gain'],[2,'Untied LM head',null,'4,608 -> 200,058'],[3,'30 * tanh(logits / 30)',null,'Fixed logit softcap'],[4,'200,058 vocabulary logits',null,'Direct output width']]){
       g.node('head'+i,label,100,20+i*135,400,80,{detail,sub,activation:i===3});if(i<4)g.line(300,100+i*135,300,155+i*135);
     }
-    g.description='A final learned depth read precedes the final RMSNorm and untied output head. Logits are softcapped and padded vocabulary entries are removed.';
+    g.description='A final learned depth read precedes the final RMSNorm and untied output head. The linked lmhead produces 200,058 logits directly, then applies the softcap.';
     g.note='No fixed 1/24 readout multiplier, unlike Inkling 1.';return g;
   }
 
@@ -2928,8 +2983,8 @@
         {depthQuery:true,detail:'loop-message',sub:'Prior A, B · query v'+key});
       g.node('message-'+key.toLowerCase(),key+' message gate',x-115,225,230,75,
         {gate:true,detail:'loop-message',sub:'(1 − f'+key+') ⊙ h'+(p.window?'':key)+' + g'+key+' ⊙ m'+key});
-      g.path(`M ${p.window?410:x} 75 L ${p.window?410:x} 96 L ${x-80} 96 L ${x-80} 225`);
-      g.line(x+36,193,x+36,225);
+      g.path(`M ${p.window?410:x} 75 L ${p.window?410:x} 96 L ${x-80} 96 L ${x-80} 225`,miniDepth);
+      g.line(x+36,193,x+36,225,miniCross);
       g.line(x,300,x,350);
     });
     g.description=(p.window?'One SWA depth read fans out to three independent Q/K/V message gates. The same rmsnorm gain is applied separately to the resulting inputs.':'Global attention has separate Q/K/V depth reads, message gates and input rmsnorm gains.')+' These gates are used only in core passes 2 and 3; pass 2 reads pass 1 messages and pass 3 reads pass 2. Gate and message-query parameters are reused across passes.';
@@ -2960,10 +3015,11 @@
       g.blockLabel='Layer application';g.texts.find(t=>t.text.startsWith('48 layers')).text='24 stored layers; middle 12 shared across 3 passes';
       g.texts.find(t=>t.text==='After all 48 layers').text='After the final 6 layers (coda)';
       if(!p.emptyBlock)g.nodes.find(n=>n.id==='block-input').sub='Only current block outputs accumulate here';
-      g.nodes.find(n=>n.id==='depth-bank').sub='Embedding + sums retained in this pass';
+      Object.assign(g.nodes.find(n=>n.id==='depth-bank'),{label:'Current-pass sources',sub:'Embedding and completed block sums'});
+      for(const e of g.edges)if(/^read-(current|depth)-/.test(e.flow||''))e.tone='blue';
       g.nodes.find(n=>n.id==='head').sub='Untied · directly produces 200,058 logits';
       g.nodes.find(n=>n.id==='softcap').sub='No fixed 1/24 readout multiplier';
-      g.node('loop-guide','Core: same weights, 3 passes',670,1195,265,80,{detail:'loop-schedule',changed:true,sub:'Prelude 6 + core 12 * 3 + coda 6 layers'});
+      g.node('loop-guide','Core A and B · 3 passes',670,1195,265,80,{detail:'loop-schedule',changed:true,sub:'1 AttnRes block per core · 6 layers each'});
       if(p.messageInput){
         insertAfterBand(g,[{id:'attnres0',steps:[{label:'Q / K / V message gates',sub:'Three separate previous-pass messages',gate:true,detail:'loop-message'}]}]);
         insertAfterBand(g,[{id:'attnres1',steps:[{label:'MLP message gate',sub:'Previous-pass MLP message',gate:true,detail:'loop-message'}]}]);
@@ -2972,8 +3028,12 @@
         const gates=g.nodes.filter(n=>n.id.startsWith('attnres')&&n.id.includes('-shape-'));
         const y=gates[0].y;
         (g.forwardDependencies??=[]).push(['depth-bank','previous-messages']);
-        g.node('previous-messages','Prior pass · Core A, B',680,y,240,88,{forwardGroup:1,gate:true,detail:'loop-message',sub:'Previous pass: Core A + Core B sums; same token'});
-        for(const gate of gates)g.path(`M 800 ${y+88} L 800 ${gate.y+gate.h/2+110} L 650 ${gate.y+gate.h/2+110} L 650 ${gate.y+gate.h/2} L ${gate.x+gate.w} ${gate.y+gate.h/2}`,{tone:'green'});
+        g.node('previous-messages','Cross-loop attention',680,y,240,88,{forwardGroup:1,gate:true,detail:'loop-message',sub:'Previous pass · Core A and B sums'});
+        gates.forEach((gate,i)=>{
+          const cy=gate.y+gate.h/2;
+          if(i===0)g.line(680,cy,gate.x+gate.w,cy,miniCross);
+          else g.path(`M 800 ${y+88} L 800 ${cy} L ${gate.x+gate.w} ${cy}`,miniCross);
+        });
         g.note='Core passes 2 and 3: current depth read -> message gate -> input RMSNorm. Q/K/V have separate gates even in SWA. At each core-pass boundary restore the prelude state and depth bank; receive messages from the previous pass. The orange rail is the current six-layer block sum.';
       }else g.note='Prelude and first core pass have no previous-pass messages. Core weights are reused, while KV and ShortConv caches are pass-specific. After pass 3 the coda executes once. Select the loop schedule to see the reset/message paths.';
     }
@@ -3005,15 +3065,19 @@
   function miniLoopSchedule(){
     const g=graph('Inkling 2 Mini · shared-weight loop',1020);g.width=900;
     g.node('prelude','Initial 6 layers (prelude)',30,30,340,75,{sub:'Layers 1-6 · run once and save state + depth bank'});
-    g.path('M 200 105 L 200 150 L 100 150');
+    g.path('M 200 105 L 200 150 L 100 150',miniDepth);
     for(let i=0;i<3;i++){
       const y=200+i*230;
-      g.node('pass'+i,'Shared core · pass '+(i+1)+'/3',300,y,410,95,{changed:true,sub:'Layers 7-18 · same weights reused in all 3 passes'});
-      g.path(`M 100 150 L 100 ${y+45} L 300 ${y+45}`,{flow:'prelude-'+i});
-      if(i){g.node('message'+i,'Read previous-pass messages',520,y-85,350,60,{detail:'loop-message',gate:true,sub:'Prior A, B → Q / K / V / MoE messages'});g.path(`M 710 ${y-230+45} L 880 ${y-230+45} L 880 ${y-55} L 870 ${y-55}`);g.line(695,y-25,695,y);}
+      g.node('pass'+i,'Shared core · pass '+(i+1)+'/3',300,y,410,95,{changed:true,sub:'Core A (L7–12) and B (L13–18) · 1 AttnRes block each'});
+      g.path(`M 100 150 L 100 ${y+45} L 300 ${y+45}`,{flow:'prelude-'+i,tone:'blue'});
+      if(i){
+        g.node('message'+i,'Cross-loop attention',520,y-85,350,60,{detail:'loop-message',gate:true,sub:'Prior A, B → Q / K / V / MoE messages'});
+        g.path(`M 710 ${y-230+45} L 880 ${y-230+45} L 880 ${y-55} L 870 ${y-55}`,miniCross);
+        g.line(695,y-25,695,y,miniCross);
+      }
     }
-    g.line(505,755,505,805);g.node('coda','Final 6 layers (coda)',300,805,410,75,{sub:'Read e, prelude, A₃, B₃ and own P once nonempty'});
-    g.line(505,880,505,925);g.node('output','Final depth read and LM output',230,925,550,65,{sub:'Depth mixture -> RMSNorm -> untied LM head'});
+    g.line(505,755,505,805,miniDepth);g.node('coda','Final 6 layers (coda)',300,805,410,75,{sub:'Read e, prelude, A₃, B₃ and own P once nonempty'});
+    g.line(505,880,505,925,miniDepth);g.node('output','Final depth read and LM output',230,925,550,65,{sub:'Depth mixture -> RMSNorm -> untied LM head'});
     g.description='6 + 12 * 3 + 6 = 48 layer applications, with 24 stored layers. Every core pass starts from the saved prelude state. Only messages cross from the previous pass; weights are shared, KV/convolution caches are separate.';
     g.note='Each 12-layer core contains two six-layer sums: Core A and Core B. Both supply the next pass\'s messages, read separately for Q/K/V/MoE at the same token. This extra depth-attention channel is an Inkling design choice, not a requirement of shared-weight looping.';return g;
   }
@@ -3033,24 +3097,24 @@
   }
   function miniMessage(){
     const g=graph('Inkling 2 Mini · previous-pass message gate',1150);g.width=920;
-    g.node('h','Current-pass depth read h',20,20,380,65,{detail:'attnres',sub:'Embedding + completed sums + current partial sum'});
-    g.node('previous-a','Previous Core A sum',500,20,190,65,{changed:true,sub:'Layers 7-12'});
-    g.node('previous-b','Previous Core B sum',710,20,190,65,{changed:true,sub:'Layers 13-18'});
-    g.path('M 595 85 L 595 105 L 700 105 L 700 120');g.path('M 805 85 L 805 105 L 700 105');
+    g.node('h','Depth-wise AttnRes · h',20,20,380,65,{changed:true,detail:'attnres',sub:'Current pass · embedding, block sums and available P'});
+    g.node('previous-a','Core A sum',500,20,190,65,{gate:true,sub:'Prior pass · L7–12'});
+    g.node('previous-b','Core B sum',710,20,190,65,{gate:true,sub:'Prior pass · L13–18'});
+    g.line(595,85,595,120,miniCross);g.line(805,85,805,120,miniCross);
     g.node('message-query','Learned message queries',240,130,235,70,{depthQuery:true,sub:'Q · K · V · MoE'});
     g.line(475,165,500,165);
-    g.node('message-read','Cross-loop depth attention',500,120,400,90,{gate:true,sub:'K = V = rms(S) · softmax over Core A and B'});
-    g.node('message','One message: Q, K, V or MLP',500,250,400,65);g.line(700,210,700,250);
-    g.line(210,85,210,350);g.node('hnorm','RMSNorm',20,350,380,65,{normGain:'none'});g.line(700,315,700,350);g.node('mnorm','RMSNorm',500,350,400,65,{normGain:'none'});
-    g.path('M 210 415 L 210 450 L 460 450');g.path('M 700 415 L 700 450 L 460 450');
-    g.node('concat','Concat normalized h and message',240,480,440,65,{sub:'[B, T, 4,608]',tensorOperation:true});g.path('M 460 450 L 460 480');
+    g.node('message-read','Cross-loop attention',500,120,400,90,{gate:true,sub:'K = V = rms(S) · softmax over Core A and B'});
+    g.node('message','Message m · Q, K, V or MoE',500,250,400,65,{gate:true});g.line(700,210,700,250,miniCross);
+    g.line(210,85,210,350,miniDepth);g.node('hnorm','RMSNorm',20,350,380,65,{normGain:'none'});g.line(700,315,700,350,miniCross);g.node('mnorm','RMSNorm',500,350,400,65,{normGain:'none'});
+    g.path('M 210 415 L 210 450 L 355 450 L 355 480',miniDepth);g.path('M 700 415 L 700 450 L 565 450 L 565 480',miniCross);
+    g.node('concat','Concat normalized h and message',240,480,440,65,{sub:'[B, T, 4,608]',tensorOperation:true});
     g.line(460,545,460,580);g.node('rank','Low-rank projection',240,580,440,65,{projection:{widths:[4608,64]},gate:true});
     g.path('M 460 645 L 460 680 L 210 680 L 210 710');g.path('M 460 680 L 710 680 L 710 710');
     g.node('forget','Forget projection -> tanh',20,710,380,80,{projection:{widths:[64,2304]},gate:true,sub:'f may be negative'});
     g.node('message-gain','Message projection -> tanh',500,710,400,80,{projection:{widths:[64,2304]},gate:true,sub:'Initially blocks the message'});
     g.path('M 210 790 L 210 845 L 460 845');g.path('M 700 790 L 700 845 L 460 845');
     g.node('mix',"h' = (1 - f) * h + g * message",180,880,560,90,{gate:true,sub:'Width 2,304; original unnormalized h and message'});g.path('M 460 845 L 460 880');
-    g.path('M 20 52 L 8 52 L 8 925 L 180 925');g.path('M 900 282 L 912 282 L 912 925 L 740 925');
+    g.path('M 20 52 L 8 52 L 8 925 L 180 925',miniDepth);g.path('M 900 282 L 912 282 L 912 925 L 740 925',miniCross);
     g.line(460,970,460,1010);g.node('norm','Sublayer input RMSNorm',180,1010,560,65,{sub:'After mixing; learned gain'});
     g.description='Two independent readers: current-pass Block AttnRes produces h; cross-loop attention produces a message from the previous pass\'s Core A/B sums. Both read the same token position, not other sequence positions. Separate readers and gates serve Q, K, V and MLP. Tanh gates are signed, so this is not a convex interpolation.';
     g.note='Thinking Machines reports that the gates initially block the entire message. Pass 1 has no incoming message. Pass 2 reads pass 1 and pass 3 reads pass 2. The same message-query and gate parameters are reused. SWA shares one current depth read and input rmsnorm gain but has separate Q/K/V message gates; GA has separate depth reads and norm gains too. Normalize h and message only to generate the gates; the mixture uses the original h and message. Cross-loop reading is additional to parameter sharing, not cross-token attention.';
@@ -3903,7 +3967,7 @@
     g.node('write','GR Write · input-dependent gates',16,342,516,62,{gate:true,sub:'Combine the sublayer result with the incoming streams'});
     for(const x of xs)g.line(x,404,x,460);
     g.node('output','Four updated streams',16,460,516,60,{changed:true});
-    g.description='Read gates control what each sublayer receives. Write gates control how its result enters the four-branch residual state. The original stream state also reaches the write operation.';
+    g.description='Each sublayer has its own GR. The MoE reads the four streams after the token mixer has written to them.';
     g.note='Official Qwen4-Max architecture figure. This is the documented connectivity, not an assumed mHC/Sinkhorn formula. Exact normalization and gate parameterization require a released implementation.';return g;
   }
   function qwen4Attention(sparse=false){
@@ -4834,7 +4898,7 @@
         node('mix','Project Q, K, V',166,135,264,'32 heads');
         node('shortcut','Down projection',450,135,196,'Per token',accent);
         link('start','identity',-150);link('start','mix',-32);link('start','shortcut',150);
-        node('scores','Causal QK scores',166,238,264,'Softmax across positions');
+        node('scores','RoPE on Q and K',166,238,264,'Causal scores → softmax');
         node('value','Weighted sum of V',166,341,264,'Merge the 32 head outputs');
         node('project','Output projection',166,444,264,'Return to width 4,096');
         link('mix','scores');link('scores','value');link('value','project');
@@ -4849,10 +4913,10 @@
       }else{
         g.title+=' · SIAF feed-forward network';
         center('start','Pre-normalized input',18,'FFN sublayer input · 4,096 channels');
-        center('project','Input projection',126,'One hidden representation feeds both responses');
+        center('project','Two input projections',126,'Separate weights for each response');
         link('start','project');
-        left('term1','Activation response 1',236,'SIAF · n = 2',{activation:true});
-        right('term2','Activation response 2',236,'Both paths run for every token',{activation:true});
+        left('term1','Activation response 1',236,'Input 1 · X W₁₁',{activation:true});
+        right('term2','Activation response 2',236,'Input 2 · X W₁₂',{activation:true});
         fork('project','term1','term2');
         center('combine','Sum the two responses',351,'No expert selection',accent);
         join('term1','term2','combine');
@@ -5551,6 +5615,7 @@
     return g;
   }
   function rawGraph(profile,model,view='overview',layer='primary',changes=model?.highlights || []) {
+    if(view==='relative-bias'&&['inkling1','inkling2','inkling2mini'].includes(model?.id))return inklingBias(resolvedProfile(profile,layer));
     if(!profile){const g=graph('Training / research milestone',410);g.node('research','Training / research milestone',35,80,350,100,{sub:'This does not specify a new decoder.'});g.text('See the training notes and original source.',210,245,{size:12});g.note=model.scope;return g;}
     const p=resolvedProfile(profile,layer);
     if(p.decoderVariant==='command'){
@@ -6362,6 +6427,7 @@
         if(n.id==='attnres1')n.queryBadge='Learned query · '+(p.id==='dense'?'FFN':'MoE');
         if(n.id==='final-attnres')n.queryBadge='Learned query · final read';
         if(n.id==='previous-messages')n.queryBadge='Learned queries · Q / K / V / M';
+        if(p.decoderVariant==='inkling2mini'&&n.label==='Block AttnRes')n.label='Depth-wise AttnRes';
       }
     }
     if(view==='moe'&&p.expertBias&&!p.hashRouting&&!g.nodes.some(n=>n.id==='weights')){
@@ -6470,6 +6536,16 @@
       const weights=g.nodes.find(n=>n.id==='weights');
       if(weights)weights.sub='Omit bias · normalize · multiply by 2.5';
       g.note='Add balancing bias only for top-8 selection. Combine using the original selected sigmoid scores. The shared expert always processes x separately.';
+    }
+    if(view==='attention'&&['inkling1','inkling2','inkling2mini'].includes(model?.id)){
+      for(const n of g.nodes){
+        if(['relative','relative-proj','relative-clip','relative-bank','relative-scale'].includes(n.id))n.detail='relative-bias';
+        if(n.id==='relative'){
+          n.label='Add input-dependent bias';
+          n.sub='16 learned profiles · '+(model.id==='inkling1'&&!p.inkGlobal?'512':'1,024')+' distances';
+        }
+        if(model.id==='inkling1'&&n.id==='mask')n.sub=p.inkGlobal?'Global · full causal prefix':'SWA · 512 tokens';
+      }
     }
     annotateAttentionHeads(g,profile||{},p,view);
     annotateAttentionPositions(g,profile||{},p,view);
@@ -6805,9 +6881,10 @@
       const interactive=n.detail?` role="button" tabindex="0" data-detail="${escape(n.detail)}"${n.attentionRoute?` data-attention-route="${escape(n.attentionRoute)}"`:''} aria-label="Explore ${escape(n.label)}"`:'';
       const y=n.y*stretch,h=n.h*stretch,top=y+(h-textHeight)/2;
       if(n.maskThumbnail)return `<g class="mask-thumbnail" data-node="${escape(n.id)}" data-mask-preview="${escape(n.label)}">${maskThumbnail(n,y,h)}</g>`;
-      const label=lines.map((line,i)=>`<text x="${n.x+n.w/2}" y="${top+size*.95+i*size*1.15}" text-anchor="middle" data-math-width="${n.w-18}" style="font-size:${size}px">${escape(line)}</text>`).join('');
+      const mathAttrs=n.labelTex&&lines.length===1?` data-math-equation data-label-tex="${escape(n.labelTex)}" data-math-height="${h-(subs.length?subSize*1.2+9:8)}"`:'';
+      const label=lines.map((line,i)=>`<text${mathAttrs} x="${n.x+n.w/2}" y="${top+size*.95+i*size*1.15}" text-anchor="middle" data-math-width="${n.w-18}" style="font-size:${size}px">${escape(line)}</text>`).join('');
       const formula=formulas.map((line,i)=>`<text class="norm-formula" x="${n.x+n.w/2}" y="${top+lines.length*size*1.15+4+formulaSize*.95+i*formulaSize*1.15}" text-anchor="middle" data-math-width="${n.w-18}" style="font-size:${formulaSize}px">${escape(line)}</text>`).join('');
-      const sub=n.queryBadge?`<g class="dq-node"><title>${escape(n.sub)}</title><rect x="${n.x+10}" y="${y+h/2+3}" width="${n.w-20}" height="${h/2-10}" rx="4"/><text x="${n.x+n.w/2}" y="${y+h*.75+3}" class="sub" text-anchor="middle" style="font-size:13px">${escape(n.queryBadge)}</text></g>`:subs.map((line,i)=>`<text class="sub" x="${n.x+n.w/2}" y="${top+lines.length*size*1.15+formulaHeight+4+subSize*.95+i*subSize*1.15}" text-anchor="middle" data-math-width="${n.w-18}" style="font-size:${subSize}px">${escape(line)}</text>`).join('');
+      const sub=n.queryBadge?`<g class="dq-node"><title>${escape(n.sub)}</title><rect x="${n.x+10}" y="${y+h/2+3}" width="${n.w-20}" height="${h/2-10}" rx="4"/><text x="${n.x+n.w/2}" y="${y+h*.75+3}" class="sub" text-anchor="middle" style="font-size:13px">${escape(n.queryBadge)}</text></g>`:subs.map((line,i)=>`<text class="sub"${n.sublayerOffset!=null?` data-sublayer-offset="${n.sublayerOffset}"`:''} x="${n.x+n.w/2}" y="${top+lines.length*size*1.15+formulaHeight+4+subSize*.95+i*subSize*1.15}" text-anchor="middle" data-math-width="${n.w-18}" style="font-size:${subSize}px">${escape(line)}</text>`).join('');
       const headText=heads.map((line,i)=>`<text class="sub attention-head-setting" x="${n.x+n.w/2}" y="${top+textHeight-headHeight+20+i*14}" text-anchor="middle" style="font-size:11px">${escape(line)}</text>`).join('');
       const direction=projectionDirection(n.projection);
       const shape=(dx,dy,extrusion=false)=>{
@@ -6857,8 +6934,10 @@
         const marker=e.taps&&e.flow==='write'?'':` marker-end="url(#stream-arrow-${tone})"`;
         return `<g class="stream-branch ${tone}" data-edge="${index}" data-flow="${escape(e.flow)}"><path class="stream-branch-bed" d="${d}"${marker}/><path class="stream-branch-current" d="${d}" aria-hidden="true"/>${contacts}</g>`;
       }
-      const routing=e.routingRole?` routing-${e.routingRole}`:'',marker=e.routingRole?`stream-arrow-${e.routingRole==='weight'?'green':'blue'}`:'flow-arrow';
-      return `<path class="${e.residual?'residual':'connector'}${e.changed?' changed':''}${e.inactive?' inactive':''}${routing}" data-edge="${index}" d="${d}"${e.dashed||e.inactive?' stroke-dasharray="4 5"':''} marker-end="url(#${marker})"/>`;
+      const routing=e.routingRole?` routing-${e.routingRole}`:'';
+      const read=e.inklingRead?` data-inkling-read="${e.inklingRead}"`:'';
+      const marker=e.routingRole||read?`stream-arrow-${e.routingRole==='weight'||e.inklingRead==='cross-loop'?'green':'blue'}`:'flow-arrow';
+      return `<path class="${e.residual?'residual':'connector'}${e.changed?' changed':''}${e.inactive?' inactive':''}${routing}" data-edge="${index}"${read} d="${d}"${e.dashed||e.inactive?' stroke-dasharray="4 5"':''} marker-end="url(#${marker})"/>`;
     }).join('');
     const annotations=g.texts.map(t=>{
       const size=(t.size || 10)*1.5;
@@ -6867,7 +6946,7 @@
       const neighbors=g.texts.filter(other=>other!==t && Math.abs(other.y-t.y)<20);
       const width=t.width || Math.max(80,Math.min(2*Math.min(t.x-12,g.width-t.x-12),...neighbors.map(other=>Math.abs(other.x-t.x)-24)));
       const lines=wrapLabel(t.text,size,width);
-      return lines.map((line,i)=>`<text class="${t.size>=13?'caption-label':'annotation'}${t.changed?' changed':''}"${block>=0?` data-forward-block="${block}" data-forward-line="${i}"`:''} x="${t.x}" y="${t.y*stretch+(i-(lines.length-1)/2)*size*1.25}" text-anchor="${t.anchor || 'middle'}" style="font-size:${size}px">${escape(line)}</text>`).join('');
+      return lines.map((line,i)=>`<text${t.labelTex&&lines.length===1?` data-math-equation data-label-tex="${escape(t.labelTex)}"`:''} class="${t.size>=13?'caption-label':'annotation'}${t.changed?' changed':''}"${block>=0?` data-forward-block="${block}" data-forward-line="${i}"`:''} x="${t.x}" y="${t.y*stretch+(i-(lines.length-1)/2)*size*1.25}" text-anchor="${t.anchor || 'middle'}" style="font-size:${size}px">${escape(line)}</text>`).join('');
     }).join('');
     const streamMarkers=Object.entries({orange:'#bd7249',blue:'#608db6',green:'#639477'}).map(([tone,color])=>`<marker id="stream-arrow-${tone}" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0 0 L10 6 L0 12 Z" fill="${color}"/></marker>`).join('');
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${g.width}" height="${height}" viewBox="0 ${origin} ${g.width} ${height}" role="group" aria-labelledby="diagram-title diagram-desc"><title id="diagram-title">${escape(g.title)}</title><desc id="diagram-desc">${escape(g.description || g.note)}</desc><defs><marker id="flow-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" fill="#83949c"/></marker>${streamMarkers}</defs>${frames}${streams}${edges}${sums}${nodes}${annotations}</svg>`;

@@ -1,6 +1,24 @@
 /* Mobile viewing controls do not change the graph, playback, or model state. */
 (function () {
   'use strict';
+  function jump(target, section, pad=12, behavior='instant') {
+    if (!target) return;
+    const inset=document.getElementById('proof')?.offsetHeight||0;
+    const offset=Math.max(0,target.getBoundingClientRect().top+window.scrollY-inset-pad);
+    if (window.parent!==window) window.parent.postMessage({type:'model-evolution-jump',section,offset},'*');
+    else window.scrollTo({top:offset,behavior});
+  }
+  window.jumpToAtlasSection=jump;
+  if (window.parent!==window) {
+    window.addEventListener?.('message', event=>{
+      if (event.source!==window.parent || event.data?.type!=='model-evolution-viewport') return;
+      const h=event.data.height;
+      if (Number.isFinite(h) && h>=200 && h<=12000 &&
+          document.documentElement.style.getPropertyValue('--atlas-screen-height')!==h+'px') {
+        document.documentElement.style.setProperty('--atlas-screen-height',h+'px');
+      }
+    });
+  }
   function mount() {
     const mobile = window.matchMedia('(max-width: 760px), (max-width: 950px) and (pointer: coarse)');
     document.querySelectorAll('[data-diagram-viewport]').forEach((viewport, index) => {
@@ -40,6 +58,14 @@
         measure();
         viewport.scrollLeft = 0;
         viewport.scrollTop = 0;
+        // Center the current block only on an explicit zoom, never on a playback tick.
+        if (viewport.dataset.diagramViewport === 'Architecture' && viewport.dataset.viewScale !== 'fit') {
+          const active = canvas.querySelector('[data-node].forward-active, [data-junction].forward-active');
+          if (!active) return;
+          const node = active.getBoundingClientRect(), box = viewport.getBoundingClientRect();
+          viewport.scrollLeft = node.left - box.left + (node.width - viewport.clientWidth) / 2;
+          viewport.scrollTop = node.top - box.top + (node.height - viewport.clientHeight) / 2;
+        }
       });
       // Observe the canvas itself: forward playback changes many SVG descendants.
       // Re-measure only when the whole graph is replaced, not on every animation frame.
@@ -71,9 +97,7 @@
         target.tabIndex = -1;
         target.focus({preventScroll: true});
       }
-      const offset = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 12);
-      if (window.parent !== window) window.parent.postMessage({type: 'model-evolution-jump', section, offset}, '*');
-      else window.scrollTo({top: offset, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+      jump(target,section,12,window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth');
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);

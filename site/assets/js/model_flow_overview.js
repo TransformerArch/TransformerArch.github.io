@@ -32,40 +32,48 @@
     return box(x,y,w,h,label,sub,tone,'',id).replace('class="flow-box"',
       `class="flow-box" role="button" tabindex="0" aria-label="Select ${esc(label+' '+sub)}" data-flow-start="${start}"`);
   }
-  // Goodfire Figs. 2–3: two separate previous-pass sums are available to
-  // every reader. The solid paths identify sources, not a residual addition.
+  // Thinking Machines, Looping design, and Goodfire Figs. 1–3 (HTML).
+  // Solid paths show depth sources. Dashed paths carry the two previous sums
+  // to a separate attention read at each receiver, before its message gate.
   function mini(demoGroup){
     const demo=Number.isInteger(demoGroup);
     const stage=(i,x,y,w,h,name,sub,tone='read')=>{
       const svg=stageBox(i*6,x,y,w,h,name,sub,'group'+i,tone);
       return demo?svg.replace('data-flow-start="'+i*6+'"','data-depth-demo-step="'+i*12+'" aria-pressed="'+(i===demoGroup)+'"'):svg;
     };
-    const items=[box(49,4,158,46,'Embedding','','base'),line('M207 27 H256'),
+    const depth=(d,target)=>`<g data-depth-to="${target}" opacity="${demo&&demoGroup!==target ? .48 : 1}">${line(d,'read')}</g>`;
+    const items=[
+      line('M8 14 H50','read'),txt(147,19,'Depth-wise AttnRes',16,blue,700),
+      txt(147,39,'Current pass',14,ink,500),
+      line('M248 14 H290','gate',true),txt(386,19,'Cross-loop attention',16,green,700),
+      txt(386,39,'Previous pass',14,ink,500),
+      '<g transform="translate(0 53)">',
+      box(49,4,158,46,'Embedding','','base'),line('M207 27 H256','read'),
       stage(0,257,4,174,46,'Prelude','Layers 1–6','base'),
       line('M128 50 V64','read'),line('M344 50 V64','read'),
       box(50,65,380,32,'Shared sources · embedding and prelude','','read'),
       line('M50 81 H22 V496 H97','read'),line('M430 81 H458 V496 H383','read'),
-      txt(240,119,'Shared weights · dashed = gated messages',16,ink)];
+      txt(240,119,'Same weights across all three passes',15,ink)];
     for(let pass=1;pass<=3;pass++){
       const y=132+(pass-1)*110,g=pass*2-1;
-      items.push(band(45,y-6,390,66,''),txt(240,y+19,'Pass '+pass,15,ink),
-        stage(g,56,y,146,54,'Core A','Layers 7–12'),
-        line(`M202 ${y+35} H277`,'read'),
-        stage(g+1,278,y,146,54,'Core B','Layers 13–18'),
-        line(`M22 ${y+27} H55`,'read'),line(`M458 ${y+27} H425`,'read'));
+      items.push(band(37,y-6,406,66,''),txt(240,y+19,'Pass '+pass,15,ink),
+        stage(g,43,y,161,54,'Core A · L7–12','1 AttnRes block'),
+        depth(`M204 ${y+35} H275`,g+1),
+        stage(g+1,276,y,161,54,'Core B · L13–18','1 AttnRes block'),
+        depth(`M22 ${y+27} H42`,g),depth(`M458 ${y+27} H438`,g+1));
       if(pass===3)continue;
       // Four independent arrows. The paths cross without a junction.
       for(const [from,to,x1,x2] of [['A','A',96,96],['B','B',384,384],['A','B',162,318],['B','A',318,162]]){
         const d=`M${x1} ${y+54} C${x1} ${y+83} ${x2} ${y+81} ${x2} ${y+109}`;
-        items.push(`<g data-message-from="${pass}${from}" data-message-to="${pass+1}${to}" opacity="${demo&&demoGroup!==g+(to==='A'?2:3) ? .44 : 1}"><title>Pass ${pass} Core ${from} sum available to pass ${pass+1} Core ${to}</title>${line(d,'gate',true)}</g>`);
+        items.push(`<g data-message-from="${pass}${from}" data-message-to="${pass+1}${to}" opacity="${demo&&demoGroup!==g+(to==='A'?2:3) ? .48 : 1}"><title>Cross-loop attention · Pass ${pass} Core ${from} sum available to pass ${pass+1} Core ${to}</title>${line(d,'gate',true)}</g>`);
       }
     }
     items.push(txt(240,431,'Pass 3 sums',14,blue),
-      line('M129 406 V461','read'),line('M351 406 V461','read'),
+      depth('M129 406 V461',7),depth('M351 406 V461',7),
       stage(7,98,462,284,67,'Coda · layers 19–24','Read embedding, prelude, A₃ and B₃','base'),
       line('M240 529 V546','read'),
-      box(51,547,378,49,'Final depth read','Embedding · prelude · A₃ · B₃ · coda','read'));
-    const svg=scene('Inkling 2 Mini. Each pass restarts from the embedding and prelude. Each previous core sum can reach both next blocks. Coda reads both pass 3 sums and the original sources.',600,items);
+      box(51,547,378,49,'Final depth read','Embedding · prelude · A₃ · B₃ · coda','read'),'</g>');
+    const svg=scene('Inkling 2 Mini. Core A and Core B are each one six-layer AttnRes block. Solid blue shows depth-wise AttnRes within a pass. Dashed green shows cross-loop attention to both previous block sums. The coda reads both pass 3 sums and the original sources.',653,items);
     return demo?svg.replaceAll('outline-','appendix-outline-'):svg;
   }
 
@@ -238,10 +246,13 @@
             if(node.dataset.flowStart!=null)node.setAttribute('aria-pressed',String(active));
           }
           if(miniModel){
+            for(const path of map.querySelectorAll('[data-depth-to]')){
+              path.setAttribute('opacity',focus.includes('group'+path.dataset.depthTo)?'1':'0.48');
+            }
             for(const path of map.querySelectorAll('[data-message-to]')){
               const [pass,core]=path.dataset.messageTo;
               const target=2*Number(pass)-(core==='A'?1:0);
-              path.setAttribute('opacity',focus.includes('group'+target)?'1':'0.44');
+              path.setAttribute('opacity',focus.includes('group'+target)?'1':'0.48');
             }
           }
           oldFocus=state.focus;

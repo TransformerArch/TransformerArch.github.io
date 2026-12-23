@@ -128,21 +128,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .architecture-atlas #forward-progress{height:44px}
   .architecture-atlas #forward-progress::-webkit-slider-thumb{width:24px;height:24px;margin-top:-8.5px}
   .architecture-atlas .forward-status{height:2.8em;font-size:14px;overflow-wrap:anywhere}
-  .architecture-atlas .forward-guide,.architecture-atlas .forward-operation{min-width:0;overflow-wrap:anywhere}
-  /* Keep the slider still across steps, with room for a shape or a wrapped label. */
-  .architecture-atlas .forward-operation{
-    grid-template-columns:minmax(0,1fr);align-content:safe center;
-    height:76px;padding:6px 10px;gap:4px;line-height:1.3;
-  }
-  .architecture-atlas .forward-operation>div{
-    display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:6px;align-items:baseline;
-  }
-  .architecture-atlas .forward-operation code{grid-column:2;white-space:normal}
-  @container (max-width:310px){
-    .architecture-atlas .forward-operation{height:90px}
-  }
-  /* Expanded modules can list parallel operations and tensor shapes together. */
-  .architecture-atlas .diagram-toolbar:has([data-view="overview"])~.forward-controls .forward-operation{height:124px}
+  .architecture-atlas .forward-guide{min-width:0;overflow-wrap:anywhere}
   .architecture-atlas .diagram-toolbar:has([data-view="overview"])~.forward-controls .forward-status,
   .architecture-atlas .loop-counter .forward-status{height:4.2em}
   .architecture-atlas .depth-propagation{overflow-x:auto}

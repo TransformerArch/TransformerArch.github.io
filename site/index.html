@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="folio">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fffdfa">
   <script src="assets/js/atlas_theme.js?v=30079024dfe4"></script>
-  <link rel="stylesheet" href="assets/css/atlas_math.css?v=c77fd1ea1386"><script defer src="assets/js/atlas_math.js?v=5fc96f5cc88c"></script><script defer src="assets/vendor/mathjax/tex-svg.js?v=d4295dc33744"></script>
+  <link rel="stylesheet" href="assets/css/atlas_math.css?v=c77fd1ea1386"><script defer src="assets/js/atlas_math.js?v=33d686d4b0c3"></script><script defer src="assets/vendor/mathjax/tex-svg.js?v=d4295dc33744"></script>
   <title>Progress of Autoregressive Language Models · Architecture and Training Dynamics in Detail · TransformerArch</title>
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
@@ -17,38 +17,85 @@
   <meta property="og:description" content="Interactive model history, architecture diagrams, pre-training compute and residual-stream dynamics.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://transformerarch.github.io/">
-  <link rel="stylesheet" href="assets/css/model_evolution.css?v=ba3ce4c49aa3">
-  <link rel="stylesheet" href="assets/css/residual_stream_map.css?v=cb44a8818c34"><link rel="stylesheet" href="assets/css/edm2_explorer.css?v=e6b2a97c4e2a"><link rel="stylesheet" href="assets/css/residual_depth_flow.css?v=df5f788697b7">
-  <link rel="stylesheet" href="assets/css/interactive_mobile.css?v=dfb483e33c29">
+  <link rel="stylesheet" href="assets/css/model_evolution.css?v=b886835bc828">
+  <link rel="stylesheet" href="assets/css/residual_stream_map.css?v=cb44a8818c34"><link rel="stylesheet" href="assets/css/edm2_explorer.css?v=e6b2a97c4e2a"><link rel="stylesheet" href="assets/css/residual_depth_flow.css?v=80ba452a8f4e">
+  <link rel="stylesheet" href="assets/css/interactive_mobile.css?v=96108cb9e406">
   <link rel="stylesheet" href="assets/css/model_note_hierarchy.css?v=c7b5bee94630">
-  <link rel="stylesheet" href="assets/css/model_compute_code.css?v=868e94e9c081">
-  <link rel="stylesheet" href="assets/css/model_architecture_statistics.css?v=fbff566e4c38">
-  <link rel="stylesheet" href="assets/css/atlas_theme.css?v=ce7c519fa3b2">
+  <link rel="stylesheet" href="assets/css/model_compute_code.css?v=3e1a6aa10cc1">
+  <link rel="stylesheet" href="assets/css/model_architecture_statistics.css?v=96269b00a76d">
+  <link rel="stylesheet" href="assets/css/atlas_theme.css?v=ac365c7fb1ee">
   <link rel="stylesheet" href="assets/css/model_architecture_diff.css?v=1d294cfff978">
-  <script defer src="assets/js/model_flow_overview.js?v=1607d824c09f"></script>
-  <script defer src="assets/js/residual_depth_flow.js?v=04977db3cddc"></script><script defer src="assets/js/edm2_explorer.js?v=3a9f5345f153"></script><script defer src="assets/js/residual_stream_map.js?v=5b7e528f5382"></script>
-  <script defer src="assets/js/model_evolution_data.js?v=84edfd117406"></script>
+  <script defer src="assets/js/model_flow_overview.js?v=af4661899af8"></script>
+  <script defer src="assets/js/residual_depth_flow.js?v=30ccf6e20e6e"></script><script defer src="assets/js/edm2_explorer.js?v=3a9f5345f153"></script><script defer src="assets/js/residual_stream_map.js?v=4bb4dad9c253"></script>
+  <script defer src="assets/js/model_evolution_data.js?v=cdbf7513b3d3"></script>
   <script defer src="assets/js/model_flops_data.js?v=68c2f722a76b"></script>
   <script defer src="assets/js/model_compute_inspector_data.js?v=a3208c14b083"></script>
-  <script defer src="assets/js/model_evolution_core.js?v=7ee98f01ff5e"></script>
+  <script defer src="assets/js/model_evolution_core.js?v=d4a3d94a77e5"></script>
   <script defer src="assets/js/lineage_spotlight.js?v=4495dd544181"></script>
   <script defer src="assets/js/model_history_map.js?v=2a4974dad5fb"></script>
-  <script defer src="assets/js/model_evolution_forward.js?v=19c0e7d95629"></script>
-  <script defer src="assets/js/model_evolution_depth.js?v=ef404cd8c4d9"></script>
+  <script defer src="assets/js/model_evolution_forward.js?v=3392602ce46e"></script>
+  <script defer src="assets/js/model_evolution_depth.js?v=7958c6dda16a"></script>
   <script defer src="assets/js/model_evolution_overview.js?v=f55f00abbd52"></script>
   <script defer src="assets/js/model_evolution_compute.js?v=13b808053755"></script>
   <script defer src="assets/js/model_evolution_navigation.js?v=4da9085c8412"></script>
   <script defer src="assets/js/model_architecture_diff.js?v=8dba44fe6d27"></script>
-  <script defer src="assets/js/model_evolution.js?v=261981e5800c"></script>
+  <link rel="stylesheet" href="assets/css/equation-ui.css?v=eef7f996c5ed">
+  <script defer src="assets/js/ffn-math.js?v=e5a30abd97d5"></script>
+  <script defer src="assets/js/moe-math.js?v=ddfb290824cf"></script>
+  <script defer src="assets/js/depth-math.js?v=ceab8ff66642"></script>
+  <script defer src="assets/js/special-math.js?v=81dd4635df3a"></script>
+  <script defer src="assets/js/model-equations.js?v=aa0235b4b768"></script>
+  <script defer src="assets/js/equation-ui.js?v=bd0a4773c677"></script>
+  <script defer src="assets/js/bias-demo.js?v=67ec498bdd48"></script>
+  <script defer src="assets/js/model_evolution.js?v=10fb5d09bf35"></script>
   <script defer src="assets/js/model_architecture_statistics.js?v=717628393e4e"></script>
   <script defer src="assets/js/model_compute_code.js?v=5a76052e4428"></script>
-  <script defer src="assets/js/interactive_viewports.js?v=4e513ba4c249"></script>
+  <script defer src="assets/js/interactive_viewports.js?v=e738a16df366"></script>
   <script defer src="assets/js/chart_reveal.js?v=47b0e4b01c67"></script>
-<link rel="stylesheet" href="assets/css/standalone_scope.css?v=8c2f073aec66">
+  <link rel="stylesheet" href="assets/css/standalone_scope.css?v=8c2f073aec66">
+  <link rel="stylesheet" href="assets/css/design.css?v=e4c924b585d8">
+  <script defer src="assets/js/study.js?v=9a6606cf3591"></script>
+  <link rel="stylesheet" href="assets/css/water.css?v=8d064eb6d7dc">
+  <link rel="stylesheet" href="assets/css/primer-study.css?v=e7d5ed43bf4e">
+  <link rel="stylesheet" href="assets/css/mix.css?v=8370e4dc347c">
+  <script defer src="assets/js/water.js?v=46e8e351ffba"></script>
+  <script defer src="assets/js/primer-study.js?v=4dd1ac9f139c"></script>
+  <script defer src="assets/js/op-math.js?v=27fbf8da39c5"></script>
+  <script defer src="assets/js/mix.js?v=1bf847be3d61"></script>
 </head>
 <body class="architecture-atlas" data-timeline-density="compact">
-<main id="atlas">
-  <header class="atlas-header">
+<header id="proof" data-math-skip>
+  <div class="proof-inner">
+    <button data-to="top" class="wordmark" title="Back to title">Transformer<span>Arch</span></button>
+    <nav class="proof-nav" aria-label="Atlas navigation">
+      <button id="proof-contents" type="button" aria-label="Contents" aria-expanded="false" aria-controls="proof-menu">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 3h.3M5.5 3H14M2 8h.3M5.5 8H14M2 13h.3M5.5 13H14"/></svg>
+        Contents
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m2 4 4 4 4-4"/></svg>
+      </button>
+      <div id="proof-menu" hidden>
+        <div class="proof-sections"></div>
+        <div class="proof-examples">
+          <span>Examples</span>
+          <a href="#/models/llama3/attention/" data-to="llama3">Llama 3</a>
+          <a href="#/models/inkling2/" data-to="inkling2">Inkling 2 Small</a>
+          <a href="#/models/beam2/" data-to="beam2">Beam 2</a>
+        </div>
+      </div>
+      <div class="proof-quick">
+        <button data-atlas-jump="history" aria-controls="history-section">History</button>
+        <button data-atlas-jump="compute" aria-controls="compute-section">Compute</button>
+        <button data-atlas-jump="selected" aria-controls="selected-model-section">Model details</button>
+        <button data-to="mix">Circuits</button>
+      </div>
+    </nav>
+    <div class="proof-picker">
+      <button type="button" id="proof-model" aria-haspopup="listbox" aria-expanded="false" aria-controls="proof-model-menu">
+        <span class="sr-only">Switch model · </span><span id="proof-model-label">Models</span>
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4-4 4 4M4 10l4 4 4-4"/></svg>
+      </button>
+      <div id="proof-model-menu" role="listbox" aria-label="Models by release date, newest first" hidden></div>
+    </div>
     <fieldset class="atlas-theme" aria-label="Color theme">
       <label><input type="radio" name="atlas-theme" value="system" checked><span>
         <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="2"/><path d="M10 14v3M7 17h6"/></svg>System</span></label>
@@ -57,6 +104,10 @@
       <label><input type="radio" name="atlas-theme" value="dark"><span>
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17.8 11.6A8 8 0 0 1 8.4 2.2a8 8 0 1 0 9.4 9.4Z"/></svg>Dark</span></label>
     </fieldset>
+  </div>
+</header>
+<main id="atlas">
+  <header class="atlas-header">
     <div class="atlas-heading">
       <h1>Progress of Autoregressive Language Models <span>Architecture and Training Dynamics in Detail</span></h1>
       <p class="knowledge-cutoff">Knowledge cutoff: <time datetime="2026-12-08">December 8th, 2026</time> (KST) · Last updated: <time datetime="2026-12-18">December 18th, 2026</time></p>
@@ -214,6 +265,15 @@
     <section id="model-overview" aria-label="Layer arrangement and active parameters"></section>
     <div class="explorer-grid" id="model-explorer">
       <section class="architecture-pane" id="architecture-pane" aria-label="Selected model architecture">
+        <div class="study-head" id="study" hidden data-math-skip>
+        <div class="study-title">
+         <div><div class="study-kicker">Meta <span> / </span> Llama 3 · 405B</div><h3 id="study-name">Grouped-query attention</h3></div>
+         <div class="study-nav">
+           <nav id="parts" aria-label="Llama modules"><a href="#/models/llama3/" data-part="overview">Overview</a><a href="#/models/llama3/attention/" data-part="attention">Attention</a><a href="#/models/llama3/mlp/" data-part="mlp">MLP</a></nav>
+           <button id="eq-switch" aria-controls="equations" type="button" aria-pressed="true"><i></i>Equations</button>
+         </div>
+        </div>
+      </div>
         <div id="flow-mode" class="flow-mode" role="group" aria-label="Diagram detail" hidden>
           <button type="button" id="flow-simple" aria-pressed="true">Model + layer</button>
           <button type="button" id="flow-full" aria-pressed="false">Full playback</button>
@@ -223,7 +283,7 @@
         <div class="layer-options" id="layer-options" aria-label="Layer type"></div>
         <p class="diagram-topology" id="diagram-topology" hidden></p>
         <section class="forward-controls" id="forward-controls" aria-label="Forward pass playback">
-          <div class="forward-heading"><strong id="forward-counter">Forward pass</strong><div class="forward-actions"><button type="button" id="forward-previous" aria-label="Previous operation">Back</button><button type="button" id="forward-play" aria-pressed="true">Pause</button><button type="button" id="forward-next" aria-label="Next operation">Step</button><button type="button" id="forward-reset" aria-label="Restart from input embedding">Restart</button><label>Speed <select id="forward-speed"><option value="0.1">0.1x</option><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option><option value="4">4x</option></select></label></div></div>
+          <div class="forward-heading"><span id="step-indicator" hidden></span><strong id="forward-counter">Forward pass</strong><div class="forward-actions"><button type="button" id="forward-previous" aria-label="Previous operation">Back</button><button type="button" id="forward-play" aria-pressed="true">Pause</button><button type="button" id="forward-next" aria-label="Next operation">Step</button><button type="button" id="forward-reset" aria-label="Restart from input embedding">Restart</button><label>Speed <select id="forward-speed"><option value="0.1">0.1x</option><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option><option value="4">4x</option></select></label></div></div>
           <div id="forward-layer-bars" class="forward-layer-bars" aria-label="Layer-by-layer forward progress"></div>
           <div id="depth-propagation" class="depth-propagation" aria-label="Depth propagation and source layers" hidden></div>
           <div id="forward-guide" class="forward-guide" aria-label="Current operation and information sources" hidden></div>
@@ -248,7 +308,7 @@
             </div>
             <nav id="flow-links" class="flow-links" aria-label="Explore modules" hidden></nav>
           </section>
-          <div class="flow-right">
+          <div class="flow-right" id="workbench">
             <header id="flow-layer" hidden>
               <h3>Residual stream</h3>
               <div id="flow-layer-label"></div>
@@ -257,11 +317,50 @@
             <div class="scene" id="scene" data-diagram-viewport="Architecture" tabindex="0" aria-label="Architecture diagram; use the size controls to enlarge, then scroll inside the diagram">
               <div class="diagram-plane" id="diagram-plane" data-diagram-canvas></div>
             </div>
+            <section id="equations" data-math-skip aria-label="Equations by operation" hidden></section>
           </div>
         </div>
+        <div id="study-footer" data-math-skip hidden></div>
         <div class="diagram-footer"><span class="tap-hint">Select a block -></span></div>
         <p id="flow-source" class="flow-source" hidden>Residual stream view inspired by <a href="https://transformer-circuits.pub/2021/framework/index.html" target="_blank" rel="noopener noreferrer">Transformer Circuits -></a></p>
         <div id="stream-carry-example" hidden></div>
+        <aside id="qwen-gr-example" class="gr-reference" data-math-skip hidden aria-labelledby="gr-reference-title">
+          <h4 id="gr-reference-title">GR in <a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next" target="_blank" rel="noopener noreferrer">Qwen3.8-Flash-Next</a></h4>
+          <p>Each row is a stream. More color means a larger gate in this six-channel example.</p>
+          <div class="gr-columns">
+            <section>
+              <strong>Read · 4 × d</strong>
+              <div class="gr-grid" aria-hidden="true">
+                <i style="--g:85%"></i><i style="--g:30%"></i><i style="--g:60%"></i><i style="--g:14%"></i><i style="--g:38%"></i><i style="--g:90%"></i>
+                <i style="--g:17%"></i><i style="--g:62%"></i><i style="--g:48%"></i><i style="--g:91%"></i><i style="--g:26%"></i><i style="--g:40%"></i>
+                <i style="--g:48%"></i><i style="--g:23%"></i><i style="--g:89%"></i><i style="--g:54%"></i><i style="--g:88%"></i><i style="--g:20%"></i>
+                <i style="--g:22%"></i><i style="--g:91%"></i><i style="--g:25%"></i><i style="--g:13%"></i><i style="--g:55%"></i><i style="--g:64%"></i>
+              </div>
+              Gate each channel, then average the streams.
+            </section>
+            <section>
+              <strong>Write · 4</strong>
+              <div class="gr-grid gr-write-grid" aria-hidden="true">
+                <i style="--g:36%"></i><i style="--g:85%"></i><i style="--g:53%"></i><i style="--g:17%"></i>
+              </div>
+              Scale the entire update once per stream.
+            </section>
+          </div>
+          <div class="gr-equations">
+            <span class="atlas-math" data-latex="x=\tfrac14\sum_{i=1}^4 G_i\odot\widehat R_i">x = mean(G ⊙ R̂)</span>
+            <span class="atlas-math" data-latex="R'_i=R_i+s_i F(x)">R′ᵢ = Rᵢ + sᵢ F(x)</span>
+          </div>
+          <details>
+            <summary>Where do both gates come from?</summary>
+            <p>Apply rmsnorm to each stream with its own gain, then flatten the four results into <span class="atlas-math" data-latex="z=\operatorname{vec}(\widehat R)">z = vec(R̂)</span>. Both gates use this same input.</p>
+            <div class="gr-gates">
+              <span class="atlas-math" data-latex="G=\operatorname{unvec}\,\sigma(W_u\operatorname{SiLU}(W_d z/4))">G = unvec(sigmoid(Wᵤ SiLU(Wd z / 4)))</span>
+              <span class="atlas-math" data-latex="s=2\sigma(W_w z/4)">s = 2 sigmoid(Ww z / 4)</span>
+            </div>
+            <p>The read gate narrows from 4d to d/8 and expands back to 4d. The write gate produces four scalars between 0 and 2. Each skip carries its original stream.</p>
+            <p><a href="https://arxiv.org/pdf/2608.30320#page=11" target="_blank" rel="noopener noreferrer">Table 5 &amp; Eqs. 30–34</a> · The <a href="https://github.com/huggingface/transformers/blob/6368664fd8ed7853c222ca878bb3210842a905a2/src/transformers/models/qwen4/modeling_qwen4.py#L1041-L1134" target="_blank" rel="noopener noreferrer">open Qwen4 code</a> uses the same rule. Max’s bottleneck width is undisclosed.</p>
+          </details>
+        </aside>
         <details class="module-dimensions" id="dimension-panel" hidden>
           <summary>Dimension sources</summary>
           <div id="dimension-evidence"></div>
@@ -295,7 +394,7 @@
           </section>
           <section class="training-notes" aria-labelledby="training-notes-heading">
             <p class="column-number">02 / OPTIMIZATION</p>
-            <h3 id="training-notes-heading">Optimization</h3>
+            <h3 id="training-notes-heading">Training dynamics</h3>
             <p class="training-key"><i class="swatch green"></i>Notable training changes · standard settings stay plain</p>
             <ul class="model-notes" id="training-notes"></ul>
             <details class="training-timeline" id="training-section" open><summary>Learning rate &amp; batch size over training</summary><div id="training-timeline"></div></details>

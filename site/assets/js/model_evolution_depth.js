@@ -67,7 +67,7 @@
     for(const g of top.groups){
       const i=g.index,x=bx(i),y=rowY[i],a=top.units[g.start].application;
       const read=s.activeGroups.includes(i),message=s.messages.some(m=>m.index===i),current=i===s.group.index;
-      const label=i===0?'Initial 6 layers (prelude)':i===7?'Final 6 layers (coda)':a.stored<12?'Core A · layers 7–12':'Core B · layers 13–18';
+      const label=i===0?'Initial 6 layers (prelude)':i===7?'Final 6 layers (coda)':a.stored<12?'Core A · L7–12 · 1 AttnRes block':'Core B · L13–18 · 1 AttnRes block';
       parts.push(`<g class="mini-depth-block${current?' is-current':''}${read?' is-source':''}${message?' is-message':''}" data-depth-group="${i}"><rect x="${x}" y="${y}" width="245" height="51" rx="5"/><text x="${x+122.5}" y="${y+15}" text-anchor="middle">${label}</text>`);
       for(let n=g.start;n<g.end;n++){
         const u=top.units[n],cx=x+9+(n-g.start)*38,active=n===s.unit.index,done=s.output||n<s.unit.index;
@@ -76,7 +76,7 @@
       }
       parts.push('</g>');
     }
-    return `<div class="depth-flow-scroll"><svg class="depth-map mini-depth-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 322" role="group" aria-label="Three passes reuse the same core weights; select a stored layer in its pass">${parts.join('')}</svg></div><div class="mini-depth-legend"><span>Blue · current-pass sources</span><span>Dashed green · previous-pass messages</span><span>Orange · executing block</span></div><p class="depth-caption">The same Core A / B weights run in all three rows. Each pass restores the prelude state; only the previous pass supplies messages. Select a layer to inspect its reads and write below.</p>`;
+    return `<div class="depth-flow-scroll"><svg class="depth-map mini-depth-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 322" role="group" aria-label="Three passes reuse the same core weights. Select a stored layer in its pass.">${parts.join('')}</svg></div><div class="mini-depth-legend"><span>Depth-wise AttnRes · current pass</span><span>Cross-loop attention · previous pass</span><span>Executing block</span></div><p class="depth-caption">All three passes share the Core A and B weights. Each pass starts from the embedding and prelude. Select a layer to inspect its reads and write.</p>`;
   }
   // Both the paired model view and operation playback read the same eligible sources.
   // Inkling 2 Mini. Official looping design and Goodfire Figs. 2–3 (HTML).
@@ -132,10 +132,10 @@
       <div class="mt-key">A = attention · M = MoE · amber = in P</div>
       <div class="mt-formula">P${s.writing&&!output?'′':''} = ${partial(written)}</div>
       <div class="mt-rule">${rule}</div>
-      <div class="mt-read"><b>Sources S</b><span>${depth.join(' · ')}</span></div>
+      <div class="mt-read"><b>${s.direct?'Direct read':'Depth-wise AttnRes'}</b><span>S = [${depth.join(', ')}]</span></div>
       ${inklingTrace(top,s,items,true)}
       <div class="mt-message">
-      <div class="mt-read mt-prev"><b>${past.length?'Pass '+(pass-1):'Message'}</b><span>${message}</span></div>
+      <div class="mt-read mt-prev${past.length?'':' mt-off'}"><b>Cross-loop attention</b><span>${message}</span></div>
       ${past.length?miniMessageMath(s):`<div class="dq-route"><b>${direct[0]}</b><div>${direct[1]}</div><span>${direct[2]}</span></div>`}
       <div class="mt-out">${destination}</div>
       </div>
@@ -377,7 +377,7 @@
       readout=readoutHTML(top,event,sequence,s);
     }else if(top.kvSources)readout=`<div class="depth-kv-read"><strong>${s.reusesKV?`L${s.sourceLayer} KV -> L${event.layer+1}`:`L${event.layer+1} produces its own KV`}</strong><span>${s.reusesKV?top.variant==='hunyuanlarge'?'CLA · projected K/V before RoPE':(top.kvStage==='initial'&&event.layer+1<40?'CLA':'YOCO')+' · normalized KV latent':''}</span></div>`;
     const note=top.attnres?`Each group contains up to ${top.blockSize} layers. Before each sublayer: mix completed sums + the current partial sum + embedding. After it: add its output to the current sum. Blue shows available sources, not softmax weights.`:top.hybrid?'One cell groups the mixers through the next FFN / MoE in the released order. No depth softmax.':top.kvSources?(top.variant==='mistral4'?'Faint dashed lines: YOCO connections. Dark blue: current KV read. ':'')+'Blue outline: KV source. One cell = attention + FFN / MoE. Layer numbers are 1-based.':'One cell = a complete layer, including attention and FFN / MoE. No depth softmax.';
-    const map=top.variant==='inkling2mini'?miniLoopMap(top,s):`<svg class="depth-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 94" role="group" aria-label="${esc('Depth propagation · '+title)}">${groupBoxes}${kv}${cells}</svg>`;
+    const map=top.variant==='inkling2mini'?miniLoopMap(top,s):`<svg class="depth-map" xmlns="http://www.w3.org/2000/svg" viewBox="${top.kvSources?'0 0 720 94':'0 23 720 67'}" role="group" aria-label="${esc('Depth propagation · '+title)}">${groupBoxes}${kv}${cells}</svg>`;
     return `<div class="depth-heading"><strong>Depth propagation</strong><span>${title}</span></div>${map}${readout}<p class="depth-caption">${note}</p>`;
   }
   return {topology,snapshot,render,readoutHTML,k3Context,k3Trace,inklingContext,inklingTrace};

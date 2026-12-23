@@ -19,7 +19,7 @@
   };
   const el = id => document.getElementById(id);
   const esc = core.escape;
-  const viewNames = {'mhc':'mHC read / mix / write','index-compressor':'Indexer compression','kv-compressor':'Token compression','csa-indexer':'Lightning indexer',overview:'Overview','parallel-block':'Parallel layer',attention:'Attention','encoder-attention':'Encoder attention','cross-attention':'Cross-attention','mla-inference':'Inference','mla-absorbed':'Equivalent absorbed form','mla-cache':'MLA cache','dsa-indexer':'DSA indexer','dsa-selection':'Selected KV','msa-indexer':'MSA indexer','msa2-indexer':'MSA2 indexer','msa2-pooling':'Index-key pooling','msa2-training':'Indexer KL training','msa2-lookahead':'Two-layer lookahead','msa2-visual-moe':'Visual expert choice','mistral-cache':'KV / index sharing',vision:'Vision input',attnres:'Attention depth read','attnres-mlp':'FFN / MoE depth read','attnres-final':'Final depth read','qk-clip':'Q/K clipping','loop-message':'Loop message gate','loop-schedule':'Shared-weight loop','pruning':'Pruning and healing','kda-state':'KDA state',shortconv:'ShortConv','static-shortconv':'Static ShortConv','dynamic-shortconv':'Dynamic ShortConv','depth-residual':'Depth-scaled residual',mamba:'Mamba-2','shared-expert':'Shared expert',mlp:'MLP',moe:'MoE',expert:'Expert MLP',norm:'Normalization','residual-gate':'Residual gate','lm-head':'lmhead'};
+  const viewNames = {'relative-bias':'Input-dependent position bias','mhc':'mHC read / mix / write','index-compressor':'Indexer compression','kv-compressor':'Token compression','csa-indexer':'Lightning indexer',overview:'Overview','parallel-block':'Parallel layer',attention:'Attention','encoder-attention':'Encoder attention','cross-attention':'Cross-attention','mla-inference':'Inference','mla-absorbed':'Equivalent absorbed form','mla-cache':'MLA cache','dsa-indexer':'DSA indexer','dsa-selection':'Selected KV','msa-indexer':'MSA indexer','msa2-indexer':'MSA2 indexer','msa2-pooling':'Index-key pooling','msa2-training':'Indexer KL training','msa2-lookahead':'Two-layer lookahead','msa2-visual-moe':'Visual expert choice','mistral-cache':'KV / index sharing',vision:'Vision input',attnres:'Attention depth read','attnres-mlp':'FFN / MoE depth read','attnres-final':'Final depth read','qk-clip':'Q/K clipping','loop-message':'Loop message gate','loop-schedule':'Shared-weight loop','pruning':'Pruning and healing','kda-state':'KDA state',shortconv:'ShortConv','static-shortconv':'Static ShortConv','dynamic-shortconv':'Dynamic ShortConv','depth-residual':'Depth-scaled residual',mamba:'Mamba-2','shared-expert':'Shared expert',mlp:'MLP',moe:'MoE',expert:'Expert MLP',norm:'Normalization','residual-gate':'Residual gate','lm-head':'lmhead'};
   Object.assign(viewNames,{'gated-norm':'Channel gate (GatedNorm)',xsa:'Exclusive Self Attention','ced-block':'Single-Pass mHC block','csa-full':'CSA2 Full','csa-reindex':'CSA2 Reindex','csa-reuse':'CSA2 Reuse','csa-sharing':'KV / index sharing',ngram:'N-gram memory','qwen-gr':'Gated Residual','qwen-gdn-block':'GDN + MoE layer','qwen-qsa-block':'QSA + MoE layer',qsa:'Qwen Sparse Attention'});
   Object.assign(viewNames,{smebu:'SMEBU bias update','trinity-norm':'Depth-scaled sandwichnorm'});
   viewNames['glm-pass1']='Pass 1 · sparse MLA';
@@ -31,6 +31,20 @@
   window.ModelEvolutionSelection={
     current:()=>missingRoute?.selected||state.selected,
     select:id=>selectModel(id),
+    list(){
+      return chronologicalModels.map(m=>({id:m.id,label:m.label,lab:labLabel(m),year:m.date.slice(0,4),timelineOnly:m.selectable===false})).reverse();
+    },
+    switchModel(id){
+      if(!canSelect(id)||(!missingRoute&&id===state.selected))return;
+      // Keep only a compatible module. Layer numbers and variants belong to the old model.
+      const view=missingRoute||byId.get(id).diagramAvailable===false?'overview':state.view;
+      const forView=name=>readRoute(window.ModelEvolutionNavigation.format({selected:id,view:name}));
+      let route=forView(view);
+      if(route.view==='overview'&&(view==='mlp'||view==='moe'))route=forView(view==='mlp'?'moe':'mlp');
+      navigation.navigate(route,routeSnapshot());
+      restoreRoute(route);
+      historyMap.spotlight(id);
+    },
     subscribe(listener){modelSelectionListeners.add(listener);return ()=>modelSelectionListeners.delete(listener);},
     highlight(ids,labels,clear){
       historyMap.highlight(ids);
@@ -157,6 +171,7 @@
       forward.setGraph(null);
       el('selected-model-section').hidden=true;
       el('model-list').value='';
+      el('proof-model-label').textContent='Models';
       const notice=el('unknown-model');
       notice.textContent='Model not found ('+route.selected+'). Choose another model from the timeline.';
       notice.hidden=false;
@@ -333,6 +348,7 @@
     architectureDiff?.update(model);
     historyMap.onSelection(model.id);
     el('model-list').value=model.id;
+    el('proof-model-label').textContent=model.label;
     el('model-list').classList.toggle('is-timeline-only',model.selectable===false);
     el('history-year').value=model.date.slice(0,4);
     document.querySelectorAll('[data-model]:not(:disabled)').forEach(node => node.setAttribute('aria-pressed',String(node.dataset.model===model.id)));
@@ -362,7 +378,7 @@
     if((profile?.fusedParallel||profile?.parallelBlock)&&['attention','mlp'].includes(state.view))trail.push('parallel-block');
     if (['expert','shared-expert'].includes(state.view)) trail.push('moe');
     if(state.selected==='glm54'&&state.view==='dsa-indexer')trail.push('glm-pass1');
-    else if (['mla-inference','mla-absorbed','mla-cache','dsa-indexer','dsa-selection','msa-indexer','msa2-indexer','msa2-pooling','msa2-training','msa2-lookahead','mistral-cache','kda-state'].includes(state.view) || (state.view==='shortconv' && ['kimik3','kimik31'].includes(state.selected))) trail.push('attention');
+    else if (['relative-bias','mla-inference','mla-absorbed','mla-cache','dsa-indexer','dsa-selection','msa-indexer','msa2-indexer','msa2-pooling','msa2-training','msa2-lookahead','mistral-cache','kda-state'].includes(state.view) || (state.view==='shortconv' && ['kimik3','kimik31'].includes(state.selected))) trail.push('attention');
     if(state.view==='msa-training')trail.push('attention','msa-indexer');
     if(state.view==='kpool')trail.push('attention');
     if (state.view!=='overview') trail.push(state.view);
@@ -469,6 +485,7 @@
     el('flow-links').innerHTML=outlineActive?flowLinks[model.id].map(([view,label,route])=>`<button type="button" data-detail="${view}"${route?' data-attention-route="'+route+'"':''}>${label} ↗</button>`).join(''):'';
     const notesOnly=!hasDetails(model.id);
     const comparison=el('stream-carry-example');
+    el('qwen-gr-example').hidden=notesOnly||model.id!=='qwen4max'||state.view!=='qwen-gr';
     const beamRotation=state.view==='beam2-residual';
     const mixed=state.view==='mhc'||(model.id==='dsv41'&&state.view==='residual-gate');
     comparison.hidden=notesOnly||(!mixed&&!beamRotation&&state.view!=='ihc');
@@ -482,6 +499,7 @@
     const milestoneNotes=notesOnly&&model.selectable!==false&&model.notesFromChronology&&
       (model.architectureNotes.some(n=>n.category&&n.text==='arch')||model.trainingNotes.length>0||model.infraNotes.length>0);
     const diagramPending=model.diagramAvailable===false;
+    if(notesOnly||diagramPending){window.mathContext=null;window.studyView={model:model.id,view:''};window.dispatchEvent?.(new Event('study-route'));}
     renderMlaModes(notesOnly||diagramPending?null:profile);
     el('detail-unimplemented').hidden=model.selectable!==false&&!diagramPending;
     el('detail-unimplemented-message').textContent=notesOnly?`${model.label}: detailed model analysis has not been implemented.`:diagramPending?`${model.label}: the architecture diagram has not been implemented. Model notes are available below.`:'';
@@ -537,6 +555,9 @@
       profile.outputGainInit?'DSSN · introduced in Huawei Pangu Ultra':
       'SandwichNorm · normalization before and after each sublayer'+(profile.inferredBody?' · inferred placement':'');
     renderBreadcrumbs();
+    window.mathContext={m:model,profile,view:state.view,g:graph,layer:state.layer,i:indexForGraph,outline:outlineActive};
+    window.studyView={model:model.id,view:state.view};
+    window.dispatchEvent?.(new Event('study-route'));
     const markLayer=renderLayers(profile,model);
     if(!outlineActive)el('diagram-plane').innerHTML=core.svg(graph);
     const disabled=!window.ModelEvolutionForward.canPlay(profile,graph);
@@ -587,7 +608,7 @@
     if(heightRequest)return;
     heightRequest=requestAnimationFrame(()=>{
       heightRequest=0;
-      const height=Math.ceil(el('atlas').getBoundingClientRect().height)+2;
+      const height=Math.ceil(el('atlas').getBoundingClientRect().height)+(el('proof')?.offsetHeight||0)+2;
       if(height!==lastHeight && window.parent!==window){lastHeight=height;window.parent.postMessage({type:'model-evolution-height',height},'*');}
     });
   }
@@ -654,6 +675,17 @@
     const index=chronologicalModels.indexOf(byId.get(state.selected))+(direction==='next'?1:-1);
     if(chronologicalModels[index])selectModel(chronologicalModels[index].id,true);
   }));
+  // Route the circuit shortcuts through the same history as diagram clicks.
+  for(const container of [el('proof'),el('parts')])container?.addEventListener('click',event=>{
+    const link=event.target.closest('a[href^="#/models/"]');
+    if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button>0)return;
+    const route=readRoute(link.hash);
+    if(!route||route.missing)return;
+    event.preventDefault();
+    navigation.navigate(route,routeSnapshot());
+    restoreRoute(route);
+    window.dispatchEvent?.(new Event('atlas-show-circuit'));
+  });
   el('breadcrumbs').addEventListener('click',event=>{const button=event.target.closest('[data-view]');if(button)dispatch({type:'detail',view:button.dataset.view});});
   el('mla-modes').addEventListener('click',event=>{
     const button=event.target.closest('[data-mla-view]');
@@ -676,8 +708,8 @@
       const previous=routeSnapshot(),model=byId.get(state.selected),profile=core.stageProfile(data.profiles[model.profile],state.stage),inventory=window.ModelEvolutionOverview.layers(profile,model);
       const index=button.dataset.layerIndex===undefined?inventory.attention.findIndex((_,i)=>window.ModelEvolutionForward.variantFor(profile,inventory,i)===button.dataset.layer):Number(button.dataset.layerIndex);
       playbackStartVariant=button.dataset.layer;playbackStartLayer=Math.max(0,index);
-      if(profile?.focusModule)playbackLayer=playbackStartLayer;
-      state=core.reduce(state,{type:'detail',view:'overview'});
+      if(profile?.focusModule||state.view==='relative-bias')playbackLayer=playbackStartLayer;
+      if(state.view!=='relative-bias')state=core.reduce(state,{type:'detail',view:'overview'});
       dispatch({type:'layer',layer:button.dataset.layer},previous);
     }
   });

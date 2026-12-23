@@ -147,7 +147,7 @@ html[data-theme="dark"] .depth-read-arrow{color:var(--muted)}
 html[data-theme="dark"] .df-norm-reset{fill:var(--green-line);stroke:var(--green-ink)}
 html[data-theme="dark"] .residual-map .rsm-controls{border-color:var(--line)}
 html[data-theme="dark"] .residual-map .rsm-controls>summary{color:var(--blue-ink)}
-html[data-theme="dark"] :is(.stack-overview,.module-dimensions,.forward-controls,.forward-operation,.forward-pass,.forward-stored,.depth-propagation,.flow-block,.fundamental-depth,.depth-merge-flow,.depth-rule-detail,.depth-loop-detail,.depth-norm-detail,.df-scale-comparison,.df-carry-demo,.df-token-delay),
+html[data-theme="dark"] :is(.stack-overview,.module-dimensions,.forward-controls,.forward-pass,.forward-stored,.depth-propagation,.flow-block,.fundamental-depth,.depth-merge-flow,.depth-rule-detail,.depth-loop-detail,.depth-norm-detail,.df-scale-comparison,.df-carry-demo,.df-token-delay),
 html[data-theme="dark"] :is(.forward-actions,.df-scale-comparison) :is(button,select),
 html[data-theme="dark"] :is(.flow-mode,.flow-strip,#flow-layers) button,
 html[data-theme="dark"] .mla-modes button:not([aria-pressed=true]){background:var(--block);border-color:var(--line);color:var(--ink)}
@@ -161,8 +161,8 @@ html[data-theme="dark"] .flow-cell[aria-pressed=true]{color:var(--paper);backgro
 html[data-theme="dark"] :is(.forward-loop-note.is-reset,.forward-pass.is-done,.message-source,.depth-messages span,.df-ngpt-training){background:var(--green-fill);color:var(--green-ink);border-color:var(--green-line)}
 html[data-theme="dark"] .depth-softmax{background:var(--purple);color:var(--purple-ink);border-color:var(--purple-line)}
 html[data-theme="dark"] :is(.forward-status,#forward-counter,.depth-heading strong,.df-heading strong,.mini-depth-legend span:nth-child(3),.flow-block span,.df-other-color){color:var(--accent)}
-html[data-theme="dark"] :is(.forward-operation small,.forward-operation code,.forward-banks strong,.forward-loop-note,.empty-source,.depth-kv-read>span,.depth-heading>span,.depth-caption,.flow-stack-key,.df-caption,.df-heading,.df-toy-scope,.df-carry-axis,.diagram-legend .legend-gray){color:var(--muted)}
-html[data-theme="dark"] :is(.forward-operation strong,.depth-kv-read,.mini-depth-legend span:nth-child(1),#flow-read-title,#flow-layer-label,.df-sharing-note,.df-rule-formula,.df-ngpt-equation,.df-ngpt-rules strong,.df-ngpt-slerp summary,.df-compare-beam-text,.df-value-resformer,.df-gate-demo label,.df-carry-demo label,.df-carry-demo summary,.df-carry-demo a,.df-mix-color,#stream-carry-example>details>summary){color:var(--blue-ink)}
+html[data-theme="dark"] :is(.forward-banks strong,.forward-loop-note,.empty-source,.depth-kv-read>span,.depth-heading>span,.depth-caption,.flow-stack-key,.df-caption,.df-heading,.df-toy-scope,.df-carry-axis,.diagram-legend .legend-gray){color:var(--muted)}
+html[data-theme="dark"] :is(.depth-kv-read,.mini-depth-legend span:nth-child(1),#flow-read-title,#flow-layer-label,.df-sharing-note,.df-rule-formula,.df-ngpt-equation,.df-ngpt-rules strong,.df-ngpt-slerp summary,.df-compare-beam-text,.df-value-resformer,.df-gate-demo label,.df-carry-demo label,.df-carry-demo summary,.df-carry-demo a,.df-mix-color,#stream-carry-example>details>summary){color:var(--blue-ink)}
 html[data-theme="dark"] :is(.depth-messages,.mini-depth-legend span:nth-child(2),.df-value-ripple,.df-damp-track span,.df-id-color){color:var(--green-ink)}
 html[data-theme="dark"] :is(.df-equation,.df-purple-text,.df-compare-fixed-text,.df-unit-color){color:var(--purple-ink)}
 html[data-theme="dark"] :is(.df-compare-table,.df-carry-head,.df-ngpt-rules,.df-value-note,.df-carry-notes p){color:var(--ink)}
@@ -313,7 +313,7 @@ html[data-theme="dark"] .residual-map .edm2-explorer .regular{color:#b7a2ce}
 
 /* Architecture statistics and the shared keyword filters */
 html[data-theme="dark"] :is(.architecture-statistics,.stats-header h2,.stats-panel header h3,.stats-denominator strong,.stats-year-total,.stats-variants strong,.stats-chart-legend,.keyword-row>strong){color:var(--ink)}
-html[data-theme="dark"] :is(.stats-panel,.history-keywords,.keyword-panel,.selection-criteria,.compute-code-pane,.compute-formulas){background:var(--block);border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] :is(.stats-panel,.history-keywords,.keyword-panel,.compute-code-pane,.compute-formulas){background:var(--block);border-color:var(--line);color:var(--ink)}
 html[data-theme="dark"] :is(.stats-header>p:last-child,.stats-panel header p,.stats-scale-toolbar p,.stats-scale-toggle button,.stats-denominator,.stats-chart-head,.stats-chart-year,.stats-no-data,.stats-year-unknown,.stats-count-axis,.stats-chart-caption,.stats-group>p,.stats-model-list .stats-year,.stats-model-list a span,.stats-unknown>p,.history-method,.model-keywords,.keyword-status,.keyword-results time){color:var(--muted)}
 html[data-theme="dark"] :is(.stats-scope,.stats-scale-toggle,.stats-variants){background:var(--soft);border-color:var(--line);color:var(--muted)}
 html[data-theme="dark"] :is(.stats-unknown,.stats-count-axis,.keyword-panels>.keyword-row,.keyword-row[data-keyword-group=mlp]+[data-keyword-group=ffn]){border-color:var(--line)}
@@ -366,7 +366,7 @@ html[data-theme="dark"] :is(.selection-criteria h2,.compute-code-section h2){col
 html[data-theme="dark"] :is(.selection-criteria li ul,.selection-labs td,.compute-availability th,.compute-availability td){border-color:var(--line)}
 html[data-theme="dark"] :is(.selection-labs th,.compute-code-toolbar){color:var(--ink);background:var(--soft);border-color:var(--line)}
 html[data-theme="dark"] :is(.selection-criteria,.compute-code-section) :is(a,summary,.eyebrow,.compute-code-context,.compute-code-status,.compute-code-details code){color:var(--blue-ink)}
-html[data-theme="dark"] .compute-code-section{color-scheme:dark;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] :is(.selection-criteria,.compute-code-section){color-scheme:dark;color:var(--ink);border-color:var(--line)}
 html[data-theme="dark"] :is(.compute-code-intro,.compute-code-details,.compute-code-toolbar label,.compute-model-search,.compute-code-toolbar option:is(.is-details,.is-unavailable)){color:var(--muted);border-color:var(--line)}
 html[data-theme="dark"] .compute-code-pane{box-shadow:none}
 html[data-theme="dark"] .compute-code-section :is(input,select,.compute-code-scroll){background:var(--paper);color:var(--ink);border-color:var(--line)}

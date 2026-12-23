@@ -100,6 +100,7 @@
   function variantFor(profile,inventory,index){
     const choices=profile.layerVariants||[],has=id=>choices.some(v=>v.id===id);
     const a=inventory.attention[index],ffn=inventory.ffn[index];
+    if(profile.shortConv&&profile.position==='relative-input'&&a==='GA')return 'global';
     if(profile.focusModule==='pangusigma'&&index===inventory.n-1)return 'query';
     if(profile.focusModule&&inventory.ffn.includes('MoE')&&inventory.ffn.includes('FFN')){
       const dense=ffn==='FFN';
@@ -313,21 +314,18 @@
       note:output?'Read the embedding and four retained block sums.':a.pass>1&&a.stored===6?'Restart from the initial 6 layers (prelude); read messages from the previous pass.':a.stored%6===0?'Start a new six-layer sum; completed blocks remain available.':'Read across depth; add this layer’s outputs to its current block only.'};
   }
   function guideHTML(sequence,event,f){
-    if(!f?.items?.length)return f?.complete?'<div class="forward-operation"><strong>Output ready</strong></div>':'';
-    const now=f.items.map(i=>i.label).join(' + '),shape=[...new Set(f.items.map(i=>i.shape).filter(Boolean))].join(' · ');
-    const idx=event?sequence.events.findIndex(e=>e.start===event.start):-1,next=idx>=0?sequence.events[idx+1]:null;
-    const nextText=next?next.layer!==event.layer?'Continue to '+(sequence.inventory.applications?'application ':'layer ')+(next.layer+1):next.items.map(i=>i.label).join(' + '):f.nextItems?.length?f.nextItems.map(i=>i.label).join(' + '):'Output';
-    let content=`<div class="forward-operation"><div><small>NOW</small><strong>${htmlEscape(now)}</strong>${shape?`<code>${htmlEscape(shape)}</code>`:''}</div><div><small>NEXT</small><span>${htmlEscape(nextText)}</span></div></div>`;
+    // The player already names the operation. Keep only pass-specific context.
+    if(!event||!f?.items?.length)return '';
     if(sequence?.kind==='glm-loop'){
       const stage=event.phase==='body' ? (event.pass===2?'Reuse pass 1 KV and indices for L'+(27+event.layer):
         event.layer%4?'Reuse top-k IDs from L'+(27+event.layer-event.layer%4):'Run the indexer and select top-k IDs') :
         event.phase==='gate'?'Apply damp gate '+event.pass+' after layer 28/28':event.phase==='input'?'L1 and L2 each run an indexer. Groups of four start at L3.':'Coda · six groups of four layers';
       const phase=event.phase==='input'?'Prelude':event.phase==='output'?'Coda':'Pass '+event.pass+' / 2';
-      return content+`<p class="forward-shared-weights">${phase} · ${stage}</p>`;
+      return `<p class="forward-shared-weights">${phase} · ${stage}</p>`;
     }
-    const state=loopSnapshot(sequence?.inventory,event);if(!state)return content;
+    const state=loopSnapshot(sequence?.inventory,event);if(!state)return '';
     const phases=[['Initial 6 layers (prelude)',0,6],['Core · pass 1/3',6,18],['Core · pass 2/3',6,18],['Core · pass 3/3',6,18],['Final 6 layers (coda)',18,24]];
-    content+=`<p class="forward-shared-weights">Shared core: the same 12 layers and weights, reused 3 times</p><div class="forward-loop-map" aria-label="Stored layers and shared-weight passes">${phases.map(([label,start,end],p)=>`<div class="forward-pass${p===state.phase?' is-active':p<state.phase?' is-done':''}"><strong>${label}</strong><div>${Array.from({length:end-start},(_,i)=>{const layer=start+i;return `<span class="forward-stored${p===state.phase&&layer===state.stored?' is-current':''}" title="Stored layer ${layer}${p>0&&p<4?' · same weights in every core pass':''}">${layer}</span>`;}).join('')}</div></div>`).join('')}</div>`;
+    let content=`<p class="forward-shared-weights">Shared core: the same 12 layers and weights, reused 3 times</p><div class="forward-loop-map" aria-label="Stored layers and shared-weight passes">${phases.map(([label,start,end],p)=>`<div class="forward-pass${p===state.phase?' is-active':p<state.phase?' is-done':''}"><strong>${label}</strong><div>${Array.from({length:end-start},(_,i)=>{const layer=start+i;return `<span class="forward-stored${p===state.phase&&layer===state.stored?' is-current':''}" title="Stored layer ${layer}${p>0&&p<4?' · same weights in every core pass':''}">${layer}</span>`;}).join('')}</div></div>`).join('')}</div>`;
     content+=`<div class="forward-banks"><div><strong>Depth sources ${state.output?'for output':'before this layer'}</strong><p>${state.sources.map(s=>`<span class="depth-source">${htmlEscape(s)}</span>`).join('')}</p></div><div><strong>Previous-pass message bank</strong><p>${state.messages.length?state.messages.map(s=>`<span class="message-source">${htmlEscape(s)}</span>`).join(''):'<span class="empty-source">Not read in this phase</span>'}</p></div></div><p class="forward-loop-note${state.reset?' is-reset':''}">${state.note} Core weights are shared; caches are separate. Source availability is schematic, not measured attention weights.</p>`;
     return content;
   }
@@ -360,7 +358,7 @@
   }
   function mount({panel,plane,play,reset,slider,status,speed,scope,bars,counter,guide,depth,renderDepth,previous,next,motion,requestFrame,cancelFrame}){
     let renderedViews={};
-    let current={steps:[]},progress=0,running=false,request=0,last=null,bindings=[],traces=[],sequence=null,options={},viewKey=null,viewLayer=null,cells=[],typeLabels=[],blockLabels=[],resumeVisible=false;
+    let current={steps:[]},progress=0,running=false,request=0,last=null,bindings=[],traces=[],sequence=null,options={},viewKey=null,viewLayer=null,cells=[],typeLabels=[],blockLabels=[],sublayerLabels=[],resumeVisible=false;
     const raf=requestFrame||requestAnimationFrame,caf=cancelFrame||cancelAnimationFrame;
     let inView=true;
     function cancelTick(){last=null;if(request)caf(request);request=0;}
@@ -391,6 +389,7 @@
         }
       }
       blockLabels=[...plane.querySelectorAll('[data-forward-block]')];
+      sublayerLabels=[...plane.querySelectorAll('[data-sublayer-offset]')];
       runCells=prepared?.graph.hybridCells?[...plane.querySelectorAll('[data-hybrid-cell]')]:[];
     }
     let indexRows=[],activeIndex=null,activeStage=null,runCells=[],lastGuide='',lastDepth='';
@@ -407,6 +406,10 @@
       }
       for(const cell of runCells)cell.classList.toggle('is-current',event?.cell===+cell.dataset.hybridCell);
       const f=event?{index:event.stage,fraction:event.fraction,items:event.items,complete:event.complete}:frame(current,progress),started=progress>0||running;
+      if (typeof window!=='undefined' && window.studyView?.model==='llama3' && ['attention','mlp'].includes(window.studyView.view)) {
+        window.studyStep=Math.min(f.index,current.steps.length-1);
+        window.studyTick?.(window.studyStep);
+      }
       const state=b=>{
         if(f.complete)return 'done';
         if(event){if(!b.groups.includes(event.group))return b.groups.some(g=>event.done.includes(g))?'done':'pending';}
@@ -417,6 +420,11 @@
         const s=state(b);for(const name of ['pending','active','done'])b.element.classList.toggle('forward-'+name,started&&s===name);
       }
       for(const b of traces){const s=state(b);b.element.style.strokeDashoffset=String(s==='done'?0:s==='active'?1-f.fraction:1);b.element.style.opacity=started&&s!=='pending'?'1':'0';}
+      globalThis.window?.syncStudyWater?.();
+      if(typeof window!=='undefined' && window.mathContext && window.onMathFrame){
+        const ctx=window.mathContext;
+        window.onMathFrame({ctx,g:event?sequence.views[event.key].graph:ctx.g,plan:current,event,f});
+      }
       if(event)updateBlockLabels(event);
       if(indexRows.length&&event){
         const stage=indexRows[event.phase==='input'?0:event.phase==='output'?3:event.pass];
@@ -447,7 +455,7 @@
       const layerLabel=sequence?.kind==='glm-loop'?(event.phase==='input'?'Initial 26 layers (prelude)':event.phase==='body'?`Core pass ${event.pass}/2 · layer ${event.layer+1}/28 · stored L${event.layer+27}`:event.phase==='gate'?`Core pass ${event.pass}/2 · 28/28 complete · damp gate ${event.pass}`:'Final 24 layers (coda) -> lmhead'):event?`${stackLabel} · ${event.layer+1}/${sequence.total}${loopLabel}`:'';
       status.textContent=event?(f.complete?'Output ready · restarting':`${layerLabel} · ${label}`):!started?'Ready · '+current.steps.length+' stages':f.complete?'Output ready':`Stage ${f.index+1} / ${current.steps.length} · ${label}`;
       if(counter){counter.hidden=false;counter.textContent=layerLabel||'Forward pass';}
-      if(guide){const html=options.readFormula?'':guideHTML(sequence,event,{...f,nextItems:current.steps[f.index+1]?.items});if(lastGuide!==html){lastGuide=html;guide.innerHTML=html;guide.hidden=!html;}}
+      if(guide){const html=options.readFormula?'':guideHTML(sequence,event,f);if(lastGuide!==html){lastGuide=html;guide.innerHTML=html;guide.hidden=!html;}}
       if(depth){const html=options.readFormula?options.readFormula(f.items):event&&renderDepth?renderDepth(options.depthTopology,event,sequence):'';if(lastDepth!==html){lastDepth=html;depth.innerHTML=html;depth.hidden=!html;}}
       if(event){
         const jointStage=current.nodes['attention-ffn'];
@@ -471,6 +479,12 @@
     function updateBlockLabels(event){
       const encoderDecoder=sequence.kind==='encoder-decoder';
       const stackLabel=event.stack==='sublayer'?'Sublayer':sequence.views[viewKey].graph.blockLabel||'Residual block';
+      // A reused drawing can represent many layers. Beam counts the embedding as state 1.
+      for(const tag of sublayerLabels){
+        const layer=event.group===1?event.layer+1:event.done.includes(1)?sequence.total:1;
+        const label=`n = ${2*layer+Number(tag.dataset.sublayerOffset)} in this layer`;
+        if(tag.textContent!==label)tag.textContent=label;
+      }
       for(const tag of blockLabels){
         const block=Number(tag.dataset.forwardBlock),group=1+block*2;
         if(sequence.kind==='glm-loop'){
@@ -561,12 +575,23 @@
     }
     depth?.addEventListener('click',seekDepth);depth?.addEventListener('keydown',seekDepth);
     motion?.addEventListener('change',()=>{if(motion.matches){stop();paint();}});
+    if(typeof window!=='undefined')window.seekModelEquation=function(step,keys){
+      if(!current?.steps.length||step<0)return;
+      if(sequence){
+        const here=sequenceFrame(sequence,progress);
+        const available=sequence.events.filter(e=>e.key===here.key&&e.stage===step&&e.items.some(op=>keys.includes(op.node??'*'+op.junction)));
+        const target=available.find(e=>e.layer===here.layer)||available[0];if(!target)return;
+        progress=(target.start+.96*(target.end-target.start))/sequence.duration;
+      }else progress=(step+.96)/current.steps.length;
+      stop();paint();
+    };
     function setGraph(g,config={}){
       stop();progress=0;bindings=[];traces=[];sequence=null;viewKey=null;viewLayer=null;options=config;resumeVisible=false;plane.classList.toggle('forward-mode',false);plane.classList.toggle('forward-playing',false);
       lastGuide=lastDepth='';
       panel.hidden=!g;if(guide){guide.innerHTML='';guide.hidden=true;}if(depth){depth.innerHTML='';depth.hidden=true;}if(!g)return;
       current=options.disabled?{steps:[],reason:'Playback is unavailable for a component summary with unresolved wiring.'}:plan(g);
       if(!options.disabled)sequence=options.sequence||null;
+      panel.classList?.toggle('model-sequence',!!sequence);
       panel.classList?.toggle('loop-counter',sequence?.kind==='glm-loop'||!!sequence?.inventory.applications);
       panel.classList?.toggle('application-counter',!!sequence?.inventory.applications&&!options.outline);
       renderedViews=sequence?renderSequenceViews(sequence,options.renderGraph):{};

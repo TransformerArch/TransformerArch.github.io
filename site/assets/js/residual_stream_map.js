@@ -16,6 +16,11 @@
   const connectionEvidence={
     hc:{figure:2,pdfPage:2,url:'https://arxiv.org/pdf/2409.19606#page=2'},
     mhc:{figure:1,pdfPage:1,url:'https://arxiv.org/pdf/2512.24880#page=1'},
+    // Fig. 1 shows independent GR reads/writes for the mixer and FFN and a final read.
+    // Fig. 7 visualizes learned paths in a 20-layer ablation. Gate math follows the paper.
+    gr:{figure:1,pdfPage:2,url:'https://arxiv.org/pdf/2608.30320#page=2',
+      equations:'30–34',equationsPage:11,rule:'https://arxiv.org/pdf/2608.30320#page=11',
+      paths:{figure:7,pdfPage:13,url:'https://arxiv.org/pdf/2608.30320#page=13'}},
     ihc:{figure:null,pdfPage:null,url:'https://huggingface.co/tencent/Hy4-base',code:'https://github.com/huggingface/transformers/blob/1690a1d3ae778f7e0dc81ee87ba13a9513c8dde9/src/transformers/models/hy_v4_vl/modeling_hy_v4_vl.py#L666-L764'}
   };
   // No internal block figure: visually checked Table 1 and the update equations.
@@ -100,7 +105,8 @@
       ['ngpt','nGPT · hypersphere','Learn a channelwise update direction, then return the state to the unit sphere.','Unconstrained residual addition and conventional branch norms.','A coupled recipe: unit-L2 states and weights, normalized Q/K, SwiGLU and learned scales.',ngptEvidence.paper],
       ['hc','Hyper-Connections (HC)','Learn how parallel streams are read, carried and updated.','A fixed single-stream skip connection.','A fixed-size stream bank; static or input-dependent coefficients.',paper('2409.19606')],
       ['mhc','mHC','Mix multiple residual streams with a stability constraint.','The single-stream residual topology; unconstrained HC mixing.','Token / channel sublayers still read and write width C.',paper('2512.24880')],
-      ['ihc','iHC · identity Hyper-Connections','Keep each skip intact and share a gated branch update across streams.','The learned carry matrix in mHC.','Parallel streams with learned read and write gates, as in Hy4.',connectionEvidence.ihc.url]
+      ['ihc','iHC · identity Hyper-Connections','Keep each skip intact and share a gated branch update across streams.','The learned carry matrix in mHC.','Parallel streams with learned read and write gates, as in Hy4.',connectionEvidence.ihc.url],
+      ['gr','Gated Residual (GR)','Choose which channels to read from four streams and how much of a shared update to add to each.','iHC uses one read coefficient per stream. GR can select different streams for different channels.','Each token mixer and FFN has its own gates and per-stream rmsnorm.',paper('2608.30320')]
     ]},
     {id:'execution',title:'Execution & feedback',axis:'Reuse weights or feed state into the next step',description:'These choices act around the stack. Depth recurrence reuses parameters for further refinement; latent feedback carries a completed hidden state into the next token’s input.',items:[
       ['ut','Looped Transformer · 2 passes','Run the same core twice at one token position. Pass 2 starts from the state that pass 1 produced.','Distinct layers use new weights at every depth. A loop reuses the same weights across passes.','Any selected token and channel mixers.',paper('1807.03819')],
@@ -122,7 +128,7 @@
     ]},
     {id:'dynamics',number:'03',title:'Residual stream dynamics',axis:'Through depth · read, carry and write state',description:'Residual connections govern what each layer reads, carries forward and writes. Normalization controls scale. Value residuals carry early features across layers. XSA filters the attention update within a single layer.',sections:[
       groupById('embedding'),
-      {id:'connections',title:'Residual connections · READ / CARRY / WRITE',axis:'One family of state-update rules',description:'Additive residuals, depth scaling, learned gates, EDM2, nGPT, Attention Residuals, DCA, HC, mHC and iHC belong here. They change different parts of the same process, sometimes together: the read, the carried state, or the write. Their state can be a running sum, a depth-source bank, or parallel streams.',items:[...groupById('write').items.filter(a=>!['hc','mhc','ihc'].includes(a[0])),...groupById('read').items,...groupById('write').items.filter(a=>['hc','mhc','ihc'].includes(a[0]))]},
+      {id:'connections',title:'Residual connections · READ / CARRY / WRITE',axis:'One family of state-update rules',description:'Additive residuals, depth scaling, learned gates, EDM2, nGPT, Attention Residuals, DCA, HC, mHC, iHC and GR belong here. They change different parts of the same process, sometimes together: the read, the carried state, or the write. Their state can be a running sum, a depth-source bank, or parallel streams.',items:[...groupById('write').items.filter(a=>!['hc','mhc','ihc','gr'].includes(a[0])),...groupById('read').items,...groupById('write').items.filter(a=>['hc','mhc','ihc','gr'].includes(a[0]))]},
       {...groupById('norm'),id:'branch-norm',title:'Branch normalization · READ / WRITE',axis:'Before the merge',description:'Prenorm normalizes the sublayer input. Sandwichnorm also normalizes its output before it returns to the stream. Neither normalizes the accumulated stream at the merge.',items:groupById('norm').items.filter(a=>['prenorm','sandwich'].includes(a[0]))},
       {...groupById('norm'),id:'stream-norm',title:'Stream normalization · AFTER MERGE',axis:'On the main residual path',description:'Postnorm normalizes the combined state after addition. DeepNorm combines this placement with skip scaling and a paired initialization; one method can span several design choices.',items:groupById('norm').items.filter(a=>['postnorm','deepnorm'].includes(a[0]))},
       groupById('value-path')
@@ -140,6 +146,7 @@
     split:{tag:'Separate Q / K / V depth reads',read:'Independent depth mixtures for Q, K and V on global-attention layers.',carry:'Retain block summaries and the current partial sum.',write:'Accumulate the sublayer output into the current block sum.'},
     hc:{tag:'Learned cross-stream mixing',read:'A_m^T combines parallel streams into one width-C input.',carry:'A_r^T mixes the existing streams; no stochastic-matrix constraint.',write:'B^T distributes the branch output across streams.'},
     dca:{tag:'Independent Q/K/V history reads',read:'Three GRNs mix the same available layer-output bank.',carry:'Keep previous layer outputs as separate sources.',write:'Append a + FFN(Norm(r_Q + a)); do not append r_Q again.'},
+    gr:{tag:'Channelwise read · scalar write',read:'Apply rmsnorm separately to each stream. Gate each channel, then average over the four streams.',carry:'Each original stream passes through unchanged until the addition.',write:'All streams receive the same output y, each multiplied by its own scalar between 0 and 2.'},
     ihc:{tag:'Identity carry',read:'A learned weighted sum of the streams enters the sublayer.',carry:'The identity matrix passes each stream straight through.',write:'Each stream gets its own gated share of the same branch output.'},
     mhc:{tag:'Constrained cross-stream mixing',read:'H_pre aggregates parallel streams into the sublayer input.',carry:'H_res mixes existing streams under a doubly stochastic constraint.',write:'H_post distributes the sublayer output back to the streams.'}
   };
@@ -191,6 +198,7 @@
     edm2:['Reduces uncontrolled magnitude drift and makes effective update scales easier to control.','Expected-scale preservation depends on input statistics and cross terms; it is not exact activation normalization.'],
     hc:['Learns routes across several representations without storing every layer output.','Extra stream memory; unconstrained carried-state mixing can amplify magnitudes.'],
     dca:['Lets Q, K and V retrieve different earlier depth information.','Depth-source storage and mixing overhead; its decoder skips differ from a standard residual block.'],
+    gr:['A channel can draw on an early feature while another reads a recent update.','Four streams take extra memory, and the read gate predicts four values per channel and token.'],
     ihc:['Preserves a direct path in each stream without learning a carry matrix.','Streams can exchange information only through the shared branch, and the updates can still change their lengths.'],
     mhc:['Adds cross-stream routes while constraining residual mixing for stability.','Multiple streams consume more activation memory and require extra projections.'],
     ut:['More refinement steps without a new parameter set for each step.','Every repetition still costs compute; tied weights reduce independent capacity.'],
@@ -216,8 +224,8 @@
     {key:'shared',label:'Shared experts',category:'channel',options:[['off','Off'],['on','Always-active shared path']]},
     {key:'latent',label:'Routed expert space',category:'channel',options:[['off','Full width'],['on','LatentMoE · narrower routed space']]},
     {key:'embeddingNorm',label:'Embedding normalization',category:'dynamics',options:[['off','Off'],['rms','Gain-free RMSNorm']]},
-    {key:'residual',label:'Residual connection',category:'dynamics',options:[['add','Additive residual'],['dsres','Depth-scaled residual · Beam'],['depthscale','1/L branch scaling · CompleteP'],['gated','Learned residual gates'],['edm2','Magnitude-preserving sum · EDM2'],['ngpt','nGPT · hypersphere recipe'],['attnres','Block Attention Residuals'],['split','QKV-split Block AttnRes'],['dca','DeepCrossAttention · QKV history reads'],['hc','HC · parallel streams'],['mhc','mHC · constrained mixing'],['ihc','iHC · identity skip']]},
-    {key:'norm',label:'Normalization placement',category:'dynamics',options:[['prenorm','Prenorm · read'],['sandwich','Sandwichnorm · read + write'],['postnorm','Postnorm · after merge'],['deepnorm','DeepNorm · coupled recipe'],['ngpt','nGPT · unit L2 on branch + stream']]},
+    {key:'residual',label:'Residual connection',category:'dynamics',options:[['add','Additive residual'],['dsres','Depth-scaled residual · Beam'],['depthscale','1/L branch scaling · CompleteP'],['gated','Learned residual gates'],['edm2','Magnitude-preserving sum · EDM2'],['ngpt','nGPT · hypersphere recipe'],['attnres','Block Attention Residuals'],['split','QKV-split Block AttnRes'],['dca','DeepCrossAttention · QKV history reads'],['hc','HC · parallel streams'],['mhc','mHC · constrained mixing'],['ihc','iHC · identity skip'],['gr','Gated Residual · GR']]},
+    {key:'norm',label:'Normalization placement',category:'dynamics',options:[['prenorm','Prenorm · read'],['sandwich','Sandwichnorm · read + write'],['postnorm','Postnorm · after merge'],['deepnorm','DeepNorm · coupled recipe'],['ngpt','nGPT · unit L2 on branch + stream'],['gr','GR · per-stream rmsnorm']]},
     {key:'embeddingSkip',label:'Initial embedding skip',category:'dynamics',options:[['off','Off'],['talkie','Learned scalar skip (e.g. Talkie)']]},
     {key:'value',label:'Value residual',category:'dynamics',options:[['none','None'],['value','ResFormer · blend projected V'],['ripple','Ripple · blend before V projection']]},
     {key:'xsa',label:'Exclusive Self Attention (XSA)',category:'dynamics',options:[['off','Off'],['on','Remove self-V direction · Marin']]},
@@ -230,7 +238,7 @@
   function cleanConfig(raw={}){return Object.fromEntries(settings.map(s=>[s.key,s.options.some(o=>o[0]===raw[s.key])?raw[s.key]:defaults[s.key]]));}
   // Keep the user's mixer and FFN selections when comparing loop variants.
   // A damp gate blends two single states. Mini-style messages read block sums.
-  const incompatibleWithDamping=rule=>['hc','mhc','ihc','attnres','split','dca','ngpt'].includes(rule);
+  const incompatibleWithDamping=rule=>['hc','mhc','ihc','gr','attnres','split','dca','ngpt'].includes(rule);
   function loopSettings(s){
     if(s.execution==='cross-loop')return {...s,residual:softmax(s)&&s.heads!=='mla'&&s.sparsity==='dense'?'split':'attnres',norm:s.norm==='sandwich'?'sandwich':'prenorm'};
     if(s.execution==='glm-loop'&&incompatibleWithDamping(s.residual))return {...s,residual:'add'};
@@ -239,6 +247,7 @@
   function settingReason(s,key){
     s=loopSettings(s);
     if(s.execution==='cross-loop'&&key==='residual')return (s.residual==='split'?'Three current reads for Q, K and V. ':'One current read. ')+'Pass 2 reads messages separately.';
+    if(s.residual==='gr'&&key==='norm')return 'The GR read applies rmsnorm before gating each stream. It replaces the usual prenorm.';
     if(s.residual==='dca'&&!['residual','ffn','activation'].includes(key))return 'DCA uses the paper’s causal MHA and decoder skips here. FFN choices remain configurable; your other choices return when you leave DCA.';
     if(s.residual==='ngpt'&&!['residual','ffn','activation'].includes(key))return 'This sketch uses the nGPT recipe here. FFN architecture and activation remain configurable; other saved choices return when you switch residual connection.';
     if(key==='embeddingSkip'&&(s.residual!=='add'||s.norm!=='prenorm'||s.feedback!=='off'||s.execution!=='untied'))return 'This sketch maps Talkie’s embedding skip with distinct additive-prenorm layers and no cross-token feedback. Your choice is preserved.';
@@ -260,7 +269,8 @@
     if(key==='activation'&&['gptoss','situ'].includes(value)&&s.ffn!=='glu')return 'This variant modifies both branches. Select Gated Linear Unit first.';
     if(key==='ffn'&&value==='standard'&&['gptoss','situ'].includes(s.activation))return 'Choose ReLU, ReLU², GELU or SiLU before switching to Standard FFN.';
     if(key==='norm'&&value==='ngpt')return s.residual==='ngpt'?'':'Select nGPT under Residual connection to load its coupled recipe.';
-    if(key==='residual'&&['ngpt','dca'].includes(value))return '';
+    if(key==='norm'&&value==='gr')return s.residual==='gr'?'':'Select Gated Residual to use its built-in rmsnorm.';
+    if(key==='residual'&&['ngpt','dca','gr'].includes(value))return '';
     if(key==='residual'&&value==='split'&&(!softmax(s)||s.sparsity!=='dense'||s.heads==='mla'))return 'QKV-split depth reads are mapped for global MHA / MQA / GQA here.';
     if(s.execution!=='cross-loop'&&s.residual==='split'&&((key==='token'&&value!=='attention')||(key==='sparsity'&&value!=='dense')||(key==='heads'&&value==='mla')))return 'Change QKV-split AttnRes first; its separate reads are mapped for global MHA / MQA / GQA.';
     if(key==='residual'&&value!=='add'&&s.norm==='deepnorm')return 'DeepNorm couples a scaled additive skip, postnorm and initialization. Choose another norm placement first.';
@@ -282,7 +292,8 @@
     if(s.residual==='dca')return {...defaults,conv:'off',residual:'dca',ffn:['gptoss','situ'].includes(s.activation)?'glu':s.ffn,activation:s.activation};
     if(s.residual==='ngpt')return {...ngptPreset,conv:'off',ffn:['gptoss','situ'].includes(s.activation)?'glu':s.ffn,activation:s.activation};
     if(Number.isFinite(raw.embeddingRms))s.embeddingRms=raw.embeddingRms;
-    if(s.norm==='ngpt')s.norm=defaults.norm;
+    if(s.residual==='gr')s.norm='gr';
+    else if(['ngpt','gr'].includes(s.norm))s.norm=defaults.norm;
     if(['gptoss','situ'].includes(s.activation))s.ffn='glu';
     // Inactive choices are remembered in UI state, but never drawn as active.
     if(!softmax(s)){s.sparsity=null;s.heads=null;s.qkScale='off';s.attentionGate='off';s.value='none';s.xsa='off';s.conv='off';}
@@ -330,7 +341,7 @@
     if(s.feedback==='fbt')parts.push('Latent feedback across tokens');
     return parts;
   }
-  const formula={'embedding-norm':'x₀ = e / sqrt(mean(e²) + eps)',prenorm:'y = x + F(N(x))',postnorm:'y = N(x + F(x))',sandwich:'y = x + N_out(F(N_in(x)))',deepnorm:'y = N(alpha * x + F(x)); paired initialization uses beta',add:'y = x + h',depthscale:'x_next = x + c * h; c = 1/L (code: L_base/L)',dsres:'y_n = sqrt((n - 1) / n) * x + h / sqrt(n)',gated:'y = alpha * x + beta * h; learned, model-specific constraints',edm2:'y = ((1 - t) * x + t * h) / sqrt((1 - t)^2 + t^2)',attnres:'h_read = sum_i softmax(depth_scores)_i * source_i',split:'h_Q, h_K, h_V = three separately weighted depth reads',hc:'r = A_m^T * X; X_next = A_r^T * X + B^T * F(N(r))',dca:'r_Q, r_K, r_V = GRN_Q/K/V(G); a = Attention(N(r_Q), N(r_K), N(r_V)); f = a + FFN(N(r_Q + a))',mhc:'X_next = H_res X + H_post h',ihc:'X_next = X + H_post h',value:'V_mix = lambda_1 * V_first + lambda_2 * V_current; output = A_current * V_mix',ripple:'V_l = W_l^V * ((1 - g_l) * embedding + g_l * N(x_l)); g_l = sigmoid(a_l)'};
+  const formula={'embedding-norm':'x₀ = e / sqrt(mean(e²) + eps)',prenorm:'y = x + F(N(x))',postnorm:'y = N(x + F(x))',sandwich:'y = x + N_out(F(N_in(x)))',deepnorm:'y = N(alpha * x + F(x)); paired initialization uses beta',add:'y = x + h',depthscale:'x_next = x + c * h; c = 1/L (code: L_base/L)',dsres:'y_n = sqrt((n - 1) / n) * x + h / sqrt(n)',gated:'y = alpha * x + beta * h; learned, model-specific constraints',edm2:'y = ((1 - t) * x + t * h) / sqrt((1 - t)^2 + t^2)',attnres:'h_read = sum_i softmax(depth_scores)_i * source_i',split:'h_Q, h_K, h_V = three separately weighted depth reads',hc:'r = A_m^T * X; X_next = A_r^T * X + B^T * F(N(r))',dca:'r_Q, r_K, r_V = GRN_Q/K/V(G); a = Attention(N(r_Q), N(r_K), N(r_V)); f = a + FFN(N(r_Q + a))',mhc:'X_next = H_res X + H_post h',ihc:'X_next = X + H_post h',gr:String.raw`\(x=\tfrac14\sum_{i=1}^{4}G_i\odot\widehat R_i\) \(R'_i=R_i+s_i F(x)\)`,value:'V_mix = lambda_1 * V_first + lambda_2 * V_current; output = A_current * V_mix',ripple:'V_l = W_l^V * ((1 - g_l) * embedding + g_l * N(x_l)); g_l = sigmoid(a_l)'};
   // Both sublayers sit on the same side of the shared state.
   const streamFormulas=new Set(['z = H_pre X','Y = H_res X','U = H_post h']);
   function canvas(width,height,label,prefix){
@@ -350,7 +361,7 @@
     if(id==='embedding-norm')return configuredDiagram({...defaults,embeddingNorm:'rms'});
     if(id==='embedding-skip')return configuredDiagram({...defaults,embeddingSkip:'talkie'});
     if(['hc','dca'].includes(id))return configuredDiagram({...defaults,residual:id});
-    const item=items.get(id)||baseline,basic=item.id==='baseline',depth=['attnres','split'].includes(id),multi=['mhc','ihc'].includes(id);
+    const item=items.get(id)||baseline,basic=item.id==='baseline',depth=['attnres','split'].includes(id),gr=id==='gr',multi=['mhc','ihc','gr'].includes(id);
     const ngpt=id==='ngpt',post=['postnorm','deepnorm','ngpt'].includes(id),sandwich=['sandwich','dsres','gated'].includes(id),vpath=['value','ripple'].includes(id);
     const c=canvas(720,840,item.label+': read, mix and write along the residual stream','rsm-main'),{text,box,path}=c;
     const rail=270,x=430,w=250,mid=x+w/2;
@@ -375,7 +386,7 @@
         path(`M ${mid} ${read+23} V ${read+31}`);
         box('read'+i,['Read norm'],x,read+31,w,30,'green');path(`M ${mid} ${read+61} V ${op+12}`);
       }else{
-        box('read'+i,[post?'Read state':multi?'z = H_pre X':basic?'LayerNorm · read':'Read norm'],x,read,w,43,post?'orange':'green');
+        box('read'+i,[post?'Read state':gr?'rmsnorm + gated mean':multi?'z = H_pre X':basic?'LayerNorm · read':'Read norm'],x,read,w,43,post?'orange':'green');
         path(`M ${mid} ${read+43} V ${op}`);
       }
       let opLabel=basic?(i?'Dense GELU FFN':'Global causal MHA'):(i?'Channel mixer':'Token mixer');
@@ -386,12 +397,13 @@
       const top=op+(depth?12:0);
       box('mixer'+i,[opLabel,i?'Mix C at each token':'Mix information across T'],x,top,w,56,item.group===(i?'channel':'token')||attentionDetail?'blue':'orange');
       path(`M ${mid} ${top+56} V ${branch}`);
-      box('branch'+i,[ngpt?'b = L2(branch output)':multi?'U = H_post h':sandwich?'Write norm':'Branch output h'],x,branch,w,36,ngpt||multi||sandwich?'green':'orange');
+      box('branch'+i,[ngpt?'b = L2(branch output)':gr?'Scalar write per stream':multi?'U = H_post h':sandwich?'Write norm':'Branch output h'],x,branch,w,36,ngpt||multi||sandwich?'green':'orange');
+      if(gr)path(`M ${x} ${read+22} H 370 V ${branch+18} H ${x}`,'green');
       path(`M ${mid} ${branch+36} V ${write} H ${multi?296:300}`);
       box('write'+i,[ngpt?'h + alpha * (b - h)':'+'],ngpt?170:244,write-23,ngpt?200:52,46,ngpt?'green':'orange');
       text('WRITE',ngpt?104:180,write+7,'rsm-action-label rsm-write-label');
       if(post)box('postnorm'+i,[ngpt?'L2 · unit sphere':'Stream norm'],193,write+35,154,36,'green');
-      if(multi)box('stream-mix'+i,[id==='ihc'?'Y = X':'Y = H_res X'],215,branch-10,110,38,'green');
+      if(multi)box('stream-mix'+i,[gr?'Identity':id==='ihc'?'Y = X':'Y = H_res X'],215,branch-10,110,38,'green');
       if(id==='deepnorm')box('skip-scale'+i,['* alpha'],210,branch-10,120,38,'purple');
       if(id==='depthscale')box('output-scale'+i,['* 1/L'],335,write-18,140,36,'purple');
       if(id==='edm2'){box('skip-scale'+i,['* 0.919'],185,branch-10,170,38,'purple');box('output-scale'+i,['* 0.394'],335,write-18,140,36,'purple');}
@@ -404,13 +416,14 @@
     }
     if(depth){path('M 112 129 H 32 V 715 H 165','blue');box('output',['Final depth read'],165,695,210,40,'blue');path('M 270 735 V 750');}
     else if(multi){
-      box('final-read',['Read four streams'],165,688,210,32,'green');
-      path('M 270 720 V 735');
-      box('output',['Final norm'],165,735,210,40,'green');
+      box('final-read',[gr?'Final GR read':'Read four streams'],165,688,210,32,'green');
+      if(gr)path('M 270 720 V 795');
+      else{path('M 270 720 V 735');box('output',['Final norm'],165,735,210,40,'green');}
     }
     else box('output',[post?'Final state':basic?'Final LayerNorm':'Final norm'],165,735,210,40,post?'orange':'green');
     if(depth)box('final-norm',['Final norm'],165,750,210,32,'green');
-    path(`M 270 ${depth?782:775} V 795`);box('head',['LM head'],165,795,210,37);
+    if(!gr)path(`M 270 ${depth?782:775} V 795`);
+    box('head',['LM head'],165,795,210,37);
     text('Repeat through depth',555,730,'rsm-small');
     if(depth)text('Read existing sources, then write',555,753,'rsm-small');
     else text(multi?'Each write updates four streams':'Both branches preserve [B, T, C]',555,753,'rsm-small');
@@ -869,9 +882,9 @@
   }
   function dynamicsClassification(raw=defaults){
     const s=effectiveConfig(raw),depth=['attnres','split'].includes(s.residual);
-    const state=['hc','mhc','ihc'].includes(s.residual)?'Parallel streams':s.residual==='dca'?'Earlier decoder outputs + embedding':depth?'Depth source bank + current block sum':'One running stream';
-    const norm=s.residual==='dca'?['Separate Q/K/V norms + FFN input norm','Normalize each depth read; FFN reads Norm(r_Q + attention output).']:{prenorm:['Branch normalization','Normalize the branch input. The residual rule determines how the stream is carried.'],sandwich:['Branch normalization','Normalize READ and WRITE; learned gains set branch scale.'],postnorm:['Merged-stream normalization','Normalize the sum, then apply learned gain.'],deepnorm:['Coupled recipe','Scale the skip, normalize the sum, and pair with beta initialization.'],ngpt:['Unit-sphere recipe','Normalize branch direction and project each updated state to unit L2.']}[s.norm];
-    const merge={edm2:['Magnitude-preserving sum','Fixed coefficients with squared sum 1; preserves equal RMS in expectation when cross terms vanish.'],depthscale:['Fixed branch multiplier','Every write uses the same total-depth scale; the identity skip stays unchanged.'],add:['Additive accumulation','Old state + branch output; magnitude can accumulate.'],dsres:['Depth-weighted sum','Preserves branch RMS approximately when cross terms are small; with equal branch RMS c; not necessarily RMS 1.'],gated:['Learned weighted sum','Channel gates weight carry and write; the constraints and branch scale matter.'],ngpt:['Projected update','Learn a step toward the branch direction, then restore unit L2 length.'],attnres:['Depth-weighted READ','Read from available depth sources; WRITE still adds into the current block sum.'],split:['Separate Q/K/V depth READs','Different depth mixtures for Q, K and V; WRITE adds into the current block sum.'],hc:['Unconstrained cross-stream mixing','Read with A_m; carry with A_r; distribute with B. Dynamic HC conditions these on X.'],dca:['Append one decoder output','Store a + FFN(Norm(r_Q + a)); keep earlier outputs available for later reads.'],ihc:['Identity carry','Every stream keeps its own skip and receives a gated write.'],mhc:['Cross-stream mixing','H_pre reads, H_res mixes carried streams, and H_post distributes the write.']}[s.residual];
+    const state=['hc','mhc','ihc','gr'].includes(s.residual)?'Parallel streams':s.residual==='dca'?'Earlier decoder outputs + embedding':depth?'Depth source bank + current block sum':'One running stream';
+    const norm=s.residual==='gr'?['Per-stream rmsnorm','Normalize each stream with its own gain before reading it.']:s.residual==='dca'?['Separate Q/K/V norms + FFN input norm','Normalize each depth read; FFN reads Norm(r_Q + attention output).']:{prenorm:['Branch normalization','Normalize the branch input. The residual rule determines how the stream is carried.'],sandwich:['Branch normalization','Normalize READ and WRITE; learned gains set branch scale.'],postnorm:['Merged-stream normalization','Normalize the sum, then apply learned gain.'],deepnorm:['Coupled recipe','Scale the skip, normalize the sum, and pair with beta initialization.'],ngpt:['Unit-sphere recipe','Normalize branch direction and project each updated state to unit L2.']}[s.norm];
+    const merge={edm2:['Magnitude-preserving sum','Fixed coefficients with squared sum 1; preserves equal RMS in expectation when cross terms vanish.'],depthscale:['Fixed branch multiplier','Every write uses the same total-depth scale; the identity skip stays unchanged.'],add:['Additive accumulation','Old state + branch output; magnitude can accumulate.'],dsres:['Depth-weighted sum','Preserves branch RMS approximately when cross terms are small; with equal branch RMS c; not necessarily RMS 1.'],gated:['Learned weighted sum','Channel gates weight carry and write; the constraints and branch scale matter.'],ngpt:['Projected update','Learn a step toward the branch direction, then restore unit L2 length.'],attnres:['Depth-weighted READ','Read from available depth sources; WRITE still adds into the current block sum.'],split:['Separate Q/K/V depth READs','Different depth mixtures for Q, K and V; WRITE adds into the current block sum.'],hc:['Unconstrained cross-stream mixing','Read with A_m; carry with A_r; distribute with B. Dynamic HC conditions these on X.'],dca:['Append one decoder output','Store a + FFN(Norm(r_Q + a)); keep earlier outputs available for later reads.'],gr:['One scalar per stream','Each token gets four write scales. The skip paths remain separate.'],ihc:['Identity carry','Every stream keeps its own skip and receives a gated write.'],mhc:['Cross-stream mixing','H_pre reads, H_res mixes carried streams, and H_post distributes the write.']}[s.residual];
     return {state,norm,merge};
   }
   function dynamicsSummary(raw,scenario='orthogonal'){
@@ -881,7 +894,7 @@
     return `<div class="rsm-dynamics-summary"><div><strong>STATE</strong><span>${esc(d.state)}</span></div><div><strong>NORMALIZATION</strong><span>${esc(d.norm[0])}</span><small>${esc(d.norm[1])}</small></div><div><strong>RESIDUAL UPDATE</strong><span>${esc(d.merge[0])}</span><small>${esc(d.merge[1])}</small></div></div><p class="rsm-magnitude-scope">Stream thickness is a qualitative illustration of accumulation and normalization, not a measured norm or a numerical bound. Tensor width stays unchanged.</p>`;
   }
   function drawMagnitudeStream(c,s,branches,o){
-    const multi=['hc','mhc','ihc'].includes(s.residual),depth=['attnres','split'].includes(s.residual),post=['postnorm','deepnorm'].includes(s.norm)||s.residual==='ngpt';
+    const multi=['hc','mhc','ihc','gr'].includes(s.residual),depth=['attnres','split'].includes(s.residual),post=['postnorm','deepnorm'].includes(s.norm)||s.residual==='ngpt';
     const t=depthFlow.normTrajectory(s),centers=multi?mhcCenters:[o.rail],prefix=o.prefix;
     centers.forEach((center,lane)=>{
       const states=multi?t.laneStates[lane]:t.states,carried=multi?t.laneCarried[lane]:t.carried,merged=multi?states.slice(1):t.merged;
@@ -903,9 +916,9 @@
   function configuredDiagram(raw=defaults){
     if(effectiveConfig(raw).residual==='dca')return dcaDiagram(effectiveConfig(raw));
     if(effectiveConfig(raw).residual==='ngpt')return ngptDiagram({...effectiveConfig(raw),magnitudeScenario:raw.magnitudeScenario});
-    const s={...effectiveConfig(raw),magnitudeScenario:raw.magnitudeScenario},depth=['attnres','split'].includes(s.residual),multi=['hc','mhc','ihc'].includes(s.residual),hc=s.residual==='hc',post=['postnorm','deepnorm'].includes(s.norm),sandwich=s.norm==='sandwich',attn=softmax(s);
+    const s={...effectiveConfig(raw),magnitudeScenario:raw.magnitudeScenario},depth=['attnres','split'].includes(s.residual),multi=['hc','mhc','ihc','gr'].includes(s.residual),hc=s.residual==='hc',post=['postnorm','deepnorm'].includes(s.norm),sandwich=s.norm==='sandwich',attn=softmax(s);
     const loop=s.execution!=='untied',group=s.execution==='moeut',feedback=s.feedback==='fbt',embedNorm=s.embeddingNorm==='rms',embedSkip=s.embeddingSkip==='talkie';
-    const cross=s.execution==='cross-loop',damp=s.execution==='glm-loop';
+    const cross=s.execution==='cross-loop',damp=s.execution==='glm-loop',gr=s.residual==='gr';
     const embeddingBottom=embedNorm?133:75;
     const inputBottom=embeddingBottom+(feedback?161:embedSkip?12:0),stackTop=inputBottom+(loop?(hc?144:84):0),bankY=stackTop+32;
     const norm=role=>[role+' norm'];
@@ -915,7 +928,10 @@
       if(cross)rows.push({id:'message-gate'+i,lines:[
         i?'Pass 2 · FFN message gate':attn&&s.heads!=='mla'?'Pass 2 · separate Q / K / V gates':'Pass 2 · token mixer gate',
         'h′ = (1 − f) ⊙ h + g ⊙ m'],tone:'green',h:58,kind:'message'});
-      if(multi)rows.push({id:'stream-read'+i,lines:[s.residual==='hc'?'A_m^T · read streams':'z = H_pre X'],tone:'green',h:42});
+      if(gr){
+        rows.push({id:'gr-norm'+i,lines:['rmsnorm · separate gain per stream','4 normalized streams → z [4C]'],tone:'green',h:56});
+        rows.push({id:'stream-read'+i,lines:['GR read · 4 × C channel gates','Gate each channel, then average'],tone:'green',h:56});
+      }else if(multi)rows.push({id:'stream-read'+i,lines:[s.residual==='hc'?'A_m^T · read streams':'z = H_pre X'],tone:'green',h:42});
       if(['prenorm','sandwich'].includes(s.norm))rows.push({id:'read'+i,lines:!i&&s.residual==='split'?['Separate Q / K / V norms']:!i&&cross&&attn&&s.heads!=='mla'?['Q / K / V norms · shared gain']:norm('Read'),tone:'green',h:36});
       if(!i){
         rows.push({id:'token-circuit',h:mixerHeight(s),kind:'token'});
@@ -926,12 +942,13 @@
       }
       if(['after','both'].includes(s.auxLocal))rows.push({id:'aux-local-output'+i,kind:'aux-local',h:144});
       if(sandwich)rows.push({id:'branch'+i,lines:norm('Write'),tone:'green',h:36});
-      if(multi&&!hc)rows.push({id:'stream-write'+i,lines:['U = H_post h'],tone:'green',h:42});
+      if(gr)rows.push({id:'stream-write'+i,lines:['GR write · 4 scalar gates from z','Scale the same output for each stream'],tone:'green',h:56});
+      else if(multi&&!hc)rows.push({id:'stream-write'+i,lines:['U = H_post h'],tone:'green',h:42});
       return rows;
     });
     let cursor=stackTop+(depth||multi?85:60);const branches=plans.map(rows=>{const tap=cursor;cursor+=24;for(const row of rows){row.y=cursor;cursor+=row.h+14;}const write=cursor+(hc?70:24);cursor=write+(hc?150:post?124:95);return {rows,tap,write};});
     if(embedSkip)cursor+=70;
-    const layerEnd=cursor-30,coreEnd=layerEnd+(damp?168:loop?76:0),finalY=coreEnd+(loop?104:feedback?86:0),extra=(depth||multi?62:0)+(post||s.norm==='none'?0:66),height=finalY+extra+(feedback?338:95);
+    const layerEnd=cursor-30,coreEnd=layerEnd+(damp?168:loop?76:0),finalY=coreEnd+(loop?104:feedback?86:0),extra=(depth||multi?62:0)+(post||gr||s.norm==='none'?0:66),height=finalY+extra+(feedback?338:95);
     const c=canvas(900,height,configurationSummary(s).join('; '),'rsm-config'),{box,path,text}=c,rail=270,x=420,w=360,mid=600;
     if(hc)drawHcStreams(c,s,branches,{start:inputBottom+65,end:loop?coreEnd+78:feedback?layerEnd+66:finalY-35,prefix:'rsm-config'});
     else drawMagnitudeStream(c,s,branches,{rail,start:inputBottom,stackTop,end:finalY,stop:finalY+extra+10,prefix:'rsm-config'});
@@ -981,6 +998,13 @@
         path(`M 250 ${b.tap+12} H 345 V ${b.rows[0].y+30} H 420`,'green');
       }else if(multi)readMhcStreams(c,mhcCenters,b.tap,mid,b.rows[0].y);
       else if(!depth||i)path(`M ${rail} ${b.tap} H ${mid} V ${b.rows[0].y}`);
+      if(gr){
+        // Both gates see the same normalized state before F. Keep this wire
+        // outside the mixer, including wider expert and attention-gate choices.
+        const norm=b.rows[0],writeGate=b.rows.at(-1);
+        path(`M 420 ${norm.y+norm.h/2} H 355 V ${writeGate.y+writeGate.h/2} H 420`,'green');
+        text('z',341,norm.y+norm.h/2+20,'rsm-small');
+      }
       let inputY=b.tap;
       for(const [j,r] of b.rows.entries()){
         const y=r.y;
@@ -1052,7 +1076,7 @@
       }else{path(`M ${mid} ${last.y+last.h} V ${b.write} H 298`);box('write'+i,['+'],244,b.write-22,52,44);text('WRITE',165,b.write+6,'rsm-action-label');}
 
       if(post)box('postnorm'+i,norm('Stream'),158,b.write+35,224,36,'green');
-      if(multi&&!hc)box('stream-mix'+i,[s.residual==='ihc'?'Y = X':'Y = H_res X'],216,b.write-85,108,42,'green');
+      if(multi&&!hc)box('stream-mix'+i,[gr?'Identity':s.residual==='ihc'?'Y = X':'Y = H_res X'],216,b.write-85,108,42,'green');
       if(s.norm==='deepnorm')box('skip-scale'+i,['* alpha'],203,b.write-85,134,42,'purple');
       if(s.residual==='edm2'){const mp=depthFlow.magnitudePreservingCoefficients(s.edm2Balance);box('skip-scale'+i,['* '+mp.carry.toFixed(3)],177,b.write-85,186,42,'purple');box('output-scale'+i,['* '+mp.write.toFixed(3)],342,b.write-18,160,36,'purple');}
       if(s.residual==='depthscale'){const L=depthFlow.branchDepthScale(s).layers;box('output-scale'+i,['* 1/L = 1/'+L],342,b.write-18,160,36,'purple');}
@@ -1103,9 +1127,9 @@
     }
     let y=finalY;
     if(hc){const tail=loop?coreEnd+78:feedback?layerEnd+66:finalY-35;path(`M 100 ${tail} V ${finalY-12} H 205 V ${finalY}`);path(`M 250 ${tail} V ${finalY-24} H 335 V ${finalY}`);}
-    if(depth||multi){box('final-read',[depth?'Final depth read':s.residual==='hc'?'Sum streams':'Final stream read'],155,y,230,46,depth?'blue':'green');if(depth)path(`M 185 ${bankY} V ${y-12} H 110 V ${y+23} H 155`,'blue');y+=62;}
+    if(depth||multi){box('final-read',[depth?'Final depth read':hc?'Sum streams':gr?'Final GR read':'Final stream read'],155,y,230,46,depth?'blue':'green');if(depth)path(`M 185 ${bankY} V ${y-12} H 110 V ${y+23} H 155`,'blue');y+=62;}
     if(multi)path(`M 270 ${y-16} V ${y}`);
-    if(!post&&s.norm!=='none'){box('output',norm('Final'),155,y,230,52,'green');y+=66;if(multi)path(`M 270 ${y-14} V ${y}`);}
+    if(!post&&!gr&&s.norm!=='none'){box('output',norm('Final'),155,y,230,52,'green');y+=66;if(multi)path(`M 270 ${y-14} V ${y}`);}
     box('head',['LM head'],155,y,230,50);
     if(feedback){
       // Two routes across a token boundary. The continuous top state bypasses
@@ -1367,6 +1391,7 @@
     if(id==='attnres'||id==='split')scope='Full AttnRes reads earlier sublayer outputs; the diagram shows Block AttnRes with completed sums and a current partial sum. Kimi K3 normalizes depth keys only; Inkling normalizes depth keys and values. The first attention has only one source. Its weight is always 1. The first MLP already has two sources, so its query can learn even from a 50/50 start.';
     if(id==='hc')scope='X has n width-C streams. A_m [n, 1] reads, A_r [n, n] carries, and B [1, n] writes. Static HC learns these coefficients. Dynamic HC adds learned-scale * tanh(projection(Norm(X))) corrections conditioned on the token. Coefficients are shared across channels, can be signed and need not sum to one. Each attention and FFN branch has its own connection. Repeat the embedding at entry and sum streams at exit. Unlike mHC, HC does not constrain A_r to be doubly stochastic.';
     if(id==='dca')scope='Three independent GRN-v3 readers use embedding and previous decoder outputs. Each mixes sources with learned channel-dependent base weights plus an input-dependent term. This is not depth softmax: weights need not sum to one. The token attention still uses a causal softmax. Figure 4 supplies the skip layout: r_Q enters the FFN input through r_Q + a, but the stored decoder output is a + FFN(Norm(r_Q + a)). Section 3.1 also describes a memory-saving bank: embedding, sum of older outputs, and the most recent k outputs. The sketch shows full history. Figure 3 puts Norm and base-weight addition before ReLU, while the displayed section 3.1 equation adds the base after ReLU and omits that Norm; the exact coefficient ordering remains unresolved here, so the reader stays schematic.';
+    if(id==='gr')scope='In Qwen’s 20-layer experiment, one stream carried early features across more than ten layers. The other three mostly served short paths. The model learned these roles during training.';
     if(id==='ihc')scope='Hy4 uses four streams. H_pre reads across them, then H_post writes a gated copy of h to each stream. The identity skip fixes only the carry, so the update can change the activation norm.';
     if(id==='mhc')scope='H_res is constrained toward a doubly stochastic matrix: nonnegative entries with row/column sums near one. H_pre aggregates streams; H_post writes back. It mixes parallel streams rather than the layer history.';
     if(id==='depthscale')scope='L is total decoder depth, not the current layer index. The code applies c = L_base/L to both attention and FFN outputs; its depth sweep uses L_base = 3. This sketch sets L_base = 1 to display 1/L. CompleteP-style transfer also scales optimizer hyperparameters (Table 1); this selector shows only the forward multiplier. Other module choices are schematic compositions.';
@@ -1426,6 +1451,10 @@
       const ref=connectionEvidence[id];
       return [link('Paper / figure',id==='hc'?'HC · Fig. 2, p. 2':'mHC · Fig. 1, p. 1',ref.url)];
     }
+    if(id==='gr'){
+      const ref=connectionEvidence.gr;
+      return [link('Qwen3.8-Flash-Next','GR · Eqs. 30–34, p. 11',ref.rule),link('Architecture','Fig. 1, p. 2',ref.url),link('Learned paths','Fig. 7, p. 13',ref.paths.url)];
+    }
     if(id==='ihc')return [link('Model card','Hy4 · four iHC streams',m.source),link('Official code','Hy4 · read gates and identity skips',connectionEvidence.ihc.code)];
     if(id==='mla')return [link('Paper / figure','DeepSeek-V2 · Fig. 2, p. 5',headEvidence.pdf+'#page=5'),link('Cache','Fig. 3, p. 7',headEvidence.pdf+'#page=7'),link('Memory','Table 1, p. 9',headEvidence.pdf+'#page=9')];
     if(id==='embedding-norm')return [link('Official code','Talkie · input embedding normalization',m.source)];
@@ -1470,9 +1499,9 @@
       return option(distinct)+'<optgroup label="Shared core · 2 passes">'+loops.map(option).join('')+'</optgroup>';
     }
     const groups=setting.key==='norm'?[
-      ['Branch normalization',['prenorm','sandwich']],['Merged-stream normalization',['postnorm']],['Coupled recipes',['deepnorm','ngpt']]
+      ['Branch normalization',['prenorm','sandwich']],['Merged-stream normalization',['postnorm']],['Coupled recipes',['deepnorm','ngpt','gr']]
     ]:setting.key==='residual'?[
-      ['One running stream',['add','dsres','depthscale','gated','edm2']],['Unit-sphere update',['ngpt']],['Depth source bank',['attnres','split','dca']],['Parallel streams',['hc','mhc','ihc']]
+      ['One running stream',['add','dsres','depthscale','gated','edm2']],['Unit-sphere update',['ngpt']],['Depth source bank',['attnres','split','dca']],['Parallel streams',['hc','mhc','ihc','gr']]
     ]:null;
     return groups?groups.map(([label,ids])=>`<optgroup label="${esc(label)}">${setting.options.filter(o=>ids.includes(o[0])).map(option).join('')}</optgroup>`).join(''):setting.options.map(option).join('');
   }
@@ -1599,13 +1628,13 @@
     const radius=24,ax=ox+radius*Math.cos(angle),ay=oy-radius*Math.sin(angle);
     return `<svg xmlns="http://www.w3.org/2000/svg" class="rsm-prenorm-case" data-prenorm-case="${id}" data-stream-norm="${residual}" data-update-norm="${update}" viewBox="0 0 285 227" role="img" aria-label="${esc(title)}: stream norm ${residual}, perpendicular update norm ${update}, ${(angle*180/Math.PI).toFixed(1)} degree turn, new norm ${norm.toFixed(2)}">
       <defs>${Object.entries({old:'#b77830',update:'#367eb5',result:'#183d63'}).map(([key,color])=>`<marker id="${marker}-${key}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="${color}"/></marker>`).join('')}</defs>
-      ${text(title,142.5,24,'case-title')}${text('norm(x) = '+residual+' · norm(u) = '+update,142.5,47,'case-meta')}
+      ${text(title,142.5,24,'case-title')}${text('Stream norm '+residual+' · Update norm '+update,142.5,47,'case-meta')}
       <path class="angle" d="M ${ox} ${oy} L ${ox+radius} ${oy} A ${radius} ${radius} 0 0 0 ${ax} ${ay} Z"/>
       ${arrow('old',[ox,oy],tip)}${arrow('update',tip,end)}${arrow('result',[ox,oy],end)}
       <circle cx="${ox}" cy="${oy}" r="2.5" fill="#647785"/>
       ${text('x',(ox+tip[0])/2,oy+16,'old-label')}${text('u',tip[0]+15,(tip[1]+end[1])/2+4,'update-label')}${text('x + u',(ox+end[0])/2-5,(oy+end[1])/2-14,'result-label')}
       ${text((angle*180/Math.PI).toFixed(1)+'° turn',142.5,188,'case-angle')}
-      ${text('norm(x + u) = '+norm.toFixed(2),142.5,211,'case-meta')}
+      ${text('New stream norm '+norm.toFixed(2),142.5,211,'case-meta')}
     </svg>`;
   }
   function primerNormPressure(){return `<figure class="rsm-prenorm-pressure" aria-labelledby="rsm-prenorm-pressure-title"><h4 id="rsm-prenorm-pressure-title">A longer stream is harder to steer</h4><div class="rsm-prenorm-cases">${primerNormCases.map((_,i)=>primerNormPressureCase(i)).join('')}</div><figcaption><strong>Same plotting scale; perpendicular updates.</strong> Tripling the stream norm reduces the turn from 26.6° to 9.5°. Matching the early turn needs a 3x larger update, which also increases the stream norm here—from 6 to 6.71.</figcaption><p class="rsm-prenorm-chain">Larger stream -> larger update for the same turn -> the stream can grow further.</p></figure>`;}
@@ -1671,9 +1700,9 @@
               'DeepNorm strengthens the skip before postnorm. A decoder-only stack uses fixed α = (2L)<sup>1/4</sup> and scales V, O and FFN weights by (8L)<sup>−1/4</sup> at initialization.')}
             ${rule('dssn','Depth-scaled sandwichnorm (DSSN)',String.raw`y=x+g\odot\mathrm{rms}(h)`,'y = x + g ⊙ rms(h)',
               `Arcee Trinity Large adapts ${cite('sandwich','Pangu Ultra’s DSSN',1)}. It normalizes the sublayer input and output and initializes each output gain g at 1/√L. Attention and MLP then learn separate gains per channel.`,'sandwich',2)}
-            ${rule('dsres','Depth-scaled residual (DSRes)',String.raw`y=\sqrt{(n-1)/n}\,x+h/\sqrt n`,'y = √((n−1)/n) x + h/√n',
+            ${rule('dsres','Depth-scaled residual (DSRes)',String.raw`y=\frac{\sqrt{n-1}}{\sqrt{n}}\,x+\frac{1}{\sqrt{n}}\,h`,'y = √((n−1)/n) x + h/√n',
               'In Reflection Beam, later writes give more weight to x. Counting the embedding as the first term, the first sublayer uses n = 2.')}
-            ${rule('depthscale','1/L branch scaling · CompleteP','y=x+h/L','y = x + h/L',
+            ${rule('depthscale','1/L branch scaling · CompleteP',String.raw`y=x+\frac{1}{L}\,h`,'y = x + h/L',
               'Total depth L sets the same scale for every branch. Transfer across depths also requires learning-rate scaling.')}
             ${rule('gated','Learned residual gates',String.raw`y=\alpha\odot x+\beta\odot h`,'y = α ⊙ x + β ⊙ h',
               'In Muse Spark, each branch learns one gate per channel. The gate sets both coefficients, which are shared across tokens.')}
@@ -1706,6 +1735,7 @@
             <li>With ${cite('hc','Hyper-Connections (HC)')}, the model learns how to mix streams on the skip path.</li>
             <li>${cite('mhc','mHC')} limits amplification during repeated mixing. Its nonnegative mixing matrix has rows and columns that each sum to approximately one.</li>
             <li>${cite('ihc','iHC')} keeps an identity skip for each stream. Information crosses streams through the shared sublayer.</li>
+            <li>${cite('gr','Gated Residual (GR)')} also keeps each skip intact. Each channel can read a different mix of the four streams, while one scalar per stream controls the write.</li>
           </ul>
         </section>
 
@@ -1850,6 +1880,7 @@
       root.querySelector('[data-reset-config]').disabled=demoCacheLength===defaultCacheLength&&demoEmbeddingRms===defaultDemoRms&&demoActivationRange==='full'&&demoActivationScale==='symlog'&&demoMagnitudeScenario==='orthogonal'&&settings.every(s=>state[s.key]===defaults[s.key]);
     };
     const renderStreams=active=>{
+      root.mxLive=active;
       const demo=root.querySelector('[data-embedding-demo]'),scale=depthFlow.embeddingScale(active);
       demo.hidden=!scale;
       if(scale){
@@ -1894,9 +1925,15 @@
       const visible=['ngpt','dca'].includes(state.residual)?active:loopSettings(state);
       for(const field of root.querySelectorAll('[data-setting]')){
         const key=field.dataset.setting,reason=settingReason(visible,key);
-        field.value=visible[key];field.disabled=!!reason;
+        field.value=key==='norm'&&active.residual==='gr'?'gr':visible[key];field.disabled=!!reason;
         const unavailable=[];
-        for(const option of field.options){const why=optionReason(state,key,option.value);option.disabled=!!why;option.title=why;if(why)unavailable.push(why);}
+        for(const option of field.options){
+          if(key==='norm'&&option.value==='gr'){
+            option.hidden=active.residual!=='gr';option.disabled=option.hidden;
+            continue;
+          }
+          const why=optionReason(state,key,option.value);option.disabled=!!why;option.title=why;if(why)unavailable.push(why);
+        }
         const help=root.querySelector(`[data-setting-help="${key}"]`),inactive=active[key]!==state[key];
         help.textContent=reason+(inactive?' Saved choice is inactive.':'')||[...new Set(unavailable)].join(' ');help.hidden=!help.textContent;
         root.querySelector(`[data-setting-row="${key}"]`).classList.toggle('is-inactive',!!reason);
@@ -2037,5 +2074,5 @@
       selectedKey=explain.dataset.explain;selected=conceptFor(selectedKey,effectiveConfig(state)[selectedKey]||state[selectedKey]);renderDetail();
     });render();
   }
-  return {cacheRows,talkieEvidence,moeutEvidence,primerEvidence,primerFlow,primerVectors,primerNormCases,primerNormPressureCase,primerNormPressure,transformerPrimer,situEvidence,edm2Evidence,edm2Operators,localMixerEvidence,auxiliaryLocalPreview,methodSources,methodSourcesHTML,dcaDiagram,baseline,groups,categories,items,defaults,settings,cleanConfig,changeConfig,effectiveConfig,configurationSummary,configuredDiagram,configurationControls,dynamicsClassification,dynamicsSummary,maskCells,attentionMaskPreview,headEvidence,attentionHeadPreview,attentionScoreExample,rowwiseAttentionProbabilities,attentionMapGraph,qkNormExample,qkNormResponse,qkNormGraph,attentionScalePreview,diagram,gateDiagram,gateExample,attentionGatePreview,ngptEvidence,ngptDiagram,activationValue,activationGraph,activationGallery,situTailGraph,detail,mount};
+  return {cacheRows,connectionEvidence,talkieEvidence,moeutEvidence,primerEvidence,primerFlow,primerVectors,primerNormCases,primerNormPressureCase,primerNormPressure,transformerPrimer,situEvidence,edm2Evidence,edm2Operators,localMixerEvidence,auxiliaryLocalPreview,methodSources,methodSourcesHTML,dcaDiagram,baseline,groups,categories,items,defaults,settings,cleanConfig,changeConfig,effectiveConfig,configurationSummary,configuredDiagram,configurationControls,dynamicsClassification,dynamicsSummary,maskCells,attentionMaskPreview,headEvidence,attentionHeadPreview,attentionScoreExample,rowwiseAttentionProbabilities,attentionMapGraph,qkNormExample,qkNormResponse,qkNormGraph,attentionScalePreview,diagram,gateDiagram,gateExample,attentionGatePreview,ngptEvidence,ngptDiagram,activationValue,activationGraph,activationGallery,situTailGraph,detail,mount};
 });

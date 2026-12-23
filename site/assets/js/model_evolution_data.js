@@ -1313,7 +1313,8 @@
         "update": "SMEBU · training update",
         "detail": "smebu"
       },
-      "predictionBranch": "Released draft model · 5 layers, block size 8"
+      "predictionBranch": "Released draft model · 5 layers, block size 8",
+      "lmHeadSize": 200058
     },
     "mistral4": {
       "kind": "decoder",
@@ -4084,7 +4085,8 @@
       "activation": "SIAF",
       "attention": "MHA",
       "headDim": 128,
-      "inferredHeadDim": true
+      "inferredHeadDim": true,
+      "position": "rope"
     },
     "pangupro": {
       "kind": "decoder",
@@ -8266,7 +8268,7 @@
               ]
             },
             {
-              "text": "`parallel attention and MLP branches`, later also used by PaLM. [GPT-3 §2.1](https://arxiv.org/pdf/2005.14165#page=8) alternates dense and locally banded attention across layers",
+              "text": "`parallel attention and MLP branches`, later also used by PaLM",
               "children": [
                 "shared layernorm input"
               ]
@@ -8369,7 +8371,7 @@
       "highlightNotes": [
         "`helped popularize` [Rotary Position Embedding (RoPE)](https://arxiv.org/abs/2104.09864)",
         "`uses AdamW` in the training codebase (not sure whether it was used from the start)",
-        "`parallel attention and MLP branches`, later also used by PaLM. [GPT-3 §2.1](https://arxiv.org/pdf/2005.14165#page=8) alternates dense and locally banded attention across layers",
+        "`parallel attention and MLP branches`, later also used by PaLM",
         "`partial RoPE` (64/256 channels)"
       ],
       "parameters": {
@@ -11101,7 +11103,7 @@
                 {
                   "text": "actual run: manual LR reductions and checkpoint restarts after instabilities",
                   "children": [
-                    "[§2.5 and Figures 1–2](https://arxiv.org/pdf/2205.01068#page=4) track the dynamic loss scale collapsing while the final-layer activation norm rose. The team looked for a healthy loss scale and a declining activation norm when choosing a restart point",
+                    "[§2.5](https://arxiv.org/pdf/2205.01068#page=3) describes a collapse in the dynamic loss scale and a spike in the final-layer activation norm. The team restarted from checkpoints with a healthy loss scale and falling activation norms. Figures 1–2 plot the learning rate and validation perplexity.",
                     "hardware restarts and optimization failures have different causes"
                   ]
                 }
@@ -12618,13 +12620,14 @@
             {
               "text": "[Adam optimizer](https://arxiv.org/pdf/2303.10845#page=10)",
               "children": [
-                "(b1, b2): (0.8, 0.95)"
+                "(b1, b2): (0.8, 0.95)",
+                "[Table 3](https://arxiv.org/pdf/2303.10845#page=10) uses $$\\epsilon=10^{-8}$$ for ordinary weights and $$\\epsilon=10^{-20}$$ for RRE weights, which receive smaller gradients under sparse routing"
               ]
             },
             {
               "text": "lr schedule",
               "children": [
-                "5k warmup steps, final lr 2e-5"
+                "5k warmup steps, 180k decay steps, final lr 2e-5"
               ]
             },
             "batch size: 512 sequences"
@@ -13977,7 +13980,7 @@
                 {
                   "text": "`RoPE`",
                   "children": [
-                    "very large RoPE theta, maybe tuned after pre-training for better long-context performance"
+                    "theta: 10,000. The [released inference code](https://github.com/xai-org/grok-1/blob/7050ed204b8206bb8645c7b7bbef7252f79561b0/model.py#L801) sets base_exponent=int(1e4)"
                   ]
                 },
                 "`attn logit softcapping` is used (one of the early public works to use this, as far as I know)"
@@ -14361,7 +14364,7 @@
                 {
                   "text": "`base init std: 0.006`",
                   "children": [
-                    "very small initialization std, like Megatron, compared to GPT-2's usual 0.02"
+                    "[§2.3](https://arxiv.org/pdf/2401.02954#page=5) reports 0.006 for pre-training. The [released config](https://huggingface.co/deepseek-ai/deepseek-llm-67b-base/blob/c3f813a1121c95488a20132d3a4da89f4a46452f/config.json) lists 0.02 for the model constructor."
                   ],
                   "highlight": "green"
                 }
@@ -15224,6 +15227,7 @@
               "text": "attn",
               "children": [
                 "32-head self-attention",
+                "[RoPE](https://arxiv.org/pdf/2312.17276#page=8) on Q and K",
                 {
                   "text": "`Augmented Shortcut`",
                   "children": [
@@ -15240,7 +15244,7 @@
                   "text": "`Series Informed Activation Function (SIAF)`",
                   "children": [
                     "the [model description](https://arxiv.org/pdf/2312.17276#page=8) starts from SwiGLU. [Figure 2](https://arxiv.org/pdf/2312.17276#page=3) shows the sum of activation responses but omits the gate wiring",
-                    "sum [two nonlinear responses](https://arxiv.org/pdf/2312.17276#page=8) to the same features before the down projection"
+                    "[Eq. 9](https://arxiv.org/pdf/2312.17276#page=8) projects the input separately for each response, then sums the two nonlinear outputs before the down projection"
                   ]
                 }
               ]
@@ -17250,7 +17254,8 @@
                       "children": [
                         "a nonlinear norm on each reconstructed K would break this simple fixed-matrix absorption. [Kimi K2](https://arxiv.org/pdf/2507.20534#page=3) instead controls large logits through weight updates"
                       ]
-                    }
+                    },
+                    "YaRN scales the MLA scores before softmax, $$S=QK^{\\mathsf T}\\cdot (1+0.1\\cdot0.707\\ln 40)^2/\\sqrt{192}$$ ([config](https://huggingface.co/deepseek-ai/DeepSeek-V2/blob/4461458f186c35188585855f28f77af5661ad489/config.json), [code](https://huggingface.co/deepseek-ai/DeepSeek-V2/blob/4461458f186c35188585855f28f77af5661ad489/modeling_deepseek.py#L739-L745))"
                   ]
                 },
                 "Q rank 1,536 / KV rank 512",
@@ -17348,6 +17353,8 @@
               "text": "`load-balancing losses`",
               "children": [
                 "expert-level coefficient: 0.003",
+                "device-level coefficient: 0.05",
+                "[communication-level coefficient](https://arxiv.org/pdf/2405.04434#page=12): 0.02",
                 {
                   "text": "uses token dropping during training, but none during evaluation",
                   "children": [
@@ -18171,7 +18178,13 @@
                   "text": "RoPE",
                   "children": [
                     "rope_type: original; full-head RoPE",
-                    "very large theta: `208,533,496`",
+                    {
+                      "text": "very large theta: `208,533,496`",
+                      "children": [
+                        "[Grok-1](https://github.com/xai-org/grok-1/blob/7050ed204b8206bb8645c7b7bbef7252f79561b0/model.py#L801) uses 10,000",
+                        "[The released configuration](https://huggingface.co/xai-org/grok-2/blob/f7129754e1d11fb38f7911903ae262beb117f258/config.json#L23-L35) uses original RoPE. The [separate theta_scale rule](https://github.com/sgl-project/sglang/blob/937233929aff0759384ed0788a3368e9c8102860/python/sglang/srt/models/grok.py#L296-L306) would give the same integer from θ = 1,000,000. The training base and timing are undisclosed."
+                      ]
+                    },
                     "original_max_position_embeddings: 8,192; scaling_factor: 16",
                     "extrapolation_factor: 1; attn_factor: 1; beta_fast: 8; beta_slow: 1",
                     "in the referenced implementation, original keeps the base frequencies; the 16x factor extends the position cache to 131,072 rather than dividing every frequency by 16"
@@ -19735,7 +19748,8 @@
               "children": [
                 "MLA with 128 heads",
                 "Q rank 1,536 / KV rank 512",
-                "Q/K head dim 128 + 64 (RoPE), V head dim 128"
+                "Q/K head dim 128 + 64 (RoPE), V head dim 128",
+                "For extended context, the [released MLA code](https://github.com/deepseek-ai/DeepSeek-V3/blob/9b4e9788e4a3a731f7567338ed15d3ec549ce03b/inference/model.py#L434-L437) scales the scores by $$(1+0.1\\ln 40)^2/\\sqrt{192}$$. The base scale is $$1/\\sqrt{192}$$."
               ]
             },
             {
@@ -19784,7 +19798,7 @@
               "text": "[MTP](https://arxiv.org/abs/2404.19737) is adopted for faster inference (speculative decoding) and better sample efficiency",
               "children": [
                 "[MTP loss weight](https://arxiv.org/pdf/2412.19437#page=23) 0.3 for the first 10T tokens, then 0.1 for the last 4.8T",
-                "[Figure 3](https://arxiv.org/pdf/2412.19437#page=9) illustrates two additional prediction depths. V3 uses one. Concatenate the separately normalized hidden state at i and embedding of the true token at i + 1, project back to width d, and predict i + 2 through an extra block and the shared output head"
+                "[Figure 3](https://arxiv.org/pdf/2412.19437#page=10) illustrates two additional prediction depths. V3 uses one. Concatenate the separately normalized hidden state at i and embedding of the true token at i + 1, project back to width d, and predict i + 2 through an extra block and the shared output head"
               ]
             }
           ]
@@ -20255,7 +20269,7 @@
                   "text": "GA",
                   "children": [
                     "GQA with 64 Q heads / 8 KV heads",
-                    "partial RoPE: 50% of each Q/K head; initial theta 10k",
+                    "partial RoPE on half of each Q/K head. The base starts at 10,000 and reaches 10,000,000 in the [released config](https://huggingface.co/MiniMaxAI/MiniMax-Text-01/blob/a7351bf2bee0e1253919d349f1ad304e6dac13e9/config.json).",
                     "`no QK normalization`"
                   ]
                 }
@@ -20883,7 +20897,7 @@
           "text": "arch",
           "category": true,
           "children": [
-            "[§2.5.1](https://arxiv.org/pdf/2501.12599#page=8) describes a multimodal Transformer decoder and the training stages. Layer dimensions, optimizer and total budget remain undisclosed"
+            "[Appendix B.3](https://arxiv.org/pdf/2501.12599#page=23) describes the multimodal Transformer decoder. [§2.5.1](https://arxiv.org/pdf/2501.12599#page=8) covers the three pre-training stages. Layer dimensions, optimizer and total budget remain undisclosed"
           ]
         }
       ],
@@ -21576,7 +21590,12 @@
           "children": [
             "288B/ 2T (largest; Behemoth) Sparse MoE",
             "the announcement does not specify the assignment rule for Behemoth",
-            "Maverick alternates dense and MoE layers. Each token uses the shared expert and one of 128 routed experts in an MoE layer"
+            {
+              "text": "Maverick alternates dense and MoE layers. Each token uses the shared expert and one of 128 routed experts in an MoE layer",
+              "children": [
+                "Maverick’s [router](https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/llama4/modeling_llama4.py#L145-L177) applies the sigmoid gate to the selected expert’s input. For $$j=\\arg\\max_i r_i$$, the output is $$S(x)+E_j(\\sigma(r_j)x)$$."
+              ]
+            }
           ]
         }
       ],
@@ -22091,7 +22110,7 @@
               "children": [
                 "GQA with 64 Q heads / 4 KV heads",
                 "no QKV bias",
-                "per-head qknorm (rmsnorm) → RoPE"
+                "per-head qknorm (rmsnorm) → RoPE. [Q and K](https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py#L147-L168) each have a separate learned gain vector shared across heads."
               ]
             },
             {
@@ -23198,7 +23217,8 @@
               "children": [
                 "MLA",
                 "`reduced attention heads (128 -> 64) compared to DSV3`",
-                "same KV cache size as V3 (512 latent + 64 RoPE channels)"
+                "same KV cache size as V3 (512 latent + 64 RoPE channels)",
+                "YaRN scales the MLA scores before softmax, $$S=QK^{\\mathsf T}\\cdot (1+0.1\\ln 32)^2/\\sqrt{192}$$ ([base config](https://huggingface.co/moonshotai/Kimi-K2-Base/blob/ce72df012259dcc55d945e890f815fe7ef69159c/config.json), [Instruct code](https://huggingface.co/moonshotai/Kimi-K2-Instruct/blob/fd1984e2b7a3350dbf7305fe73a4ede25c14de50/modeling_deepseek.py#L690-L696))"
               ]
             },
             {
@@ -26395,7 +26415,6 @@
                 "MoE",
                 "layers 1-3 are dense",
                 "top-8 of 256 routed experts + 1 shared expert; SwiGLU",
-                "swiglu",
                 "sigmoid router scores; correction bias used only for expert selection",
                 "selected original scores renormalized, then multiplied by 2.5; shared output added separately"
               ]
@@ -30556,7 +30575,7 @@
                 {
                   "text": "`relative positional embeddings instead of RoPE`",
                   "children": [
-                    "[input-dependent relative-position bias](https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling/modeling_inkling.py#L121-L143): the current input produces 16 coefficients per head to mix learned distance profiles",
+                    "The normalized query-side input predicts 16 signed coefficients per head. [All heads in a layer share the same learned distance profiles](https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/inkling/modeling_inkling.py#L122-L145).",
                     "bias covers 512 relative positions for SWA and 1,024 for GA; outside that range, the bias is zero, not the attention probability"
                   ]
                 },
@@ -34437,7 +34456,7 @@
                   ]
                 },
                 {
-                  "text": "per-head Q/K rmsnorm with separate gains for each head",
+                  "text": "Q/K rmsnorm normalizes each head separately. [Q and K each have one channel gain vector shared across heads](https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/beam/modeling_beam.py#L224-L225).",
                   "children": [
                     "[§2.1](https://reflection.ai/documents/beam-model-tech-report#page=6) reports that removing the gain hurt long-context extrapolation. QK normalization still left outliers after the output projection"
                   ]
@@ -34449,7 +34468,7 @@
                     {
                       "text": "gate projection produces one value per attention-context channel",
                       "children": [
-                        "`released code broadcasts one bias per head`"
+                        "[Eq. 2.1](https://reflection.ai/documents/beam-model-tech-report#page=6) describes a bias vector for each head. The [released implementation](https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/beam/modeling_beam.py#L228-L230) `broadcasts one scalar bias per head`."
                       ]
                     },
                     "preliminary headwise-gate and sink trials were less effective at controlling gradient spikes or supporting long-context modeling than the elementwise gate"
@@ -34634,7 +34653,7 @@
         "`RoPE theta 10k` for SWA",
         "`NoPE for GA`",
         "`gated attention`",
-        "`released code broadcasts one bias per head`",
+        "[Eq. 2.1](https://reflection.ai/documents/beam-model-tech-report#page=6) describes a bias vector for each head. The [released implementation](https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/beam/modeling_beam.py#L228-L230) `broadcasts one scalar bias per head`.",
         "`scalable softmax in global layers`",
         "`renormalize the selected original sigmoid scores`",
         "`weighted expert sum * 2.5`, using routed-output scaling as in DeepSeek-V2/V3",
@@ -36804,6 +36823,7 @@
             {
               "text": "embedding",
               "children": [
+                "input embedding table with 201,024 rows, each 4,608 channels wide",
                 "learned rmsnorm after token embedding"
               ]
             },
@@ -36849,6 +36869,7 @@
                 {
                   "text": "`input-dependent relative-position bias`; extent 1,024",
                   "children": [
+                    "The normalized query-side input predicts 16 signed coefficients per head. [All heads in a layer share the same learned distance profiles](https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/inkling2/modeling_inkling2.py#L149-L228).",
                     "learned channel scale -> L2 clip (cap 8) on each head's 16 mixing coefficients, before combining distance profiles",
                     "global attention applies its length-dependent scale after clipping; the completed bias map is not itself L2-clipped"
                   ]
@@ -36966,7 +36987,7 @@
                     "no fixed 1/24 readout multiplier, unlike Inkling 1"
                   ]
                 },
-                "`final logit softcap`: 30 * tanh(logits / 30); output sliced to 200,058 vocabulary entries",
+                "`final logit softcap` on [200,058 logits](https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/inkling2/modeling_inkling2.py#L1559) produced directly by the lmhead, $$30\\tanh(z/30)$$",
                 "untied lmhead"
               ]
             },
@@ -37228,7 +37249,7 @@
         "`the same (x + Conv(x)) / sqrt(5) scaling applies to these output convolutions`",
         "`sigmoid routing + selection-only correction bias`",
         "`softcapped SwiGLU`",
-        "`final logit softcap`: 30 * tanh(logits / 30); output sliced to 200,058 vocabulary entries",
+        "`final logit softcap` on [200,058 logits](https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/inkling2/modeling_inkling2.py#L1559) produced directly by the lmhead, $$30\\tanh(z/30)$$",
         "released `draft/MTP` configuration: 5 layers; block size 8; training loss schedule not disclosed",
         "`not sure if it's trained from scratch`",
         "`8K is a common reference length. The H1 + H2 endpoint is sensitive to the actual H2 sequence lengths.`"
@@ -37390,7 +37411,7 @@
           ]
         },
         {
-          "text": "Embedding table: 201,024 * 4,608; token lookup -> [B, T, 4,608]; LM head 4,608 -> 201,024",
+          "text": "Embedding table: 201,024 * 4,608; token lookup -> [B, T, 4,608]; lmhead 4,608 -> 200,058",
           "children": []
         },
         {
@@ -38367,7 +38388,14 @@
             {
               "text": "`Gated Residual (GR): four parallel residual branches with input-dependent read/write gates`",
               "children": [
-                "changes how sublayers read and update depth-wise state"
+                {
+                  "text": "[Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) describes the [GR rule](https://arxiv.org/abs/2608.30320) also used in the [open Qwen4 implementation](https://github.com/huggingface/transformers/blob/6368664fd8ed7853c222ca878bb3210842a905a2/src/transformers/models/qwen4/modeling_qwen4.py#L1041-L1069). Max’s gate widths are undisclosed.",
+                  "children": [
+                    "`Read per channel` · apply rmsnorm to each stream, gate each channel, then average the four streams. $$x=\\tfrac14\\sum_{i=1}^{4}G_i\\odot\\widehat R_i$$",
+                    "`Write per stream` · scale the same update by one scalar per stream. $$R'_i=R_i+s_i F(x)$$",
+                    "Both gates depend on all four normalized streams. The original streams pass through unchanged on the skip path."
+                  ]
+                }
               ]
             },
             {
@@ -38438,6 +38466,8 @@
       ],
       "highlightNotes": [
         "`Gated Residual (GR): four parallel residual branches with input-dependent read/write gates`",
+        "`Read per channel` · apply rmsnorm to each stream, gate each channel, then average the four streams. $$x=\\tfrac14\\sum_{i=1}^{4}G_i\\odot\\widehat R_i$$",
+        "`Write per stream` · scale the same update by one scalar per stream. $$R'_i=R_i+s_i F(x)$$",
         "`N-gram Embedding at the second layer`",
         "`Gated DeltaNet (GDN) : Qwen Sparse Attention (QSA) = 3:1`"
       ],
@@ -38874,8 +38904,10 @@
                 {
                   "text": "relative-position bias: extent 1,024",
                   "children": [
+                    "The normalized query-side input predicts 16 signed coefficients per head. [All heads in a layer share the same learned distance profiles](https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/inkling2_loop/modeling_inkling2_loop.py#L195-L272).",
                     "learned channel scale -> L2 clip (cap 8) on each head's 16 mixing coefficients, before combining distance profiles",
-                    "global attention applies its length-dependent scale after clipping; the completed bias map is not itself L2-clipped"
+                    "global attention applies its length-dependent scale after clipping; the completed bias map is not itself L2-clipped",
+                    "Later core passes use the gated Q-side input after rmsnorm. The same layer reuses its projection and profiles across passes."
                   ]
                 },
                 {
@@ -38926,7 +38958,7 @@
                   "children": [
                     "no fixed 1/24 readout multiplier, unlike Inkling 1",
                     "released lmhead directly produces 200,058 vocabulary logits",
-                    "[the loader](https://huggingface.co/docs/transformers/model_doc/inkling2_loop) drops 966 padding rows from the stored [201,024, 2,304] weight. Mini projects 2,304 -> 200,058 directly. Small slices the output after projection."
+                    "[the loader](https://huggingface.co/docs/transformers/model_doc/inkling2_loop) drops 966 padding rows from the stored [201,024, 2,304] weight. Mini projects 2,304 -> 200,058 directly. Small also projects directly to 200,058 logits in the linked implementation."
                   ]
                 }
               ]
@@ -44395,6 +44427,11 @@
           "basis": "text",
           "label": "DeepSeek-V2 author reply · inspect released checkpoint for scaling factors",
           "url": "https://github.com/deepseek-ai/DeepSeek-V2/issues/23"
+        },
+        {
+          "basis": "code",
+          "label": "MLA softmax scale in the released code",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V2/blob/4461458f186c35188585855f28f77af5661ad489/modeling_deepseek.py#L739-L745"
         }
       ],
       "ffnScheduleReview": {
@@ -44487,9 +44524,9 @@
         {
           "basis": "figure",
           "figure": "3",
-          "page": 9,
-          "label": "Fig. 3 · PDF p. 9 · illustration with D = 2",
-          "url": "https://arxiv.org/pdf/2412.19437#page=9"
+          "page": 10,
+          "label": "Fig. 3 · PDF p. 10 · illustration with D = 2",
+          "url": "https://arxiv.org/pdf/2412.19437#page=10"
         }
       ],
       "ffnScheduleReview": {
@@ -44574,6 +44611,11 @@
           "basis": "code",
           "label": "MoEGate.forward · selection and routed scaling",
           "url": "https://huggingface.co/moonshotai/Kimi-K2-Instruct/blob/fd1984e2b7a3350dbf7305fe73a4ede25c14de50/modeling_deepseek.py#L428-L474"
+        },
+        {
+          "basis": "code",
+          "label": "MLA softmax scale in the released Instruct code",
+          "url": "https://huggingface.co/moonshotai/Kimi-K2-Instruct/blob/fd1984e2b7a3350dbf7305fe73a4ede25c14de50/modeling_deepseek.py#L690-L696"
         }
       ],
       "ffnScheduleReview": {
@@ -45035,6 +45077,24 @@
           "basis": "code",
           "label": "Inkling lmhead · fixed 1/24 readout scale",
           "url": "https://github.com/huggingface/transformers/blob/109a7d19bf667168837f32929e00b791e195d14d/src/transformers/models/inkling/modeling_inkling.py#L1319-L1324"
+        },
+        {
+          "basis": "code",
+          "label": "Input-dependent bias · per-head coefficients and shared profiles. The release has no detailed bias figure.",
+          "url": "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/inkling/modeling_inkling.py#L122-L145",
+          "views": [
+            "attention",
+            "relative-bias"
+          ]
+        },
+        {
+          "basis": "config",
+          "label": "Bias dimensions and position scaling",
+          "url": "https://huggingface.co/thinkingmachines/Inkling/blob/main/config.json",
+          "views": [
+            "attention",
+            "relative-bias"
+          ]
         }
       ],
       "ffnScheduleReview": {
@@ -45891,6 +45951,16 @@
       "note": "Visually inspected Table 1 (PDF p.6) and residual equations in §2.1.1 (pp.7-8). No internal architecture figure is supplied there. Arrows, four branch norms, two DSRes scales per addition, gate placement and expert routing follow the pinned official implementation. Paper text and code are the stated wiring basis.",
       "refs": [
         {
+          "basis": "code",
+          "label": "Per-head normalization and gate bias",
+          "url": "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/beam/modeling_beam.py#L222-L230"
+        },
+        {
+          "basis": "text",
+          "label": "Gate · Eq. 2.1, PDF p.6",
+          "url": "https://reflection.ai/documents/beam-model-tech-report#page=6"
+        },
+        {
           "basis": "text",
           "label": "Architecture and residual equations · PDF pp.6-8",
           "url": "https://reflection.ai/documents/beam-model-tech-report"
@@ -45940,8 +46010,18 @@
       }
     },
     "inkling2": {
-      "note": "The original model card supplies no internal architecture figure. Wiring is reconstructed from the pinned official implementation: SlidingDecoderLayer, FullDecoderLayer, BlockAttentionResidual, both ShortConvolution classes, attention and expert modules. Depth keys AND values are normalized; the global layer has three depth reads. Dynamic K/V tap generators read their corresponding normalized depth inputs before projection.",
+      "note": "The original model card supplies no internal architecture figure. Wiring is reconstructed from the pinned official implementation: SlidingDecoderLayer, FullDecoderLayer, BlockAttentionResidual, both ShortConvolution classes, attention and expert modules. Depth keys AND values are normalized; the global layer has three depth reads. Dynamic K/V tap generators read their corresponding normalized depth inputs before projection. The linked Transformers readout maps to 200,058 logits directly. Its input embedding table has 201,024 rows.",
       "refs": [
+        {
+          "basis": "code",
+          "label": "Small · lmhead uses unpadded_vocab_size",
+          "url": "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/inkling2/modeling_inkling2.py#L1559"
+        },
+        {
+          "basis": "code",
+          "label": "Small · direct readout then softcap",
+          "url": "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/inkling2/modeling_inkling2.py#L1614-L1619"
+        },
         {
           "basis": "text",
           "label": "Model card",
@@ -45971,6 +46051,24 @@
           "basis": "text",
           "label": "SMEBU method · Arcee equations 23–28; Inkling settings undisclosed",
           "url": "https://arxiv.org/html/2602.17004v1#S2.SS3"
+        },
+        {
+          "basis": "code",
+          "label": "Input-dependent bias · per-head coefficients and shared profiles. The release has no detailed bias figure.",
+          "url": "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/inkling2/modeling_inkling2.py#L149-L228",
+          "views": [
+            "attention",
+            "relative-bias"
+          ]
+        },
+        {
+          "basis": "config",
+          "label": "Bias dimensions and position scaling",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small/blob/1df2d97d45210d94f781f42a6521392e5a539e46/config.json",
+          "views": [
+            "attention",
+            "relative-bias"
+          ]
         }
       ],
       "attentionHeadReview": {
@@ -46187,6 +46285,33 @@
           "basis": "text",
           "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
           "label": "Mini Base model card · training context and parameter counts"
+        },
+        {
+          "basis": "code",
+          "label": "Input-dependent bias · per-head coefficients and shared profiles. The release has no detailed bias figure.",
+          "url": "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/inkling2_loop/modeling_inkling2_loop.py#L195-L272",
+          "views": [
+            "attention",
+            "relative-bias"
+          ]
+        },
+        {
+          "basis": "config",
+          "label": "Bias dimensions and position scaling",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/b85c3cfa615fc413cc9af3379f491b963f3b586a/config.json",
+          "views": [
+            "attention",
+            "relative-bias"
+          ]
+        },
+        {
+          "basis": "code",
+          "label": "Core passes · query-side message gate",
+          "url": "https://github.com/huggingface/transformers/blob/7244d1e8328506e650b7d40a28312dcf29d77594/src/transformers/models/inkling2_loop/modeling_inkling2_loop.py#L1508-L1524",
+          "views": [
+            "attention",
+            "relative-bias"
+          ]
         }
       ],
       "attentionHeadReview": {
@@ -46612,7 +46737,7 @@
     "qwen4max": {
       "date": "2026-12-02",
       "reviewedAt": "2026-12-18",
-      "note": "The official web figure is unnumbered and has no PDF page. The four streams feed both GR Read and GR Write for each mixer and MoE. Token IDs also feed a separate N-gram lookup for layer 2. MTP branches before the final GR Read. The gate equations and indexer dimensions remain undisclosed.",
+      "note": "Qwen4-Max shows four streams, a separate read and write around each mixer and MoE, N-gram input at layer 2 and an MTP branch before the final read. The GR example follows the Flash-Next paper and the open Qwen4 code. Max’s gate widths and indexer dimensions remain undisclosed.",
       "refs": [
         {
           "basis": "figure",
@@ -46624,6 +46749,52 @@
           "sourcePage": "https://qwen.ai/blog?id=qwen4-max",
           "asset": "https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen4-Max/architecture.png",
           "visuallyInspected": true
+        },
+        {
+          "basis": "figure",
+          "figure": "1",
+          "page": 2,
+          "label": "Qwen3.8-Flash-Next · Fig. 1, p. 2 · separate GR for each sublayer",
+          "url": "https://arxiv.org/pdf/2608.30320#page=2",
+          "views": [
+            "qwen-gr"
+          ],
+          "visuallyInspected": true
+        },
+        {
+          "basis": "text",
+          "label": "Flash-Next · Table 5 and Eqs. (30–34), p. 11 · read and write gates",
+          "url": "https://arxiv.org/pdf/2608.30320#page=11",
+          "views": [
+            "qwen-gr"
+          ]
+        },
+        {
+          "basis": "text",
+          "sourceLabel": "Model family",
+          "label": "Qwen4 and Qwen4-Max · shared architecture",
+          "url": "https://github.com/QwenLM/Qwen4#qwen4",
+          "views": [
+            "qwen-gr"
+          ]
+        },
+        {
+          "basis": "code",
+          "sourceLabel": "Transformers",
+          "label": "Flash-Next · grouped rmsnorm and both gates",
+          "url": "https://github.com/huggingface/transformers/blob/6368664fd8ed7853c222ca878bb3210842a905a2/src/transformers/models/qwen4_exp/modeling_qwen4_exp.py#L1231-L1259",
+          "views": [
+            "qwen-gr"
+          ]
+        },
+        {
+          "basis": "code",
+          "sourceLabel": "Transformers",
+          "label": "Open Qwen4 · gates and residual updates for attention and MoE",
+          "url": "https://github.com/huggingface/transformers/blob/6368664fd8ed7853c222ca878bb3210842a905a2/src/transformers/models/qwen4/modeling_qwen4.py#L1041-L1134",
+          "views": [
+            "qwen-gr"
+          ]
         }
       ]
     },
@@ -47174,7 +47345,7 @@
       "reviewedAt": "2026-12-14"
     },
     "pangupi": {
-      "note": "The shortcut follows Eq. 4 and SIAF follows Eq. 9. The report omits the precise shortcut width and norm type. The model details on PDF p. 8 name a SwiGLU base. Figure 2 leaves the gate wiring unspecified.",
+      "note": "The shortcut follows Eq. 4 and SIAF follows Eq. 9. The report omits the precise shortcut width and norm type. The model details on PDF p. 8 name a SwiGLU base. Figure 2 leaves the gate wiring unspecified. Eq. 9 gives separate input projections for the two responses. The model description on p. 8 specifies RoPE.",
       "refs": [
         {
           "basis": "figure",

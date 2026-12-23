@@ -185,10 +185,8 @@
 }
 
 /* Appendix C appears in the embedded and standalone guides. */
-.selection-criteria{max-width:1280px;margin:3rem auto 1.5rem;padding:2rem clamp(1rem,3vw,2.5rem);border:1px solid #dce2e1;border-radius:14px;background:#fff;color:#33434d;font:1rem/1.75 system-ui,sans-serif;scroll-margin-top:1rem}
-.selection-criteria h2{margin:.4rem 0 1.5rem;font-size:clamp(1.5rem,2.5vw,2rem);line-height:1.25;color:#233748;letter-spacing:-.025em}
-.selection-criteria p{margin:1rem 0}.selection-criteria>.eyebrow{font-size:.8rem;margin:0;color:#416d8b}
+#scope-details{font:1rem/1.75 system-ui,sans-serif}
+#scope-details p{margin:1rem 0}
 .selection-criteria ul{padding-left:1.4rem;margin:1rem 0}.selection-criteria li{padding-left:.2rem;margin:.65rem 0}.selection-criteria li ul{margin:.5rem 0 1rem;border-left:2px solid #e0eaf3;padding-left:1.4rem}
 .selection-criteria a{color:#205fa4;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-@media(max-width:600px){.selection-criteria{padding:1.25rem 1rem;margin:1.5rem 0}.selection-criteria li ul{padding-left:1rem}}
-.selection-criteria summary{cursor:pointer;color:#205fa4;font-weight:600}
+@media(max-width:600px){.selection-criteria li ul{padding-left:1rem}}

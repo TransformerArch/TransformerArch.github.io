@@ -1,0 +1,28 @@
+/* Keep the live fill separate from the quieter path behind it. */
+.folio #atlas :is(.study-active,.math-active) #diagram-plane .flow-water {
+  pointer-events:none;
+  color:var(--signal);
+}
+.folio #atlas :is(.study-active,.math-active) #diagram-plane .forward-trace[data-water-bound] {visibility:hidden}
+.folio #atlas :is(.study-active,.math-active) #diagram-plane .flow-water path {
+  fill:none;
+  stroke:currentColor;
+  stroke-width:4.4;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.folio #atlas :is(.study-active,.math-active) #diagram-plane .flow-water.is-complete path {
+  stroke:var(--ocean);
+  stroke-width:2.7;
+  opacity:.67;
+}
+.folio #atlas :is(.study-active,.math-active) #diagram-plane .flow-water circle {stroke:none;fill:currentColor}
+.folio #atlas :is(.study-active,.math-active) #diagram-plane .flow-water circle:first-of-type {opacity:.18}
+.folio #atlas :is(.study-active,.math-active) #diagram-plane .flow-water circle:last-of-type {stroke:var(--block);stroke-width:1.2}
+.folio #atlas :is(.study-active,.math-active) #diagram-plane .forward-trace[data-inkling-read="depth"] + .flow-water {color:var(--blue-ink)}
+.folio #atlas :is(.study-active,.math-active) #diagram-plane .forward-trace[data-inkling-read="cross-loop"] + .flow-water {color:var(--green-ink)}
+.folio #atlas :is(.study-active,.math-active) #diagram-plane .forward-trace[data-inkling-read] + .flow-water.is-complete path {stroke:currentColor}
+.folio #atlas :is(.study-active,.math-active) #diagram-plane .forward-trace[data-inkling-read="cross-loop"] + .flow-water.is-complete path {stroke-dasharray:4 5}
+@media (prefers-reduced-motion: reduce) {
+  .folio #atlas :is(.study-active,.math-active) #diagram-plane .forward-trace {visibility:hidden}
+}

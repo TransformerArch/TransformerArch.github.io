@@ -1,0 +1,166 @@
+
+html:not(.folio) #atlas :is(.mx-extra,.mx-trace){display:none!important}
+#modules-section{--mx-flow:var(--ocean);--mx-skip:#c98738;--mx-top:var(--proof-height,57px)}
+.folio #atlas #modules-section .rsm-layout{display:grid;align-items:start;grid-template-columns:clamp(432px,37vw,600px) minmax(0,1fr);gap:18px}
+.folio #atlas #modules-section .rsm-center{width:100%;position:static;overflow:visible;max-height:none;scrollbar-gutter:auto}
+.folio #atlas .rsm-center .rsm-stage{box-shadow:none;overflow:visible;padding:0;border-radius:10px;background:var(--block);border:1px solid var(--line)}
+.folio #atlas .rsm-controls{position:sticky;top:calc(var(--mx-top) + 8px);max-height:calc(var(--atlas-screen-height, 100dvh) - var(--mx-top) - 20px);overflow:auto;scrollbar-width:thin;margin:0;background:var(--block);border:1px solid var(--line);border-radius:10px;padding:0 12px 10px}
+.folio #atlas .rsm-controls>summary{font:600 15px/1.4 var(--ui);padding:14px 0 5px;color:var(--ink)}
+.folio #atlas .rsm-controls .rsm-instruction,.folio #atlas .rsm-stage .rsm-stage-heading{display:none}
+.folio #atlas #modules-section .rsm-categories{display:block}
+.folio #atlas .rsm-category:not(.mx-chosen){display:none}
+.folio #atlas .rsm-controls .rsm-category{background:none;padding:6px 2px 2px;border:none}
+.folio #atlas .rsm-controls .rsm-group-description{min-height:0;font-size:12px;margin-block:6px 12px;color:var(--muted)}
+.folio #atlas .rsm-controls .rsm-category-heading{display:none}
+.folio #atlas .rsm-controls .rsm-setting{margin-bottom:14px}
+.folio #atlas .rsm-controls .rsm-setting label span{font-size:13px}
+.folio #atlas .rsm-controls .rsm-setting select{border-radius:5px;border:1px solid var(--line);padding:7px 6px;min-height:34px;background:var(--paper);color:var(--ink);font-size:13px}
+.folio #atlas .rsm-controls .rsm-scale-preview{grid-template-columns:1fr;min-width:0;padding-inline:0}
+.folio #atlas .rsm-controls:not([open]){padding-bottom:4px}
+.folio #atlas .mx-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;position:sticky;top:0;background:var(--block);z-index:2;padding-block:7px 9px;border-bottom:1px solid var(--line)}
+.folio #atlas .mx-extra button,.folio #atlas .mx-player select{font:520 12px/1.32 var(--ui);color:var(--ink);background:var(--block);border:1px solid var(--line);border-radius:6px;padding:7px 10px;min-height:32px;cursor:pointer;margin:0}
+.folio #atlas .mx-extra button:is(:hover,[aria-pressed=true]){background:var(--blue);color:var(--blue-ink);border-color:color-mix(in srgb,var(--blue-ink) 35%,var(--line))}
+.folio #atlas .mx-tabs button{white-space:nowrap;font-size:clamp(11px,.83vw,13px);letter-spacing:-.018em;display:flex;align-items:center;padding:8px 4px;gap:5px}
+.folio #atlas .mx-tabs button span{color:var(--muted);font:10px var(--mono)}
+.folio #atlas .mx-paired .mx-tabs button{justify-content:center;text-align:center;font-size:12px;line-height:1.35}
+.folio #atlas #modules-section .mx-paired .rsm-categories{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:stretch;
+}
+.folio #atlas .mx-paired .rsm-category.mx-chosen{
+  display:grid;grid-row:span 3;grid-template-rows:subgrid;align-items:start;min-width:0;padding:12px 0 0;
+}
+.folio #atlas .mx-paired .rsm-category-heading{display:flex;gap:6px;align-items:center}
+.folio #atlas .mx-paired .rsm-category-heading h3{font:600 14px/1.3 var(--ui);color:var(--ink);margin:0}
+.folio #atlas .mx-paired .rsm-category-number{font:550 11px/1 var(--mono);color:var(--ocean);background:none;flex-basis:auto;height:auto}
+.folio #atlas .mx-paired :is(.rsm-settings,.rsm-setting,.rsm-setting label,.rsm-setting select){min-width:0;max-width:100%}
+.folio #atlas .mx-paired .rsm-category:nth-child(even){border-left:1px solid var(--line);border-radius:0;padding-left:8px;margin-left:-8px}
+.folio #atlas #modules-section:is([data-mx-tab=dynamics],[data-mx-tab=execution]) .rsm-controls>[data-attention-scale-preview]{display:none}
+.folio #atlas .mx-top,.folio #atlas .mx-player,.folio #atlas .mx-side,.folio #atlas .mx-buttons,.folio #atlas .mx-switch,.folio #atlas .mx-step-choices{display:flex;align-items:center;gap:6px}
+.folio #atlas .mx-top,.folio #atlas .mx-player{position:sticky;top:var(--mx-top);gap:9px;padding:10px 14px;background:var(--block);z-index:6;border-bottom:1px solid var(--line);border-radius:9px 9px 0 0}
+.folio #atlas .mx-top{justify-content:space-between}
+.folio #atlas .mx-top .mx-switch{gap:3px;background:var(--soft);padding:3px;border-radius:8px}
+.folio #atlas .mx-top .mx-switch button{background:none;border-color:transparent;color:var(--muted);font-size:13px;padding:5px 11px}
+.folio #atlas .mx-top .mx-switch [aria-pressed=true]{background:var(--block);box-shadow:0 1px 3px #18324d20;border-color:var(--line);color:var(--ink)}
+.folio #atlas .mx-top [data-mx=math]{display:flex;align-items:center;border:none;gap:8px;color:var(--ink);background:none}
+.folio #atlas .mx-top [data-mx=math]::before{content:'';width:28px;height:17px;background:radial-gradient(circle at 8px,#fff 5.6px,transparent 6.3px),var(--muted);border-radius:10px}
+.folio #atlas .mx-top [data-mx=math][aria-pressed=true]::before{background:radial-gradient(circle at 20px,#fff 5.6px,transparent 6.3px),var(--ocean)}
+.folio #atlas .mx-top [data-mx=options]{display:none}
+.folio #atlas .mx-player{top:calc(var(--mx-top) + 58px);z-index:5;border-radius:0;position:relative;top:0;flex-wrap:wrap;min-height:50px}
+.folio #atlas .mx-circuit .mx-player{position:sticky;top:calc(var(--mx-top) + 59px);border-top:1px solid var(--line)}
+.folio #atlas .mx-caption{font-weight:640;font-size:13px;color:var(--ink)}
+.folio #atlas .mx-count{font:12px var(--mono);color:var(--ocean);white-space:nowrap;margin-right:6px}
+.folio #atlas .mx-player select{width:65px;padding:5px}
+.folio #atlas .mx-player [data-mx=play]{background:var(--ink);color:var(--block);min-width:64px;border-color:var(--ink)}
+.folio #atlas .mx-player input{min-width:60px;flex:1;width:100px;accent-color:var(--ocean);margin:0}
+.folio #atlas .mx-board{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(285px,1fr);align-items:start;min-width:0}
+.folio #atlas .mx-canvas{min-width:0;padding:4px 5px 10px;position:relative}
+.folio #atlas .mx-rail{min-width:0;position:sticky;top:calc(var(--mx-top) + 117px);align-self:start;padding:0 11px 8px;border-left:1px solid var(--line)}
+.folio #atlas .mx-kicker{display:flex;align-items:center;justify-content:space-between;gap:5px;color:var(--muted);font:11px var(--ui);padding:14px 8px 8px}
+.folio #atlas .mx-kicker b{font:600 11px var(--ui);text-transform:uppercase;letter-spacing:.12em}
+.folio #atlas .mx-equations{max-height:min(calc(var(--atlas-screen-height, 100vh) * 0.7),calc(var(--atlas-screen-height, 100dvh) - var(--mx-top) - 180px));overflow:auto;scrollbar-width:thin;padding-right:2px}
+.folio #atlas .mx-extra .mx-eq{position:relative;display:grid;grid-template-columns:24px 1fr;width:100%;gap:5px;align-items:start;border-color:transparent;text-align:left;padding:10px 6px;margin:1px 0}
+.folio #atlas .mx-extra .mx-eq[aria-pressed=true]{border-color:color-mix(in srgb,var(--ocean) 30%,var(--line));background:var(--blue);color:var(--ocean)}
+.folio #atlas .mx-num{font:11px var(--mono);padding-top:2px;color:var(--ocean)}
+.folio #atlas .mx-text{display:grid;gap:5px;min-width:0}
+.folio #atlas .mx-op{font:480 12px/1.25 var(--ui);color:var(--muted);text-wrap:pretty}
+.folio #atlas .mx-eq[aria-pressed=true] .mx-op{color:var(--ocean)}
+.folio #atlas .mx-extra .atlas-math{font-size:18px;margin:0;color:inherit;max-width:100%;display:block}
+.folio #atlas .mx-extra .atlas-math svg{max-width:100%!important;height:auto!important;vertical-align:middle}
+.folio #atlas .mx-canvas .diagram-viewport-tools{display:flex;justify-content:center;align-items:center;gap:4px;font-size:12px;margin:5px 0}
+.folio #atlas .mx-canvas .diagram-viewport-tools small{display:none}
+.folio #atlas .mx-canvas .diagram-viewport-tools button{font-size:11px;background:var(--block);color:var(--muted);border-radius:4px;border:1px solid var(--line);padding:3px 9px}
+.folio #atlas .mx-canvas .diagram-viewport-tools button[aria-pressed=true]{background:var(--blue);color:var(--blue-ink)}
+.folio #atlas .mx-no-math .mx-board{display:block}
+.folio #atlas .mx-no-math :is(.mx-rail,.mx-depth-math){display:none}
+.folio #atlas .mx-canvas .rsm-diagram-viewport{max-height:calc(var(--atlas-screen-height, 100dvh) - var(--mx-top) - 173px);overflow:auto;scrollbar-width:thin;max-width:100%}
+.folio #atlas .rsm-center .rsm-stage [data-map-diagram]{min-width:0;max-width:880px}
+.folio #atlas .rsm-center .rsm-stage [data-diagram-viewport]:not([data-view-scale=fit]) [data-map-diagram]{width:var(--diagram-readable-width);max-width:none;min-width:100%}
+.folio #atlas .rsm-center .rsm-stage [data-map-diagram] .rsm-diagram{width:100%;min-width:0}
+.folio #atlas #modules-section .rsm-node text{font:520 16px system-ui,sans-serif;letter-spacing:-.02em}
+.folio #atlas #modules-section .rsm-node rect,.folio #atlas #modules-section .df-box{rx:3px;stroke-width:1.35}
+.folio #atlas #modules-section .rsm-node[data-mx-index]{cursor:pointer}
+.folio #atlas #modules-section .rsm-node:is(.mx-hot,:hover,:focus)>:is(rect,path,polygon){stroke:var(--mx-flow)!important;stroke-width:3px!important;fill:var(--blue)!important}
+.folio #atlas #modules-section .rsm-node.mx-hot text{fill:var(--mx-flow)!important;font-weight:650}
+.folio #atlas #modules-section .rsm-wire,.folio #atlas #modules-section .df-wire{stroke-linejoin:round;stroke-linecap:round}
+.folio #atlas #modules-section path.mx-trace{pointer-events:none;stroke:var(--tint)!important;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.folio #atlas #modules-section path.mx-trunk{stroke-width:5.5}
+.folio #atlas #modules-section [data-fundamental-depth],.folio #atlas .rsm-center .rsm-stage :is([data-dynamics-summary],[data-depth-lesson],.rsm-key,[data-edm2-explorer]){padding:0 14px}
+.folio #atlas .rsm-stage .fundamental-depth{background:var(--block);border:none;padding:5px 0;margin:9px 0}
+.folio #atlas .rsm-stage .df-heading strong{font:590 16px var(--ui);color:var(--ink)}
+.folio #atlas .rsm-stage .df-heading span{color:var(--ocean);font:540 13px var(--ui)}
+.folio #atlas .rsm-stage .df-caption{font:12px/1.45 var(--ui);color:var(--muted)}
+.folio #atlas .mx-depth-math{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 18px;border-block:1px solid var(--line);align-items:center;margin:6px 0 12px;padding:12px 8px}
+.folio #atlas .mx-depth-math small{grid-column:2;color:var(--muted);font-size:12px;line-height:1.4}
+.folio #atlas .mx-depth-math .mx-formula{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:transparent;border:none;padding:0;text-align:left;color:var(--ocean);min-width:0}
+.folio #atlas .mx-depth-math .mx-formula>span:first-child{font:11px var(--mono)}
+.folio #atlas .mx-step-choices{grid-row:1/3;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.folio #atlas .mx-step-choices button{font:12px var(--mono);padding:5px 8px}
+.folio #atlas .rsm-stage :is(.depth-rule-detail,.df-norm-flow,.rsm-dynamics-summary>div){background:var(--block);border-color:var(--line)}
+@media(max-width:1110px){
+.folio #atlas .mx-caption,.folio #atlas .mx-tabs button span{display:none}
+.folio #atlas .mx-board{grid-template-columns:minmax(0,1.42fr) minmax(240px,1fr)}
+.folio #atlas .mx-rail{padding:0 5px 6px}
+.folio #atlas .mx-extra .atlas-math{font-size:16px}
+.folio #atlas #modules-section .rsm-layout{grid-template-columns:minmax(0,1fr);gap:10px}
+.folio #atlas .rsm-controls{position:relative;top:0;max-height:min(calc(var(--atlas-screen-height, 100dvh) * 0.64),650px)}
+.folio #atlas .mx-top [data-mx=options]{display:block}
+.folio #atlas .mx-tabs{grid-template-columns:repeat(4,1fr)}
+.folio #atlas .mx-tabs button{justify-content:center}
+}
+@media(max-width:680px){
+.folio #atlas .mx-top,.folio #atlas .mx-player{padding:6px;gap:4px}
+.folio #atlas .mx-top .mx-switch button,.folio #atlas .mx-extra button,.folio #atlas .mx-player select{padding:5px;min-height:29px;font-size:11px;white-space:nowrap}
+.folio #atlas .mx-top .mx-switch button:first-of-type{font-size:0}
+.folio #atlas .mx-top .mx-switch button:first-of-type::before{content:'Depth';font-size:11px}
+.folio #atlas .mx-top [data-mx=math]{gap:4px}
+.folio #atlas .mx-top [data-mx=math]::before{width:21px;height:14px;background:radial-gradient(circle at 7px,#fff 4px,transparent 5px),var(--muted)}
+.folio #atlas .mx-top [data-mx=math][aria-pressed=true]::before{background:radial-gradient(circle at 14px,#fff 4px,transparent 5px),var(--ocean)}
+.folio #atlas .mx-player input{min-width:40px}
+.folio #atlas .mx-player [data-mx=play]{min-width:42px}
+.folio #atlas .mx-circuit .mx-player{top:calc(var(--mx-top) + 48px)}
+.folio #atlas .mx-count{font-size:10px;margin:0}
+.folio #atlas .mx-player select{width:54px}
+.folio #atlas .mx-board{display:flex;flex-direction:column-reverse}
+.folio #atlas .mx-rail{position:static;width:100%;border:0;padding:4px 6px}
+.folio #atlas .mx-kicker,.folio #atlas .mx-equations .mx-eq:not([aria-pressed=true]){display:none}
+.folio #atlas .mx-equations .mx-eq{white-space:normal;min-height:69px;padding:6px;align-items:center;margin:0}
+.folio #atlas .mx-canvas{width:100%;padding:2px}
+.folio #atlas .mx-depth-math{display:flex;flex-direction:column;gap:7px;text-align:center}
+.folio #atlas .mx-depth-math .mx-formula{white-space:normal;justify-content:center}
+.folio #atlas .mx-tabs{grid-template-columns:repeat(2,1fr)}
+.folio #atlas .mx-tabs button span{display:block}
+.folio #atlas .rsm-center .rsm-stage :is([data-dynamics-summary],[data-depth-lesson],.rsm-key,[data-edm2-explorer]),.folio #atlas #modules-section [data-fundamental-depth]{padding:0 6px}
+.folio #atlas .rsm-stage .df-heading strong{font-size:14px}
+.folio #atlas .mx-side{gap:2px}
+.folio #atlas .mx-canvas .rsm-diagram-viewport{max-height:calc(100svh - 315px)}
+}
+
+
+.folio #atlas .mx-extra,.folio #atlas .mx-extra *:not(svg,svg *),.folio #atlas .mx-board,.folio #atlas .mx-canvas{box-sizing:border-box}
+.folio #atlas .rsm-controls .mx-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.folio #atlas .mx-rail .mx-eq{width:100%;min-width:0;grid-template-columns:22px minmax(0,1fr)}
+.folio #atlas .mx-rail .mx-text,.folio #atlas .mx-extra .atlas-math{grid-template-columns:minmax(0,1fr);min-width:0;width:100%}
+.folio #atlas .mx-depth-math .atlas-math{width:auto}
+.folio #atlas .mx-rail .mx-eq .atlas-math{font-size:clamp(15px,1.2vw,18px)}
+.folio #atlas .mx-rail .mx-eq .atlas-math svg{overflow:visible}
+.folio #atlas .mx-tabs [data-cat]{min-width:0;text-align:left;white-space:normal}
+.folio #atlas .mx-tabs [data-cat] span{flex-shrink:0}
+.folio #atlas .mx-equations{overflow-x:hidden}
+.folio #atlas .mx-extra [data-mx=math][aria-pressed=true]{background:none}
+.folio #atlas #modules-section [data-mask-pattern]{cursor:pointer}
+.folio #atlas .rsm-stage .rsm-node.mx-hot{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--mx-flow) 18%,transparent))}
+.folio #atlas #modules-section .rsm-node.mx-done>:is(path,polygon,rect){stroke-width:1.6}
+.folio #atlas #modules-section .rsm-node:not(.mx-hot):hover>:is(path,polygon,rect){stroke:var(--mx-flow)!important}
+.folio #atlas #modules-section .rsm-node[data-map-node=mixer1]:not([data-mx-index]),.folio #atlas #modules-section .rsm-node[data-map-node=shared-experts]:not([data-mx-index]){pointer-events:none}
+html:not(.folio) #atlas :is(.mx-circuit,.mx-board,.mx-canvas){display:contents}
+.folio #atlas #modules-section .rsm-center,.folio #atlas #modules-section [data-fundamental-depth]{overflow-anchor:none}
+.folio #atlas #modules-section .mx-depth-math .mx-formula .atlas-math{font-size:clamp(15px,1.4vw,18px)}
+.folio #atlas #modules-section .mx-player input[type=range]{cursor:pointer}
+@media(max-width:680px){
+  .folio #atlas #modules-section .mx-player input[type=range]{width:40px;max-width:none;min-width:30px}
+  .folio #atlas .mx-depth-math .mx-formula{max-width:100%}
+  .folio #atlas .mx-rail .mx-eq .atlas-math{font-size:16px}
+  .folio #atlas #modules-section .mx-rail .mx-eq{min-height:75px}
+  .folio #atlas .mx-top [data-mx=options]{white-space:nowrap}
+}
+@media(max-width:365px){.folio #atlas .mx-top [data-mx=math]::before{display:none}.folio #atlas .mx-buttons{gap:3px}}

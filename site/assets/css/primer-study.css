@@ -1,0 +1,75 @@
+/* The temporary skin leaves the original SVG nodes, branch layout and labels in place. */
+html:not(.folio) #atlas .rsm-primer .ps-extra{display:none!important}
+.folio #atlas .rsm-primer{background:var(--block);border-color:var(--line)}
+.folio #atlas .rsm-primer :is(.rsm-primer-overview,.rsm-prenorm-pressure){border:1px solid var(--line);background:var(--block);border-radius:10px;padding:12px 14px}
+.folio #atlas .rsm-primer :is(.rsm-primer-example-label,.rsm-prenorm-pressure h4){color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 9px;font:620 15px/1.32 var(--ui);letter-spacing:-.018em}
+.folio #atlas .rsm-primer .ps-switch{font:530 13px/1.3 var(--ui);color:var(--ink);margin:0;padding:5px 0;display:inline-flex;align-items:center;gap:8px;border:0;box-shadow:none;background:transparent;cursor:pointer}
+.folio #atlas .rsm-primer .ps-switch i{display:block;width:30px;height:18px;position:relative;border-radius:99px;background:var(--muted)}
+.folio #atlas .rsm-primer .ps-switch i:before{content:"";position:absolute;inset:3px auto auto 3px;height:12px;width:12px;border-radius:100%;background:white}
+.folio #atlas .rsm-primer .ps-switch[aria-pressed=true] i{background:var(--ocean)}
+.folio #atlas .rsm-primer .ps-switch[aria-pressed=true] i:before{transform:translateX(12px)}
+.folio #atlas .rsm-primer .ps-rail{display:grid;grid-template-columns:1fr 1.6fr 1.7fr 1.3fr;gap:5px;align-items:stretch;min-width:0;padding:9px 0;background:var(--block);border-block:1px solid var(--line)}
+.folio #atlas .rsm-primer .rsm-prenorm-pressure .ps-rail{display:none}
+.folio #atlas .rsm-primer .rsm-prenorm-case:focus-visible{outline:2px solid var(--ocean);outline-offset:2px}
+.folio #atlas .rsm-primer .ps-cell{border:1px solid transparent;background:transparent;color:var(--ink);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 5px;margin:0;min-width:0;box-shadow:none;cursor:pointer;line-height:1.22}
+.folio #atlas .rsm-primer .ps-cell:is(:hover,[aria-pressed=true]){color:var(--ocean);background:color-mix(in srgb,var(--ocean) 7%,var(--block));border-color:color-mix(in srgb,var(--ocean) 22%,var(--block))}
+.folio #atlas .rsm-primer .ps-caption{display:flex;align-items:baseline;justify-content:center;gap:7px;color:var(--muted);font:550 13px/1.3 var(--ui)}
+.folio #atlas .rsm-primer .ps-cell[aria-pressed=true] .ps-caption{color:var(--ocean)}
+.folio #atlas .rsm-primer .ps-index{font:500 11px/1 var(--mono);color:var(--ocean)}
+.folio #atlas .rsm-primer .ps-short{display:none}
+.folio #atlas .rsm-primer .ps-formulas{display:grid;justify-items:center;align-content:center;gap:4px;width:100%;min-width:0;font-size:clamp(13px,1.28vw,17px);line-height:1.45}
+.folio #atlas .rsm-primer .ps-formulas .atlas-math{display:flex;justify-content:center;align-items:center;max-width:100%;min-width:0;font-size:inherit;color:inherit;line-height:1.3;padding:0;min-height:1.52em}
+.folio #atlas .rsm-primer .ps-formulas svg{max-width:100%!important;height:auto!important;display:block}
+.folio #atlas .rsm-primer .ps-no-math .ps-formulas{display:none}
+.folio #atlas .rsm-primer [data-ps-stage]{cursor:pointer}
+.folio #atlas .rsm-primer-flow{max-width:1230px;margin:0 auto}
+.folio #atlas .rsm-primer-flow .repeat{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:4 4;rx:4}
+.folio #atlas .rsm-primer-flow [data-primer-block]{rx:3;stroke-width:1.35;fill:var(--orange);stroke:var(--orange-line)}
+.folio #atlas .rsm-primer-flow .norm{fill:var(--green-fill);stroke:var(--green-line)}
+.folio #atlas .rsm-primer-flow [data-primer-sum]{fill:var(--block);stroke:var(--orange-line)}
+.folio #atlas .rsm-primer-flow .flow{stroke:var(--accent);stroke-width:1.7;stroke-linejoin:round}
+.folio #atlas .rsm-primer-flow .ps-wire{display:none;fill:none;stroke:var(--ocean);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+.folio #atlas .rsm-primer-flow .ps-wire.ps-filled{display:inline;marker-end:var(--ps-arrow)}
+.folio #atlas .rsm-primer-flow .ps-tap{fill:var(--accent);stroke:none}
+.folio #atlas .rsm-primer-flow :is([data-primer-block],[data-primer-sum]).ps-lit{fill:color-mix(in srgb,var(--ocean) 10%,var(--block));stroke:var(--ocean);stroke-width:2}
+.folio #atlas .rsm-primer-flow :is([data-primer-block],[data-primer-sum]):hover{stroke:var(--ocean);stroke-width:2.1}
+.folio #atlas .rsm-primer-flow .ps-lit:is(text,.ps-tap),.folio #atlas .rsm-primer-flow .ps-lit .callout-title{fill:var(--ocean)}
+.folio #atlas .rsm-primer-flow .rsm-primer-callout .bubble{fill:var(--block);stroke:var(--line)}
+.folio #atlas .rsm-primer-flow .rsm-primer-callout:is(.ps-lit,:hover) .bubble{stroke:var(--ocean);fill:color-mix(in srgb,var(--ocean) 5%,var(--block))}
+.folio #atlas .rsm-primer-flow .rsm-primer-callout .callout-title{font-size:14px}
+.folio #atlas .rsm-primer-flow .rsm-primer-callout.ps-lit .rsm-primer-vectors [data-primer-vector]{stroke-width:3.1}
+.folio #atlas .rsm-primer .rsm-prenorm-case{border-color:var(--line);border-radius:6px}
+.folio #atlas .rsm-primer .rsm-prenorm-case:is(.ps-lit,:hover){border-color:color-mix(in srgb,var(--ocean) 60%,var(--block));background:color-mix(in srgb,var(--ocean) 5%,var(--block))}
+.folio #atlas .rsm-primer .rsm-prenorm-case.ps-lit :is(.case-angle,.case-title){fill:var(--ocean)}
+.folio #atlas .rsm-primer .rsm-prenorm-case.ps-lit .angle{fill:var(--blue);stroke:var(--ocean)}
+@keyframes ps-follow-wire{from{stroke-dashoffset:100;marker-end:none}99%{marker-end:none}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference){
+  .folio #atlas .rsm-primer .ps-switch i:before{transition:transform .16s}
+  .folio #atlas .rsm-primer-flow .ps-wire.ps-run{stroke-dasharray:100 100;animation:ps-follow-wire var(--ps-duration) linear var(--ps-delay) backwards}
+}
+@media(max-width:980px){
+  .folio #atlas .rsm-primer .ps-caption{font-size:12px;gap:5px}
+  .folio #atlas .rsm-primer .ps-full{display:none}
+  .folio #atlas .rsm-primer .ps-short{display:inline}
+}
+@media(max-width:850px){
+  .folio #atlas .rsm-primer :is(.rsm-primer-overview,.rsm-prenorm-pressure){padding:9px 7px}
+  .folio #atlas .rsm-primer :is(.rsm-primer-example-label,.rsm-prenorm-pressure h4){font-size:13px;margin-bottom:4px}
+  .folio #atlas .rsm-primer .ps-switch{font-size:11.5px;gap:5px}
+  .folio #atlas .rsm-primer .ps-rail,.folio #atlas .rsm-primer .rsm-prenorm-pressure .ps-rail{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;position:relative;padding:6px 0 43px}
+  .folio #atlas .rsm-primer .ps-cell{padding:8px 1px;gap:0;min-height:34px}
+  .folio #atlas .rsm-primer .ps-index{display:none}
+  .folio #atlas .rsm-primer .ps-caption{font-size:clamp(10px,2.8vw,12.5px)}
+  .folio #atlas .rsm-primer .ps-cell:not([aria-pressed=true]) .ps-formulas{display:none}
+  .folio #atlas .rsm-primer .ps-formulas{position:absolute;top:47px;left:0;right:0;gap:2px;font-size:15px;cursor:default}
+  .folio #atlas .rsm-primer .ps-no-math .ps-rail{padding-bottom:6px}
+}
+@media(max-width:700px){
+  .folio #atlas .rsm-primer .rsm-prenorm-pressure .ps-rail{display:grid;grid-template-columns:1fr 1.4fr 1.12fr;padding-bottom:6px;margin-bottom:10px}
+  .folio #atlas .rsm-primer .rsm-prenorm-case:not(.ps-lit){display:none}
+  .folio #atlas .rsm-primer-flow.mobile{max-width:350px}
+  .folio #atlas .rsm-primer .rsm-primer-overview .ps-rail{position:sticky;top:70px;z-index:2}
+}
+
+.folio #atlas .rsm-primer-flow .ps-original-wire{display:none}
+.folio #atlas .rsm-primer-flow .ps-extra path{fill:var(--ocean)}

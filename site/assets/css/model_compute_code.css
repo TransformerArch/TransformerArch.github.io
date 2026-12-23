@@ -1,6 +1,7 @@
-.architecture-atlas .compute-code-section{margin:42px 0 0;padding:28px 0 4px;border-top:1px solid #d5dfe6;color:#233748;color-scheme:light;min-width:0}
-.architecture-atlas .compute-code-section h2{margin:6px 0 12px;font-size:26px;line-height:1.3;letter-spacing:-.02em}
-#estimator-details>summary{cursor:pointer;font-weight:600;color:var(--blue-ink);font-size:16px;line-height:1.5}
+/* Appendices C and D share the same divider, heading and disclosure. */
+.architecture-atlas :is(.selection-criteria,.compute-code-section){margin:42px 0 0;padding:28px 0 4px;border-top:1px solid var(--line,#d5dfe6);color:#233748;color-scheme:light;min-width:0}
+.architecture-atlas :is(.selection-criteria,.compute-code-section)>h2{margin:6px 0 12px;font-size:26px;line-height:1.3;letter-spacing:-.02em}
+:is(#scope-details,#estimator-details)>summary{cursor:pointer;font-weight:600;color:var(--blue-ink);font-size:16px;line-height:1.5}
 .architecture-atlas .compute-code-intro{max-width:960px;margin:0 0 20px;font-size:15px;line-height:1.7;color:#526673}
 .compute-code-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
 .compute-code-pane{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:#fff;border:1px solid #d5dfe6;border-radius:12px;box-shadow:0 2px 10px #23374805}
@@ -55,7 +56,7 @@
   }
   .compute-code-toggle[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
 }
-@media(max-width:480px){.compute-code-toolbar{padding:12px;gap:8px}.compute-code-toolbar button{padding:8px}.compute-code-toolbar select{font-size:16px;min-height:44px}.compute-code-toolbar button{min-height:44px}.architecture-atlas .compute-code-context{padding:8px 12px}.architecture-atlas .compute-code-scroll{padding:14px 12px}.architecture-atlas .compute-code-section h2{font-size:23px}}
+@media(max-width:480px){.compute-code-toolbar{padding:12px;gap:8px}.compute-code-toolbar button{padding:8px}.compute-code-toolbar select{font-size:16px;min-height:44px}.compute-code-toolbar button{min-height:44px}.architecture-atlas .compute-code-context{padding:8px 12px}.architecture-atlas .compute-code-scroll{padding:14px 12px}.architecture-atlas :is(.selection-criteria,.compute-code-section)>h2{font-size:23px}}
 .compute-formulas{margin:0 0 20px;padding:12px 16px;border:1px solid #d5dfe6;border-radius:8px;color:#324959;font:14px/1.65 system-ui,sans-serif}
 .compute-formulas summary{cursor:pointer;font-weight:600}
 .compute-formulas dt{font-weight:650;margin-top:12px}

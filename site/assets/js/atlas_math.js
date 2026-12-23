@@ -186,10 +186,11 @@
     }
     function paintSVG(el){
       if(!el.matches('.norm-formula,[data-math-equation]')||processed.has(el)||el.closest('[data-latex-rendered],.atlas-math,defs,title'))return;
-      processed.add(el);const source=el.textContent;if(!source||el.children.length||!isEquation(source)||el.closest('[data-node="scores"],[data-node="qk"]'))return;
+      processed.add(el);const source=el.textContent,labelTex=el.dataset.labelTex;
+      if(!source||el.children.length||(!labelTex&&!isEquation(source))||el.closest('[data-node="scores"],[data-node="qk"]'))return;
       // Layer counters are updated directly by the animation controller.
       if(el.hasAttribute('data-forward-block')||el.closest('.forward-counter'))return;
-      const tex=toTex(source);if(!tex)return;
+      const tex=labelTex||toTex(source);if(!tex)return;
       try{
         const svg=converted(tex),style=win.getComputedStyle(el),font=parseFloat(style.fontSize)||parseFloat(el.getAttribute('font-size'))||12;
         const vb=svg.getAttribute('viewBox').split(/\s+/).map(Number),exWidth=parseFloat(svg.getAttribute('width')),exHeight=parseFloat(svg.getAttribute('height'));
@@ -205,7 +206,7 @@
         const scale=Math.min(1,limit/naturalW,maxH/naturalH),w=naturalW*scale,h=naturalH*scale;
         const x=Number(el.getAttribute('x'))||0,y=Number(el.getAttribute('y'))||0,anchor=el.getAttribute('text-anchor')||style.textAnchor;
         const baseline=(vb[1]+vb[3])/vb[3]*h;
-        svg.setAttribute('x',String(anchor==='middle'?x-w/2:anchor==='end'?x-w:x));svg.setAttribute('y',String(y-h+baseline));
+        svg.setAttribute('x',String(anchor==='middle'?x-w/2:anchor==='end'?x-w:x));svg.setAttribute('y',String(labelTex?y-font*.4-h/2:y-h+baseline));
         svg.setAttribute('width',String(w));svg.setAttribute('height',String(h));svg.style.width=w+'px';svg.style.height=h+'px';svg.style.verticalAlign='';svg.style.color=style.fill||'currentColor';svg.style.overflow='visible';
         const wrapper=win.document.createElementNS(svgNS,'g');wrapper.setAttribute('data-latex-rendered','true');wrapper.setAttribute('data-latex',tex);wrapper.setAttribute('class','atlas-svg-math');wrapper.setAttribute('aria-label',source);
         if(el.hasAttribute('transform'))wrapper.setAttribute('transform',el.getAttribute('transform'));

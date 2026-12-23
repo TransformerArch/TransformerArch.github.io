@@ -9,7 +9,7 @@
   }
   function drawing(width,height,label,id){
     const parts=[],text=(s,x,y,cls='',anchor='middle')=>parts.push(`<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${esc(s)}</text>`);
-    const wire=(d,cls='')=>parts.push(`<path d="${d}" class="df-wire ${cls}" marker-end="url(#${id})"/>`);
+    const wire=(d,cls='',arrow=id)=>parts.push(`<path d="${d}" class="df-wire ${cls}" marker-end="url(#${arrow})"/>`);
     const box=(s,x,y,w,h,cls='',sub='')=>{
       parts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" class="df-box ${cls}"/>`);
       text(s,x+w/2,y+h/2+(sub?-3:4));
@@ -31,7 +31,7 @@
     const triple=q===3,partial=sources.findIndex(v=>v.partial),n=sources.length;
     const d=drawing(720,spec.canvasHeight===408?408:300,'Depth attention at one token. Read source values with learned query weights, then add the sublayer output to the block sum.',spec.id||'df-model-arrow');
     const {parts,wire,text,box,sum}=d;
-    text(direct?(spec.feedback?'READ · fused input':'READ · embedding only'):triple?'READ · Q, K and V choose independently':'READ · one token across depth',12,17,'df-section','start');
+    text(direct?(spec.feedback?'READ · fused input u_t directly':'READ · embedding only'):triple?'READ · Q, K and V choose independently':'READ · one token across depth',12,17,'df-section','start');
     const width=Math.min(124,636/n-6),x=i=>33+(i+.5)*640/n;
     sources.forEach((v,i)=>{
       parts.push(`<g data-depth-source="${esc(v.id)}"><title>${esc(v.label)}</title>`);
@@ -108,33 +108,39 @@
   function loopBlockReadWrite(spec){
     if(spec.final)return blockReadWrite(spec);
     const messages=spec.messages||[],hasMessage=messages.length>0,partial=spec.sources.some(s=>s.partial);
-    const d=drawing(720,spec.canvasHeight??408,'Inkling Mini: current-pass depth read, previous-pass message read, gated input, and block-local write',spec.id||'df-mini-arrow');
+    const id=spec.id||'df-mini-arrow';
+    const d=drawing(720,spec.canvasHeight??408,'Inkling Mini: current-pass depth read, previous-pass message read, gated input, and block-local write',id);
     const {parts,text,wire,box,sum}=d;
+    // Explicit tips keep both paths readable in viewers without context-stroke.
+    for(const kind of ['depth','loop']){
+      parts.push(`<defs><marker id="${id}-${kind}" refX="3.5" refY="2" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L4 2 L0 4 Z" class="df-${kind}-label"/></marker></defs>`);
+    }
+    const readWire=(path,message=false)=>wire(path,message?'df-read-wire df-message-wire':'df-read-wire',id+(message?'-loop':'-depth'));
     const bank=(sources,left,width,message)=>{
       const center=left+width/2;
-      text(message?'READ 2 · previous pass':'READ 1 · current pass',left,17,'df-section','start');
+      text(message?'READ 2 · previous pass · Cross-loop attention':'READ 1 · current pass · Depth-wise AttnRes',left,17,'df-section '+(message?'df-loop-label':'df-depth-label'),'start');
       sources.forEach((s,i)=>{
         const w=Math.min(103,(width-12)/sources.length-5),x=left+(i+.5)*width/sources.length;
         parts.push(`<g ${message?'data-message-source':'data-depth-source'}="${esc(s.id)}"><title>${esc(s.label)}</title>`);
         box(s.short||s.label,x-w/2,31,w,30,message?'df-green':s.partial?'df-orange':'df-blue');
-        wire(`M${x} 61 V74 H${center} V86`,message?'df-read-wire df-message-wire':'df-read-wire');parts.push('</g>');
+        readWire(`M${x} 61 V74 H${center} V86`,message);parts.push('</g>');
       });
       box('rmsnorm of each source',left+38,86,width-76,29,'df-green');
-      wire(`M${center} 115 V126`,'df-read-wire');
+      readWire(`M${center} 115 V126`,message);
       const query=message?(spec.afterAttention?'MoE message query':'Separate Q / K / V message queries'):spec.queries===3?'Separate Q / K / V depth queries':'Learned depth query';
       if(spec.queryName)parts.push('<g class="dq-node">');
       box(spec.queryName?(message?(spec.afterAttention?'Learned MoE message query':'3 learned message queries · Q / K / V'):
         spec.queries===3?'3 learned depth queries · Q / K / V':'Learned depth query · '+spec.queryName):query,
         left+20,128,width-40,40,'df-purple','Score → softmax over sources');
       if(spec.queryName)parts.push('</g>');
-      wire(`M${center} 168 V185`,'df-read-wire');
-      box(message?'m = weighted sum of past states':'h = weighted sum of current states',left+20,185,width-40,34,'df-green');
+      readWire(`M${center} 168 V185`,message);
+      box(message?'m = weighted sum of past states':'h = weighted sum of current states',left+20,185,width-40,34,message?'df-green':'df-blue');
       // The values bypass scores and softmax; they are the same normalized bank.
-      wire(`M${left+38} 100 H${left+8} V202 H${left+20}`,'df-read-wire');
+      readWire(`M${left+38} 100 H${left+8} V202 H${left+20}`,message);
     };
     if(spec.direct){
       text('READ · first attention input',12,17,'df-section','start');
-      box('Embedding directly',50,125,270,46,'df-blue');wire('M185 171 V219','df-read-wire');
+      box('Embedding directly',50,125,270,46,'df-blue');readWire('M185 171 V219');
     }else bank(spec.sources,12,338,false);
     if(hasMessage)bank(messages,370,338,true);
     else{
@@ -143,11 +149,11 @@
       text('Looping alone does not require this reader.',539,132,'df-small');
     }
     if(hasMessage){
-      wire('M181 219 V232 H280 V244','df-read-wire');wire('M539 219 V232 H440 V244','df-read-wire df-message-wire');
+      readWire('M181 219 V232 H280 V244');readWire('M539 219 V232 H440 V244',true);
       box("GATE · h' = (1 - f) * h + g * m",215,244,370,46,'df-green',
         spec.afterAttention?'Channel-wise tanh gates · MoE':'Channel-wise tanh gates · separate Q / K / V');
       wire('M400 290 V309','df-green-wire');
-    }else wire('M181 219 V264 H400 V309','df-read-wire');
+    }else readWire('M181 219 V264 H400 V309');
     box(spec.operation||'Attention / MoE',295,309,210,40,'df-blue','Input norm -> sublayer -> ShortConv');
     // Add only the computed branch output to P. Neither h nor m is carried here.
     box(partial?'Current block sum P':'New block · P = 0',12,365,220,33,'df-orange');
@@ -262,6 +268,7 @@
 
   function mergeRule(config,step){
     const rule=config.residual,n=step+2,op=step%2?'M':'A';
+    if(rule==='gr')return gatedResidual(config,step);
     if(rule==='hc')return hcReadWrite(config,step);
     if(rule==='ngpt')return `<div class="depth-rule-detail"><strong>nGPT · unit hypersphere</strong>${ngptGeometry('df-ngpt-depth')}</div>`;
     const d=drawing(720,['mhc','ihc'].includes(rule)?225:270,'Selected '+op+' residual update','df-rule-arrow'),{text,wire,box,sum,parts}=d;
@@ -312,6 +319,51 @@
       else{formula=post?'x_next = Norm(x + F(x)).':config.norm==='sandwich'?'x_next = x + Norm_out(F(Norm_in(x))).':'x_next = x + F(Norm_in(x)).';explanation=post?'Postnorm normalizes the main stream after every addition.':'Carry the existing state unchanged and add one branch output. '+(config.norm==='sandwich'?'Sandwichnorm normalizes both the branch input and output.':'Prenorm normalizes the branch read, preserving the direct skip path.');}
     }
     return `<div class="depth-rule-detail"><div class="depth-flow-scroll">${d.finish()}</div><p class="df-rule-formula">${esc(formula)}</p><p class="df-caption">${esc(explanation)}</p>${['mhc','ihc'].includes(rule)?carryGeometry(rule):''}</div>`;
+  }
+  // Qwen3.8-Flash-Next, Fig. 1 (p. 2) and Eqs. 30–34 (p. 11).
+  // Both gates use the pre-sublayer normalized state. Only the original
+  // unnormalized R takes the identity path to the addition.
+  function gatedResidual(config,step){
+    const op=step%2?'M':'A',layer=Math.floor(step/2)%2+1;
+    const d=drawing(724,248,'Gated Residual at '+op+' · four streams, channelwise read, scalar write per stream','df-gr-arrow');
+    const {text,box,wire,sum,parts}=d;
+    text((isLoop(config)?'Pass '+(Math.floor(step/4)+1)+' · ':'')+'Layer '+layer+' · '+op+' · '+(op==='A'?'TOKEN MIXING':'CHANNEL MIXING'),12,18,'df-section','start');
+    box('Four streams R',10,108,112,54,'df-orange','4 × C per token');
+    wire('M66 108 V70 H149','df-read-wire');
+    box('rmsnorm',149,43,143,54,'df-green','one gain vector per row');
+    wire('M292 70 H341','df-read-wire');
+    wire('M316 70 V150 H341','df-green-wire');
+    parts.push('<circle cx="316" cy="70" r="3" fill="#57916b"/>');
+    text('z',316,59,'df-section');
+    // Each row represents a stream. Width shows the number of gates, not a score.
+    for(const [kind,y,columns] of [['read',70,6],['write',150,1]]){
+      const read=kind==='read';
+      parts.push('<g data-gr-gates="'+kind+'"><rect class="df-box df-green" x="341" y="'+(y-29)+'" width="190" height="58" rx="5"/>');
+      text(read?'READ · 4 × C':'WRITE · 4 × 1',403,y-4,'df-section');
+      text(read?'Gate, then average':'One scale per stream',403,y+12,'df-small');
+      for(let i=0;i<4;i++)for(let j=0;j<columns;j++){
+        parts.push('<rect x="'+(463+10*j)+'" y="'+(y-19+10*i)+'" width="'+(read?8:58)+'" height="8" rx="1" fill="#529978"/>');
+      }
+      parts.push('</g>');
+    }
+    wire('M531 70 H571','df-read-wire');text('x',550,61,'df-section');
+    box(op+' sublayer',571,43,108,54,'df-blue','y = F(x)');
+    wire('M625 97 V138');text('y',639,122,'df-section');
+    wire('M531 150 H613','df-green-wire');text('sᵢ',571,141,'df-section');
+    sum(625,150,'×','df-green');
+    wire('M625 162 V205','df-green-wire');text('sᵢ y',648,188,'df-section');
+    wire('M66 162 V217 H613','df-carry-wire');
+    text('CARRY · keep each original stream Rᵢ',315,207,'df-section');
+    sum(625,217);wire('M637 217 H660');box('R′ᵢ',660,199,54,36,'df-orange');
+    const eq=(tex,plain)=>'<span class="atlas-math" data-latex="'+esc(tex)+'" aria-label="'+esc(plain)+'">'+esc(plain)+'</span>';
+    return '<div class="depth-rule-detail" data-gr-step="'+step+'"><div class="depth-flow-scroll">'+d.finish()+'</div>'+
+      '<p class="df-rule-formula">'+eq(String.raw`x=\tfrac14\sum_{i=1}^4G_i\odot\widehat R_i`,'x = ¼ Σᵢ Gᵢ ⊙ R̂ᵢ')+' &nbsp; '+eq(String.raw`R'_i=R_i+s_i F(x)`,'R′ᵢ = Rᵢ + sᵢ F(x)')+'</p>'+
+      '<p class="df-caption">Each row represents a stream. A channel can read a different mix of streams, but a single scale controls the whole write to each stream. A and M have separate gates.</p>'+
+      '<details class="df-toy-scope"><summary>How both gates use the same input</summary>'+
+      '<p class="df-caption">Stack the four normalized rows into z. The read projection compresses 4C channels to C/8 and expands back to 4C. Reshape its gates into four rows. The write projection maps 4C directly to four scalars in (0, 2).</p>'+
+      '<p class="df-rule-formula">'+eq(String.raw`\widehat R_i=\operatorname{rmsnorm}(R_i;\gamma_i),\quad z=\operatorname{vec}(\widehat R)`,'R̂ᵢ = rmsnorm(Rᵢ, γᵢ), z = vec(R̂)')+'<br>'+
+        eq(String.raw`G=\operatorname{unvec}\,\sigma(W_u\operatorname{SiLU}(W_d z/4))`,'G = unvec σ(Wᵤ SiLU(W_d z / 4))')+'<br>'+
+        eq(String.raw`s=2\sigma(W_w z/4)`,'s = 2σ(W_w z / 4)')+'</p></details></div>';
   }
   function hcReadWrite(config,step){
     const op=step%2?'M':'A',d=drawing(760,378,'HC: one branch writes separately to two carried streams','df-hc-arrow'),{text,box,wire,sum}=d;
@@ -396,11 +448,14 @@
         if(i>0&&i%2===0){completed.push([...partial]);partial=initial.map(()=>0);}
         const sources=[initial,...completed,...(i%2?[partial]:[])],read=initial.map((_,c)=>sources.reduce((s,v)=>s+v[c],0)/sources.length);readNorms.push(len(read)/base);
         carry=[...partial];x=partial=partial.map((a,c)=>a+h[c]);
-      }else if(['hc','mhc','ihc'].includes(rule)){
+      }else if(['hc','mhc','ihc','gr'].includes(rule)){
         // Illustrative coefficients: unconstrained HC versus doubly stochastic mHC.
-        const mixed=rule==='ihc'?lanes:lanes.map((lane,k)=>lane.map((_,c)=>lanes.reduce((sum,v,j)=>sum+(j===k?(rule==='hc'?1.05:.7):(rule==='hc'?.15:.1))*v[c],0)));
+        const mixed=['ihc','gr'].includes(rule)?lanes:lanes.map((lane,k)=>lane.map((_,c)=>lanes.reduce((sum,v,j)=>sum+(j===k?(rule==='hc'?1.05:.7):(rule==='hc'?.15:.1))*v[c],0)));
         mixed.forEach((v,k)=>laneCarried[k].push(len(v)/base));
-        lanes=mixed.map((v,k)=>v.map((a,c)=>a+(rule==='hc'?[.5,1]:[.25,.5,.75,1])[k]*h[c]));
+        // GR's data-dependent scalars can vary at every sublayer. Rotate
+        // illustrative scales to avoid assigning fixed roles to the lanes.
+        const scales=rule==='hc'?[.5,1]:[.25,.5,.75,1];
+        lanes=mixed.map((v,k)=>v.map((a,c)=>a+scales[rule==='gr'?(i+k)%4:k]*h[c]));
         lanes.forEach((v,k)=>laneStates[k].push(len(v)/base));
         carry=mixed[0];x=lanes[0];
       }else if(rule==='ngpt'){
@@ -421,7 +476,7 @@
   }
   function normFlow(config){
     if(config.residual==='dca')return '<p class="df-caption">History entries are retained independently; there is no single accumulated stream.</p>';
-    if(['hc','mhc','ihc'].includes(config.residual))return '<p class="df-caption">The expanded diagram shows the parallel residual streams separately.</p>';
+    if(['hc','mhc','ihc','gr'].includes(config.residual))return '<p class="df-caption">The expanded diagram shows the parallel residual streams separately.</p>';
     const t=normTrajectory(config),reset=['postnorm','deepnorm'].includes(config.norm)||config.residual==='ngpt',attnres=['attnres','split'].includes(config.residual);
     const width=760,pitch=640/t.steps,d=drawing(width,172,'Qualitative residual magnitude; no measured scale or numerical bound','df-norm-arrow'),{text,parts}=d,centers=Array.from({length:t.steps+1},(_,i)=>65+i*pitch),cy=96;
     text(attnres?'BLOCK SUM · accumulate writes, then start a new block':'RESIDUAL STREAM · qualitative magnitude',12,18,'df-section','start');
@@ -556,7 +611,7 @@
   function repeatedCore(config,step){
     const damp=config.execution==='glm-loop',cross=config.execution==='cross-loop';
     const grouped=config.execution==='moeut',bank=cross||['attnres','split'].includes(config.residual);
-    const streams=['hc','mhc','ihc'].includes(config.residual);
+    const streams=['hc','mhc','ihc','gr'].includes(config.residual);
     const value=valuePath(config),gap=value?passValueHeight:0;
     const d=drawing(value?582:570,315+2*gap,grouped?'A -> B -> A -> B with the same theta_A / theta_B on both passes':
       cross?'Both passes reuse the prelude. Each sublayer in pass 2 reads a separate message from B1 and B2.':
@@ -732,8 +787,8 @@
     if(selected===undefined)selected=2;
     if(config.residual==='dca')return dcaFundamental(config,selected);
     const grouped=config.execution==='moeut',loop=isLoop(config),pairs=loop?4:2,step=Math.max(0,Math.min(pairs*2-1,Number(selected)||0)),layer=Math.floor(step/2)%2,part=step%2,pass=Math.floor(step/4),extra=(config.embeddingSkip==='talkie'?pairs*50:0),width=760+extra;
-    const attnres=['attnres','split'].includes(config.residual),scaled=config.residual==='dsres',fixed=config.residual==='depthscale',mp=config.residual==='edm2',gated=config.residual==='gated',complex=['hc','mhc','ihc','dca','ngpt'].includes(config.residual),orderOnly=attnres||complex,post=['postnorm','deepnorm'].includes(config.norm);
-    const title=mp?'Magnitude-preserving sum · EDM2':attnres?'Block Attention Residuals':scaled?'Depth-scaled addition':fixed?'1/L branch scaling':gated?'Learned residual gates':config.residual==='hc'?'Hyper-Connections':config.residual==='dca'?'DeepCrossAttention':config.residual==='ihc'?'Identity Hyper-Connections':config.residual==='mhc'?'Manifold-constrained Hyper-Connections':config.residual==='ngpt'?'nGPT · unit hypersphere':config.norm==='deepnorm'?'DeepNorm':config.norm==='postnorm'?'Additive + postnorm':'Additive residual';
+    const attnres=['attnres','split'].includes(config.residual),scaled=config.residual==='dsres',fixed=config.residual==='depthscale',mp=config.residual==='edm2',gated=config.residual==='gated',complex=['hc','mhc','ihc','gr','dca','ngpt'].includes(config.residual),orderOnly=attnres||complex,post=['postnorm','deepnorm'].includes(config.norm);
+    const title=mp?'Magnitude-preserving sum · EDM2':attnres?'Block Attention Residuals':scaled?'Depth-scaled addition':fixed?'1/L branch scaling':gated?'Learned residual gates':config.residual==='hc'?'Hyper-Connections':config.residual==='dca'?'DeepCrossAttention':config.residual==='gr'?'Gated Residual · GR':config.residual==='ihc'?'Identity Hyper-Connections':config.residual==='mhc'?'Manifold-constrained Hyper-Connections':config.residual==='ngpt'?'nGPT · unit hypersphere':config.norm==='deepnorm'?'DeepNorm':config.norm==='postnorm'?'Additive + postnorm':'Additive residual';
     const damp=config.execution==='glm-loop',cross=config.execution==='cross-loop',feedback=config.feedback==='fbt';
     const embeddingNorm=config.embeddingNorm==='rms',embeddingSkip=config.embeddingSkip==='talkie',value=valuePath(config);
     function distinctLayers(){
@@ -775,6 +830,7 @@
         }
       }
       if(attnres){wire(`M${last} 95 H${652+extra}`,'df-order-wire');sum(664+extra,95,'Σ','df-green');wire(`M${676+extra} 95 H${690+extra}`,'df-order-wire');text('Final read',664+extra,143,'df-small');for(let b=0;b<pairs;b++)text('B'+(b+1)+' = A'+(b%2+1)+' output + M'+(b%2+1)+' output',223+b*310,169,'df-small');}
+      else if(config.residual==='gr'){wire(`M${last} 95 H636`,'df-order-wire');box('GR',636,80,38,30,'df-green');wire('M674 95 H690','df-order-wire');text('Final read',655,143,'df-small');}
       else if(config.residual==='dca'){wire(`M${last} 95 H650`,'df-order-wire');box('GRN',650,80,36,30,'df-green');wire('M686 95 H690','df-order-wire');text('Final read',668,143,'df-small');}
       else wire(`M${last} ${orderOnly?95:145} H${690+extra}`,orderOnly?'df-order-wire':'');
       box('LM head',690+extra,orderOnly?76:125,64,38);
