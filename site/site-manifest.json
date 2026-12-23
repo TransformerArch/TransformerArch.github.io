@@ -14,7 +14,7 @@
     "assets/css/model_compute_code.css": "3e1a6aa10cc1cbee22922524dd68ae2bb4498e7f6903dbd915cfc243f8e55de6",
     "assets/css/model_evolution.css": "b581517d67b93c2eee6397008e1b01ca2893d2249ab5c933ddf629e9543547e4",
     "assets/css/model_note_hierarchy.css": "c7b5bee9463063d09e0ee60b7887afc24a1c64ef4bf7fcddf024c17e3fde17db",
-    "assets/css/primer-study.css": "e7d5ed43bf4e1d0fcb7769103dfa41af6a0430947c6d2e6038c985f42db0aad7",
+    "assets/css/primer-study.css": "add6d3f61b60772bfa929a8315c97c1604c1f5f98a7968e919790ce0b351cb2e",
     "assets/css/residual_depth_flow.css": "80ba452a8f4e42ede6ca856199d932f4229ce18013e4b01c52345f53858812d8",
     "assets/css/residual_stream_map.css": "cb44a8818c348731059651131c0a4073e067db1ca9a8c52bed88c0371845f709",
     "assets/css/standalone_scope.css": "8c2f073aec66b4375fdb1780c07be43254eff61131b9a3c84040be9c4340c60e",
@@ -155,6 +155,6 @@
     "favicon.ico": "6eec1cd690165792daf1a5b649e4004fe6615436d87d9401345dbe910475df1d",
     "favicon.svg": "b6c328ae63fd387d5eed0fab59da61c7d5bcd93e059068a8eac7db58f9e32515",
     "flops_estimate.py": "cdedbd109fc3679585894503d1976dcd72012ca2cde3a70e234d89291a2e1086",
-    "index.html": "157a446a8a8879448c8f983a363ff7b84563706f58345ce5d884e3ebd039d80b"
+    "index.html": "6a27f9c3f1e73379f260078b4461dc59a617b477e66bfc8d1a7f46ab6281e170"
   }
 }
