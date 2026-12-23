@@ -160,15 +160,22 @@
     e.preventDefault();expand(contents);
     menu.querySelector('button').focus({preventScroll:true});
   });
+  function availableOption(item,back=false){
+    while(item?.disabled)item=back?item.previousElementSibling:item.nextElementSibling;
+    return item;
+  }
   function openPicker(){
     const selected=selection.current();
-    modelMenu.innerHTML=selection.list().map(m=>
-      '<button type="button" role="option" tabindex="-1" data-switch-id="'+clean(m.id)+'" aria-selected="'+(m.id===selected)+'">'+
-      '<span>'+clean(m.label)+'</span><small>'+clean(m.lab)+(m.timelineOnly?' · Timeline only':'')+'</small>'+
-      '<time>'+m.year+'</time></button>'
-    ).join('');
+    modelMenu.innerHTML=selection.list().map(m=>{
+      const note=m.timelineOnly?' · Timeline only':m.milestone?' · Milestone':m.disabled?' · No architecture details':'';
+      return '<button type="button" role="option" tabindex="-1" data-switch-id="'+clean(m.id)+'" aria-selected="'+(m.id===selected)+'"'+
+        (m.disabled?' disabled aria-disabled="true"':'')+'>'+
+        '<span>'+clean(m.label)+'</span><small>'+clean(m.lab)+note+'</small>'+
+        '<time>'+m.year+'</time></button>';
+    }).join('');
     expand(picker);
-    const active=modelMenu.querySelector('[aria-selected=true]')||modelMenu.firstElementChild;
+    const current=modelMenu.querySelector('[aria-selected=true]')||modelMenu.firstElementChild;
+    const active=availableOption(current)||availableOption(current,true);
     if(!active)return;
     modelMenu.scrollTop=active.offsetTop-(modelMenu.clientHeight-active.offsetHeight)/2;
     active.focus({preventScroll:true});
@@ -180,8 +187,8 @@
   modelMenu.addEventListener('keydown',e=>{
     if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
     e.preventDefault();
-    const next={ArrowDown:e.target.nextElementSibling,ArrowUp:e.target.previousElementSibling,
-      Home:modelMenu.firstElementChild,End:modelMenu.lastElementChild}[e.key];
+    const next=availableOption({ArrowDown:e.target.nextElementSibling,ArrowUp:e.target.previousElementSibling,
+      Home:modelMenu.firstElementChild,End:modelMenu.lastElementChild}[e.key],e.key==='ArrowUp'||e.key==='End');
     if(!next)return;
     next.focus({preventScroll:true});
     const rect=next.getBoundingClientRect(),box=modelMenu.getBoundingClientRect();
@@ -200,8 +207,9 @@
     return {name,node:part||node,pad:12};
   }
   modelMenu.addEventListener('click',e=>{
-    const id=e.target.closest('[data-switch-id]')?.dataset.switchId;
-    if(!id)return;
+    const option=e.target.closest('[data-switch-id]');
+    if(!option||option.disabled)return;
+    const id=option.dataset.switchId;
     const position=readingPosition();
     expand(null);
     picker.focus({preventScroll:true});

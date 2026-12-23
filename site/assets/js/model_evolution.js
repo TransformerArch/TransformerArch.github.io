@@ -8,6 +8,7 @@
   const byId = new Map(source.models.map(model => [model.id, model]));
   const canSelect = id => byId.has(id);
   const hasDetails = id => canSelect(id) && byId.get(id).selectable !== false && byId.get(id).detailMode !== 'notes';
+  const canSwitch = m => !!m && window.ModelHistoryMap.hasCoverage(m,data.profiles);
   const labs = new Map(data.labs.map(lab => [lab.id, lab]));
   const labLabel = model => model.labLabel || (model.jointLabs||[model.lab]).map(id=>labs.get(id).label).join(' / ');
   const chronologicalModels = [...data.models].sort((a,b)=>a.date.localeCompare(b.date));
@@ -32,10 +33,13 @@
     current:()=>missingRoute?.selected||state.selected,
     select:id=>selectModel(id),
     list(){
-      return chronologicalModels.map(m=>({id:m.id,label:m.label,lab:labLabel(m),year:m.date.slice(0,4),timelineOnly:m.selectable===false})).reverse();
+      return chronologicalModels.map(m=>({
+        id:m.id,label:m.label,lab:labLabel(m),year:m.date.slice(0,4),
+        timelineOnly:m.selectable===false,milestone:m.detailMode==='notes',disabled:!canSwitch(m)
+      })).reverse();
     },
     switchModel(id){
-      if(!canSelect(id)||(!missingRoute&&id===state.selected))return;
+      if(!canSwitch(byId.get(id))||(!missingRoute&&id===state.selected))return;
       // Keep only a compatible module. Layer numbers and variants belong to the old model.
       const view=missingRoute||byId.get(id).diagramAvailable===false?'overview':state.view;
       const forView=name=>readRoute(window.ModelEvolutionNavigation.format({selected:id,view:name}));

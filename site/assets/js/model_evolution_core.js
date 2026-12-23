@@ -1070,7 +1070,7 @@
     }
     const g=graph('Normalization',470),rms=p.norm==='RMSNorm';
     g.node('input','Input x',100,30,220,46);g.line(210,76,210,118);
-    g.node('operation',p.norm || 'Normalization · ?',40,118,340,95,{unknown:!p.norm,changed:changes.includes('norm'),tone:'green',sub:p.norm?(rms?'Scale by root mean square':'Center and scale by variance'):'Exact normalization not mapped'});
+    g.node('operation',p.norm || 'Normalization · ?',40,118,340,95,{unknown:!p.norm,changed:changes.includes('norm'),tone:'green',sub:p.norm?(rms?'Divide by the root mean square':'Center and divide by the standard deviation'):'Exact normalization not mapped'});
     g.line(210,213,210,269);g.node('scale',p.norm?'Learned scale'+(rms || p.normBias===false?'':' + bias'):'Learned parameters · ?',60,269,300,48,{unknown:!p.norm,changed:changes.includes('norm')||changes.includes('normBias'),tone:'green'});
     g.line(210,317,210,365);g.node('out','Normalized output',100,365,220,46);
     g.description=p.norm?(rms?'RMSNorm scales features by their root mean square without subtracting the mean.':'LayerNorm normalizes using the mean and variance across the feature dimension.'):'Normalization details have not been established for this figure.';

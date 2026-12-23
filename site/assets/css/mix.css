@@ -62,7 +62,7 @@ html:not(.folio) #atlas :is(.mx-extra,.mx-trace){display:none!important}
 .folio #atlas .mx-extra .mx-eq[aria-pressed=true]{border-color:color-mix(in srgb,var(--ocean) 30%,var(--line));background:var(--blue);color:var(--ocean)}
 .folio #atlas .mx-num{font:11px var(--mono);padding-top:2px;color:var(--ocean)}
 .folio #atlas .mx-text{display:grid;gap:5px;min-width:0}
-.folio #atlas .mx-op{font:480 12px/1.25 var(--ui);color:var(--muted);text-wrap:pretty}
+.folio #atlas .mx-op{font:560 13px/1.3 var(--ui);color:var(--muted);text-wrap:pretty}
 .folio #atlas .mx-eq[aria-pressed=true] .mx-op{color:var(--ocean)}
 .folio #atlas .mx-extra .atlas-math{font-size:18px;margin:0;color:inherit;max-width:100%;display:block}
 .folio #atlas .mx-extra .atlas-math svg{max-width:100%!important;height:auto!important;vertical-align:middle}
@@ -91,8 +91,9 @@ html:not(.folio) #atlas :is(.mx-extra,.mx-trace){display:none!important}
 .folio #atlas .rsm-stage .df-caption{font:12px/1.45 var(--ui);color:var(--muted)}
 .folio #atlas .mx-depth-math{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 18px;border-block:1px solid var(--line);align-items:center;margin:6px 0 12px;padding:12px 8px}
 .folio #atlas .mx-depth-math small{grid-column:2;color:var(--muted);font-size:12px;line-height:1.4}
-.folio #atlas .mx-depth-math .mx-formula{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:transparent;border:none;padding:0;text-align:left;color:var(--ocean);min-width:0}
-.folio #atlas .mx-depth-math .mx-formula>span:first-child{font:11px var(--mono)}
+.folio #atlas .mx-depth-math .mx-formula{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;background:transparent;border:none;padding:0;text-align:left;color:var(--ocean);min-width:0}
+.folio #atlas .mx-depth-math .mx-formula>span:first-child{font:650 15px/1.35 var(--ui);white-space:nowrap}
+.folio #atlas .mx-depth-math .mx-formula .atlas-math{font-size:15px}
 .folio #atlas .mx-step-choices{grid-row:1/3;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .folio #atlas .mx-step-choices button{font:12px var(--mono);padding:5px 8px}
 .folio #atlas .rsm-stage :is(.depth-rule-detail,.df-norm-flow,.rsm-dynamics-summary>div){background:var(--block);border-color:var(--line)}
@@ -148,7 +149,7 @@ html:not(.folio) #atlas :is(.mx-extra,.mx-trace){display:none!important}
 .folio #atlas .mx-rail .mx-eq{width:100%;min-width:0;grid-template-columns:22px minmax(0,1fr)}
 .folio #atlas .mx-rail .mx-text,.folio #atlas .mx-extra .atlas-math{grid-template-columns:minmax(0,1fr);min-width:0;width:100%}
 .folio #atlas .mx-depth-math .atlas-math{width:auto}
-.folio #atlas .mx-rail .mx-eq .atlas-math{font-size:clamp(15px,1.2vw,18px)}
+.folio #atlas .mx-rail .mx-eq .atlas-math{font-size:16px}
 .folio #atlas .mx-rail .mx-eq .atlas-math svg{overflow:visible}
 .folio #atlas .mx-tabs [data-cat]{min-width:0;text-align:left;white-space:normal}
 .folio #atlas .mx-tabs [data-cat] span{flex-shrink:0}
@@ -165,12 +166,14 @@ html:not(.folio) #atlas :is(.mx-extra,.mx-trace){display:none!important}
 .folio #atlas #modules-section .rsm-node[data-map-node=mixer1]:not([data-mx-index]),.folio #atlas #modules-section .rsm-node[data-map-node=shared-experts]:not([data-mx-index]){pointer-events:none}
 html:not(.folio) #atlas :is(.mx-circuit,.mx-board,.mx-canvas){display:contents}
 .folio #atlas #modules-section .rsm-center,.folio #atlas #modules-section [data-fundamental-depth]{overflow-anchor:none}
-.folio #atlas #modules-section .mx-depth-math .mx-formula .atlas-math{font-size:clamp(15px,1.4vw,18px)}
 .folio #atlas #modules-section .mx-player input[type=range]{cursor:pointer}
 @media(max-width:680px){
   .folio #atlas #modules-section .mx-player input[type=range]{width:40px;max-width:none;min-width:30px}
   .folio #atlas .mx-depth-math .mx-formula{max-width:100%}
-  .folio #atlas .mx-rail .mx-eq .atlas-math{font-size:16px}
+  .folio #atlas .mx-depth-math .mx-formula>span:first-child,
+  .folio #atlas .mx-depth-math .mx-formula .atlas-math{font-size:14px}
+  .folio #atlas .mx-rail .mx-op{font-size:12px}
+  .folio #atlas .mx-rail .mx-eq .atlas-math{font-size:15px}
   .folio #atlas #modules-section .mx-rail .mx-eq{min-height:75px}
   .folio #atlas .mx-top [data-mx=options]{white-space:nowrap}
   .folio #atlas #modules-section .fundamental-depth .df-step text{font-size:17px;font-weight:650}

@@ -28,24 +28,27 @@
       add('final-norm final-output', 'Apply the final learned gain', T`y=r_{10^{-5}}(x)\odot W_g`);
       return;
     }
-    const centered = /layernorm|center and scale/i.test(desc('operation'));
-    const argument = id === 'panguultra' ? 'z' : 'x';
-    if (centered) {
-      add('input', 'Center each token across channels', T`v=x-\operatorname{mean}(x)`);
-      add('operation', 'Divide by the standard deviation', T`u=\frac{v}{\sqrt{\operatorname{mean}(v^2)+\epsilon}}`);
-    } else {
-      add('input', 'Measure the channel-wise mean square', T`s^2=\operatorname{mean}(`+argument+T`^2)`);
-      add('operation norm', 'Normalize each token', T`u=\frac{${argument}}{\sqrt{s^2+\epsilon}}`);
+    if (!p.norm) {
+      add('input operation scale out', 'Normalization rule unspecified', T`y=\operatorname{Norm}(x)`);
+      return;
     }
-    if (id === 'talkie1930') {
-      add('output', 'Keep the gain-free result', 'y=u');
-    } else {
-      const centeredGain = /1\s*\+\s*W/.test(desc('scale'));
-      const bias = /channel gain and bias|\+\s*b\b/.test(desc('scale'));
-      add('scale gain out output', centeredGain ? 'Learn an offset from unit gain' :
-          bias ? 'Apply channel gain and bias' : 'Apply the learned channel gain',
-          T`y=u\odot `+(centeredGain?'(1+W_g)':'W_g')+(bias?'+b':''));
-    }
+    const centered = p.norm === 'LayerNorm';
+    const x = id === 'panguultra' ? 'z' : 'x';
+    const normalized = centered ? T`\widehat{x}` : rms+'('+x+')';
+    const gainFree = id === 'talkie1930';
+    // Keep the input and the normalization step on the same equation during playback.
+    add(gainFree ? 'input norm output' : 'input operation norm',
+        centered ? 'Center and normalize across channels' :
+        gainFree ? 'Normalize without a gain' : 'Normalize across channels',
+        centered ? T`\widehat{x}=\dfrac{x-\operatorname{mean}(x)}{\sqrt{\operatorname{var}(x)+\epsilon}}` :
+        normalized+T`=\dfrac{${x}}{\sqrt{\operatorname{mean}(${x}^2)+\epsilon}}`);
+    if (gainFree) return;
+    const centeredGain = /1\s*\+\s*W/.test(desc('scale'));
+    const bias = /channel gain and bias|\+\s*b\b/.test(desc('scale'));
+    const gain = centeredGain ? '(1+W_g)' : id === 'panguultra' ? T`\gamma` : 'W_g';
+    add('scale gain out output', centeredGain ? 'Learn an offset from unit gain' :
+        bias ? 'Apply channel gain and bias' : 'Apply the learned channel gain',
+        (id === 'marin535b' ? 'u=' : 'y=')+normalized+T`\odot `+gain+(bias?'+b':''));
     return;
   }
 
