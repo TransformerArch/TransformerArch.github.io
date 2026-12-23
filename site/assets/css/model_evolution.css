@@ -691,7 +691,8 @@ div.flow-store{cursor:default}
 .tree-point.is-neighbor:hover .tree-ring,.tree-point.is-neighbor:focus-visible .tree-ring{stroke:#155992;stroke-width:1.8}
 
 @media(max-width:650px){
-  #history-trace{min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:3px 0}
+  #history-trace{min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px 0}
+  #history-trace::-webkit-scrollbar{display:none}
   #history-trace strong{white-space:nowrap}
   #history-trace button{min-height:36px}
 }
@@ -753,8 +754,8 @@ div.flow-store{cursor:default}
 /* Let the model arrive at the end of its branch, then bring its label into focus. */
 @media screen and (prefers-reduced-motion:no-preference){
   .chart-drawing [data-reveal-at]{transition:none}
-  .chart-drawing [data-reveal-at]:not(.chart-arrived):not(:focus),
-  .chart-drawing :is([data-connection],[data-series]):not(.chart-arrived,.chart-tracing){opacity:0!important;pointer-events:none}
+  .chart-drawing [data-reveal-at]:not(.chart-arrived):not(:focus){opacity:var(--pending-opacity,0)!important;pointer-events:var(--pending-events,none)}
+  .chart-drawing :is([data-connection],[data-series]):not(.chart-arrived,.chart-tracing){opacity:var(--pending-opacity,0)!important;pointer-events:none}
   .chart-drawing .chart-tracing{stroke-linecap:round}
   .chart-drawing .compute-lab-line.chart-tracing:not(.is-dimmed,.is-active){
     stroke:var(--lab-ink,#627f9e);stroke-width:2.6;opacity:.92
@@ -773,6 +774,10 @@ div.flow-store{cursor:default}
   @keyframes atlas-appear{from{opacity:0}}
   @keyframes atlas-mark{from{transform:scale(.48)}60%{transform:scale(1.24)}to{transform:scale(1)}}
   @keyframes atlas-bar{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+}
+/* Keep the complete map legible and tappable during the first mobile trace. */
+@media(max-width:760px),(pointer:coarse){
+  .chart-drawing{--pending-opacity:.5;--pending-events:auto}
 }
 
 /* Explicit selection only. A moving light and a thin trail use the original

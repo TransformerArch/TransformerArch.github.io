@@ -5,6 +5,7 @@
       !window.requestAnimationFrame) return;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (reduced.matches || !reduced.addEventListener) return;
+  const mobile = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
 
   // The implicit root also accounts for clipping outside a tall embedded frame.
   function watch(graphic, targets, enter, cleanup, options = {}) {
@@ -56,7 +57,6 @@
     controls.addEventListener('focusin', onFocus, true);
     reduced.addEventListener('change', finish);
     window.addEventListener('beforeprint', finish);
-    graphic.classList.add('chart-drawing');
     return finish;
   }
 
@@ -130,15 +130,15 @@
   function plot(svg, tree) {
     if (!svg) return;
     const years = Array.from(svg.querySelectorAll('[data-through]'));
-    if (tree && !years.length) return;
+    if (tree && !mobile && !years.length) return;
     const plan = schedule(svg,tree);
     if (!plan) return;
     const {points,lines} = plan;
-    const mobilePlot = !tree && window.matchMedia('(max-width: 760px), (max-width: 950px) and (pointer: coarse)').matches;
+    const mobilePlot = !tree && mobile;
     const pending = new Set(lines);
     const end = Math.max(...points.map(p => p.time));
     const order = points.slice().sort((a,b) => a.time-b.time);
-    let time = 0, goal = -1, last, index = 0, frame = 0, timer;
+    let time = 0, goal = -1, last, index = 0, frame = 0, timer, deadline;
     function draw(now) {
       // Inertial scrolling can delay frames. Don't skip the entire trace
       // when the phone resumes animation after a long pause.
@@ -159,7 +159,7 @@
       // animation on empty grid lines while that point is still off screen.
       if (!tree && entry.target === svg &&
           (entry.intersectionRect.bottom-rect.top) / rect.height < points[0].y/svg.viewBox.baseVal.height) return;
-      if (tree) {
+      if (tree && !mobile) {
         // Unfold through the last year in view. Also handle jumping into the
         // middle of the timeline when a browser restores the scroll position.
         const through = entry.target === svg
@@ -169,18 +169,23 @@
       }
       if (next <= goal) return;
       goal = next;
+      // Start from a usable static chart. A missing visibility notification
+      // must never leave the entire map or compute plot invisible.
+      svg.classList.add('chart-drawing');
+      if (mobile && !deadline) deadline = setTimeout(finish, end + 1200);
       if (!frame) {
         last = performance.now();
         frame = requestAnimationFrame(draw);
       }
     }
-    // In Fit the first point is a tiny SVG group. Observe the actual HTML
-    // viewport instead, including when zoom clips the left edge of the SVG.
+    // On phones observe the HTML box once for the whole tree. WebKit can
+    // miss intersections with individual SVG year labels during a swipe.
     const host = svg.parentElement;
-    const targets = tree ? [svg,...years] : mobilePlot ? [host] : [svg,points[0].node];
+    const targets = mobile ? [host] : tree ? [svg,...years] : [svg,points[0].node];
     const finish = watch(svg, targets, advance, () => {
       cancelAnimationFrame(frame);
       clearTimeout(timer);
+      clearTimeout(deadline);
       for (const {path} of lines) {
         restore(path);
         path.classList.remove('chart-arrived');
@@ -192,6 +197,8 @@
       pause(){
         if (!frame) return;
         cancelAnimationFrame(frame);
+        clearTimeout(deadline);
+        deadline = 0;
         frame = 0;
         goal = -1;
       },
@@ -217,6 +224,7 @@
     let timer;
     const finish = watch(chart, [chart], () => {
       rows.forEach((row,i) => row.style.setProperty('--row-delay', i*42+'ms'));
+      chart.classList.add('chart-drawing');
       chart.classList.add('chart-arrived');
       timer = setTimeout(finish, 540+rows.length*42);
     }, () => {

@@ -117,6 +117,13 @@ html[data-theme=dark]{--ocean:#8ec6ff;--jade:#79d6ba;--berry:#eaa9d4}
 .folio #atlas .notes-pane :is(.general-notes,.architecture-notes,.training-notes)>h3{font:590 23px/1.3 var(--ui);letter-spacing:-.035em;color:var(--ink)}
 .folio #atlas .model-finder :is(input,select),.folio #atlas :is(.tree-tools,.model-navigation,.forward-actions,.model-finder,.rsm-controls,.compute-metric-picker) :is(button,select){border-radius:7px;border:1px solid var(--line);background:var(--block);color:var(--ink);box-shadow:0 1px 2px #14315008;font:500 14px/1.25 var(--ui)}
 .folio #atlas .model-finder :is(input,select){padding:10px 13px;height:42px}
+.folio #atlas #tree-count-help{border:0;box-shadow:none;background:transparent;color:var(--ocean)}
+@media(max-width:760px),(max-width:950px) and (pointer:coarse){
+ .folio #atlas .model-finder :is(input,select),.folio #atlas #history-year{font-size:16px}
+ .folio #atlas #history-year{min-width:5em}
+ .folio #atlas :is(.tree-tools,.forward-actions) button{font-size:12px}
+ .folio #atlas .compute-metric-picker button{font-size:inherit}
+}
 .folio #atlas :is(.tree-tools,.model-navigation,.forward-actions,.model-finder,.rsm-controls,.compute-metric-picker) button:is(:hover,[aria-pressed=true]){background:var(--blue);color:var(--blue-ink);border-color:var(--blue-line)}
 .folio #atlas button{transition:background-color .14s ease,color .14s ease,border-color .14s ease}
 .folio #atlas :is(.scene,.rsm-diagram-viewport){background:transparent}

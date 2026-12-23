@@ -231,6 +231,8 @@
       for(const q of rows){
         const prior=q.label?.lines?7:0;
         if(q.y+19+prior+extra<=y)continue;
+        // Adjacent lab columns can be narrower than a 10px mobile hit box.
+        if(narrow&&Math.abs(p.x-q.x)<10)y=Math.max(y,q.y+10.5);
         if(label&&q.x>x-8&&q.x<x+w+8)y=Math.max(y,q.y+gap+extra);
         if(!q.label)continue;
         const l=q.label.x-3,r=l+q.label.w;
@@ -255,9 +257,14 @@
     // Reserve a usable region target even for a single lab on a phone.
     const minBand=overview?(small?51:narrow?69:88):0;
     const unit=(width-left-groups.length*minBand)/laneCount;
+    // Reserve a single lab's region header, then share the remaining phone
+    // width by lab count so dense regions don't need extra rows for taps.
+    const singles=groups.filter(r=>r.labs.length===1).length;
+    const phoneUnit=(width-left-singles*minBand)/Math.max(1,laneCount-singles);
+    const byLab=small&&overview&&singles<laneCount&&groups.every(r=>r.labs.length===1||r.labs.length*phoneUnit>=minBand);
     let cursor=left;
     const regions=groups.map(r=>{
-      const w=minBand+unit*r.labs.length;
+      const w=byLab?(r.labs.length===1?minBand:r.labs.length*phoneUnit):minBand+unit*r.labs.length;
       const group={...r,x:cursor,width:w};
       cursor+=w;
       return group;
@@ -286,7 +293,8 @@
         y=Math.max(y,ideal,...owners.map(id=>(last.get(id)??-gap)+gap));
         const p={id:m.id,model:m,lab,x,y:y+offset,region:lab.region};
         if(overview){
-          reserveName(p,owners.some(id=>!seen.has(id)),rows,left,width,narrow,matches?.has(m.id));
+          const newest=small&&m===models.at(-1);
+          reserveName(p,newest||owners.some(id=>!seen.has(id)),rows,left,width,narrow,matches?.has(m.id));
           owners.forEach(id=>seen.add(id));
           y=p.y-offset;
         }
